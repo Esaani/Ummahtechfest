@@ -2,6 +2,8 @@ import { Component, useState } from 'react'
 import logo from '../assets/logo.png'
 import AdminLogin from '../admin/AdminLogin.jsx'
 import { getSession, signOut, viewsFor } from '../admin/auth.js'
+import defaultSpeakers from '../data/speakers.js'
+import { cmsUrl, saveSpeakers } from '../cms.js'
 
 // Admin (CMS) preview for Ummah Tech Fest 2027.
 // Design and behaviour only: nothing is saved. Connect each list to the database/API
@@ -15,15 +17,7 @@ class AdminPreview extends Component {
       view: 'dashboard', sw: {}, forms: {}, toast: '', done: {},
       ev: { name: 'Ummah Tech Fest 2027', theme: 'The Future of Work with AI', date: 'Friday 15 January 2027', time: '1:30 – 4:00 PM GMT', venue: 'Accra AI Community Centre (AICC)', city: 'Accra, Ghana', reg: 'https://luma.com/vzal9hm4', donate: 'https://paystack.shop/pay/ummahtechfest', email: 'marketing@ummahtechfest.com', phones: '+233 24 086 3405 · +233 20 491 0490', social: '@ummahtechfest', facebook: 'https://www.facebook.com/share/1AKAmdwoEG/', whatsapp: 'https://chat.whatsapp.com/FvtypTb38Ha6o5Z9n6nzOz', instagram: 'https://www.instagram.com/ummahtechfest', tiktok: 'https://www.tiktok.com/@ummahtechfest', linkedin: 'https://lnkd.in/p/dguNKWZe', mission: 'Nurturing tech talent within the Ummah to benefit all of humanity.' },
       data: {
-        speakers: [
-          S({ name: 'Habib Ibrahim', role: 'Cybersecurity Analyst & Educator', group: 'Workshop facilitator', status: 'Published', photo: '/assets/speakers/habib.jpg' }),
-          S({ name: 'Halimatu Mohammed Gali', role: 'WiDS Accra Ambassador', group: 'Workshop facilitator', status: 'Published', photo: '/assets/speakers/halimatu.jpg' }),
-          S({ name: 'Zakaria Abdul Rauf', role: 'President, Mujahid Charity Foundation', group: 'Panelist', status: 'Published', photo: '/assets/speakers/zakaria.jpg' }),
-          S({ name: 'Nura Mohammed', role: 'Digital Creator', group: 'Panelist', status: 'Published', photo: '/assets/speakers/nura.jpg' }),
-          S({ name: 'Ibrahim Mohammed Hallibu', role: 'Digital Platform & Ecosystem Growth Strategist', group: 'Panelist', status: 'Published', photo: '/assets/speakers/ibrahim.jpg' }),
-          S({ name: '[MC name]', role: '', group: 'MC', status: 'Draft', photo: '' }),
-          S({ name: '[Moderator name]', role: '', group: 'Panel moderator', status: 'Draft', photo: '' })
-        ],
+        speakers: defaultSpeakers.map((sp) => S({ name: sp.name, role: sp.role, group: sp.group, status: sp.status, photo: sp.photo, linkedin: sp.social.linkedin, x: sp.social.x, instagram: sp.social.instagram, facebook: sp.social.facebook })),
         schedule: [
           ['1:30 – 1:45 PM', 'Registration & arrival', 'Arrival', 'Sign in, collect your badge and take your seat.'],
           ['1:45 – 2:00 PM', 'Opening ceremony', 'Ceremony', 'Call to order, opening prayer and welcome remarks.'],
@@ -63,6 +57,11 @@ class AdminPreview extends Component {
   }
   flash(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
   componentWillUnmount() { clearTimeout(this._t); }
+  syncSpeakers(list) {
+    if (!cmsUrl) return
+    const out = list.map((p) => ({ id: p.id, name: p.name, role: p.role, group: p.group, status: p.status, photo: p.photo || '', social: { linkedin: p.linkedin || '', x: p.x || '', instagram: p.instagram || '', facebook: p.facebook || '' } }))
+    saveSpeakers(out, this.props.token).then(() => this.flash('Speakers saved to the website')).catch((e) => this.flash(e.message))
+  }
   allowed() { return viewsFor(this.props.user && this.props.user.role) }
   componentDidMount() { const a = this.allowed(); if (!a.includes(this.state.view)) this.setState({ view: a[0] }) }
   renderVals() {
@@ -76,7 +75,7 @@ class AdminPreview extends Component {
     const budgetNames = d.budget.map((b) => b.line);
     const roleNames = d.roles.map((r) => r.role);
     const C = {
-      speakers: { title: 'Speakers', note: 'Drafts stay hidden on the website.', add: '+ Add speaker', item: 'speaker', cols: ['PHOTO', 'NAME', 'ROLE', 'GROUP', 'STATUS'], fields: [['name', 'Full name'], ['role', 'Role and organisation'], ['group', 'Group', ['Panelist', 'Workshop facilitator', 'MC', 'Panel moderator', 'Keynote speaker']], ['status', 'Status', ['Draft', 'Published']]], cells: (p) => [photo(p), txt(p.name, 1), txt(p.role), txt(p.group), pill(p.status)], blank: { group: 'Panelist', status: 'Draft', photo: '' }, empty: 'No speakers yet' },
+      speakers: { title: 'Speakers', note: 'Drafts stay hidden on the website.', add: '+ Add speaker', item: 'speaker', cols: ['PHOTO', 'NAME', 'ROLE', 'GROUP', 'SOCIAL', 'STATUS'], fields: [['name', 'Full name'], ['role', 'Role and organisation'], ['group', 'Group', ['Panelist', 'Workshop facilitator', 'MC', 'Panel moderator', 'Keynote speaker']], ['status', 'Status', ['Draft', 'Published']], ['linkedin', 'LinkedIn link', 'url'], ['x', 'X (Twitter) link', 'url'], ['instagram', 'Instagram link', 'url'], ['facebook', 'Facebook link', 'url']], cells: (p) => [photo(p), txt(p.name, 1), txt(p.role), txt(p.group), txt([['linkedin', 'LinkedIn'], ['x', 'X'], ['instagram', 'Instagram'], ['facebook', 'Facebook']].filter(([k]) => p[k]).map(([, l]) => l).join(', ')), pill(p.status)], blank: { group: 'Panelist', status: 'Draft', photo: '' }, empty: 'No speakers yet' },
       schedule: { title: 'Programme items', note: 'Any start time. Order here is the order on the website.', add: '+ Add item', item: 'item', cols: ['TIME', 'TITLE', 'SESSION LABEL', 'DESCRIPTION'], fields: [['time', 'Time'], ['title', 'Title'], ['label', 'Session label', ['Arrival', 'Ceremony', 'Keynote', 'Talk', 'Panel', 'Break', 'Workshop', 'Networking']], ['desc', 'Description', 'area']], cells: (p) => [txt(p.time, 1), txt(p.title, 1), { isText: true, text: p.label, weight: 600 }, txt(p.desc)], blank: { label: 'Talk' }, empty: 'No programme items yet' },
       who: { title: "Who's in the room cards", note: 'The four audience cards on the homepage.', add: '+ Add card', item: 'card', cols: ['TITLE', 'TEXT', "YOU'LL LEAVE WITH"], fields: [['title', 'Title'], ['text', 'Text', 'area'], ['leave', "You'll leave with"]], cells: (p) => [txt(p.title, 1), txt(p.text), txt(p.leave)], blank: {}, empty: 'No cards yet' },
       quotes: { title: 'From our team', note: 'Team quotes on the homepage.', add: '+ Add quote', item: 'quote', cols: ['NAME', 'TITLE', 'QUOTE', 'STATUS'], fields: [['name', 'Name'], ['title', 'Title'], ['quote', 'Quote', 'area'], ['status', 'Status', ['Draft', 'Published']]], cells: (p) => [txt(p.name, 1), txt(p.title), txt(p.quote), pill(p.status)], blank: { status: 'Draft' }, empty: 'No quotes yet' },
@@ -132,10 +131,11 @@ class AdminPreview extends Component {
           const next = fm.editing ? cur.map((x) => x.id === fm.editing ? Object.assign({}, x, fm.values) : x) : cur.concat([Object.assign({ id: Math.random().toString(36).slice(2) }, fm.values)]);
           this.setState({ data: Object.assign({}, this.state.data, { [key]: next }), forms: Object.assign({}, this.state.forms, { [key]: null }) });
           this.flash(fm.editing ? 'Changes saved' : c.item.charAt(0).toUpperCase() + c.item.slice(1) + ' added');
+          if (key === 'speakers') this.syncSpeakers(next);
         },
         cancel: () => setForm(key, null),
         cols: c.cols,
-        rows: list.map((p) => ({ cells: c.cells(p), edit: () => setForm(key, { editing: p.id, values: Object.assign({}, p) }), remove: () => { setData(key, this.state.data[key].filter((x) => x.id !== p.id)); this.flash(c.item.charAt(0).toUpperCase() + c.item.slice(1) + ' removed'); } })),
+        rows: list.map((p) => ({ cells: c.cells(p), edit: () => setForm(key, { editing: p.id, values: Object.assign({}, p) }), remove: () => { const rest = this.state.data[key].filter((x) => x.id !== p.id); setData(key, rest); this.flash(c.item.charAt(0).toUpperCase() + c.item.slice(1) + ' removed'); if (key === 'speakers') this.syncSpeakers(rest); } })),
         empty: list.length === 0, emptyTitle: c.empty, emptyText: c.emptyText || 'Click “' + c.add + '” to add one.',
         hasTotal: !!c.total && list.length > 0, total: c.total ? c.total() : []
       };
@@ -181,7 +181,7 @@ class AdminPreview extends Component {
           <div style={{ marginTop: 'auto', padding: '16px 8px 0', borderTop: '1px solid rgba(255,255,255,0.12)', fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>Signed in as <strong style={{ color: '#FFFFFF' }}>{this.props.user.name}</strong><br />{this.props.user.role}<br /><button type="button" className="anav" onClick={this.props.onSignOut} style={{ marginTop: 12, background: 'transparent', color: '#A8E00A', border: '1px solid rgba(168,224,10,0.5)', padding: '8px 12px', fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}>Sign out</button></div>
         </aside>
         <main style={{ flex: '999 1 640px', minWidth: 0, padding: '36px 40px', boxSizing: 'border-box' }}>
-          <p role="note" style={{ margin: '0 0 20px', background: '#FFF8D6', color: '#5a4b00', padding: '10px 14px', fontSize: 13, fontWeight: 600 }}>Preview of the admin design. Changes here are not saved; the developer connects it to the database.</p>
+          <p role="note" style={{ margin: '0 0 20px', background: '#FFF8D6', color: '#5a4b00', padding: '10px 14px', fontSize: 13, fontWeight: 600 }}>{cmsUrl ? 'Speaker changes save to the website. Other sections are a preview until they are connected.' : 'Preview of the admin design. Changes are not saved until the CMS is connected (VITE_CMS_API_URL).'}</p>
           <div style={{ marginBottom: 24 }}>
             <h1 style={{ margin: 0, fontFamily: H, fontSize: 34, letterSpacing: '-0.5px' }}>{v.viewTitle}</h1>
             <p style={{ margin: '6px 0 0', color: TX, fontSize: 15 }}>{v.viewSub}</p>
@@ -286,7 +286,7 @@ class AdminPreview extends Component {
 function AdminPage() {
   const [session, setSession] = useState(() => getSession())
   if (!session) return <AdminLogin onSignedIn={setSession} />
-  return <AdminPreview user={session.user} onSignOut={() => { signOut(); setSession(null) }} />
+  return <AdminPreview user={session.user} token={session.token} onSignOut={() => { signOut(); setSession(null) }} />
 }
 
 export default AdminPage

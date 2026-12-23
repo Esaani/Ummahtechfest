@@ -78,3 +78,8 @@ header [style*="padding: 16px 32px"]{flex-wrap:nowrap !important}
 .rd-admin main h1{font-size:28px !important}
 }
 @media (prefers-reduced-motion: reduce){.rd-admin .abtn,.rd-admin .abtn2,.rd-admin .anav{transition:none}}
+/* Speaker social icons */
+.sp-social-link{transition:background-color .2s,color .2s,border-color .2s}
+.sp-social-link:hover{background:#A8E00A;border-color:#A8E00A}
+@media (max-width:760px){.sp-social{justify-content:flex-start !important}}
+@media (prefers-reduced-motion: reduce){.sp-social-link{transition:none}}
