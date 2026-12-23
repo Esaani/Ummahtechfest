@@ -49,5 +49,7 @@ section [style*="justify-content: center"]:not(.hero-btns){justify-content:flex-
 .mmenu-btn{display:flex !important;background:#A8E00A !important;border:0 !important;color:#0F3B2E !important;width:52px !important;height:40px !important}
 header .btn-lime{padding:10px 14px !important;font-size:13px !important}
 header img{height:36px !important}
+header [style*="padding: 16px 32px"] > div:last-of-type{margin-left:auto !important;gap:10px !important}
+header [style*="padding: 16px 32px"]{flex-wrap:nowrap !important}
 }
 @media (min-width: 761px){.mmenu{display:none !important}}
