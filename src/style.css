@@ -3,9 +3,9 @@
 
 @layer base {
   :root {
-    --primary-neon: #a3fa01;
-    --secondary-gold: #e9c349;
-    --bg-deep: #131313;
+    --primary-neon: #a8e00a;
+    --secondary-gold: #a8e00a;
+    --bg-deep: #0f3b2e;
   }
 
   body {

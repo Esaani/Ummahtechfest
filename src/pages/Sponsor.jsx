@@ -1,179 +1,21 @@
+import site from '../siteConfig.js'
+
+// Ummah Tech Fest 2027 redesign: Sponsor page (built from the design prototype)
 export default function Sponsor() {
   return (
-    <main className="pt-24 md:pt-32 pb-20">
-      {/* Hero Section */}
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16 md:mb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="text-center lg:text-left" data-aos="fade-right">
-            <span className="label-md text-secondary tracking-widest uppercase mb-4 block text-[10px] md:text-xs">Partner with Excellence</span>
-            <h1 className="text-4xl md:headline-xl text-primary mb-6 uppercase leading-tight">Empower the Future of <span className="text-primary-fixed">Muslim Tech.</span></h1>
-            <p className="text-sm md:body-lg text-on-surface-variant mb-8 max-w-xl mx-auto lg:mx-0">
-              Join us in Accra for West Africa's most influential gathering of Muslim technologists, innovators, and entrepreneurs. Showcase your brand to 5,000+ attendees.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a className="btn-primary w-full sm:w-auto text-center" href="#inquiry">Download Prospectus</a>
-              <a className="btn-secondary w-full sm:w-auto text-center" href="#tiers">View Tiers</a>
-            </div>
-          </div>
-          <div className="relative hidden lg:block" data-aos="fade-left">
-            <div className="aspect-square rounded-2xl overflow-hidden kente-border">
-              <img className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700" src="/assets/images/platform-shift.jpg" />
-            </div>
-            <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-xl border-l-4 border-primary-fixed max-w-xs shadow-2xl">
-              <p className="headline-sm text-primary-fixed mb-1">5,000+</p>
-              <p className="label-md text-on-surface uppercase text-[10px] tracking-widest font-black">Targeted Tech Professionals</p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main className="rd" style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0F3B2E", background: "#FFFFFF", width: "100%" }}>
 
-      {/* Sponsorship Tiers */}
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24" id="tiers">
-        <div className="text-center mb-12 md:mb-16" data-aos="fade-up">
-          <h2 className="text-3xl md:headline-lg text-primary mb-4 uppercase">Sponsorship <span className="text-primary-fixed">Tiers</span></h2>
-          <div className="h-1 w-24 bg-primary-fixed mx-auto"></div>
-        </div>
-        
-        <div className="overflow-x-auto no-scrollbar pb-8" data-aos="fade-up">
-          <table className="w-full border-collapse glass-panel rounded-2xl overflow-hidden min-w-[800px]">
-            <thead>
-              <tr className="bg-surface-container-high text-left">
-                <th className="p-8 headline-sm text-primary">Benefits</th>
-                <th className="p-8 text-center border-x border-outline-variant/30">
-                  <div className="headline-sm text-secondary uppercase">Silver</div>
-                  <div className="label-md text-on-surface-variant font-normal mt-2">₵5,000</div>
-                </th>
-                <th className="p-8 text-center border-x border-outline-variant/30 bg-primary-fixed/5">
-                  <div className="headline-sm text-primary-fixed uppercase">Gold</div>
-                  <div className="label-md text-on-surface-variant font-normal mt-2">₵15,000</div>
-                </th>
-                <th className="p-8 text-center">
-                  <div className="headline-sm text-primary uppercase">Diamond</div>
-                  <div className="label-md text-on-surface-variant font-normal mt-2">₵35,000</div>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="text-on-surface">
-              {[
-                ["Exhibition Booth Size", "3x3m Standard", "6x3m Premium", "9x6m Custom Island"],
-                ["Speaking Slot", "✕", "15 Min Keynote", "30 Min + Panel"],
-                ["Logo Placement", "Marketing Assets", "Premium Assets", "Primary Branding"],
-                ["VIP Tickets", "2", "5", "15"],
-                ["Talent Access", "✕", "✔", "✔"]
-              ].map((row, i) => (
-                <tr key={i} className="border-t border-outline-variant/20 hover:bg-white/5 transition-colors">
-                  <td className="p-6 label-md text-primary font-bold uppercase">{row[0]}</td>
-                  <td className="p-6 text-center border-x border-outline-variant/20 text-sm md:text-base">{row[1]}</td>
-                  <td className="p-6 text-center border-x border-outline-variant/20 bg-primary-fixed/5 font-bold text-sm md:text-base text-primary-fixed">{row[2]}</td>
-                  <td className="p-6 text-center text-sm md:text-base">{row[3]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-center text-[10px] md:label-md text-on-surface-variant uppercase tracking-widest mt-4">Scroll horizontally to view all tiers</p>
-      </section>
+<section style={{ position: "relative", overflow: "hidden", background: "#0F3B2E", color: "#FFFFFF", padding: "96px 32px 80px", textAlign: "center", borderBottom: "1px solid rgba(255,255,255,0.08)" }}><img src="/assets/images/ghana-2026-event.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} /><div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(15,59,46,0.88), rgba(15,59,46,0.78))" }}></div>
+<div style={{ position: "relative", maxWidth: "900px", margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center" }}>
+<p style={{ margin: "0 0 24px", color: "#A8E00A", fontWeight: "700", letterSpacing: "2px", fontSize: "13px", border: "1px solid rgba(168,224,10,0.4)", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)", padding: "9px 20px" }}>PARTNER WITH US</p>
+<h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "76px" }}>Build it <span style={{ color: "#A8E00A" }}>with us</span></h1>
+<p style={{ margin: "22px 0 0", fontSize: "18px", lineHeight: "1.6", color: "rgba(255,255,255,0.8)", maxWidth: "640px" }}>Help us nurture tech talent within the Ummah to benefit all of humanity, and put your brand in front of Africa's next AI talent.</p>
+</div></section><section style={{ position: "relative", overflow: "hidden", background: "#A8E00A", color: "#0F3B2E" }}><img src="/assets/images/guardians-of-tech.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} /><div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "rgba(168,224,10,0.9)" }}></div><div style={{ position: "relative", maxWidth: "1180px", margin: "0 auto", padding: "88px 32px" }}><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" }}><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "52px", color: "#0F3B2E" }}>70–80</p><p style={{ margin: "8px 0 0", fontSize: "15px", color: "#3a4a44" }}>attendees in the room</p></div><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "52px", color: "#0F3B2E" }}>100+</p><p style={{ margin: "8px 0 0", fontSize: "15px", color: "#3a4a44" }}>joining online</p></div><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "52px", color: "#0F3B2E" }}>6+</p><p style={{ margin: "8px 0 0", fontSize: "15px", color: "#3a4a44" }}>speakers and facilitators</p></div><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "52px", color: "#0F3B2E" }}>1</p><p style={{ margin: "8px 0 0", fontSize: "15px", color: "#3a4a44" }}>hands-on AI workshop</p></div></div></div></section><section style={{ background: "#F2F3EC", color: "#0F3B2E" }}><div style={{ maxWidth: "1180px", margin: "0 auto", padding: "88px 32px" }}><p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700", color: "#0F3B2E", textAlign: "center" }}>WHAT PARTNERS GET</p><h2 style={{ margin: "12px 0 40px", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "48px", textAlign: "center" }}>Visibility that matters</h2><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "22px" }}>Event banners</h3><p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#3a4a44" }}>Your logo on our pull-up banners and photo backdrop at the venue.</p></div><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "22px" }}>Digital campaigns</h3><p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#3a4a44" }}>Featured across our social media posts and speaker announcements.</p></div><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "22px" }}>Opening remarks</h3><p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#3a4a44" }}>Recognised on stage during the opening ceremony.</p></div><div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)", padding: "32px", textAlign: "center" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "22px" }}>Website</h3><p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#3a4a44" }}>Your logo in the Partners &amp; Supporters section of this site.</p></div></div></div></section><section><div style={{ maxWidth: "1180px", margin: "0 auto", padding: "88px 32px" }}><div style={{ display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center" }}><div style={{ flex: "1.4 1 460px" }}><form onSubmit={(e) => e.preventDefault()} style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", padding: "40px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}><h3 style={{ gridColumn: "1 / -1", margin: "0 0 4px", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "30px" }}>Partnership enquiry</h3><div style={{ display: "flex", flexDirection: "column", gap: "8px" }}><label htmlFor="cn" style={{ fontWeight: "600", fontSize: "14px" }}>Contact name</label><input id="cn" type="text" placeholder="Your name" style={{ padding: "14px 16px", borderRadius: "0", border: "1px solid rgba(15,59,46,0.25)", background: "#FFFFFF", color: "#0F3B2E", fontSize: "15px", fontFamily: "inherit" }} /></div><div style={{ display: "flex", flexDirection: "column", gap: "8px" }}><label htmlFor="co" style={{ fontWeight: "600", fontSize: "14px" }}>Organisation</label><input id="co" type="text" placeholder="Company or community" style={{ padding: "14px 16px", borderRadius: "0", border: "1px solid rgba(15,59,46,0.25)", background: "#FFFFFF", color: "#0F3B2E", fontSize: "15px", fontFamily: "inherit" }} /></div><div style={{ display: "flex", flexDirection: "column", gap: "8px" }}><label htmlFor="se" style={{ fontWeight: "600", fontSize: "14px" }}>Email</label><input id="se" type="email" placeholder="you@example.com" style={{ padding: "14px 16px", borderRadius: "0", border: "1px solid rgba(15,59,46,0.25)", background: "#FFFFFF", color: "#0F3B2E", fontSize: "15px", fontFamily: "inherit" }} /></div><div style={{ display: "flex", flexDirection: "column", gap: "8px" }}><label htmlFor="sp2" style={{ fontWeight: "600", fontSize: "14px" }}>Phone</label><input id="sp2" type="tel" placeholder="+233 \u2026" style={{ padding: "14px 16px", borderRadius: "0", border: "1px solid rgba(15,59,46,0.25)", background: "#FFFFFF", color: "#0F3B2E", fontSize: "15px", fontFamily: "inherit" }} /></div><div style={{ display: "flex", flexDirection: "column", gap: "8px" }}><label htmlFor="st" style={{ fontWeight: "600", fontSize: "14px" }}>Interested in</label><select id="st" style={{ padding: "14px 16px", borderRadius: "0", border: "1px solid rgba(15,59,46,0.25)", background: "#FFFFFF", color: "#0F3B2E", fontSize: "15px", fontFamily: "inherit" }}><option>Community Partner</option><option>Sponsorship</option><option>In-kind support (food, venue, media)</option><option>Donation</option></select></div><div style={{ display: "flex", flexDirection: "column", gap: "8px", gridColumn: "1 / -1" }}><label htmlFor="msg" style={{ fontWeight: "600", fontSize: "14px" }}>Message</label><textarea id="msg" rows={4} style={{ padding: "14px 16px", borderRadius: "0", border: "1px solid rgba(15,59,46,0.25)", background: "#FFFFFF", color: "#0F3B2E", fontSize: "15px", fontFamily: "inherit", resize: "vertical" }}></textarea></div><button type="submit" className="btn-lime" style={{ gridColumn: "1 / -1", background: "#A8E00A", color: "#0F3B2E", border: "0", fontWeight: "700", padding: "16px", fontSize: "15px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)", cursor: "pointer", fontFamily: "inherit", letterSpacing: ".5px" }}>SEND ENQUIRY</button></form></div><div style={{ flex: "1 1 340px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px" }}>
+<h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", letterSpacing: "-1px", lineHeight: "1.05", fontSize: "40px" }}>Prefer to <span style={{ color: "#4F7A00" }}>talk?</span></h2>
+<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.8", color: "#3a4a44" }}>marketing@ummahtechfest.com<br />+233 20 491 0490<br />+233 24 086 3405</p>
+<p style={{ margin: "8px 0 0", fontSize: "15px", color: "#4a5a54" }}>Or support the event directly:</p>
+<a href="https://paystack.shop/pay/ummahtechfest" className="btn-lime" style={{ display: "inline-block", background: "#A8E00A", color: "#0F3B2E", fontWeight: "700", padding: "16px 28px", textDecoration: "none", letterSpacing: ".5px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)" }}>SUPPORT VIA PAYSTACK</a></div></div></div></section>
 
-      {/* Why Sponsor */}
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { 
-              icon: "groups", 
-              title: "Network with Leaders", 
-              desc: "Connect directly with CTOs, Founders, and Policy makers from across the ECOWAS region." 
-            },
-            { 
-              icon: "campaign", 
-              title: "Brand Visibility", 
-              desc: "Your brand showcased across 20+ media outlets and a combined reach of over 1.2M tech enthusiasts." 
-            },
-            { 
-              icon: "school", 
-              title: "Talent Pipeline", 
-              desc: "Recruit from a curated pool of top-tier developers and engineers specializing in modern stacks." 
-            }
-          ].map((item, i) => (
-            <div key={i} className="glass-panel p-10 rounded-2xl relative overflow-hidden group hover:border-primary-fixed transition-all duration-500" data-aos="fade-up" data-aos-delay={i * 100}>
-              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
-                <span className="material-symbols-outlined text-[100px] md:text-[120px]">{item.icon}</span>
-              </div>
-              <h3 className="headline-sm text-primary mb-4 uppercase font-bold">{item.title}</h3>
-              <p className="text-sm md:body-md text-on-surface-variant relative z-10">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Partner Inquiry Form */}
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop" id="inquiry">
-        <div className="glass-panel rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-5 border border-outline-variant/30 shadow-2xl">
-          <div className="lg:col-span-2 p-8 md:p-12 bg-surface-container-high/50 border-r border-outline-variant/20">
-            <h2 className="text-2xl md:headline-md text-primary mb-6 uppercase font-bold">Partner <span className="text-primary-fixed">Inquiry</span></h2>
-            <p className="text-sm md:body-md text-on-surface-variant mb-10">
-              Ready to make an impact? Fill out the form and our partnership team will reach out within 24 hours.
-            </p>
-            <div className="space-y-8">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary-fixed/10 flex items-center justify-center border border-primary-fixed/20">
-                  <span className="material-symbols-outlined text-primary-fixed">mail</span>
-                </div>
-                <div>
-                  <p className="text-[10px] label-md text-on-surface-variant uppercase tracking-widest font-black">Email Us</p>
-                  <p className="text-sm md:body-md text-primary font-bold">partners@ummahtechfest.com</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary-fixed/10 flex items-center justify-center border border-primary-fixed/20">
-                  <span className="material-symbols-outlined text-primary-fixed">call</span>
-                </div>
-                <div>
-                  <p className="text-[10px] label-md text-on-surface-variant uppercase tracking-widest font-black">Phone</p>
-                  <p className="text-sm md:body-md text-primary font-bold">+233 24 086 3405</p>
-                  <p className="text-sm md:body-md text-primary font-bold">+233 24 584 5315</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="lg:col-span-3 p-8 md:p-12">
-            <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-[10px] label-md text-secondary uppercase tracking-widest font-black">Full Name</label>
-                <input className="w-full bg-surface-container/50 border border-outline-variant/30 rounded-xl p-4 focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none text-on-surface transition-all text-sm" placeholder="Your Name" type="text"/>
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] label-md text-secondary uppercase tracking-widest font-black">Company Name</label>
-                <input className="w-full bg-surface-container/50 border border-outline-variant/30 rounded-xl p-4 focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none text-on-surface transition-all text-sm" placeholder="Org Name" type="text"/>
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] label-md text-secondary uppercase tracking-widest font-black">Work Email</label>
-                <input className="w-full bg-surface-container/50 border border-outline-variant/30 rounded-xl p-4 focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none text-on-surface transition-all text-sm" placeholder="email@company.com" type="email"/>
-              </div>
-              <div className="space-y-2">
-                <label className="text-[10px] label-md text-secondary uppercase tracking-widest font-black">Interest Tier</label>
-                <div className="relative">
-                  <select className="w-full bg-surface-container/50 border border-outline-variant/30 rounded-xl p-4 focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none text-on-surface transition-all appearance-none text-sm cursor-pointer">
-                    <option>Diamond Partner</option>
-                    <option>Gold Partner</option>
-                    <option>Silver Partner</option>
-                    <option>Custom Sponsorship</option>
-                  </select>
-                  <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
-                </div>
-              </div>
-              <div className="md:col-span-2 space-y-2">
-                <label className="text-[10px] label-md text-secondary uppercase tracking-widest font-black">Requirements</label>
-                <textarea className="w-full bg-surface-container/50 border border-outline-variant/30 rounded-xl p-4 focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none text-on-surface transition-all text-sm" placeholder="How can we help?" rows="4"></textarea>
-              </div>
-              <div className="md:col-span-2">
-                <button className="w-full btn-primary py-5 rounded-xl font-bold uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.02] active:scale-95" type="submit">
-                  Send Request
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
     </main>
   )
 }
