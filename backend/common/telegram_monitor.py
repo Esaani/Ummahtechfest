@@ -54,7 +54,11 @@ def monitor_event(event: str, **fields) -> None:
     clean = {k: str(v) for k, v in fields.items() if v is not None and v != ''}
     from common.tasks import send_telegram_monitor_task
 
-    send_telegram_monitor_task.delay(event, clean)
+    try:
+        send_telegram_monitor_task.delay(event, clean)
+    except Exception:
+        # Monitoring is best-effort and must never fail the user's request.
+        logger.exception('telegram_monitor_enqueue_failed event=%s', event)
 
 
 def format_monitor_message(event: str, fields: dict) -> str:

@@ -52,13 +52,13 @@ class VolunteerAdminApiTest(APITestCase):
             self.assertEqual(res.status_code, 200)
             self.application.refresh_from_db()
             self.assertEqual(self.application.status, VolunteerApplicationStatus.UNDER_REVIEW)
-            mock_send.assert_called_once_with(
-                'submission_status_updated',
-                'vol@example.com',
-                {
-                    'name': 'vol@example.com',
-                    'submission_type': 'Volunteer Application',
-                    'status_label': 'Under Review',
-                    'message': 'Reviewing now',
-                },
-            )
+            mock_send.assert_called_once()
+            template, to_email, context = mock_send.call_args.args
+            self.assertEqual(template, 'submission_status_updated')
+            self.assertEqual(to_email, 'vol@example.com')
+            self.assertEqual(context['name'], 'vol@example.com')
+            self.assertEqual(context['submission_type'], 'Volunteer Application')
+            self.assertEqual(context['status_label'], 'Under Review')
+            self.assertEqual(context['message'], 'Reviewing now')
+            self.assertFalse(context['is_accepted'])
+            self.assertTrue(context['action_url'].endswith('/volunteer/status'))

@@ -21,6 +21,7 @@ class SensitiveDataFilter:
             for term in self.SENSITIVE:
                 if term in msg:
                     record.msg = '[REDACTED]'
+                    record.args = None  # args no longer match the replaced message
                     break
         return True
 

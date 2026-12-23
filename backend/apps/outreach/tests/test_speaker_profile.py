@@ -69,7 +69,10 @@ class SpeakerSyncTest(TestCase):
 class SpeakerApplicationPhotoTest(TestCase):
     def setUp(self):
         self.client = APIClient()
+        self.applicant = User.objects.create_user(email='amina@example.com', password='SecurePass123!')
+        self.client.force_authenticate(user=self.applicant)
         self.photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
+        self.cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         self.base_payload = {
             'full_name': 'Amina Asante',
             'email': 'amina@example.com',
@@ -91,7 +94,7 @@ class SpeakerApplicationPhotoTest(TestCase):
         self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_speaker_application_with_photo(self):
-        payload = {**self.base_payload, 'profile_photo': self.photo}
+        payload = {**self.base_payload, 'profile_photo': self.photo, 'cv': self.cv}
         r = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         self.assertEqual(r.status_code, status.HTTP_201_CREATED)
         app = SpeakerApplication.objects.get(email='amina@example.com')
@@ -100,9 +103,10 @@ class SpeakerApplicationPhotoTest(TestCase):
     def test_accepting_application_via_admin_publishes_homepage_speaker(self):
         payload = {**self.base_payload, 'profile_photo': SimpleUploadedFile(
             'headshot.jpg', b'jpeg-bytes', content_type='image/jpeg',
-        )}
+        ), 'cv': SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')}
         create = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         app_id = create.data['data']['id']
+        self.client.force_authenticate(user=None)
 
         admin = User.objects.create_superuser(email='admin@example.com', password='SecurePass123!')
         login = self.client.post('/api/v1/auth/login/', {
