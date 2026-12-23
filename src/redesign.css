@@ -62,3 +62,18 @@ header [style*="padding: 16px 32px"]{flex-wrap:nowrap !important}
 @keyframes rd-marquee{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 12px))}}
 @media (max-width:760px){.rd-marquee > a{flex-basis:220px !important}.rd-marquee > img{flex-basis:280px !important;width:280px !important}}
 @media (prefers-reduced-motion: reduce){.rd-marquee{animation:none}.rd-marquee-wrap{overflow-x:auto}}
+
+/* Admin preview */
+.rd-admin .abtn,.rd-admin .abtn2,.rd-admin .anav{transition:background-color .2s,color .2s}
+.rd-admin .abtn:hover{background:#0F3B2E !important;color:#A8E00A !important}
+.rd-admin .abtn2:hover{background:#A8E00A !important;color:#0F3B2E !important;border-color:#A8E00A !important}
+.rd-admin .anav:hover{background:rgba(168,224,10,0.15) !important}
+@media (max-width:760px){
+.rd-admin aside{flex:1 1 100% !important;flex-direction:row !important;overflow-x:auto;padding:10px 12px !important;align-items:center;gap:2px !important}
+.rd-admin aside img{height:34px !important;margin:0 10px 0 0 !important}
+.rd-admin aside button{white-space:nowrap;border-left:0 !important;padding:10px 12px !important}
+.rd-admin aside > div{display:none !important}
+.rd-admin main{padding:20px 16px !important}
+.rd-admin main h1{font-size:28px !important}
+}
+@media (prefers-reduced-motion: reduce){.rd-admin .abtn,.rd-admin .abtn2,.rd-admin .anav{transition:none}}
