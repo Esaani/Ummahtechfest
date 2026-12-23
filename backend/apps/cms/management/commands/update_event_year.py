@@ -16,6 +16,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.cms.models import ScheduleSession, SiteSection
+from apps.cms.services import CmsCacheService
 
 TEXT_REPLACEMENTS = (
     ('NOV 2026', 'JAN 2027'),
@@ -81,6 +82,11 @@ class Command(BaseCommand):
             if apply:
                 session.day_date_label = new_label
                 session.save(update_fields=['day_date_label', 'updated_at'])
+
+        if apply and changed:
+            # Direct saves skip the admin API, so clear the cached public responses.
+            CmsCacheService.invalidate_schedule()
+            CmsCacheService.invalidate_sections(None)
 
         mode = 'Applied' if apply else 'Dry run (use --apply to write)'
         self.stdout.write(self.style.SUCCESS(f'{mode}: {changed} record(s) {"updated" if apply else "would change"}.'))
