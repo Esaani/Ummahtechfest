@@ -53,3 +53,12 @@ header [style*="padding: 16px 32px"] > div:last-of-type{margin-left:auto !import
 header [style*="padding: 16px 32px"]{flex-wrap:nowrap !important}
 }
 @media (min-width: 761px){.mmenu{display:none !important}}
+
+/* Sliding rows (speakers, gallery): loop sideways like the old partners strip; pause on hover */
+.rd-marquee-wrap{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.rd-marquee{display:flex;gap:24px;width:max-content;animation:rd-marquee 40s linear infinite}
+.rd-marquee-slow{animation-duration:60s}
+.rd-marquee-wrap:hover .rd-marquee{animation-play-state:paused}
+@keyframes rd-marquee{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 12px))}}
+@media (max-width:760px){.rd-marquee > a{flex-basis:220px !important}.rd-marquee > img{flex-basis:280px !important;width:280px !important}}
+@media (prefers-reduced-motion: reduce){.rd-marquee{animation:none}.rd-marquee-wrap{overflow-x:auto}}
