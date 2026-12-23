@@ -9,7 +9,7 @@ DEFAULT_SECTIONS = [
         'label': 'Home — Hero',
         'sort_order': 0,
         'content': {
-            'badge': 'ACCRA, GHANA • NOV 2026',
+            'badge': 'ACCRA, GHANA • JAN 15, 2027',
             'headline': 'The Future of',
             'headline_highlight': 'Muslim Tech',
             'headline_suffix': 'Excellence',
@@ -96,12 +96,12 @@ DEFAULT_SECTIONS = [
     {
         'slug': 'ghana-2026-hero',
         'page': CmsPage.GHANA_2026,
-        'label': 'Ghana 2026 — Hero',
+        'label': 'Ghana 2027 — Hero',
         'sort_order': 0,
         'content': {
             'badge': 'Digital Gateway',
             'headline': 'ACCRA',
-            'headline_highlight': '2026',
+            'headline_highlight': '2027',
             'subtitle': (
                 "Step into the heart of West Africa's technological revolution. Ummah Tech Fest lands in Ghana, "
                 'bridging global innovation with rich heritage.'
@@ -127,7 +127,7 @@ DEFAULT_SECTIONS = [
         'sort_order': 0,
         'content': {
             'tagline': 'Cultivating Ihsaan in the Digital Realm.',
-            'copyright': 'Ummah Tech Fest Ghana 2026',
+            'copyright': 'Ummah Tech Fest Ghana 2027',
         },
     },
 ]
