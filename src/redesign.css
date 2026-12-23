@@ -83,3 +83,9 @@ header [style*="padding: 16px 32px"]{flex-wrap:nowrap !important}
 .sp-social-link:hover{background:#A8E00A;border-color:#A8E00A}
 @media (max-width:760px){.sp-social{justify-content:flex-start !important}}
 @media (prefers-reduced-motion: reduce){.sp-social-link{transition:none}}
+/* Homepage speaker slider: moves only by swipe, scroll or arrows */
+.sp-slider{scrollbar-width:thin}
+.sp-arrow{transition:background-color .2s,color .2s}
+.sp-arrow:not(:disabled):hover{background:#0F3B2E !important;color:#A8E00A !important}
+@media (max-width:760px){.sp-slider > a{flex-basis:234px !important}.sp-arrows{justify-content:flex-start !important}}
+@media (prefers-reduced-motion: reduce){.sp-arrow{transition:none}}
