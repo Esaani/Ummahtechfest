@@ -13,6 +13,7 @@ import Volunteer from './pages/Volunteer.jsx'
 import VolunteerApplication from './pages/VolunteerApplication.jsx'
 import Speakers from './pages/Speakers.jsx'
 import Archive from './pages/Archive.jsx'
+import AdminPreview from './pages/AdminPreview.jsx'
 import Accommodation from './pages/Accommodation.jsx'
 import VisaSupport from './pages/VisaSupport.jsx'
 import SignUp from './pages/SignUp.jsx'
@@ -30,7 +31,7 @@ import { useLocation } from 'react-router-dom'
 
 function AppContent() {
   const location = useLocation()
-  const hideNav = ['/login', '/create-account', '/special-access', '/professional-details', '/verification', '/payment', '/success'].includes(location.pathname)
+  const hideNav = ['/login', '/create-account', '/special-access', '/professional-details', '/verification', '/payment', '/success', '/admin-preview'].includes(location.pathname)
 
   return (
     <>
@@ -46,6 +47,7 @@ function AppContent() {
         <Route path="/volunteer/apply" element={<VolunteerApplication />} />
         <Route path="/speakers" element={<Speakers />} />
         <Route path="/archive" element={<Archive />} />
+        <Route path="/admin-preview" element={<AdminPreview />} />
         <Route path="/accommodation" element={<Accommodation />} />
         <Route path="/visa-support" element={<VisaSupport />} />
         <Route path="/signup" element={<SignUp />} />
