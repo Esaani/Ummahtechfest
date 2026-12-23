@@ -72,7 +72,8 @@ header [style*="padding: 16px 32px"]{flex-wrap:nowrap !important}
 .rd-admin aside{flex:1 1 100% !important;flex-direction:row !important;overflow-x:auto;padding:10px 12px !important;align-items:center;gap:2px !important}
 .rd-admin aside img{height:34px !important;margin:0 10px 0 0 !important}
 .rd-admin aside button{white-space:nowrap;border-left:0 !important;padding:10px 12px !important}
-.rd-admin aside > div{display:none !important}
+.rd-admin aside > div{flex:0 0 auto;margin:0 0 0 8px !important;padding:0 !important;border:0 !important;font-size:0 !important}
+.rd-admin aside > div button{font-size:13px !important;margin:0 !important;white-space:nowrap}
 .rd-admin main{padding:20px 16px !important}
 .rd-admin main h1{font-size:28px !important}
 }

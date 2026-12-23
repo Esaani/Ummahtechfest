@@ -1,5 +1,7 @@
-import { Component } from 'react'
+import { Component, useState } from 'react'
 import logo from '../assets/logo.png'
+import AdminLogin from '../admin/AdminLogin.jsx'
+import { getSession, signOut, viewsFor } from '../admin/auth.js'
 
 // Admin (CMS) preview for Ummah Tech Fest 2027.
 // Design and behaviour only: nothing is saved. Connect each list to the database/API
@@ -61,6 +63,8 @@ class AdminPreview extends Component {
   }
   flash(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
   componentWillUnmount() { clearTimeout(this._t); }
+  allowed() { return viewsFor(this.props.user && this.props.user.role) }
+  componentDidMount() { const a = this.allowed(); if (!a.includes(this.state.view)) this.setState({ view: a[0] }) }
   renderVals() {
     const st = this.state, d = st.data;
     const money = (n) => 'GH₵' + Number(n || 0).toLocaleString('en-GB');
@@ -106,7 +110,7 @@ class AdminPreview extends Component {
       pages: ['Pages', 'Legal pages and which pages show in the menu.', ['pages']]
     };
     const v = st.view, out = {};
-    out.nav = Object.keys(VIEWS).map((k) => ({ label: VIEWS[k][0], current: k === v ? 'page' : 'false', bg: k === v ? 'rgba(168,224,10,0.18)' : 'transparent', color: k === v ? '#A8E00A' : '#FFFFFF', bar: k === v ? '#A8E00A' : 'transparent', pick: () => this.setState({ view: k }) }));
+    out.nav = Object.keys(VIEWS).filter((k) => this.allowed().includes(k)).map((k) => ({ key: k, label: VIEWS[k][0], current: k === v ? 'page' : 'false', bg: k === v ? 'rgba(168,224,10,0.18)' : 'transparent', color: k === v ? '#A8E00A' : '#FFFFFF', bar: k === v ? '#A8E00A' : 'transparent', pick: () => this.setState({ view: k }) }));
     Object.keys(VIEWS).forEach((k) => { out['is_' + k] = k === v; });
     out.viewTitle = VIEWS[v][0]; out.viewSub = VIEWS[v][1];
     const setData = (key, list) => this.setState({ data: Object.assign({}, this.state.data, { [key]: list }) });
@@ -174,7 +178,7 @@ class AdminPreview extends Component {
           {v.nav.map((n) => (
             <button key={n.label} type="button" className="anav" onClick={n.pick} aria-current={n.current === 'page' ? 'page' : undefined} style={{ textAlign: 'left', background: n.bg, color: n.color, border: 0, borderLeft: `4px solid ${n.bar}`, padding: '12px 14px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>{n.label}</button>
           ))}
-          <div style={{ marginTop: 'auto', padding: '16px 8px 0', borderTop: '1px solid rgba(255,255,255,0.12)', fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>Signed in as <strong style={{ color: '#FFFFFF' }}>Saani Eliasu</strong><br />Super admin</div>
+          <div style={{ marginTop: 'auto', padding: '16px 8px 0', borderTop: '1px solid rgba(255,255,255,0.12)', fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>Signed in as <strong style={{ color: '#FFFFFF' }}>{this.props.user.name}</strong><br />{this.props.user.role}<br /><button type="button" className="anav" onClick={this.props.onSignOut} style={{ marginTop: 12, background: 'transparent', color: '#A8E00A', border: '1px solid rgba(168,224,10,0.5)', padding: '8px 12px', fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}>Sign out</button></div>
         </aside>
         <main style={{ flex: '999 1 640px', minWidth: 0, padding: '36px 40px', boxSizing: 'border-box' }}>
           <p role="note" style={{ margin: '0 0 20px', background: '#FFF8D6', color: '#5a4b00', padding: '10px 14px', fontSize: 13, fontWeight: 600 }}>Preview of the admin design. Changes here are not saved; the developer connects it to the database.</p>
@@ -279,4 +283,10 @@ class AdminPreview extends Component {
   }
 }
 
-export default AdminPreview
+function AdminPage() {
+  const [session, setSession] = useState(() => getSession())
+  if (!session) return <AdminLogin onSignedIn={setSession} />
+  return <AdminPreview user={session.user} onSignOut={() => { signOut(); setSession(null) }} />
+}
+
+export default AdminPage
