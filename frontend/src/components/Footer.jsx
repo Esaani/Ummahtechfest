@@ -89,7 +89,7 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <h5 className="text-[10px] md:label-md text-primary font-black uppercase tracking-widest mb-6 border-l-2 border-primary-fixed pl-3">Conference</h5>
           <ul className="space-y-4">
-            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/ghana-2026">Ghana 2026</NavPageLink></li>
+            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/ghana-2026">Ghana 2027</NavPageLink></li>
             <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/schedule">Schedule</NavPageLink></li>
             <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/tickets">Tickets</NavPageLink></li>
             <li><Link className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/sponsor">Sponsor</Link></li>

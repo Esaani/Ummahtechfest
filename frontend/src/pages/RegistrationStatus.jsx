@@ -67,7 +67,7 @@ export default function RegistrationStatus() {
     return (
       <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
         <h1 className="headline-lg text-primary mb-4">No pass registration yet</h1>
-        <p className="body-lg text-on-surface-variant mb-8">Choose a pass to register for Ummah Tech Fest Ghana 2026.</p>
+        <p className="body-lg text-on-surface-variant mb-8">Choose a pass to register for Ummah Tech Fest Ghana 2027.</p>
         <Link to="/signup" className="btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest">
           Choose a pass
         </Link>
@@ -80,7 +80,7 @@ export default function RegistrationStatus() {
   return (
     <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto">
       <h1 className="headline-lg text-primary mb-2">Your registration</h1>
-      <p className="body-md text-on-surface-variant mb-8">Ghana 2026 Edition</p>
+      <p className="body-md text-on-surface-variant mb-8">Ghana 2027 Edition</p>
 
       <div className="glass-card p-8 rounded-2xl border border-outline-variant/30 space-y-6">
         <div>

@@ -4,7 +4,7 @@ import { ApiError, cmsApi } from '../../api/client'
 
 const PAGES = [
   { id: 'home', label: 'Home' },
-  { id: 'ghana_2026', label: 'Ghana 2026' },
+  { id: 'ghana_2026', label: 'Ghana 2027' },
   { id: 'global', label: 'Global' },
 ]
 

@@ -74,7 +74,7 @@ export default function DonationWidget({ isModal = false }) {
             Donate to Ummah Tech Fest
           </h3>
           <p className="body-md text-on-primary-fixed-variant mb-8 opacity-90 text-sm">
-            Help us bring Ghana 2026 to life — workshops, scholarships, and community programs.
+            Help us bring Ghana 2027 to life — workshops, scholarships, and community programs.
           </p>
         </>
       )}

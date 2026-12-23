@@ -4,7 +4,7 @@ import { useCmsSections } from '../hooks/useCmsSections'
 const DEFAULT_GHANA_HERO = {
   badge: 'Digital Gateway',
   headline: 'ACCRA',
-  headline_highlight: '2026',
+  headline_highlight: '2027',
   subtitle:
     "Step into the heart of West Africa's technological revolution. Ummah Tech Fest lands in Ghana, bridging global innovation with rich heritage.",
   image_url: '/assets/images/ghana-2026-event.jpg',

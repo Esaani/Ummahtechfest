@@ -29,7 +29,7 @@ export default function Tickets() {
               <span className="material-symbols-outlined text-primary-fixed text-4xl hidden sm:block">event_seat</span>
               <div>
                 <p className="text-[10px] md:label-md text-primary-fixed font-black uppercase tracking-widest">Limited Capacity</p>
-                <p className="text-xs opacity-70">Only 450 Early Bird tickets remaining for Ghana 2026.</p>
+                <p className="text-xs opacity-70">Only 450 Early Bird tickets remaining for Ghana 2027.</p>
               </div>
             </div>
           </div>

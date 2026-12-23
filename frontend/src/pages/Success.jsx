@@ -60,7 +60,7 @@ export default function Success() {
         </div>
 
         <p className="mt-12 text-center label-md text-on-surface-variant/40 uppercase tracking-[0.3em]">
-          Innovating with Ihsaan &bull; Ghana 2026
+          Innovating with Ihsaan &bull; Ghana 2027
         </p>
       </main>
     </div>

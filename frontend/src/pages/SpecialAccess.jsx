@@ -73,7 +73,7 @@ function SpecialAccessForm({ pass }) {
         <aside className="h-fit w-full lg:w-72 lg:sticky lg:top-32 hidden lg:block">
           <div className="glass-card p-6 rounded-xl border border-outline-variant/30">
             <h2 className="headline-sm text-primary-fixed">Registration</h2>
-            <p className="body-md text-on-surface-variant mb-6">Ghana 2026 Edition</p>
+            <p className="body-md text-on-surface-variant mb-6">Ghana 2027 Edition</p>
             <Link to="/signup" className="label-md text-secondary-fixed hover:underline">
               Change pass
             </Link>

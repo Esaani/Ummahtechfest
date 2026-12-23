@@ -71,7 +71,7 @@ function ProfessionalDetailsForm({ pass }) {
         <aside className="hidden lg:flex flex-col p-6 gap-4 h-[calc(100vh-6rem)] sticky top-24 bg-surface-container-low/60 backdrop-blur-md border-r border-outline-variant/30 w-80">
           <div className="mb-8">
             <h2 className="headline-sm text-primary-fixed">Registration</h2>
-            <p className="body-md text-on-surface-variant">Ghana 2026 Edition</p>
+            <p className="body-md text-on-surface-variant">Ghana 2027 Edition</p>
           </div>
           <nav className="space-y-2">
             <Link to="/signup" className="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-bright/20 rounded-lg">

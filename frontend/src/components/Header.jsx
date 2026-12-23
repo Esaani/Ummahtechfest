@@ -182,7 +182,7 @@ function DesktopAuthActions({ onNavigate, hasRegistration, hasVolunteerPortal })
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', match: (p) => p === '/' },
-  { to: '/ghana-2026', label: 'Ghana 2026', gated: true, match: (p) => p === '/ghana-2026' },
+  { to: '/ghana-2026', label: 'Ghana 2027', gated: true, match: (p) => p === '/ghana-2026' },
   { to: '/schedule', label: 'Schedule', gated: true, match: (p) => p === '/schedule' },
   { to: '/tickets', label: 'Tickets', gated: true, match: (p) => p === '/tickets' },
   { to: '/volunteer', label: 'Volunteer', match: (p) => p.startsWith('/volunteer') },

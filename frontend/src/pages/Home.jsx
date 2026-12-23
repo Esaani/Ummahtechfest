@@ -12,7 +12,7 @@ import { validateWaitlist } from '../utils/formValidation'
 import { cmsMediaUrl } from '../utils/mediaUrl'
 
 const DEFAULT_HERO = {
-  badge: 'ACCRA, GHANA • NOV 2026',
+  badge: 'ACCRA, GHANA • JAN 15, 2027',
   headline: 'The Future of',
   headline_highlight: 'Muslim Tech',
   headline_suffix: 'Excellence',
@@ -67,7 +67,7 @@ const DEFAULT_PARTNERS = {
 const DEFAULT_CTA = {
   badge: 'Open applications',
   headline: 'Ready to build the future?',
-  body: 'Register for a free account, then apply to speak or volunteer for Ummah Tech Fest Ghana 2026.',
+  body: 'Register for a free account, then apply to speak or volunteer for Ummah Tech Fest Ghana 2027.',
   button_text: 'APPLY TO VOLUNTEER',
   button_url: '/volunteer/apply',
 }

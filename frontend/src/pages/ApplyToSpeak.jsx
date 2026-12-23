@@ -216,7 +216,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
         <h1 className="headline-lg text-primary mb-4 uppercase">Application received</h1>
         <p className="body-lg text-on-surface-variant max-w-xl mx-auto mb-8">
           Thank you for {variant === 'onboarding' ? 'completing your speaker profile' : 'applying to speak'} at Ummah
-          Tech Fest Ghana 2026. We sent a confirmation to your email and will notify you when the program committee has
+          Tech Fest Ghana 2027. We sent a confirmation to your email and will notify you when the program committee has
           reviewed your submission.
         </p>
         <Link to="/" className="btn-primary inline-block">Back to home</Link>

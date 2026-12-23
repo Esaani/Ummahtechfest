@@ -38,10 +38,10 @@ export const PAGES = {
   },
   ghana2026: {
     path: '/ghana-2026',
-    title: 'Ghana 2026',
+    title: 'Ghana 2027',
     live: false,
     icon: 'flag',
-    headline: 'Ghana 2026',
+    headline: 'Ghana 2027',
     message:
       'We are crafting the full Accra experience — venue guides, travel tips, and heritage highlights. Check back soon.',
     relatedLinks: [

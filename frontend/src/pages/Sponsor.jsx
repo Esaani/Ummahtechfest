@@ -37,7 +37,7 @@ const WHY_SPONSOR = [
 const NEXT_STEPS = [
   'We review your goals and tier interest within one business day.',
   'A partnerships lead schedules a short call or email follow-up.',
-  'We send a tailored sponsorship proposal for Ghana 2026.',
+  'We send a tailored sponsorship proposal for Ghana 2027.',
 ]
 
 export default function Sponsor() {

@@ -36,7 +36,7 @@ export default function VisaSupport() {
               <span className="text-secondary italic">Visa Support</span>
             </h1>
             <p className="text-lg md:text-xl text-on-surface-variant leading-relaxed">
-              Bridging the distance between heritage and innovation. We've streamlined the Ghana E-Visa process to ensure a seamless journey to Ummah Tech Fest 2026.
+              Bridging the distance between heritage and innovation. We've streamlined the Ghana E-Visa process to ensure a seamless journey to Ummah Tech Fest 2027.
             </p>
           </div>
         </div>

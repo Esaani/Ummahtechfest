@@ -236,7 +236,7 @@ export default function AdminSchedule() {
               className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
               value={form.day_date_label}
               onChange={(e) => setForm({ ...form, day_date_label: e.target.value })}
-              placeholder="Jan 15, 2026"
+              placeholder="Jan 15, 2027"
             />
           </label>
           <AdminFormSelect

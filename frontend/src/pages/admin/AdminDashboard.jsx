@@ -435,7 +435,7 @@ export default function AdminDashboard() {
 
       {/* ── Footer note ─────────────────────────────────────── */}
       <p className="text-xs font-technical text-on-surface-variant/40 text-center pb-4">
-        Ummah Tech Fest Ghana 2026 · Admin Portal · Data updates in real time
+        Ummah Tech Fest Ghana 2027 · Admin Portal · Data updates in real time
       </p>
     </div>
   )

@@ -45,7 +45,7 @@ export default function Volunteer() {
         <p className="label-md text-primary-fixed uppercase tracking-widest mb-4">Serve the Ummah</p>
         <h1 className="headline-lg text-primary mb-6">Volunteer Program</h1>
         <p className="body-lg text-on-surface-variant max-w-3xl mx-auto">
-          Help deliver workshops, guest experiences, and the digital presence of Ummah Tech Fest Ghana 2026.
+          Help deliver workshops, guest experiences, and the digital presence of Ummah Tech Fest Ghana 2027.
         </p>
       </header>
 

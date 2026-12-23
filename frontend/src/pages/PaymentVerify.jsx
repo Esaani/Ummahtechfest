@@ -77,7 +77,7 @@ export default function PaymentVerify() {
       </h1>
       <p className="body-lg text-on-surface-variant mb-10">
         {success
-          ? 'Your pass is confirmed. We will see you at Ummah Tech Fest Ghana 2026.'
+          ? 'Your pass is confirmed. We will see you at Ummah Tech Fest Ghana 2027.'
           : 'We could not confirm payment yet. If you completed checkout, check again in a few minutes.'}
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
