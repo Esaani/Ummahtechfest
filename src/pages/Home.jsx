@@ -1,308 +1,240 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import site from '../siteConfig.js'
 
+// Ummah Tech Fest 2027 redesign: Home page (built from the design prototype)
 export default function Home() {
+  // Respect visitors who turn off motion: pause the hero video
+  useEffect(() => {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const v = document.querySelector('video'); if (v) v.pause()
+    }
+  }, [])
   return (
-    <main>
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center py-12 md:py-24 pt-24 md:pt-32 overflow-hidden">
-        {/* Background Video */}
-        <div className="absolute inset-0 z-0 pointer-events-none bg-black overflow-hidden">
-          <video 
-            autoPlay 
-            loop 
-            muted 
-            playsInline 
-            poster="/assets/images/hero.webp"
-            className="absolute inset-0 w-full h-full object-cover opacity-60"
-          >
-            <source src="/assets/videos/hero.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 w-full h-full bg-black/40"></div>
-        </div>
+    <main className="rd" style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0F3B2E", background: "#FFFFFF", width: "100%" }}>
 
-        {/* Content Container */}
-        <div className="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-          <div className="flex flex-col items-center justify-center max-w-4xl mx-auto h-full text-center">
-            <div className="space-y-6 md:space-y-8" data-aos="fade-up">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant/30 mx-auto">
-              <span className="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
-              <span className="label-md text-secondary uppercase tracking-widest text-[10px] md:text-xs">ACCRA, GHANA • NOV 2026</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline text-primary uppercase leading-[1.1] md:leading-[1.1]">
-              The Future of <br className="md:hidden" /> <span className="text-primary-fixed">Muslim Tech</span> Excellence
-            </h1>
-            <p className="text-sm md:text-base lg:text-lg text-on-surface-variant max-w-xl mx-auto px-4 md:px-0">
-              <span className="md:hidden">Join 5,000+ innovators for Africa's largest gathering of Muslim tech talent.</span>
-              <span className="hidden md:inline">Join 5,000+ developers, innovators, and visionaries for Africa's largest gathering of Muslim tech talent. Bridging tradition and transformation in the heart of West Africa.</span>
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/volunteer" className="btn-primary w-full sm:w-auto px-10 py-4 font-bold uppercase tracking-widest text-sm text-center">
-                Volunteer
-              </Link>
-              <Link to="/sponsor" className="btn-secondary w-full sm:w-auto px-10 py-4 font-bold uppercase tracking-widest flex items-center justify-center gap-2 text-sm">
-                Sponsor
-              </Link>
-            </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Why We Build */}
-      <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
-          <h2 className="headline-lg text-primary uppercase">Why we <span className="text-primary-fixed">build</span></h2>
-          <div className="w-24 h-1 bg-primary-fixed mt-4 mx-auto md:mx-0"></div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-gutter">
-          {[
-            { 
-              title: "We've always been pioneers", 
-              text: "Algebra. Medicine. Optics. Two-thirds of the stars bear names we gave them. From the stars to the algorithm — we've always led.",
-              img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop"
-            },
-            { 
-              title: "Owning the platform shift", 
-              text: "Bricks to bytes. Factories to platforms. The greatest opportunity of our lifetime is here, and we intend to own it.",
-              img: "/assets/images/platform-shift.jpg"
-            },
-            { 
-              title: "We are the guardians of tech", 
-              text: "We are guardians of mankind. It's our responsibility to ensure technology serves humanity the right way.",
-              img: "/assets/images/guardians-of-tech.jpg"
-            },
-            { 
-              title: "Ummah is the standard", 
-              text: "Pioneers. Category-defining founders. Legendary engineers. Excellence isn't the goal — it's the entry requirement.",
-              img: "/assets/images/ummah-standard.jpg"
-            }
-          ].map((card, i) => (
-            <div key={i} className="glass-panel group overflow-hidden rounded-xl border border-outline-variant/20 hover:border-primary-fixed transition-all duration-500" data-aos="fade-up" data-aos-delay={i * 100}>
-              <div className="aspect-video relative overflow-hidden">
-                <img alt={card.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" src={card.img.startsWith('http') ? `${card.img}&w=800` : card.img} loading="lazy"/>
-                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
-              </div>
-              <div className="p-6 md:p-8">
-                <h4 className="headline-sm text-primary mb-3 text-lg md:text-xl">{card.title}</h4>
-                <p className="body-md text-on-surface-variant text-sm md:text-base">{card.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+<section style={{ background: "#0F3B2E", color: "#FFFFFF", position: "relative", minHeight: "720px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+<video autoPlay muted loop playsInline preload="auto" poster="/assets/images/tickets-hero.jpg" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }}><source src="/assets/videos/hero.mp4" type="video/mp4" /></video>
+<div style={{ position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(15,59,46,0.35) 0%, rgba(15,59,46,0.8) 100%)" }}></div>
+<div style={{ position: "relative", maxWidth: "1280px", width: "100%", margin: "0 auto", padding: "72px 32px", boxSizing: "border-box", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+<p style={{ margin: "0 0 28px", color: "#A8E00A", fontWeight: "700", letterSpacing: "2px", fontSize: "14px", background: "rgba(15,59,46,0.85)", border: "1px solid rgba(168,224,10,0.4)", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)", padding: "10px 22px" }}>ACCRA, GHANA · FRI 15 JAN 2027 · 1:30–4:00 PM · AICC</p>
+<h1 className="h1" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "96px", lineHeight: "0.98", letterSpacing: "-2px", maxWidth: "980px" }}>The Future of Work <span style={{ color: "#A8E00A" }}>with AI</span></h1>
+<p style={{ margin: "24px 0 0", maxWidth: "620px", fontSize: "19px", lineHeight: "1.55", color: "rgba(255,255,255,0.8)" }}>An afternoon of expert talks, a panel discussion and a hands-on AI workshop for students, professionals and founders across Africa.</p>
+<div className="hero-btns" style={{ display: "flex", gap: "14px", marginTop: "36px", flexWrap: "wrap", justifyContent: "center" }}>
+<Link to="/tickets" className="btn-lime" style={{ background: "#A8E00A", color: "#0F3B2E", fontWeight: "700", padding: "16px 28px", textDecoration: "none", letterSpacing: ".5px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)" }}>REGISTER FREE</Link>
+<Link to="/volunteer" className="btn-out" style={{ border: "1.5px solid #FFFFFF", color: "#FFFFFF", fontWeight: "700", padding: "16px 28px", textDecoration: "none", letterSpacing: ".5px" }}>APPLY TO VOLUNTEER</Link>
+<Link to="/schedule" className="btn-out" style={{ border: "1.5px solid #FFFFFF", color: "#FFFFFF", fontWeight: "700", padding: "16px 28px", textDecoration: "none", letterSpacing: ".5px" }}>VIEW AGENDA</Link>
+</div>
+</div>
+</section>
 
-      {/* Partners */}
-      <section className="py-12 border-y border-outline-variant/10 overflow-hidden">
-        <p className="text-center label-md text-on-surface-variant uppercase tracking-widest mb-10 text-[10px] md:text-xs">Global Partners & Sponsors</p>
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
-          <div className="flex gap-16 md:gap-24 w-max animate-marquee">
-            {/* First set */}
-            {['TECH-HUB', 'ISLAMIC-FIN', 'AFRICA-CLOUD', 'MODERN-HALAL', 'ACCRA-VENTURES', 'GLOBAL-MUSLIM', 'WEST-AFRICA-VC', 'HALAL-TECH'].map((name, i) => (
-              <div key={i} className="text-sm md:text-xl font-headline text-primary opacity-50 hover:opacity-100 hover:text-primary-fixed transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0">{name}</div>
-            ))}
-            {/* Duplicate for seamless loop */}
-            {['TECH-HUB', 'ISLAMIC-FIN', 'AFRICA-CLOUD', 'MODERN-HALAL', 'ACCRA-VENTURES', 'GLOBAL-MUSLIM', 'WEST-AFRICA-VC', 'HALAL-TECH'].map((name, i) => (
-              <div key={`dup-${i}`} className="text-sm md:text-xl font-headline text-primary opacity-50 hover:opacity-100 hover:text-primary-fixed transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0">{name}</div>
-            ))}
-          </div>
-        </div>
-      </section>
+{site.sections.partners && (
+<section style={{ borderTop: "1px solid rgba(15,59,46,0.1)", borderBottom: "1px solid rgba(15,59,46,0.1)" }}>
+<div style={{ maxWidth: "1280px", margin: "0 auto", padding: "28px 32px", display: "flex", alignItems: "center", justifyContent: "center", gap: "48px", flexWrap: "wrap", WebkitMaskImage: "linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent)", maskImage: "linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent)" }}>
+<span style={{ fontSize: "12px", letterSpacing: "2px", color: "#4a5a54", fontWeight: "600" }}>PARTNERS &amp; SUPPORTERS</span>
+<span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "700", color: "rgba(15,59,46,0.45)" }}>[PARTNER LOGO]</span>
+<span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "700", color: "rgba(15,59,46,0.45)" }}>[PARTNER LOGO]</span>
+<span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "700", color: "rgba(15,59,46,0.45)" }}>[PARTNER LOGO]</span>
+<span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "700", color: "rgba(15,59,46,0.45)" }}>[PARTNER LOGO]</span>
+</div>
+</section>
+)}
 
-      {/* Stats */}
-      <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter">
-          {[
-            { icon: "diversity_3", value: "5,000+", label: "Global Attendees" },
-            { icon: "rocket_launch", value: "40+", label: "Workshops" },
-            { icon: "trophy", value: "$50k", label: "Hackathon Prize" },
-            { icon: "record_voice_over", value: "20", label: "Legendary speakers" }
-          ].map((stat, i) => (
-            <div key={i} className="glass-panel p-6 md:p-10 flex flex-col items-center text-center rounded-2xl border border-outline-variant/20 shadow-2xl hover:border-primary-fixed/30 transition-all duration-500" data-aos="zoom-in" data-aos-delay={i * 100}>
-              <span className="material-symbols-outlined text-primary-fixed text-3xl md:text-4xl mb-4 md:mb-6">{stat.icon}</span>
-              <h3 className="text-2xl md:text-4xl lg:text-5xl font-headline text-primary-fixed mb-1 md:mb-2 font-black">{stat.value}</h3>
-              <p className="text-[8px] md:text-xs lg:label-md text-primary font-bold uppercase tracking-widest leading-tight">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+<section style={{ position: "relative", overflow: "hidden", background: "#F2F3EC", color: "#0F3B2E" }}><img src="/assets/images/ghana-2026-event.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} /><div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "rgba(242,243,236,0.9)" }}></div>
+<div style={{ position: "relative", maxWidth: "1280px", margin: "0 auto", padding: "96px 32px" }}>
+<p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700", textAlign: "center" }}>WHO'S IN THE ROOM</p>
+<h2 style={{ textAlign: "center", margin: "12px auto 48px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px", lineHeight: "1.05", maxWidth: "760px" }}>Built for everyone shaping Africa's AI future.</h2>
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "20px" }}>
+<div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", textAlign: "center" }}><img src="/assets/images/guardians-of-tech.jpg" alt="" style={{ width: "100%", aspectRatio: "16 / 10", background: "#164A3A", objectFit: "cover", display: "block" }} /><div style={{ padding: "28px" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px" }}>Students</h3><p style={{ margin: "0 0 18px", fontSize: "15px", lineHeight: "1.55", color: "#3a3a3a" }}>Getting ready for a job market reshaped by AI.</p><p style={{ margin: "0", fontSize: "14px", fontWeight: "600" }}>You'll leave with: a practical AI skill you can use tomorrow.</p></div></div>
+<div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", textAlign: "center" }}><img src="/assets/images/platform-shift.jpg" alt="" style={{ width: "100%", aspectRatio: "16 / 10", background: "#164A3A", objectFit: "cover", display: "block" }} /><div style={{ padding: "28px" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px" }}>Young professionals</h3><p style={{ margin: "0 0 18px", fontSize: "15px", lineHeight: "1.55", color: "#3a3a3a" }}>Using AI to work smarter in the roles they have today.</p><p style={{ margin: "0", fontSize: "14px", fontWeight: "600" }}>You'll leave with: tools to save hours every week.</p></div></div>
+<div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", textAlign: "center" }}><img src="/assets/images/tickets-event.jpg" alt="" style={{ width: "100%", aspectRatio: "16 / 10", background: "#164A3A", objectFit: "cover", display: "block" }} /><div style={{ padding: "28px" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px" }}>Founders</h3><p style={{ margin: "0 0 18px", fontSize: "15px", lineHeight: "1.55", color: "#3a3a3a" }}>Building products and businesses with AI at the core.</p><p style={{ margin: "0", fontSize: "14px", fontWeight: "600" }}>You'll leave with: ideas and contacts to grow faster.</p></div></div>
+<div className="hcard" style={{ background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", textAlign: "center" }}><img src="/assets/images/ummah-standard.jpg" alt="" style={{ width: "100%", aspectRatio: "16 / 10", background: "#164A3A", objectFit: "cover", display: "block" }} /><div style={{ padding: "28px" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px" }}>Community leaders</h3><p style={{ margin: "0 0 18px", fontSize: "15px", lineHeight: "1.55", color: "#3a3a3a" }}>Bringing digital skills to the people they serve.</p><p style={{ margin: "0", fontSize: "14px", fontWeight: "600" }}>You'll leave with: a network of partners to work with.</p></div></div>
+</div>
+</div>
+</section>
 
-      {/* Attendee Voices */}
-      <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
-        <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
-          <h2 className="headline-lg text-primary uppercase">Attendee <span className="text-primary-fixed">Voices</span></h2>
-          <p className="body-md text-on-surface-variant mt-4 text-sm md:text-base">Real impact from our global community of innovators.</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {[
-            {
-              name: "Fatima Zahra",
-              role: "Software Engineer, Lagos",
-              text: "Ummah Tech Fest wasn't just a conference; it was a homecoming. Seeing so many talented Muslim developers in one space changed my career trajectory.",
-              img: "https://images.unsplash.com/photo-1563941402622-4e7a488bcc57?q=80&w=400&auto=format&fit=crop",
-              color: "primary-fixed"
-            },
-            {
-              name: "Omar Mansour",
-              role: "CTO, Cairo",
-              text: "The quality of technical workshops was world-class. Integrating ethical Islamic values with cutting-edge AI is exactly what the industry needs right now.",
-              img: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?q=80&w=400&auto=format&fit=crop",
-              color: "secondary"
-            },
-            {
-              name: "Kwame Bello",
-              role: "Startup Founder, Nairobi",
-              text: "Winning the hackathon was great, but the connections I made were better. I found my co-founder and secured seed funding within two months.",
-              img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop",
-              color: "primary-fixed"
-            }
-          ].map((v, i) => (
-            <div key={i} className={`glass-panel p-6 md:p-8 relative rounded-2xl border border-outline-variant/20 ${v.color === 'secondary' ? 'border-l-4 border-l-secondary' : ''}`} data-aos="fade-up" data-aos-delay={i * 100}>
-              <span className={`material-symbols-outlined text-${v.color}/10 text-5xl md:text-7xl absolute top-4 right-4`}>format_quote</span>
-              <p className="body-lg text-primary italic mb-6 relative z-10 text-base md:text-lg">"{v.text}"</p>
-              <div className="flex items-center gap-4">
-                <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full bg-surface-variant border border-${v.color}/30 overflow-hidden`}>
-                  <img alt={v.name} className="w-full h-full object-cover" src={`${v.img}&w=200`} loading="lazy"/>
-                </div>
-                <div>
-                  <h5 className="label-md text-primary text-xs md:text-sm">{v.name}</h5>
-                  <p className="text-[8px] md:text-[10px] text-on-surface-variant uppercase tracking-widest">{v.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+<section id="speakers">
+<div style={{ maxWidth: "1280px", margin: "0 auto", padding: "96px 32px" }}>
+<div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "24px", marginBottom: "44px" }}>
+<div><p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700", color: "#4F7A00" }}>SPEAKERS</p><h2 style={{ margin: "12px 0 0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px" }}>Inspiring voices, real impact</h2></div>
+<a href="#" className="btn-out" style={{ border: "1.5px solid #0F3B2E", color: "#0F3B2E", fontWeight: "700", padding: "14px 24px", textDecoration: "none", fontSize: "14px" }}>APPLY TO SPEAK</a>
+</div>
+<div className="rd-marquee-wrap"><div className="rd-marquee">
+<Link to="/speakers" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/zakaria.jpg" alt="Zakaria Abdul Rauf" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Zakaria Abdul Rauf</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>President, Mujahid Charity Foundation</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>PANELIST</p></Link>
+<Link to="/speakers" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/nura.jpg" alt="Nura Mohammed" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Nura Mohammed</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>Digital Creator</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>PANELIST</p></Link>
+<Link to="/speakers" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/ibrahim.jpg" alt="Ibrahim Mohammed Hallibu" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Ibrahim Mohammed Hallibu</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>Digital Platform &amp; Ecosystem Growth Strategist</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>PANELIST</p></Link>
+<Link to="/speakers" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/habib.jpg" alt="Habib Ibrahim" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Habib Ibrahim</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>Cybersecurity Analyst &amp; Educator</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>WORKSHOP FACILITATOR</p></Link>
+<Link to="/speakers" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/halimatu.jpg" alt="Halimatu Mohammed Gali" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Halimatu Mohammed Gali</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>WiDS Accra Ambassador</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>WORKSHOP FACILITATOR</p></Link>
 
-      {/* World Class Speakers */}
-      <section className="py-24 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-surface-container-low/30">
-        <div className="mb-12 md:mb-20 text-center" data-aos="fade-up">
-          <h2 className="headline-lg text-primary uppercase mb-4">World-class <span className="text-primary-fixed">speakers</span></h2>
-          <p className="body-md text-on-surface-variant max-w-2xl mx-auto mb-8 md:mb-10 text-sm md:text-base px-4">This is the firepit of the biggest and most exciting names in the Tech & Entrepreneurship scene.</p>
-          <Link to="/apply-to-speak" className="btn-secondary px-8 py-3 !border-primary-fixed !text-primary-fixed hover:!bg-primary-fixed hover:!text-on-primary-fixed uppercase tracking-widest font-bold text-xs inline-block">
-            Apply to speak
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 px-4 md:px-0">
-          {[
-            { name: "Ibrahim Mansour", role: "CTO @ HALAL AI", img: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?q=80&w=400&auto=format&fit=crop" },
-            { name: "Amina Asante", role: "Lead Dev @ EthioChain", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400&auto=format&fit=crop" },
-            { name: "Yusuf Osei", role: "Founder @ AccraData", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1974&auto=format&fit=crop" }
-          ].map((s, i) => (
-            <div key={i} className="group relative" data-aos="zoom-in" data-aos-delay={i * 100}>
-              <div className="kente-border p-1 bg-background rounded-xl overflow-hidden transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(163,250,1,0.2)]">
-                <div className="relative overflow-hidden aspect-[4/5] rounded-lg">
-                  <img alt={s.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110" src={`${s.img}&w=600`} loading="lazy"/>
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90"></div>
-                  <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6">
-                    <h4 className="headline-sm text-primary mb-1 text-lg md:text-xl">{s.name}</h4>
-                    <p className="label-md text-primary-fixed uppercase tracking-widest text-[10px] md:text-[12px]">{s.role}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+<Link to="/speakers" tabIndex={-1} aria-hidden="true" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/zakaria.jpg" alt="Zakaria Abdul Rauf" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Zakaria Abdul Rauf</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>President, Mujahid Charity Foundation</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>PANELIST</p></Link>
+<Link to="/speakers" tabIndex={-1} aria-hidden="true" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/nura.jpg" alt="Nura Mohammed" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Nura Mohammed</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>Digital Creator</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>PANELIST</p></Link>
+<Link to="/speakers" tabIndex={-1} aria-hidden="true" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/ibrahim.jpg" alt="Ibrahim Mohammed Hallibu" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Ibrahim Mohammed Hallibu</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>Digital Platform &amp; Ecosystem Growth Strategist</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>PANELIST</p></Link>
+<Link to="/speakers" tabIndex={-1} aria-hidden="true" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/habib.jpg" alt="Habib Ibrahim" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Habib Ibrahim</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>Cybersecurity Analyst &amp; Educator</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>WORKSHOP FACILITATOR</p></Link>
+<Link to="/speakers" tabIndex={-1} aria-hidden="true" style={{ flex: "0 0 260px", textDecoration: "none", color: "#0F3B2E", textAlign: "center" }}><div className="pxf"><img src="/assets/speakers/halimatu.jpg" alt="Halimatu Mohammed Gali" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} /></div><p style={{ margin: "14px 0 4px", fontWeight: "700", fontSize: "17px" }}>Halimatu Mohammed Gali</p><p style={{ margin: "0", fontSize: "14px", color: "#4a5a54" }}>WiDS Accra Ambassador</p><p style={{ margin: "8px 0 0", fontSize: "12px", color: "#4F7A00", fontWeight: "700", letterSpacing: "1px" }}>WORKSHOP FACILITATOR</p></Link>
+</div></div>
+</div>
+</section>
 
-      {/* Agenda Preview */}
-      <section className="py-24 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="flex flex-col lg:flex-row gap-12 md:gap-20">
-          <div className="lg:w-1/3 text-center lg:text-left" data-aos="fade-right">
-            <h2 className="headline-lg text-primary uppercase mb-6 leading-none">The <span className="text-secondary italic">Blueprint</span></h2>
-            <p className="body-md text-on-surface-variant mb-8 md:mb-10 text-sm md:text-base">Three days of intensive learning, networking, and spiritual growth in the heart of Accra.</p>
-            <Link to="/schedule" className="inline-flex items-center gap-4 text-primary-fixed label-md uppercase tracking-widest group font-bold text-xs md:text-sm">
-              Full Schedule
-              <span className="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
-            </Link>
-          </div>
-          <div className="lg:w-2/3 space-y-4 px-4 md:px-0" data-aos="fade-left">
-            {[
-              { day: "01", title: "Genesis: Opening Keynote", desc: "Building Ethical Tech for the Ummah", time: "09:00 AM" },
-              { day: "02", title: "The Hackathon Begins", desc: "24 Hours of Intensive Building", time: "LIVE NOW", live: true },
-              { day: "03", title: "Future Horizons", desc: "Awards & Closing Iftar", time: "06:00 PM" }
-            ].map((a, i) => (
-              <div key={i} className={`glass-panel p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-8 group hover:bg-primary-fixed/5 transition-all duration-300 rounded-2xl border border-outline-variant/20 ${a.live ? 'border-l-4 border-l-primary-fixed' : ''}`}>
-                <div className="flex flex-col items-center">
-                  <span className="label-md text-primary-fixed uppercase text-[10px]">Day</span>
-                  <span className="text-2xl md:text-3xl font-headline text-primary">{a.day}</span>
-                </div>
-                <div className="flex-grow text-center sm:text-left">
-                  <h4 className="text-base md:text-lg font-headline text-primary group-hover:text-primary-fixed transition-colors">{a.title}</h4>
-                  <p className="text-xs md:text-sm text-on-surface-variant">{a.desc}</p>
-                </div>
-                <div className="mt-2 sm:mt-0">
-                  <span className={`text-[10px] md:label-md ${a.live ? 'text-secondary animate-pulse font-bold' : 'text-on-surface-variant'}`}>{a.time}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+<section id="schedule" style={{ position: "relative", overflow: "hidden", background: "#F2F3EC", color: "#0F3B2E" }}><img src="/assets/images/tickets-hero.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} /><div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "rgba(242,243,236,0.9)" }}></div>
+<div style={{ position: "relative", maxWidth: "1280px", margin: "0 auto", padding: "96px 32px", display: "flex", flexDirection: "column", alignItems: "center", gap: "48px" }}>
+<div style={{ textAlign: "center", maxWidth: "720px" }}><p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700" }}>PROGRAMME</p><h2 style={{ margin: "12px 0 16px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px", lineHeight: "1.05" }}>One afternoon. Real skills.</h2><p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3a3a3a" }}>Friday 15 January 2027 at the Accra AI Community Centre (AICC). Doors open at 1:30 PM.</p></div>
+<div style={{ width: "100%", maxWidth: "900px", display: "flex", flexDirection: "column" }}>
 
-      {/* Registration */}
-      <section id="tickets" className="py-10 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
-          <div className="text-center lg:text-left" data-aos="fade-up">
-            <h2 className="headline-lg text-primary uppercase mb-6">Join the <span className="text-primary-fixed">Waitlist</span></h2>
-            <p className="body-lg text-on-surface-variant max-w-md mb-8 md:mb-10 mx-auto lg:mx-0 text-sm md:text-base">Be the first to know when ticket sales go live.</p>
-            <div className="space-y-4 md:space-y-6 inline-block lg:block text-left">
-              {[
-                "Priority booking access",
-                "Early bird discounts (up to 40%)",
-                "Digital swag pack on signup"
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-4 group">
-                  <span className="material-symbols-outlined text-primary-fixed group-hover:scale-125 transition-transform text-xl md:text-2xl">check_circle</span>
-                  <span className="text-[10px] md:label-md text-on-surface uppercase tracking-widest">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="glass-panel p-6 md:p-10 rounded-3xl border border-outline-variant/30 shadow-2xl relative overflow-hidden" data-aos="zoom-in">
-            <form className="space-y-4 md:space-y-6 relative z-10">
-              <div>
-                <label className="block text-[10px] md:label-md text-primary uppercase mb-2 md:mb-3">Full Name</label>
-                <input className="w-full bg-surface-container/50 border border-outline-variant/30 text-on-surface rounded-xl p-3 md:p-4 text-sm focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="Enter your full name" type="text"/>
-              </div>
-              <div>
-                <label className="block text-[10px] md:label-md text-primary uppercase mb-2 md:mb-3">Email Address</label>
-                <input className="w-full bg-surface-container/50 border border-outline-variant/30 text-on-surface rounded-xl p-3 md:p-4 text-sm focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="you@company.com" type="email"/>
-              </div>
-              <div>
-                <label className="block text-[10px] md:label-md text-primary uppercase mb-2 md:mb-3">Area of Interest</label>
-                <div className="relative">
-                  <select className="w-full bg-surface-container/50 border border-outline-variant/30 text-on-surface rounded-xl p-3 md:p-4 text-sm focus:ring-2 focus:ring-primary-fixed outline-none appearance-none cursor-pointer">
-                    <option>Artificial Intelligence</option>
-                    <option>Blockchain & Web3</option>
-                    <option>Islamic Fintech</option>
-                    <option>Product Management</option>
-                    <option>Cybersecurity</option>
-                  </select>
-                  <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
-                </div>
-              </div>
-              <button className="w-full btn-primary py-4 md:py-5 text-base md:text-lg shadow-2xl hover:scale-[1.02]">
-                Pre-Register Now
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>1:30 – 1:45 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Registration &amp; arrival</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Sign in, collect your badge and take your seat.</p></div>
+</div>
 
-      {/* Final CTA */}
-      <section className="py-10 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-6 md:mb-20">
-        <div className="relative bg-primary-fixed p-8 md:p-16 overflow-hidden rounded-3xl group shadow-[0_20px_50px_rgba(163,250,1,0.3)]">
-          <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-black/5 rounded-full -mr-32 md:-mr-64 -mt-32 md:-mt-64 transition-transform duration-1000 group-hover:scale-125"></div>
-          <div className="relative z-10 flex flex-col items-center text-center">
-            <div className="inline-block px-4 md:px-6 py-1 md:py-2 bg-black text-primary-fixed text-[10px] md:label-md rounded-full mb-6 md:mb-8 uppercase tracking-widest font-black">Limited Spots</div>
-            <h2 className="text-3xl md:text-5xl lg:headline-xl text-on-primary-fixed uppercase mb-6 md:mb-8 max-w-4xl leading-tight">Ready to build the future?</h2>
-            <p className="body-md md:body-lg text-on-primary-fixed-variant mb-8 md:mb-12 max-w-2xl font-medium opacity-90 text-sm md:text-base">Secure your spot at the most anticipated tech event in Africa.</p>
-            <Link to="/signup" className="bg-background text-primary-fixed px-12 md:px-20 py-4 md:py-8 text-base md:headline-sm font-black uppercase tracking-[0.1em] md:tracking-[0.2em] hover:scale-110 transition-all duration-500 shadow-2xl rounded-xl inline-block">
-              GET YOUR TICKET
-            </Link>
-          </div>
-        </div>
-      </section>
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>1:45 – 2:00 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Opening ceremony</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Call to order, opening prayer and welcome remarks.</p></div>
+</div>
+
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>2:00 – 2:20 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Keynote: AI &amp; Africa&#x27;s Workforce</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>How automation and generative AI are reshaping work.</p></div>
+</div>
+
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>2:20 – 2:30 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Lightning talk: Skills That Endure</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Human skills that stay valuable in an AI world.</p></div>
+</div>
+
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>2:30 – 3:10 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Panel: AI, Jobs &amp; Opportunity in Africa</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Industry, community and creator voices, with Q&amp;A.</p></div>
+</div>
+
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>3:10 – 3:15 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Coffee break &amp; networking</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Grab a coffee and meet other attendees.</p></div>
+</div>
+
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>3:15 – 3:52 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Workshop: Hands-On with AI Tools</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Bring your laptop or phone and build with AI.</p></div>
+</div>
+
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>3:52 – 4:00 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Closing ceremony</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Appreciation of partners, vote of thanks and closing prayer.</p></div>
+</div>
+
+<div style={{ display: "flex", gap: "24px", padding: "18px 0", borderBottom: "1px solid rgba(15,59,46,0.15)", flexWrap: "wrap" }}>
+<span style={{ flex: "0 0 150px", fontWeight: "700", fontSize: "15px" }}>4:00 PM</span>
+<div style={{ flex: "1 1 280px" }}><p style={{ margin: "0", fontWeight: "700", fontSize: "17px" }}>Group photo &amp; networking</p><p style={{ margin: "4px 0 0", fontSize: "14px", color: "#3a3a3a" }}>Official photo, media interviews and open networking.</p></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="tickets">
+<div style={{ maxWidth: "1280px", margin: "0 auto", padding: "96px 32px", display: "flex", flexDirection: "column", gap: "40px", alignItems: "center" }}>
+<div style={{ textAlign: "center", maxWidth: "720px" }}><p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700", color: "#4F7A00" }}>TICKETS</p><h2 style={{ margin: "12px 0 16px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px", lineHeight: "1.05" }}>Entry is free. Seats are limited.</h2><p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3a4a44" }}>70–80 seats in the conference room, plus about 100 places online.</p></div>
+<div style={{ width: "100%", maxWidth: "1040px", display: "flex", flexDirection: "column", alignItems: "center" }}><img src="/assets/images/ghana-2026-event.jpg" alt="" style={{ width: "100%", aspectRatio: "16 / 7", background: "#164A3A", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%)", objectFit: "cover", display: "block" }} /><div style={{ position: "relative", marginTop: "-140px", width: "calc(100% - 48px)", maxWidth: "520px", boxSizing: "border-box", background: "#FFFFFF", border: "1.5px solid #A8E00A", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#F2F3EC", padding: "36px" }}>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}><h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px" }}>General Attendee Pass</h3><span style={{ background: "#A8E00A", color: "#0F3B2E", fontWeight: "700", fontSize: "13px", padding: "6px 12px" }}>FREE</span></div>
+<p style={{ margin: "20px 0 8px", fontSize: "15px", color: "#3a4a44" }}>Includes:</p>
+<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.9", color: "#3a4a44" }}>✓ Keynote and lightning talk<br />✓ Panel discussion<br />✓ Hands-on AI tools workshop<br />✓ Coffee break and networking</p>
+<Link to="/tickets" className="btn-lime" style={{ display: "block", textAlign: "center", marginTop: "28px", background: "#A8E00A", color: "#0F3B2E", fontWeight: "700", padding: "16px", textDecoration: "none", letterSpacing: ".5px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)" }}>REGISTER FOR FREE</Link>
+</div>
+</div>
+</div>
+</section>
+
+<section style={{ background: "#A8E00A", color: "#0F3B2E" }}>
+<div style={{ maxWidth: "1280px", margin: "0 auto", padding: "96px 32px" }}>
+<p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700", textAlign: "center" }}>FROM OUR TEAM</p>
+<h2 style={{ textAlign: "center", margin: "12px 0 44px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px" }}>What we're building for you</h2>
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+<figure className="hcard" style={{ margin: "0", background: "#FFFFFF", padding: "36px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)" }}><blockquote style={{ margin: "0", fontSize: "19px", lineHeight: "1.55" }}>“We're building Ummah Tech Fest 2027 so that every participant leaves with at least one AI skill they can use the very next day, not just inspiration.”</blockquote><figcaption style={{ marginTop: "24px", fontSize: "15px" }}><strong>Saani Eliasu</strong><br /><span style={{ color: "#3a3a3a" }}>Co-founder &amp; Chief Developer Engineer</span></figcaption></figure>
+<figure className="hcard" style={{ margin: "0", background: "#FFFFFF", padding: "36px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)" }}><blockquote style={{ margin: "0", fontSize: "19px", lineHeight: "1.55" }}>“On 15 January we want every guest to feel welcome, learn something hands-on and leave with a new connection.”</blockquote><figcaption style={{ marginTop: "24px", fontSize: "15px" }}><strong>Salma</strong><br /><span style={{ color: "#3a3a3a" }}>Event Lead</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+{site.sections.pastEvents && (
+<section style={{ borderTop: "1px solid rgba(15,59,46,0.1)" }}>
+<div style={{ maxWidth: "1280px", margin: "0 auto", padding: "96px 32px" }}>
+<p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700", color: "#4F7A00", textAlign: "center" }}>PAST EVENTS</p>
+<h2 style={{ textAlign: "center", margin: "12px 0 14px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px" }}>You've already missed</h2>
+<p style={{ margin: "0 0 44px", textAlign: "center" }}><Link to="/archive" style={{ color: "#0F3B2E", fontWeight: "700", fontSize: "16px", textDecoration: "underline", textUnderlineOffset: "6px" }}>The archive →</Link></p>
+<div style={{ display: "flex", gap: "20px", overflowX: "auto", scrollSnapType: "x mandatory", paddingBottom: "12px" }}><Link to="/archive" className="hcard" style={{ position: "relative", display: "block", flex: "0 0 300px", height: "400px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", scrollSnapAlign: "start", textDecoration: "none", color: "#FFFFFF" }}>
+<img src="/assets/images/guardians-of-tech.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+<div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(15,59,46,0) 40%, rgba(15,59,46,0.95) 100%)" }}></div>
+<div style={{ position: "absolute", left: "24px", right: "24px", bottom: "24px", textAlign: "left" }}>
+<p style={{ margin: "0 0 6px", color: "#A8E00A", fontSize: "12px", fontWeight: "700", letterSpacing: "2px" }}>[YEAR]</p>
+<p style={{ margin: "0 0 6px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px", fontWeight: "700" }}>[Past event 1]</p>
+<p style={{ margin: "0", fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>[Venue, city]</p>
+</div></Link><Link to="/archive" className="hcard" style={{ position: "relative", display: "block", flex: "0 0 300px", height: "400px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", scrollSnapAlign: "start", textDecoration: "none", color: "#FFFFFF" }}>
+<img src="/assets/images/platform-shift.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+<div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(15,59,46,0) 40%, rgba(15,59,46,0.95) 100%)" }}></div>
+<div style={{ position: "absolute", left: "24px", right: "24px", bottom: "24px", textAlign: "left" }}>
+<p style={{ margin: "0 0 6px", color: "#A8E00A", fontSize: "12px", fontWeight: "700", letterSpacing: "2px" }}>[YEAR]</p>
+<p style={{ margin: "0 0 6px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px", fontWeight: "700" }}>[Past event 2]</p>
+<p style={{ margin: "0", fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>[Venue, city]</p>
+</div></Link><Link to="/archive" className="hcard" style={{ position: "relative", display: "block", flex: "0 0 300px", height: "400px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", scrollSnapAlign: "start", textDecoration: "none", color: "#FFFFFF" }}>
+<img src="/assets/images/tickets-event.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+<div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(15,59,46,0) 40%, rgba(15,59,46,0.95) 100%)" }}></div>
+<div style={{ position: "absolute", left: "24px", right: "24px", bottom: "24px", textAlign: "left" }}>
+<p style={{ margin: "0 0 6px", color: "#A8E00A", fontSize: "12px", fontWeight: "700", letterSpacing: "2px" }}>[YEAR]</p>
+<p style={{ margin: "0 0 6px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px", fontWeight: "700" }}>[Past event 3]</p>
+<p style={{ margin: "0", fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>[Venue, city]</p>
+</div></Link><Link to="/archive" className="hcard" style={{ position: "relative", display: "block", flex: "0 0 300px", height: "400px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", scrollSnapAlign: "start", textDecoration: "none", color: "#FFFFFF" }}>
+<img src="/assets/images/ummah-standard.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+<div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(15,59,46,0) 40%, rgba(15,59,46,0.95) 100%)" }}></div>
+<div style={{ position: "absolute", left: "24px", right: "24px", bottom: "24px", textAlign: "left" }}>
+<p style={{ margin: "0 0 6px", color: "#A8E00A", fontSize: "12px", fontWeight: "700", letterSpacing: "2px" }}>[YEAR]</p>
+<p style={{ margin: "0 0 6px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px", fontWeight: "700" }}>[Past event 4]</p>
+<p style={{ margin: "0", fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>[Venue, city]</p>
+</div></Link><Link to="/archive" className="hcard" style={{ position: "relative", display: "block", flex: "0 0 300px", height: "400px", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", scrollSnapAlign: "start", textDecoration: "none", color: "#FFFFFF" }}>
+<img src="/assets/images/tickets-hero.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+<div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "linear-gradient(180deg, rgba(15,59,46,0) 40%, rgba(15,59,46,0.95) 100%)" }}></div>
+<div style={{ position: "absolute", left: "24px", right: "24px", bottom: "24px", textAlign: "left" }}>
+<p style={{ margin: "0 0 6px", color: "#A8E00A", fontSize: "12px", fontWeight: "700", letterSpacing: "2px" }}>[YEAR]</p>
+<p style={{ margin: "0 0 6px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px", fontWeight: "700" }}>[Past event 5]</p>
+<p style={{ margin: "0", fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>[Venue, city]</p>
+</div></Link></div>
+</div>
+</section>
+)}
+{site.sections.gallery && (
+<section>
+<div style={{ maxWidth: "1280px", margin: "0 auto", padding: "96px 32px" }}>
+<p style={{ margin: "0", fontSize: "13px", letterSpacing: "2px", fontWeight: "700", color: "#4F7A00", textAlign: "center" }}>GALLERY</p>
+<h2 style={{ textAlign: "center", margin: "12px 0 44px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px" }}>Moments from our community</h2>
+<div className="rd-marquee-wrap"><div className="rd-marquee rd-marquee-slow">
+<img src="/assets/images/ghana-2026-event.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img src="/assets/images/guardians-of-tech.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img src="/assets/images/platform-shift.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img src="/assets/images/tickets-event.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img src="/assets/images/ummah-standard.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img src="/assets/images/tickets-hero.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+
+<img aria-hidden="true" src="/assets/images/ghana-2026-event.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img aria-hidden="true" src="/assets/images/guardians-of-tech.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img aria-hidden="true" src="/assets/images/platform-shift.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img aria-hidden="true" src="/assets/images/tickets-event.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img aria-hidden="true" src="/assets/images/ummah-standard.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+<img aria-hidden="true" src="/assets/images/tickets-hero.jpg" alt="" className="hzoom" style={{ flex: "0 0 380px", width: "380px", aspectRatio: "4 / 3", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#164A3A", objectFit: "cover", display: "block" }} />
+</div></div>
+</div>
+</section>
+)}
+
+<section style={{ position: "relative", overflow: "hidden", background: "#A8E00A", color: "#0F3B2E" }}><img src="/assets/images/ghana-2026-event.jpg" alt="" style={{ position: "absolute", inset: "0", background: "#164A3A", width: "100%", height: "100%", objectFit: "cover", display: "block" }} /><div aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "rgba(168,224,10,0.9)" }}></div>
+<div style={{ position: "relative", maxWidth: "1280px", margin: "0 auto", padding: "96px 32px" }}>
+<h2 style={{ textAlign: "center", margin: "0 0 44px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "52px", letterSpacing: "-1px" }}>Build it with us</h2>
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "20px" }}>
+<Link to="/sponsor" className="hcard" style={{ textDecoration: "none", color: "#0F3B2E", border: "1px solid rgba(15,59,46,0.15)", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#FFFFFF", padding: "32px", display: "block", textAlign: "center" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px" }}>Sponsor →</h3><p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#4a5a54" }}>Put your brand in front of Africa's next AI talent.</p></Link>
+<Link to="/speakers" className="hcard" style={{ textDecoration: "none", color: "#0F3B2E", border: "1px solid rgba(15,59,46,0.15)", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#FFFFFF", padding: "32px", display: "block", textAlign: "center" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px" }}>Speak →</h3><p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#4a5a54" }}>Share what you know on stage or in a workshop.</p></Link>
+<Link to="/volunteer" className="hcard" style={{ textDecoration: "none", color: "#0F3B2E", border: "1px solid rgba(15,59,46,0.15)", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)", background: "#FFFFFF", padding: "32px", display: "block", textAlign: "center" }}><h3 style={{ margin: "0 0 10px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px" }}>Volunteer →</h3><p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#4a5a54" }}>Help run the day and meet the community.</p></Link>
+</div>
+</div>
+</section>
+
+
     </main>
   )
 }
