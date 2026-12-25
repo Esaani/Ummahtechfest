@@ -27,7 +27,7 @@ export default function RegistrationConfirmation() {
 
   return (
     <main className="min-h-screen bg-background pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center kente-pattern">
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-8">
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-sm bg-primary-fixed/15 border border-primary-ink/30 mb-8">
         <span className="material-symbols-outlined text-primary-ink text-4xl">{copy.icon}</span>
       </div>
       <h1 className="headline-lg text-primary mb-4">{copy.title}</h1>
@@ -38,21 +38,21 @@ export default function RegistrationConfirmation() {
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <Link
           to={copy.ctaTo || '/registration/status'}
-          className="btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest"
+          className="btn-primary px-8 py-3 rounded-sm font-bold uppercase tracking-widest"
         >
           {copy.cta}
         </Link>
         {copy.secondaryTo ? (
           <Link
             to={copy.secondaryTo}
-            className="btn-secondary px-8 py-3 rounded-full font-bold uppercase tracking-widest"
+            className="btn-secondary px-8 py-3 rounded-sm font-bold uppercase tracking-widest"
           >
             {copy.secondaryCta}
           </Link>
         ) : (
           <Link
             to="/signup"
-            className="btn-secondary px-8 py-3 rounded-full font-bold uppercase tracking-widest"
+            className="btn-secondary px-8 py-3 rounded-sm font-bold uppercase tracking-widest"
           >
             Back to passes
           </Link>

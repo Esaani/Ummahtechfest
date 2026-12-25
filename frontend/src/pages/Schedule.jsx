@@ -79,11 +79,26 @@ export default function Schedule() {
 
   const trackFilters = SCHEDULE_TRACK_OPTIONS.filter((t) => t.value)
 
+  // At-a-glance facts derived from the published schedule (nothing hard-coded)
+  const glance = useMemo(() => {
+    if (!sessions.length) return []
+    const dates = days.map((d) => sessions.find((s) => s.event_day === d)?.day_date_label).filter(Boolean)
+    const dateText = dates.length > 1 ? `${dates[0]} – ${dates[dates.length - 1]}` : dates[0] || ''
+    const tracks = new Set(sessions.map((s) => s.track).filter(Boolean))
+    const talks = sessions.filter((s) => s.item_type !== 'break').length
+    return [
+      dateText && { label: 'Dates', value: dateText },
+      { label: 'Days', value: String(days.length) },
+      { label: 'Sessions', value: String(talks) },
+      tracks.size > 0 && { label: 'Tracks', value: String(tracks.size) },
+    ].filter(Boolean)
+  }, [sessions, days])
+
   return (
     <main className="pb-20">
       <SessionModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} session={selectedSession} />
 
-      <section className="bg-forest-deep text-white pt-28 md:pt-36 mb-12 md:mb-16" data-aos="fade-up">
+      <section className="bg-forest-deep text-white pt-28 md:pt-36" data-aos="fade-up">
        <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 text-center md:text-left">
           <div className="max-w-2xl mx-auto md:mx-0">
@@ -145,7 +160,20 @@ export default function Schedule() {
        </div>
       </section>
 
-      <section className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-8 md:space-y-12">
+      {glance.length > 0 && (
+        <section className="bg-primary-fixed py-10 md:py-14" aria-label="Schedule at a glance">
+          <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {glance.map((g) => (
+              <div key={g.label} className="card-cut bg-white px-5 py-5 text-center">
+                <p className="font-technical text-[11px] font-bold uppercase tracking-[0.18em] text-on-surface-variant">{g.label}</p>
+                <p className="mt-2 font-headline text-lg md:text-xl font-bold text-primary">{g.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="mt-12 md:mt-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-8 md:space-y-12">
         {loading && <p className="body-md text-on-surface-variant text-center">Loading schedule…</p>}
 
         {!loading && filtered.length === 0 && (

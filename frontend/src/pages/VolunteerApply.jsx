@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ApiError, volunteerApi } from '../api/client'
 import HoneypotField from '../components/HoneypotField'
+import PageHeroBand from '../components/PageHeroBand'
 import { useTurnstile } from '../components/useTurnstile'
 import VolunteerApplyGate from '../components/VolunteerApplyGate.jsx'
 import { useAuth } from '../context/AuthContext'
@@ -280,16 +281,17 @@ export default function VolunteerApply() {
   const progressWidth = step === 1 ? '0%' : `${((step - 1) / (STEPS.length - 1)) * 100}%`
 
   return (
-    <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto">
-      <header className="mb-10">
-        <Link to="/volunteer" className="label-md text-primary-ink hover:underline">
-          ← Volunteer Program
-        </Link>
-        <h1 className="headline-lg text-primary mt-4 mb-2">Volunteer Application</h1>
-        <p className="body-md text-on-surface-variant">
-          {step === 5 ? 'Review your details before submitting.' : 'Complete each step to join the volunteer team.'}
-        </p>
-      </header>
+    <>
+    <PageHeroBand
+      eyebrow="Volunteer · Join the team"
+      title={<>Volunteer <span className="text-primary-fixed">application</span></>}
+      subtitle={step === 5 ? 'Review your details before submitting.' : 'Complete each step to join the volunteer team.'}
+    >
+      <Link to="/volunteer" className="mt-5 inline-block text-xs font-bold uppercase tracking-widest text-primary-fixed hover:underline">
+        ← Volunteer program
+      </Link>
+    </PageHeroBand>
+    <main className="pt-12 pb-20 px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto">
 
       {/* Step indicator */}
       <nav className="relative mb-10" aria-label="Application progress">
@@ -302,7 +304,7 @@ export default function VolunteerApply() {
           {STEPS.map((s) => (
             <li key={s.id} className="flex flex-col items-center flex-1 min-w-0">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
+                className={`w-10 h-10 rounded-sm flex items-center justify-center text-sm font-bold transition-all ${
                   step > s.id
                     ? 'bg-primary-fixed text-on-primary-fixed'
                     : step === s.id
@@ -327,7 +329,7 @@ export default function VolunteerApply() {
       </nav>
 
       {error && (
-        <div className="mb-6 p-4 rounded-xl bg-error/10 border border-error/30 text-on-surface" role="alert">
+        <div className="mb-6 p-4 rounded-sm bg-error/10 border border-error/30 text-on-surface" role="alert">
           <p className="font-semibold">{error}</p>
           {errorDetails.length > 0 && (
             <ul className="mt-2 space-y-1 list-disc list-inside text-sm text-on-surface-variant">
@@ -354,7 +356,7 @@ export default function VolunteerApply() {
               {pathways.map((pathway) => (
                 <label
                   key={pathway.id}
-                  className={`flex items-start gap-4 p-4 rounded-xl border cursor-pointer transition-all ${
+                  className={`flex items-start gap-4 p-4 rounded-sm border cursor-pointer transition-all ${
                     form.preferred_role_ids.includes(pathway.id)
                       ? 'border-primary-ink/50 bg-primary-fixed/10'
                       : 'border-outline-variant/30 bg-surface-container-low hover:border-outline-variant/50'
@@ -389,7 +391,7 @@ export default function VolunteerApply() {
               <div>
                 <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Phone</label>
                 <input
-                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface"
+                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                   value={form.phone}
                   onChange={(e) => updateForm({ phone: e.target.value })}
                   placeholder="+233..."
@@ -399,7 +401,7 @@ export default function VolunteerApply() {
               <div>
                 <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">City</label>
                 <input
-                  className={`w-full h-14 bg-surface-container-low border rounded-lg px-4 text-on-surface ${fieldErrors.city ? 'border-error/50' : 'border-outline-variant/30'}`}
+                  className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors.city ? 'border-error/50' : 'border-outline-variant/30'}`}
                   value={form.city}
                   onChange={(e) => { updateForm({ city: e.target.value }); clearFieldError('city') }}
                   required
@@ -414,7 +416,7 @@ export default function VolunteerApply() {
               <div>
                 <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Country</label>
                 <input
-                  className={`w-full h-14 bg-surface-container-low border rounded-lg px-4 text-on-surface ${fieldErrors.country ? 'border-error/50' : 'border-outline-variant/30'}`}
+                  className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors.country ? 'border-error/50' : 'border-outline-variant/30'}`}
                   value={form.country}
                   onChange={(e) => { updateForm({ country: e.target.value }); clearFieldError('country') }}
                   required
@@ -429,7 +431,7 @@ export default function VolunteerApply() {
               <div>
                 <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Occupation</label>
                 <input
-                  className={`w-full h-14 bg-surface-container-low border rounded-lg px-4 text-on-surface ${fieldErrors.occupation ? 'border-error/50' : 'border-outline-variant/30'}`}
+                  className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors.occupation ? 'border-error/50' : 'border-outline-variant/30'}`}
                   value={form.occupation}
                   onChange={(e) => { updateForm({ occupation: e.target.value }); clearFieldError('occupation') }}
                   placeholder="e.g. Software Engineer, Student"
@@ -453,7 +455,7 @@ export default function VolunteerApply() {
             <div>
               <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Years of relevant experience</label>
               <input
-                className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface"
+                className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                 type="number"
                 min={0}
                 max={50}
@@ -466,7 +468,7 @@ export default function VolunteerApply() {
                 Skills summary <span className="text-primary-ink ml-0.5" aria-hidden="true">*</span>
               </label>
               <textarea
-                className={`w-full min-h-28 bg-surface-container-low border rounded-lg p-4 text-on-surface ${fieldErrors.skills_summary ? 'border-error/50' : 'border-outline-variant/30'}`}
+                className={`w-full min-h-28 bg-surface-container-low border rounded-sm p-4 text-on-surface ${fieldErrors.skills_summary ? 'border-error/50' : 'border-outline-variant/30'}`}
                 value={form.skills_summary}
                 onChange={(e) => { updateForm({ skills_summary: e.target.value }); clearFieldError('skills_summary') }}
                 placeholder="Design, event coordination, video editing..."
@@ -484,7 +486,7 @@ export default function VolunteerApply() {
                 Why do you want to volunteer? <span className="text-primary-ink ml-0.5" aria-hidden="true">*</span>
               </label>
               <textarea
-                className={`w-full min-h-28 bg-surface-container-low border rounded-lg p-4 text-on-surface ${fieldErrors.motivation ? 'border-error/50' : 'border-outline-variant/30'}`}
+                className={`w-full min-h-28 bg-surface-container-low border rounded-sm p-4 text-on-surface ${fieldErrors.motivation ? 'border-error/50' : 'border-outline-variant/30'}`}
                 value={form.motivation}
                 onChange={(e) => { updateForm({ motivation: e.target.value }); clearFieldError('motivation') }}
                 required
@@ -499,7 +501,7 @@ export default function VolunteerApply() {
             <div>
               <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Portfolio URL (optional)</label>
               <input
-                className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface"
+                className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                 type="url"
                 value={form.portfolio_url}
                 onChange={(e) => updateForm({ portfolio_url: e.target.value })}
@@ -509,7 +511,7 @@ export default function VolunteerApply() {
             <div>
               <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">LinkedIn (optional)</label>
               <input
-                className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface"
+                className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                 type="url"
                 value={form.linkedin_url}
                 onChange={(e) => updateForm({ linkedin_url: e.target.value })}
@@ -533,10 +535,10 @@ export default function VolunteerApply() {
                         clearFieldError('profile_photo')
                       }
                     }}
-                    className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
+                    className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
                   />
                   {form.profilePhotoPreview && (
-                    <img src={form.profilePhotoPreview} alt="Preview" className="w-16 h-16 rounded-lg object-cover border border-outline-variant/30" />
+                    <img src={form.profilePhotoPreview} alt="Preview" className="w-16 h-16 rounded-sm object-cover border border-outline-variant/30" />
                   )}
                   {fieldErrors.profile_photo && (
                     <p className="text-xs text-error flex items-center gap-1" role="alert">
@@ -562,7 +564,7 @@ export default function VolunteerApply() {
                         clearFieldError('cv')
                       }
                     }}
-                    className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
+                    className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
                   />
                   {form.cvName && (
                     <span className="text-[10px] text-primary-ink font-medium italic">Selected: {form.cvName}</span>
@@ -590,7 +592,7 @@ export default function VolunteerApply() {
                   key={day}
                   type="button"
                   onClick={() => toggleDay(day)}
-                  className={`px-4 py-2 rounded-full label-md font-bold uppercase tracking-wider transition-all ${
+                  className={`px-4 py-2 rounded-sm label-md font-bold uppercase tracking-wider transition-all ${
                     form.availability?.days?.includes(day)
                       ? 'bg-primary-fixed text-on-primary-fixed'
                       : 'bg-surface-container-low border border-outline-variant/30 text-on-surface-variant'
@@ -608,7 +610,7 @@ export default function VolunteerApply() {
           <div className="space-y-6" data-aos="fade-up">
             <h2 className="headline-sm text-primary-ink mb-2">Review & submit</h2>
             <div className="space-y-4 body-md text-on-surface-variant">
-              <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20">
+              <div className="p-4 rounded-sm bg-surface-container-low border border-outline-variant/20">
                 <p className="label-md text-secondary-ink uppercase tracking-widest mb-2">Pathways</p>
                 <p className="text-on-surface">
                   {selectedPathways.length > 0
@@ -616,19 +618,19 @@ export default function VolunteerApply() {
                     : '—'}
                 </p>
               </div>
-              <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20">
+              <div className="p-4 rounded-sm bg-surface-container-low border border-outline-variant/20">
                 <p className="label-md text-secondary-ink uppercase tracking-widest mb-2">Location</p>
                 <p className="text-on-surface">
                   {[form.city, form.country].filter(Boolean).join(', ')}
                   {form.phone ? ` · ${form.phone}` : ''}
                 </p>
               </div>
-              <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20">
+              <div className="p-4 rounded-sm bg-surface-container-low border border-outline-variant/20">
                 <p className="label-md text-secondary-ink uppercase tracking-widest mb-2">Experience</p>
                 <p className="text-on-surface">{form.experience_years} years</p>
                 <p className="mt-2 text-sm">{form.skills_summary}</p>
               </div>
-              <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant/20">
+              <div className="p-4 rounded-sm bg-surface-container-low border border-outline-variant/20">
                 <p className="label-md text-secondary-ink uppercase tracking-widest mb-2">Available days</p>
                 <p className="text-on-surface">{(form.availability?.days || []).join(', ')}</p>
               </div>
@@ -660,7 +662,7 @@ export default function VolunteerApply() {
             Back
           </button>
           {step < 5 ? (
-            <button type="button" onClick={goNext} className="btn-primary flex items-center gap-2 px-8 py-3 rounded-full">
+            <button type="button" onClick={goNext} className="btn-primary flex items-center gap-2 px-8 py-3 rounded-sm">
               {step === 4 ? 'Review application' : 'Continue'}
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
             </button>
@@ -668,7 +670,7 @@ export default function VolunteerApply() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-primary px-8 py-3 rounded-full font-bold disabled:opacity-50"
+              className="btn-primary px-8 py-3 rounded-sm font-bold disabled:opacity-50"
             >
               {submitting ? 'Submitting...' : 'Submit application'}
             </button>
@@ -676,5 +678,6 @@ export default function VolunteerApply() {
         </div>
       </form>
     </main>
+    </>
   )
 }

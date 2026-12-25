@@ -51,17 +51,25 @@ export default function SignUp() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed font-body kente-pattern pb-24">
+    <div className="min-h-screen bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed font-body pb-24">
       <PassComingSoonModal pass={comingSoonPass} onClose={() => setComingSoonPass(null)} />
 
-      <main className="pt-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <header className="text-center mb-16 md:mb-24" data-aos="fade-up">
-          <h1 className="headline-xl mb-6 tracking-tight">Choose your pass</h1>
-          <p className="body-lg text-on-surface-variant max-w-2xl mx-auto">
-            Each card shows what you can do right now—register, apply for approval, volunteer, or join the
+      <section className="bg-forest-deep text-white pt-32 md:pt-40 pb-14 md:pb-20">
+        <div className="max-w-3xl mx-auto px-margin-mobile text-center">
+          <span className="section-eyebrow inline-block border border-primary-fixed/60 px-4 py-1.5 !text-primary-fixed">
+            Passes · Ghana 2027
+          </span>
+          <h1 className="mt-6 font-headline font-bold text-4xl md:text-6xl leading-tight">
+            Choose your <span className="text-primary-fixed">pass</span>
+          </h1>
+          <p className="mt-5 text-base md:text-lg text-white/80 max-w-2xl mx-auto">
+            Each card shows what you can do right now: register, apply for approval, volunteer, or join the
             waitlist when tickets are not on sale yet.
           </p>
-        </header>
+        </div>
+      </section>
+
+      <main className="pt-14 md:pt-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
 
         {loadingPasses ? (
           <p className="text-center body-md text-on-surface-variant py-16">Loading passes…</p>
@@ -73,21 +81,6 @@ export default function SignUp() {
           </div>
         )}
 
-        <div className="mt-24 h-[400px] rounded-3xl overflow-hidden relative border border-outline-variant/30" data-aos="zoom-in">
-          <img
-            alt="Tech Conference Atmosphere"
-            className="w-full h-full object-cover"
-            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200&auto=format&fit=crop"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent flex items-end p-8 md:p-12">
-            <div className="max-w-xl">
-              <h2 className="headline-md text-primary mb-2">Be part of the movement.</h2>
-              <p className="text-on-surface-variant body-md">
-                Join 5,000+ tech visionaries and digital leaders at Ummah Tech Fest, shaping the technological landscape of the African continent and the Ummah.
-              </p>
-            </div>
-          </div>
-        </div>
       </main>
     </div>
   )

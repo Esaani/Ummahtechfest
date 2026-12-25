@@ -52,6 +52,8 @@ export function useTurnstile() {
         widgetIdRef.current = turnstile.render(node, {
           sitekey: SITE_KEY,
           theme: 'light',
+          // Stay invisible unless Cloudflare needs the visitor to do something
+          appearance: 'interaction-only',
           callback: (token) => { tokenRef.current = token },
           'expired-callback': () => { tokenRef.current = '' },
           'error-callback': () => { tokenRef.current = '' },
@@ -69,7 +71,7 @@ export function useTurnstile() {
     }
   }, [])
 
-  const widget = SITE_KEY ? <div ref={containerRef} className="min-h-[65px]" data-testid="turnstile" /> : null
+  const widget = SITE_KEY ? <div ref={containerRef} data-testid="turnstile" /> : null
 
   return { widget, getToken, reset }
 }

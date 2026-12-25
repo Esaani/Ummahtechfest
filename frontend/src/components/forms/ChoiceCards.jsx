@@ -35,7 +35,7 @@ export default function ChoiceCards({
                 `${pad} rounded-xl border text-left transition-all duration-200`,
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink/40',
                 selected
-                  ? 'border-primary-ink/60 bg-primary-fixed/10 shadow-[inset_0_0_0_1px_rgba(163,250,1,0.25)]'
+                  ? 'border-primary-ink/60 bg-primary-fixed/10 shadow-[inset_0_0_0_1px_rgba(168,224,31,0.25)]'
                   : 'border-outline-variant/35 bg-surface-container-high/40 hover:border-outline-variant/55 hover:bg-surface-container-high/70',
               ].join(' ')}
             >

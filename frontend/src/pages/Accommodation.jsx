@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PageHeroBand from '../components/PageHeroBand'
 import { Link } from 'react-router-dom'
 
 export default function Accommodation() {
@@ -38,31 +39,15 @@ export default function Accommodation() {
   return (
     <main className="pt-20">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden py-24">
-        <div className="absolute inset-0 z-0 opacity-20">
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent z-10"></div>
-          <img 
-            className="w-full h-full object-cover" 
-            alt="Accra Skyline"
-            src="https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?q=80&w=1600&auto=format&fit=crop"
-          />
-        </div>
-        <div className="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
-          <div className="max-w-3xl" data-aos="fade-right">
-            <span className="label-md text-primary-ink uppercase tracking-[0.3em] mb-4 block text-xs md:text-sm">Official Partner Stays</span>
-            <h1 className="headline-xl mb-6 leading-tight uppercase tracking-tighter">
-              Curated Stays in <span className="text-secondary-ink">Accra</span>
-            </h1>
-            <p className="body-lg text-on-surface-variant max-w-xl leading-relaxed">
-              Experience Ghanaian hospitality at its finest. We've partnered with luxury and boutique hotels near the venue to offer exclusive delegate rates and faith-friendly amenities.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeroBand
+        eyebrow="Official partner stays"
+        title={<>Curated stays in <span className="text-primary-fixed">Accra</span></>}
+        subtitle="Experience Ghanaian hospitality at its finest. We've partnered with luxury and boutique hotels near the venue to offer exclusive delegate rates and faith-friendly amenities."
+      />
 
       {/* Search & Filters */}
-      <section className="px-margin-mobile md:px-margin-desktop mb-16 max-w-container-max mx-auto -mt-12 relative z-20">
-        <div className="glass-card p-6 md:p-8 rounded-[32px] flex flex-wrap gap-6 items-end border border-outline-variant/20 shadow-2xl backdrop-blur-2xl" data-aos="fade-up">
+      <section className="px-margin-mobile md:px-margin-desktop mt-10 mb-16 max-w-container-max mx-auto relative z-20">
+        <div className="glass-card p-6 md:p-8 rounded-sm flex flex-wrap gap-6 items-end border border-outline-variant/20 shadow-2xl backdrop-blur-2xl" data-aos="fade-up">
           <div className="flex-1 min-w-[280px]">
             <label className="block label-md text-primary-ink mb-4 uppercase tracking-widest text-xs">Filter by Amenities</label>
             <div className="flex flex-wrap gap-3">
@@ -79,7 +64,7 @@ export default function Accommodation() {
             </div>
           </div>
           <div className="w-full lg:w-auto">
-            <button className="w-full lg:w-auto bg-primary-fixed text-on-primary-fixed px-10 py-4 rounded-2xl font-black uppercase tracking-widest label-md hover:shadow-[0_0_25px_rgba(163,250,1,0.5)] hover:scale-[1.02] transition-all active:scale-95">
+            <button className="w-full lg:w-auto bg-primary-fixed text-on-primary-fixed px-10 py-4 rounded-2xl font-black uppercase tracking-widest label-md hover:shadow-[0_0_25px_rgba(168,224,31,0.5)] hover:scale-[1.02] transition-all active:scale-95">
               Apply Filters
             </button>
           </div>
@@ -92,7 +77,7 @@ export default function Accommodation() {
           {accommodations.map((hotel, index) => (
             <div 
               key={index} 
-              className="group glass-card rounded-[32px] overflow-hidden flex flex-col border border-outline-variant/10 hover:border-primary-ink/40 transition-all duration-500 hover:-translate-y-2"
+              className="group glass-card rounded-sm overflow-hidden flex flex-col border border-outline-variant/10 hover:border-primary-ink/40 transition-all duration-500 hover:-translate-y-2"
               data-aos="fade-up"
               data-aos-delay={index * 100}
             >

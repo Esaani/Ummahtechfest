@@ -277,6 +277,7 @@ if 'test' in sys.argv:
     EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
     CELERY_TASK_ALWAYS_EAGER = True
     TELEGRAM_MONITOR_ENABLED = False  # never call the real Telegram API from tests
+    TURNSTILE_SECRET_KEY = ''  # tests must not depend on the developer's .env; turnstile tests override it
     CELERY_TASK_EAGER_PROPAGATES = True
     REST_FRAMEWORK['DEFAULT_THROTTLE_CLASSES'] = []
     REST_FRAMEWORK['DEFAULT_THROTTLE_RATES'] = {

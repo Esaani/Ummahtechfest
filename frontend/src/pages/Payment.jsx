@@ -53,7 +53,7 @@ export default function Payment() {
     return (
       <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
         <h1 className="headline-lg text-primary mb-4">Sign in to pay</h1>
-        <Link to="/login" state={{ from: '/payment' }} className="btn-primary px-8 py-3 rounded-full inline-block">
+        <Link to="/login" state={{ from: '/payment' }} className="btn-primary px-8 py-3 rounded-sm inline-block">
           Log in
         </Link>
       </main>
@@ -82,7 +82,7 @@ export default function Payment() {
             ? 'Your pass payment is confirmed.'
             : 'Complete registration first or check your status.'}
         </p>
-        <Link to="/registration/status" className="btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest">
+        <Link to="/registration/status" className="btn-primary px-8 py-3 rounded-sm font-bold uppercase tracking-widest">
           View registration
         </Link>
       </main>
@@ -95,7 +95,7 @@ export default function Payment() {
   return (
     <main className="min-h-screen bg-background pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto kente-pattern">
       <div className="glass-card p-8 md:p-10 rounded-sm border border-outline-variant/30 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-6">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-sm bg-primary-fixed/15 border border-primary-ink/30 mb-6">
           <span className="material-symbols-outlined text-primary-ink text-3xl">payments</span>
           </div>
         <h1 className="headline-lg text-primary mb-2">Complete payment</h1>

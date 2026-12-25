@@ -44,7 +44,7 @@ export default function PaymentVerify() {
         <Link
           to="/login"
           state={{ from: `/payment/verify?reference=${encodeURIComponent(reference)}` }}
-          className="btn-primary px-8 py-3 rounded-full inline-block"
+          className="btn-primary px-8 py-3 rounded-sm inline-block"
         >
           Log in
         </Link>
@@ -56,7 +56,7 @@ export default function PaymentVerify() {
     return (
       <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
         <p className="body-md text-error mb-6" role="alert">{error}</p>
-        <Link to="/payment" className="btn-secondary px-8 py-3 rounded-full">
+        <Link to="/payment" className="btn-secondary px-8 py-3 rounded-sm">
           Try again
         </Link>
       </main>
@@ -67,7 +67,7 @@ export default function PaymentVerify() {
 
   return (
     <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center kente-pattern">
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-8">
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-sm bg-primary-fixed/15 border border-primary-ink/30 mb-8">
         <span className="material-symbols-outlined text-primary-ink text-4xl">
           {success ? 'check_circle' : 'hourglass_top'}
         </span>
@@ -81,11 +81,11 @@ export default function PaymentVerify() {
           : 'We could not confirm payment yet. If you completed checkout, check again in a few minutes.'}
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <Link to="/registration/status" className="btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest">
+        <Link to="/registration/status" className="btn-primary px-8 py-3 rounded-sm font-bold uppercase tracking-widest">
           View registration
         </Link>
         {!success && (
-          <Link to="/payment" className="btn-secondary px-8 py-3 rounded-full font-bold uppercase tracking-widest">
+          <Link to="/payment" className="btn-secondary px-8 py-3 rounded-sm font-bold uppercase tracking-widest">
             Pay again
           </Link>
         )}

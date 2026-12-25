@@ -1,13 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 export default function SkeletonImage({ src, alt = '', className = '', imgClassName = 'object-cover', ...imgProps }) {
-  const [loaded, setLoaded] = useState(false)
-  const [errored, setErrored] = useState(false)
+  // Load state is keyed to the src it belongs to, so a new src starts fresh
+  // without an effect that could wipe out an onLoad that already fired
+  // (cached images load before effects run, which left them invisible).
+  const [status, setStatus] = useState({ src: null, state: 'idle' })
+  const loaded = status.src === src && status.state === 'loaded'
+  const errored = status.src === src && status.state === 'error'
 
-  useEffect(() => {
-    setLoaded(false)
-    setErrored(false)
-  }, [src])
+  // Covers an image that finished loading before React attached onLoad.
+  const imgRef = useCallback(
+    (node) => {
+      if (node && node.complete && node.naturalWidth > 0) {
+        setStatus((prev) => (prev.src === src && prev.state === 'loaded' ? prev : { src, state: 'loaded' }))
+      }
+    },
+    [src],
+  )
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
@@ -28,13 +37,14 @@ export default function SkeletonImage({ src, alt = '', className = '', imgClassN
       </div>
       {src && (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${imgClassName} ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}
-          onLoad={() => setLoaded(true)}
-          onError={() => setErrored(true)}
+          onLoad={() => setStatus({ src, state: 'loaded' })}
+          onError={() => setStatus({ src, state: 'error' })}
           {...imgProps}
         />
       )}

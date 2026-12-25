@@ -37,7 +37,7 @@ function StatCard({ icon, label, value, sub, accent = false, to }) {
     <div
       className={`glass-card rounded-2xl p-6 flex flex-col gap-3 border transition-all duration-300 hover:scale-[1.02] ${
         accent
-          ? 'border-[var(--primary-ink)]/30 hover:border-[var(--primary-ink)]/60 hover:shadow-[0_0_24px_rgba(163,250,1,0.15)]'
+          ? 'border-[var(--primary-ink)]/30 hover:border-[var(--primary-ink)]/60 hover:shadow-[0_0_24px_rgba(168,224,31,0.15)]'
           : 'border-outline-variant/70 hover:border-outline-variant'
       }`}
     >
@@ -64,7 +64,7 @@ function StatCard({ icon, label, value, sub, accent = false, to }) {
   return inner
 }
 
-function ProgressBar({ label, value, total, color = '#a3fa01' }) {
+function ProgressBar({ label, value, total, color = '#a8e01f' }) {
   const pct = total > 0 ? Math.round((value / total) * 100) : 0
   return (
     <div className="flex flex-col gap-1">
@@ -119,13 +119,32 @@ const CustomTooltip = ({ active, payload, label }) => {
 // ─── quick actions ─────────────────────────────────────────────────────────────
 
 const QUICK_ACTIONS = [
-  { icon: 'how_to_reg', label: 'Review Submissions', to: 'submissions', color: '#a3fa01' },
-  { icon: 'record_voice_over', label: 'Speaker Apps', to: 'submissions', color: '#e9c349' },
-  { icon: 'group', label: 'Manage Users', to: 'users', color: '#60a5fa' },
-  { icon: 'calendar_month', label: 'Edit Schedule', to: 'schedule', color: '#f472b6' },
-  { icon: 'campaign', label: 'Manage Sponsors', to: 'sponsors', color: '#fb923c' },
-  { icon: 'home', label: 'Home Content', to: 'home', color: '#a78bfa' },
+  { icon: 'how_to_reg', label: 'Review Submissions', to: 'submissions', color: '#2a4a3c' },
+  { icon: 'record_voice_over', label: 'Speaker Apps', to: 'submissions', color: '#2a4a3c' },
+  { icon: 'group', label: 'Manage Users', to: 'users', color: '#2a4a3c' },
+  { icon: 'calendar_month', label: 'Edit Schedule', to: 'schedule', color: '#2a4a3c' },
+  { icon: 'campaign', label: 'Manage Sponsors', to: 'sponsors', color: '#2a4a3c' },
+  { icon: 'home', label: 'Home Content', to: 'home', color: '#2a4a3c' },
 ]
+
+// ─── event countdown ───────────────────────────────────────────────────────────
+
+const EVENT_START = new Date('2027-01-15T00:00:00Z')
+
+function EventCountdown() {
+  const days = Math.ceil((EVENT_START.getTime() - Date.now()) / 86400000)
+  const headline =
+    days > 1 ? `${days} days to go` : days === 1 ? '1 day to go' : days === 0 ? 'Event starts today' : 'Event has started'
+  return (
+    <div className="card-cut bg-forest-deep text-white px-6 md:px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <p className="font-technical text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Countdown</p>
+        <p className="mt-1 font-headline text-3xl md:text-4xl font-bold">{headline}</p>
+      </div>
+      <p className="text-sm text-white/75 md:text-right">Ummah Tech Fest Ghana 2027 · 15–17 January 2027</p>
+    </div>
+  )
+}
 
 // ─── main component ────────────────────────────────────────────────────────────
 
@@ -160,13 +179,15 @@ export default function AdminDashboard() {
     <div className="space-y-8">
       {/* ── Header ─────────────────────────────────────────── */}
       <div>
-        <h1 className="headline-lg text-primary mb-1">Admin Dashboard</h1>
+        <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-1">Dashboard</h1>
         <p className="body-md text-on-surface-variant">
           Welcome back,{' '}
           <strong>{user?.first_name || user?.email?.split('@')[0] || 'Admin'}</strong>
           {user?.admin_role_label ? ` · ${user.admin_role_label}` : ''}. Here's your event at a glance.
         </p>
       </div>
+
+      <EventCountdown />
 
       {/* ── Error banner ───────────────────────────────────── */}
       {error && (
@@ -224,8 +245,8 @@ export default function AdminDashboard() {
             <AreaChart data={trendData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
               <defs>
                 <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#a3fa01" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#a3fa01" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#a8e01f" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#a8e01f" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" />
@@ -245,11 +266,11 @@ export default function AdminDashboard() {
               <Area
                 type="monotone"
                 dataKey="count"
-                stroke="#a3fa01"
+                stroke="#a8e01f"
                 strokeWidth={2}
                 fill="url(#trendGrad)"
-                dot={{ r: 3, fill: '#a3fa01', strokeWidth: 0 }}
-                activeDot={{ r: 5, fill: '#a3fa01', strokeWidth: 0 }}
+                dot={{ r: 3, fill: '#a8e01f', strokeWidth: 0 }}
+                activeDot={{ r: 5, fill: '#a8e01f', strokeWidth: 0 }}
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -267,7 +288,7 @@ export default function AdminDashboard() {
           />
           <div className="space-y-4 mt-2">
             <ProgressBar label="Pending" value={spk.pending} total={spk.total} color="#e9c349" />
-            <ProgressBar label="Approved" value={spk.approved} total={spk.total} color="#a3fa01" />
+            <ProgressBar label="Approved" value={spk.approved} total={spk.total} color="#a8e01f" />
             <ProgressBar label="Rejected" value={spk.rejected} total={spk.total} color="#f87171" />
           </div>
           <div className="mt-5 pt-4 border-t border-outline-variant/70 flex gap-4 text-sm font-technical text-on-surface-variant">
@@ -295,7 +316,7 @@ export default function AdminDashboard() {
           />
           <div className="space-y-4 mt-2">
             <ProgressBar label="Pending" value={vol.pending} total={vol.total} color="#e9c349" />
-            <ProgressBar label="Approved" value={vol.approved} total={vol.total} color="#a3fa01" />
+            <ProgressBar label="Approved" value={vol.approved} total={vol.total} color="#a8e01f" />
             <ProgressBar label="Rejected" value={vol.rejected} total={vol.total} color="#f87171" />
           </div>
           <div className="mt-5 pt-4 border-t border-outline-variant/70 flex gap-4 text-sm font-technical text-on-surface-variant">
@@ -334,7 +355,7 @@ export default function AdminDashboard() {
               <div className="mt-auto pt-4">
                 <div className="h-1.5 bg-surface-container-high rounded-full overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#a3fa01] to-[#e9c349] transition-all duration-700"
+                    className="h-full rounded-full bg-gradient-to-r from-[#a8e01f] to-[#e9c349] transition-all duration-700"
                     style={{ width: don.count > 0 ? '100%' : '0%' }}
                   />
                 </div>

@@ -193,35 +193,32 @@ export default function CreateAccount() {
 
   return (
     <main className="min-h-screen flex flex-col md:flex-row bg-background">
-      <section className="hidden md:flex md:w-1/2 lg:w-3/5 bg-surface-container-lowest relative overflow-hidden items-center justify-center px-margin-desktop">
-        <div className="absolute inset-0 kente-tech-pattern z-0" />
-        <div className="absolute inset-0 z-0">
-          <img
-            className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
-            alt="Ummah Tech Fest community"
-            src="/assets/images/umma-volunteer.webp"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-        </div>
+      <section className="hidden md:flex md:w-1/2 lg:w-3/5 bg-forest-deep relative overflow-hidden items-center justify-center px-margin-desktop">
+        <img
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+          alt=""
+          aria-hidden="true"
+          src="/assets/images/umma-volunteer.webp"
+        />
+        <div className="absolute inset-0 bg-forest-deep/70" />
 
-        <div className="relative z-10 max-w-xl text-center md:text-left" data-aos="fade-right">
-          <Link to="/" className="inline-flex items-center gap-base mb-8 group">
+        <div className="relative z-10 max-w-xl text-left">
+          <Link to="/" className="inline-block mb-8">
             <img src={logo} alt="Ummah Tech Fest" className="h-14 w-auto object-contain" />
-            <div className="h-px w-12 bg-primary-fixed/30 group-hover:w-20 transition-all" />
           </Link>
-          <h1 className="headline-xl mb-base text-primary">
-            Cultivating Ihsaan in the <span className="text-primary-ink">Digital Realm.</span>
+          <h1 className="font-headline font-bold text-4xl lg:text-5xl leading-tight text-white">
+            Cultivating Ihsaan in the <span className="text-primary-fixed">Digital Realm.</span>
           </h1>
-          <p className="body-lg text-on-surface-variant max-w-lg">
+          <p className="mt-5 text-lg text-white/80 max-w-lg">
             Join Ghana&apos;s premier gathering of tech visionaries and cultural pioneers.
           </p>
           {pass && (
-            <p className="mt-6 label-md text-primary-ink uppercase tracking-widest">{pass.title}</p>
+            <p className="mt-6 text-xs font-technical font-bold text-primary-fixed uppercase tracking-[0.18em]">{pass.title}</p>
           )}
         </div>
       </section>
 
-      <section className="flex-1 flex flex-col justify-center items-center py-12 px-margin-mobile md:px-margin-desktop bg-surface-dim relative" data-aos="fade-left">
+      <section className="flex-1 flex flex-col justify-center items-center py-12 px-margin-mobile md:px-margin-desktop bg-white relative" data-aos="fade-left">
         <div className="md:hidden w-full text-center mb-12 flex justify-center">
           <Link to="/">
             <img src={logo} alt="Ummah Tech Fest" className="h-12 w-auto object-contain" />
@@ -230,7 +227,7 @@ export default function CreateAccount() {
 
         <div className="w-full max-w-md relative">
           <div className="mb-10 text-center md:text-left">
-            <h2 className="headline-lg text-primary mb-2">
+            <h2 className="font-headline text-3xl font-bold text-primary mb-2">
               {isVolunteerSignup ? 'Create account to volunteer' : 'Create Account'}
             </h2>
             <p className="body-md text-on-surface-variant">
@@ -241,12 +238,12 @@ export default function CreateAccount() {
           </div>
 
           {error && (
-            <p className="mb-4 p-3 rounded-lg bg-error/10 body-md" role="alert">
+            <p className="mb-4 p-3 rounded-sm bg-error/10 body-md" role="alert">
               {error}
             </p>
           )}
           {info && !error && (
-            <p className="mb-4 p-3 rounded-lg bg-primary-fixed/10 body-md text-on-surface-variant" role="status">
+            <p className="mb-4 p-3 rounded-sm bg-primary-fixed/10 body-md text-on-surface-variant" role="status">
               {info}
             </p>
           )}
@@ -258,7 +255,7 @@ export default function CreateAccount() {
               <div className="group">
                 <label className="block label-md text-on-surface-variant mb-2">Email</label>
                 <input
-                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50"
+                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50"
                   placeholder="you@example.com"
                   type="email"
                   value={email}
@@ -269,7 +266,7 @@ export default function CreateAccount() {
               </div>
               {turnstile}
               <button
-                className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-lg uppercase tracking-widest disabled:opacity-60"
+                className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-sm uppercase tracking-widest disabled:opacity-60"
                 type="submit"
                 disabled={submitting}
               >
@@ -283,7 +280,7 @@ export default function CreateAccount() {
               <div className="group">
                 <label className="block label-md text-on-surface-variant mb-2">Verification code</label>
                 <input
-                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface text-center tracking-[0.4em] font-mono outline-none focus:ring-2 focus:ring-primary-ink/50"
+                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface text-center tracking-[0.4em] font-mono outline-none focus:ring-2 focus:ring-primary-ink/50"
                   placeholder="000000"
                   type="text"
                   inputMode="numeric"
@@ -296,7 +293,7 @@ export default function CreateAccount() {
                 />
               </div>
               <button
-                className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-lg uppercase tracking-widest disabled:opacity-60"
+                className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-sm uppercase tracking-widest disabled:opacity-60"
                 type="submit"
                 disabled={submitting || otp.length !== 6}
               >
@@ -327,7 +324,7 @@ export default function CreateAccount() {
               <div className="group">
                 <label className="block label-md text-on-surface-variant mb-2">First name</label>
                 <input
-                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50"
+                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50"
                   placeholder="First name"
                   type="text"
                   value={form.first_name}
@@ -338,7 +335,7 @@ export default function CreateAccount() {
               <div className="group">
                 <label className="block label-md text-on-surface-variant mb-2">Last name</label>
                 <input
-                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50"
+                  className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50"
                   placeholder="Last name"
                   type="text"
                   value={form.last_name}
@@ -348,7 +345,7 @@ export default function CreateAccount() {
               <div className="group">
                 <label className="block label-md text-on-surface-variant mb-2">Password</label>
                 <input
-                  className={`w-full h-14 bg-surface-container-low border rounded-lg px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50 ${fieldErrors.password ? 'border-error/50' : 'border-outline-variant/30'}`}
+                  className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface outline-none focus:ring-2 focus:ring-primary-ink/50 ${fieldErrors.password ? 'border-error/50' : 'border-outline-variant/30'}`}
                   placeholder="••••••••"
                   type="password"
                   value={form.password}
@@ -365,7 +362,7 @@ export default function CreateAccount() {
               </div>
               {turnstile}
               <button
-                className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-lg uppercase tracking-widest disabled:opacity-60"
+                className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-sm uppercase tracking-widest disabled:opacity-60"
                 type="submit"
                 disabled={submitting}
               >

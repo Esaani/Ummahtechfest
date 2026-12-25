@@ -7,8 +7,8 @@ export default function Success() {
       <main className="max-w-3xl w-full" data-aos="zoom-in">
         <div className="glass-card p-8 md:p-12 rounded-sm kente-border text-center relative overflow-hidden">
           {/* Animated Background Element */}
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-fixed/10 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-gold/10 rounded-full blur-3xl"></div>
+          <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-fixed/10 rounded-sm blur-3xl"></div>
+          <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-gold/10 rounded-sm blur-3xl"></div>
 
           {/* Logo */}
           <div className="mb-8 flex justify-center">
@@ -16,9 +16,9 @@ export default function Success() {
           </div>
 
           {/* Success Icon */}
-          <div className="mb-10 inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary-fixed/20 border-2 border-primary-ink relative">
+          <div className="mb-10 inline-flex items-center justify-center w-24 h-24 rounded-sm bg-primary-fixed/20 border-2 border-primary-ink relative">
             <span className="material-symbols-outlined text-primary-ink text-5xl">verified</span>
-            <div className="absolute inset-0 rounded-full animate-ping bg-primary-fixed/20"></div>
+            <div className="absolute inset-0 rounded-sm animate-ping bg-primary-fixed/20"></div>
           </div>
 
           {/* Content */}
@@ -33,7 +33,7 @@ export default function Success() {
 
           {/* Email Confirmation Status */}
           <div className="glass-card bg-surface-bright/5 p-6 rounded-sm border border-outline-variant/30 flex flex-col md:flex-row items-center gap-6 mb-12 max-w-lg mx-auto">
-            <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-sm bg-secondary/10 flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-secondary-ink">mail</span>
             </div>
             <div className="text-left">
@@ -46,7 +46,7 @@ export default function Success() {
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <Link 
               to="/" 
-              className="w-full md:w-auto bg-primary-fixed text-on-primary-fixed px-10 py-4 rounded-lg label-md font-bold hover:shadow-[0_0_30px_rgba(163,250,1,0.4)] transition-all uppercase tracking-widest"
+              className="w-full md:w-auto bg-primary-fixed text-on-primary-fixed px-10 py-4 rounded-lg label-md font-bold hover:shadow-[0_0_30px_rgba(168,224,31,0.4)] transition-all uppercase tracking-widest"
             >
               Back to Home
             </Link>

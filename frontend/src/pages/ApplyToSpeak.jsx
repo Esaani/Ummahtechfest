@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ApiError, outreachApi } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import HoneypotField from '../components/HoneypotField'
+import PageHeroBand from '../components/PageHeroBand'
 import { useTurnstile } from '../components/useTurnstile'
 import SpeakerApplyGate from '../components/SpeakerApplyGate.jsx'
 import ChoiceCards from '../components/forms/ChoiceCards'
@@ -233,26 +234,23 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
   const progressWidth = step === 1 ? '0%' : `${((step - 1) / (STEPS.length - 1)) * 100}%`
 
   return (
-    <main className="pt-24 md:pt-32 pb-20">
-      <section className="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop mb-10">
-        <p className="label-md text-secondary-ink uppercase tracking-widest mb-2">
-          {variant === 'onboarding' ? 'Speaker onboarding' : 'Call for speakers'}
-        </p>
-        <h1 className="headline-lg text-primary mb-3 uppercase">
-          {variant === 'onboarding' ? (
-            <>Complete your <span className="text-primary-ink">profile</span></>
+    <main className="pb-20">
+      <PageHeroBand
+        eyebrow={variant === 'onboarding' ? 'Speaker onboarding' : 'Call for speakers'}
+        title={
+          variant === 'onboarding' ? (
+            <>Complete your <span className="text-primary-fixed">profile</span></>
           ) : (
-            <>Speaker <span className="text-primary-ink">application</span></>
-          )}
-        </h1>
-        <p className="body-md text-on-surface-variant max-w-xl">
-          {variant === 'onboarding'
+            <>Speaker <span className="text-primary-fixed">application</span></>
+          )
+        }
+        subtitle={
+          variant === 'onboarding'
             ? 'You accepted our invitation — add your session details, bio, and materials below.'
-            : 'Three short steps — about you, your talk, then review and submit.'}
-        </p>
-      </section>
-
-      <section className="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop">
+            : 'Three short steps — about you, your talk, then review and submit.'
+        }
+      />
+      <section className="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop mt-10">
         <nav className="relative mb-8" aria-label="Application progress">
           <div className="absolute top-5 left-0 right-0 h-0.5 bg-outline-variant/30" />
           <div
@@ -263,7 +261,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
             {STEPS.map((s) => (
               <li key={s.id} className="flex flex-col items-center flex-1 min-w-0">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
+                  className={`w-10 h-10 rounded-sm flex items-center justify-center text-sm font-bold transition-all ${
                     step > s.id
                       ? 'bg-primary-fixed text-on-primary-fixed'
                       : step === s.id
@@ -289,7 +287,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
 
         <div className="glass-panel p-6 md:p-10 rounded-sm border border-outline-variant/30">
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-error/10 border border-error/30 body-md" role="alert">
+            <div className="mb-6 p-4 rounded-sm bg-error/10 border border-error/30 body-md" role="alert">
               {error}
             </div>
           )}
@@ -378,14 +376,14 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                             <img
                               src={formData.profilePhotoPreview}
                               alt=""
-                              className="w-12 h-12 rounded-lg object-cover border border-outline-variant/30"
+                              className="w-12 h-12 rounded-sm object-cover border border-outline-variant/30"
                             />
                           )}
                           <input
                             id="profilePhoto"
                             type="file"
                             accept="image/jpeg,image/png,image/webp"
-                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
+                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
                             onChange={(e) => {
                               const file = e.target.files?.[0]
                               if (!file) return
@@ -416,7 +414,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                             id="cv"
                             type="file"
                             accept=".pdf,.doc,.docx"
-                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
+                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
                             onChange={(e) => {
                               const file = e.target.files?.[0]
                               if (!file) return
@@ -543,7 +541,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                   <h2 className="headline-sm text-primary mb-1">Review & submit</h2>
                   <p className="text-sm text-on-surface-variant">Confirm your details before sending.</p>
                 </div>
-                <dl className="rounded-xl border border-outline-variant/30 divide-y divide-outline-variant/20 text-sm">
+                <dl className="rounded-sm border border-outline-variant/30 divide-y divide-outline-variant/20 text-sm">
                   <div className="px-4 py-3 flex flex-col sm:flex-row sm:gap-4">
                     <dt className="text-on-surface-variant shrink-0 sm:w-28">Speaker</dt>
                     <dd className="text-on-surface font-medium">
@@ -561,7 +559,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                     </dd>
                   </div>
                 </dl>
-                <details className="rounded-xl border border-outline-variant/30 overflow-hidden">
+                <details className="rounded-sm border border-outline-variant/30 overflow-hidden">
                   <summary className="px-4 py-3 text-sm font-medium text-secondary-ink cursor-pointer hover:bg-surface-container-high/50">
                     Optional — links & logistics
                   </summary>
@@ -598,7 +596,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                     </div>
                   </div>
                 </details>
-                <label className="flex items-start gap-3 cursor-pointer rounded-xl border border-outline-variant/30 p-4 hover:border-outline-variant/50 transition-colors">
+                <label className="flex items-start gap-3 cursor-pointer rounded-sm border border-outline-variant/30 p-4 hover:border-outline-variant/50 transition-colors">
                   <input
                     type="checkbox"
                     className="mt-0.5 w-4 h-4 rounded border-outline-variant accent-primary-ink"

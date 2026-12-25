@@ -35,7 +35,7 @@ function StatCard({ icon, label, value, sub, accent = false }) {
     <div
       className={`glass-card rounded-2xl p-6 flex flex-col gap-3 border transition-all duration-300 ${
         accent
-          ? 'border-[var(--primary-ink)]/30 shadow-[0_0_24px_rgba(163,250,1,0.15)]'
+          ? 'border-[var(--primary-ink)]/30 shadow-[0_0_24px_rgba(168,224,31,0.15)]'
           : 'border-outline-variant/70'
       }`}
     >
@@ -55,7 +55,7 @@ function StatCard({ icon, label, value, sub, accent = false }) {
   )
 }
 
-function ProgressBar({ label, current, target, color = '#a3fa01' }) {
+function ProgressBar({ label, current, target, color = '#a8e01f' }) {
   const pct = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0
   return (
     <div className="flex flex-col gap-2 w-full">
@@ -233,7 +233,7 @@ export default function AdminFinance() {
                 <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
                   <h2 className="headline-sm mb-4">Revenue Breakdown</h2>
                   <div className="space-y-4">
-                    <ProgressBar label="Pass Registrations" current={overview?.total_passes || 0} target={overview?.total_revenue || 1} color="#a3fa01" />
+                    <ProgressBar label="Pass Registrations" current={overview?.total_passes || 0} target={overview?.total_revenue || 1} color="#a8e01f" />
                     <ProgressBar label="Donations" current={overview?.total_donations || 0} target={overview?.total_revenue || 1} color="#e9c349" />
                   </div>
                 </div>
@@ -285,7 +285,7 @@ export default function AdminFinance() {
                       {g.name}
                       {g.deadline && <span className="text-xs font-normal text-on-surface-variant">By {formatDate(g.deadline)}</span>}
                     </h3>
-                    <ProgressBar label="Progress" current={g.current_amount} target={g.target_amount} color="#a3fa01" />
+                    <ProgressBar label="Progress" current={g.current_amount} target={g.target_amount} color="#a8e01f" />
                   </div>
                 ))}
                 {goals.length === 0 && <p className="text-on-surface-variant">No active financial goals.</p>}

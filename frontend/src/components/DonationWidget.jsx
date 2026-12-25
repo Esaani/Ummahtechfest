@@ -84,7 +84,7 @@ export default function DonationWidget({ isModal = false }) {
 
       {isModal && (
         <div className="mb-6 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed/10 rounded-full border border-primary-ink/20 mb-3 mx-auto sm:mx-0">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed/10 rounded-sm border border-primary-ink/20 mb-3 mx-auto sm:mx-0">
             <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-pulse shadow-[0_0_10px_#A8E01F]" />
             <span className="text-[10px] font-black text-primary-ink uppercase tracking-[0.2em]">Support the cause</span>
           </div>
@@ -123,7 +123,7 @@ export default function DonationWidget({ isModal = false }) {
                 }}
                 className={`group relative px-4 py-3 md:py-4 rounded-xl label-md font-black transition-all duration-500 border-2 overflow-hidden ${
                   selectedPreset === amt
-                    ? 'bg-primary-fixed border-primary-ink text-on-primary-fixed shadow-[0_15px_30px_rgba(163,250,1,0.25)] scale-105'
+                    ? 'bg-primary-fixed border-primary-ink text-on-primary-fixed shadow-[0_15px_30px_rgba(168,224,31,0.25)] scale-105'
                     : 'bg-surface-container-high/30 border-outline-variant/10 text-primary hover:border-primary-ink/40 hover:bg-primary-fixed/5'
                 }`}
               >
@@ -202,7 +202,7 @@ export default function DonationWidget({ isModal = false }) {
         <button
           type="submit"
           disabled={submitting}
-          className="group relative w-full bg-primary-fixed text-on-primary-fixed py-4 md:py-5 rounded-[1.5rem] md:rounded-[2rem] headline-sm font-black uppercase tracking-[0.2em] disabled:opacity-60 hover:shadow-[0_20px_40px_rgba(163,250,1,0.3)] hover:-translate-y-1.5 active:translate-y-0 transition-all duration-500 overflow-hidden"
+          className="group relative w-full bg-primary-fixed text-on-primary-fixed py-4 md:py-5 rounded-[1.5rem] md:rounded-[2rem] headline-sm font-black uppercase tracking-[0.2em] disabled:opacity-60 hover:shadow-[0_20px_40px_rgba(168,224,31,0.3)] hover:-translate-y-1.5 active:translate-y-0 transition-all duration-500 overflow-hidden"
         >
           <span className="relative z-10 flex items-center justify-center gap-4">
             {submitting ? (

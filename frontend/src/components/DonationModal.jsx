@@ -20,7 +20,7 @@ export default function DonationModal({ isOpen, onClose }) {
         aria-hidden="true"
       />
       <section
-        className="glass-panel w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[2rem] relative shadow-[0_0_80px_rgba(163,250,1,0.15)] border border-primary-ink/20 animate-in fade-in zoom-in duration-500 no-scrollbar"
+        className="glass-panel w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[2rem] relative shadow-[0_0_80px_rgba(168,224,31,0.15)] border border-primary-ink/20 animate-in fade-in zoom-in duration-500 no-scrollbar"
         role="dialog"
         aria-modal="true"
         aria-labelledby="donation-modal-title"

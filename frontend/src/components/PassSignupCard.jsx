@@ -13,18 +13,18 @@ export default function PassSignupCard({ pass, index = 0, onSelect }) {
 
   return (
     <div
-      className={`glass-card p-8 rounded-sm flex flex-col justify-between transition-all duration-300 group hover:border-primary-ink/40 hover:shadow-[0_0_20px_rgba(163,250,1,0.1)] ${pass.colSpan || ''}`}
+      className={`card-cut bg-white border border-outline-variant/40 p-7 md:p-8 flex flex-col justify-between transition-colors duration-300 group hover:border-primary-fixed ${pass.colSpan || ''}`}
       data-aos="fade-up"
       data-aos-delay={index * 50}
     >
       <div>
         <div className="flex justify-between items-start mb-6">
-          <div className={`p-3 rounded-lg bg-${pass.color}/10 text-${pass.color}`}>
+          <div className="p-3 bg-forest text-primary-fixed">
             <span className="material-symbols-outlined">{pass.icon}</span>
           </div>
           <div className="flex flex-col items-end gap-1">
             <span
-              className={`${pass.tagBg} label-md px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider`}
+              className="bg-primary-fixed text-on-primary-fixed label-md px-3 py-1 text-[10px] font-bold uppercase tracking-wider"
             >
               {pass.tag}
             </span>
@@ -35,12 +35,12 @@ export default function PassSignupCard({ pass, index = 0, onSelect }) {
             </span>
           </div>
         </div>
-        <h3 className={`headline-md mb-4 text-${pass.color}`}>{pass.title}</h3>
+        <h3 className="font-headline text-2xl font-bold mb-3 text-primary">{pass.title}</h3>
         <p className="body-md text-on-surface-variant mb-8">{pass.desc}</p>
         <ul className="space-y-4 mb-10">
           {pass.features.map((feature, idx) => (
             <li key={idx} className="flex items-center gap-3 text-on-surface">
-              <span className={`material-symbols-outlined text-${pass.color} text-sm`}>check_circle</span>
+              <span className="material-symbols-outlined text-primary-ink text-sm">check</span>
               <span className="label-md">{feature}</span>
             </li>
           ))}
@@ -49,11 +49,13 @@ export default function PassSignupCard({ pass, index = 0, onSelect }) {
       <button
         type="button"
         onClick={() => onSelect(pass)}
-        className={`w-full py-4 rounded-lg label-md font-bold uppercase tracking-widest transition-all text-center flex items-center justify-center ${
-          pass.outline
-            ? `border-2 border-${pass.color} text-${pass.color} hover:bg-${pass.color} hover:text-on-${pass.color}`
-            : `bg-${pass.color} text-on-${pass.color} hover:shadow-[0_0_20px_rgba(163,250,1,0.4)]`
-        } ${dimmed ? 'opacity-80' : ''}`}
+        className={`btn-cutout-corner w-full py-4 label-md font-bold uppercase tracking-widest transition-colors text-center flex items-center justify-center ${
+          dimmed
+            ? 'bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest'
+            : pass.outline
+              ? 'bg-forest text-white hover:bg-forest-deep'
+              : 'bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim'
+        }`}
       >
         {actionLabel}
       </button>

@@ -34,7 +34,7 @@ export default function DonateVerify() {
     return (
       <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
         <p className="body-md text-error mb-6" role="alert">{error}</p>
-        <Link to="/" className="btn-secondary px-8 py-3 rounded-full">
+        <Link to="/" className="btn-secondary px-8 py-3 rounded-sm">
           Back to home
         </Link>
       </main>
@@ -45,7 +45,7 @@ export default function DonateVerify() {
 
   return (
     <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center kente-pattern">
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-8">
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-sm bg-primary-fixed/15 border border-primary-ink/30 mb-8">
         <span className="material-symbols-outlined text-primary-ink text-4xl">
           {success ? 'favorite' : 'hourglass_top'}
         </span>
@@ -58,7 +58,7 @@ export default function DonateVerify() {
           ? 'Your contribution helps us build the future of tech in the Ummah. JazakAllah khair.'
           : 'If you completed checkout, confirmation may take a moment. Refresh this page shortly.'}
       </p>
-      <Link to="/" className="btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest">
+      <Link to="/" className="btn-primary px-8 py-3 rounded-sm font-bold uppercase tracking-widest">
         Back to home
       </Link>
     </main>

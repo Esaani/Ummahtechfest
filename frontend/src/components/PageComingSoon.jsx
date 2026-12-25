@@ -11,12 +11,12 @@ export default function PageComingSoon({ page }) {
   return (
     <main className="min-h-screen bg-background text-on-background font-body kente-pattern pt-28 pb-24 px-margin-mobile md:px-margin-desktop">
       <div className="max-w-2xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-secondary-ink/40 bg-secondary/10 mb-8">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-secondary-ink/40 bg-secondary/10 mb-8">
           <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
           <span className="label-md text-secondary-ink uppercase tracking-widest text-[10px] md:text-xs">Coming soon</span>
         </div>
 
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/10 border border-primary-ink/25 mb-8">
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-sm bg-primary-fixed/10 border border-primary-ink/25 mb-8">
           <span className="material-symbols-outlined text-primary-ink text-4xl">{page.icon || 'hourglass_top'}</span>
         </div>
 
@@ -29,8 +29,8 @@ export default function PageComingSoon({ page }) {
               key={link.to}
               to={link.to}
               className={link.primary !== false && links.indexOf(link) === 0
-                ? 'btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest'
-                : 'btn-secondary px-8 py-3 rounded-full font-bold uppercase tracking-widest'}
+                ? 'btn-primary px-8 py-3 rounded-sm font-bold uppercase tracking-widest'
+                : 'btn-secondary px-8 py-3 rounded-sm font-bold uppercase tracking-widest'}
             >
               {link.label}
             </Link>

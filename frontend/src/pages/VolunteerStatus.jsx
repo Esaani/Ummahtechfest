@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ApiError, volunteerApi } from '../api/client'
 import { useAuth } from '../context/AuthContext'
+import PageHeroBand from '../components/PageHeroBand'
 
 const STATUS_LABELS = {
   submitted: 'Submitted — awaiting review',
@@ -70,19 +71,25 @@ export default function VolunteerStatus() {
 
   if (!app) {
     return (
-      <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
-        <h1 className="headline-md text-primary mb-4">No application yet</h1>
-        <p className="body-md text-on-surface-variant mb-8">You have not submitted a volunteer application.</p>
-        <Link to="/volunteer/apply" className="btn-primary inline-flex px-8 py-3 rounded-full">
-          Apply to volunteer
-        </Link>
-      </main>
+      <>
+        <PageHeroBand
+          eyebrow="Volunteer"
+          title={<>No application <span className="text-primary-fixed">yet</span></>}
+          subtitle="You have not submitted a volunteer application."
+        >
+          <Link to="/volunteer/apply" className="btn-primary inline-flex mt-8 px-8 py-3">
+            Apply to volunteer
+          </Link>
+        </PageHeroBand>
+        <div className="pb-20" />
+      </>
     )
   }
 
   return (
-    <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto">
-      <h1 className="headline-lg text-primary mb-6">Application Status</h1>
+    <>
+    <PageHeroBand eyebrow="Volunteer" title={<>Application <span className="text-primary-fixed">status</span></>} />
+    <main className="pt-10 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto">
 
       {infoMessage && (
         <p className="mb-4 p-4 rounded-xl bg-primary-fixed/10 border border-primary-ink/30 body-md text-on-surface">
@@ -107,7 +114,7 @@ export default function VolunteerStatus() {
           <div className="mt-2">
             <Link
               to="/volunteer/portal"
-              className="inline-flex items-center gap-2 btn-primary px-6 py-3 rounded-full label-md font-bold"
+              className="inline-flex items-center gap-2 btn-primary px-6 py-3 rounded-sm label-md font-bold"
             >
               <span className="material-symbols-outlined text-lg">open_in_new</span>
               Go to volunteer portal
@@ -143,5 +150,6 @@ export default function VolunteerStatus() {
         ← Back to program
       </Link>
     </main>
+    </>
   )
 }

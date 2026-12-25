@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PageHeroBand from '../components/PageHeroBand'
 
 export default function VisaSupport() {
   const [formData, setFormData] = useState({
@@ -18,29 +19,11 @@ export default function VisaSupport() {
   return (
     <main className="pt-20">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            className="w-full h-full object-cover opacity-30 grayscale" 
-            alt="Accra Twilight" 
-            src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?q=80&w=1200&auto=format&fit=crop" 
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
-        </div>
-        <div className="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full py-12 md:py-20">
-          <div className="max-w-2xl space-y-6" data-aos="fade-right">
-            <span className="font-technical text-sm text-secondary-ink uppercase tracking-[0.2em] block">Travel Information</span>
-            <h1 className="text-4xl md:text-6xl font-black text-primary-ink uppercase leading-tight">
-              International Delegate<br />
-              <span className="text-secondary-ink italic">Visa Support</span>
-            </h1>
-            <p className="text-lg md:text-xl text-on-surface-variant leading-relaxed">
-              Bridging the distance between heritage and innovation. We've streamlined the Ghana E-Visa process to ensure a seamless journey to Ummah Tech Fest 2027.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeroBand
+        eyebrow="Travel information"
+        title={<>International delegate <span className="text-primary-fixed">visa support</span></>}
+        subtitle="Bridging the distance between heritage and innovation. We've streamlined the Ghana E-Visa process to ensure a seamless journey to Ummah Tech Fest 2027."
+      />
 
       {/* E-Visa Step-by-Step Guide */}
       <section className="py-16 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
@@ -84,7 +67,7 @@ export default function VisaSupport() {
             ].map((item, i) => (
               <div 
                 key={i} 
-                className={`glass-card p-8 md:p-10 rounded-sm relative group transition-all duration-500 ${item.isLast ? 'border-2 border-primary-ink/30 shadow-[0_0_40px_rgba(163,250,1,0.1)]' : 'hover:border-primary-ink/50'}`}
+                className={`glass-card p-8 md:p-10 rounded-sm relative group transition-all duration-500 ${item.isLast ? 'border-2 border-primary-ink/30 shadow-[0_0_40px_rgba(168,224,31,0.1)]' : 'hover:border-primary-ink/50'}`}
                 data-aos="fade-left"
                 data-aos-delay={i * 100}
               >

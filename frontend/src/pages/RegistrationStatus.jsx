@@ -45,7 +45,7 @@ export default function RegistrationStatus() {
     return (
       <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
         <h1 className="headline-lg text-primary mb-4">Sign in to view registration</h1>
-        <Link to="/login" state={{ from: '/registration/status' }} className="btn-primary px-8 py-3 rounded-full inline-block">
+        <Link to="/login" state={{ from: '/registration/status' }} className="btn-primary px-8 py-3 rounded-sm inline-block">
           Log in
         </Link>
       </main>
@@ -68,7 +68,7 @@ export default function RegistrationStatus() {
       <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
         <h1 className="headline-lg text-primary mb-4">No pass registration yet</h1>
         <p className="body-lg text-on-surface-variant mb-8">Choose a pass to register for Ummah Tech Fest Ghana 2027.</p>
-        <Link to="/signup" className="btn-primary px-8 py-3 rounded-full font-bold uppercase tracking-widest">
+        <Link to="/signup" className="btn-primary px-8 py-3 rounded-sm font-bold uppercase tracking-widest">
           Choose a pass
         </Link>
       </main>
@@ -111,14 +111,14 @@ export default function RegistrationStatus() {
           <p className="body-md text-on-surface-variant mb-4">
             Complete your pass payment securely (card or mobile money).
           </p>
-          <Link to="/payment" className="btn-primary px-6 py-3 rounded-full label-md font-bold inline-block">
+          <Link to="/payment" className="btn-primary px-6 py-3 rounded-sm label-md font-bold inline-block">
             Pay now
           </Link>
         </div>
       )}
 
       <div className="mt-10 flex flex-wrap gap-4">
-        <Link to="/signup" className="btn-secondary px-6 py-3 rounded-full label-md font-bold">
+        <Link to="/signup" className="btn-secondary px-6 py-3 rounded-sm label-md font-bold">
           Pass types
         </Link>
         <Link to="/" className="label-md text-secondary-ink hover:underline py-3">

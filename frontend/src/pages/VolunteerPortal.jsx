@@ -28,7 +28,7 @@ function TaskCard({ task, onToggle, toggling }) {
           onClick={() => onToggle(task.id, isDone ? 'pending' : 'done')}
           disabled={toggling === task.id}
           aria-label={isDone ? 'Mark as pending' : 'Mark as done'}
-          className={`mt-0.5 flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all disabled:opacity-50 ${
+          className={`mt-0.5 flex-shrink-0 w-6 h-6 rounded-sm border-2 flex items-center justify-center transition-all disabled:opacity-50 ${
             isDone
               ? 'bg-primary-fixed border-primary-ink text-on-primary-fixed'
               : 'border-outline-variant hover:border-primary-ink'
@@ -50,7 +50,7 @@ function TaskCard({ task, onToggle, toggling }) {
                 {task.due_label}
               </span>
             )}
-            <span className={`text-xs border px-2 py-0.5 rounded-full label-md ${meta.color}`}>
+            <span className={`text-xs border px-2 py-0.5 rounded-sm label-md ${meta.color}`}>
               {meta.label}
             </span>
           </div>
@@ -66,7 +66,7 @@ function AnnouncementCard({ item }) {
       <div className="flex items-start justify-between gap-4 mb-2">
         <h3 className="headline-sm text-primary-ink">{item.title}</h3>
         {item.target_role_name && (
-          <span className="text-xs border border-primary/30 text-primary px-2 py-0.5 rounded-full whitespace-nowrap">
+          <span className="text-xs border border-primary/30 text-primary px-2 py-0.5 rounded-sm whitespace-nowrap">
             {item.target_role_name}
           </span>
         )}
@@ -104,7 +104,7 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
       {/* User profile */}
       <div className="px-6 py-5 border-b border-outline-variant/10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-primary-fixed/15 flex items-center justify-center text-primary-ink font-black text-sm shrink-0">
+          <div className="w-10 h-10 rounded-sm bg-primary-fixed/15 flex items-center justify-center text-primary-ink font-black text-sm shrink-0">
             {initials}
           </div>
           <div className="min-w-0">
@@ -139,7 +139,7 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
               </span>
               <span className="flex-1 text-left">{t.label}</span>
               {t.id === 'tasks' && pendingCount > 0 && (
-                <span className="bg-primary text-on-primary text-[10px] font-black px-1.5 py-0.5 rounded-full">
+                <span className="bg-primary text-on-primary text-[10px] font-black px-1.5 py-0.5 rounded-sm">
                   {pendingCount}
                 </span>
               )}
@@ -198,7 +198,7 @@ function MobileTopBar({ tab, user, summary, logout }) {
           onClick={() => setMenuOpen((v) => !v)}
           className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-container/40 border border-outline-variant/20"
         >
-          <div className="w-5 h-5 flex items-center justify-center rounded-full bg-primary-fixed/15 text-primary-ink font-black text-[10px]">
+          <div className="w-5 h-5 flex items-center justify-center rounded-sm bg-primary-fixed/15 text-primary-ink font-black text-[10px]">
             {initials}
           </div>
         </button>
@@ -215,7 +215,7 @@ function MobileTopBar({ tab, user, summary, logout }) {
           </div>
           <div className="flex-1 overflow-y-auto p-4 space-y-2">
             <div className="flex items-center gap-3 p-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-primary-fixed/15 flex items-center justify-center text-primary-ink font-black text-sm shrink-0">
+              <div className="w-10 h-10 rounded-sm bg-primary-fixed/15 flex items-center justify-center text-primary-ink font-black text-sm shrink-0">
                 {initials}
               </div>
               <div>
@@ -263,7 +263,7 @@ function MobileBottomNav({ tab, setTab, taskSummary }) {
             <span className="relative inline-flex">
               <span className={`material-symbols-outlined text-2xl ${active ? 'text-primary-ink' : ''}`}>{t.icon}</span>
               {t.id === 'tasks' && pendingCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-primary text-on-primary text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-primary text-on-primary text-[9px] font-black w-4 h-4 rounded-sm flex items-center justify-center">
                   {pendingCount > 9 ? '9+' : pendingCount}
                 </span>
               )}

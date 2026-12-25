@@ -16,21 +16,21 @@ export default function Ghana2026() {
 
   return (
     <main>
-      <section className="relative min-h-[70vh] md:min-h-[80vh] flex items-center overflow-hidden pt-24 md:pt-20">
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center overflow-hidden pt-24 md:pt-20 bg-forest-deep text-white">
         <div className="absolute inset-0 z-0">
-          <img alt="Ummah Tech Fest Ghana" className="w-full h-full object-cover opacity-40" src={hero.image_url} loading="lazy"/>
-          <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-background via-background/90 md:via-background/80 to-transparent"></div>
+          <img alt="" aria-hidden="true" className="w-full h-full object-cover opacity-25" src={hero.image_url} loading="lazy"/>
+          <div className="absolute inset-0 bg-forest-deep/70"></div>
         </div>
         <div className="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
           <div className="max-w-2xl space-y-6 text-center md:text-left" data-aos="fade-right">
-            <span className="inline-block px-4 py-1 rounded-full border border-primary-ink text-primary-ink label-md uppercase tracking-widest text-[10px] md:text-xs">{hero.badge}</span>
-            <h1 className="text-5xl md:headline-xl text-primary leading-none uppercase">{hero.headline}<br/><span className="text-secondary-ink italic">{hero.headline_highlight}</span></h1>
-            <p className="text-sm md:body-lg text-on-surface-variant max-w-lg mx-auto md:mx-0">
+            <span className="section-eyebrow inline-block border border-primary-fixed/60 px-4 py-1.5 !text-primary-fixed">{hero.badge}</span>
+            <h1 className="font-headline font-bold text-5xl md:text-7xl text-white leading-none">{hero.headline}<br/><span className="text-primary-fixed">{hero.headline_highlight}</span></h1>
+            <p className="text-sm md:text-lg text-white/80 max-w-lg mx-auto md:mx-0">
               {hero.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <button className="btn-primary w-full sm:w-auto">Explore Venue</button>
-              <button className="btn-secondary w-full sm:w-auto">Travel Guide</button>
+              <button className="btn-secondary !border-white/60 !text-white hover:!bg-white/10 w-full sm:w-auto">Travel Guide</button>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default function Ghana2026() {
       {/* Venue Section */}
       <section className="py-16 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
-          <h2 className="text-3xl md:headline-lg text-primary mb-4 uppercase">The <span className="text-primary-ink">Venue</span></h2>
+          <h2 className="text-3xl md:headline-lg text-primary mb-4">The <span className="text-primary-ink">Venue</span></h2>
           <div className="w-24 h-1 bg-primary-fixed mx-auto md:mx-0"></div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-gutter">
@@ -75,7 +75,7 @@ export default function Ghana2026() {
       <section className="py-16 md:py-32 bg-surface-container-lowest overflow-hidden">
         <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
           <div className="space-y-6 md:space-y-8 text-center md:text-left" data-aos="fade-right">
-            <h2 className="text-3xl md:headline-lg text-primary uppercase">Heritage Meets <span className="text-primary-ink">Digital Future</span></h2>
+            <h2 className="text-3xl md:headline-lg text-primary">Heritage Meets <span className="text-primary-ink">Digital Future</span></h2>
             <p className="text-sm md:body-lg text-on-surface-variant">Experience the "Year of Return" legacy through a lens of digital sovereignty. Ghana is a partner in the global Ummah's technological advancement.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
               <div className="glass-panel p-6 rounded-sm border-l-2 border-l-secondary-ink text-left">
@@ -98,7 +98,7 @@ export default function Ghana2026() {
       {/* Travel Logistics */}
       <section className="py-16 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="text-center mb-12 md:mb-20" data-aos="fade-up">
-          <h2 className="text-3xl md:headline-lg text-primary mb-4 uppercase">Plan Your <span className="text-primary-ink">Journey</span></h2>
+          <h2 className="text-3xl md:headline-lg text-primary mb-4">Plan Your <span className="text-primary-ink">Journey</span></h2>
           <p className="text-sm md:body-lg text-on-surface-variant max-w-2xl mx-auto px-4">Seamless logistics for our international delegates. From visa support to luxury accommodation.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-gutter">
@@ -128,7 +128,7 @@ export default function Ghana2026() {
           ].map((item, i) => (
             <div key={i} className="glass-panel p-8 md:p-10 rounded-sm border border-outline-variant/20 hover:border-primary-ink transition-all group relative overflow-hidden" data-aos="fade-up" data-aos-delay={i * 100}>
               {item.tag && <div className="absolute top-0 right-0 bg-secondary text-on-secondary px-4 py-1 text-[10px] font-black uppercase">{item.tag}</div>}
-              <div className="bg-primary-fixed/10 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-6 md:mb-8 group-hover:scale-110 transition-transform">
+              <div className="bg-primary-fixed/10 w-14 h-14 md:w-16 md:h-16 rounded-sm flex items-center justify-center mb-6 md:mb-8 group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined text-primary-ink text-3xl md:text-4xl">{item.icon}</span>
               </div>
               <h3 className="text-xl md:headline-sm text-primary mb-4 font-bold">{item.title}</h3>
