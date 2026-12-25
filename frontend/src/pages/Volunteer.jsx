@@ -40,18 +40,19 @@ export default function Volunteer() {
   const ctaLabel = hasApplication ? 'View application status' : 'Apply now'
 
   return (
-    <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-      <header className="mb-16 text-center" data-aos="fade-up">
-        <p className="label-md text-primary-ink uppercase tracking-widest mb-4">Serve the Ummah</p>
-        <h1 className="headline-lg text-primary mb-6">Volunteer Program</h1>
-        <p className="body-lg text-on-surface-variant max-w-3xl mx-auto">
+    <main>
+      <header className="bg-forest-deep text-white pt-32 md:pt-40 pb-16 md:pb-20 text-center px-margin-mobile md:px-margin-desktop" data-aos="fade-up">
+        <p className="font-technical font-bold text-primary-fixed uppercase tracking-[0.18em] text-[11px] md:text-xs mb-4">Serve the Ummah</p>
+        <h1 className="headline-lg text-white mb-6">Volunteer <span className="text-primary-fixed">Program</span></h1>
+        <p className="body-lg text-white/80 max-w-3xl mx-auto">
           Help deliver workshops, guest experiences, and the digital presence of Ummah Tech Fest Ghana 2027.
         </p>
       </header>
 
-      <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      <div className="bg-surface-container-high py-16 md:py-20">
+      <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         {PATHWAYS.map((p) => (
-          <div key={p.title} className="glass-card p-8 rounded-sm border border-outline-variant/30" data-aos="fade-up">
+          <div key={p.title} className="card-cut bg-white p-8" data-aos="fade-up">
             <h2 className="headline-sm text-primary-ink mb-4">{p.title}</h2>
             <ul className="space-y-2 body-md text-on-surface-variant">
               {p.items.map((item) => (
@@ -64,8 +65,10 @@ export default function Volunteer() {
           </div>
         ))}
       </section>
+      </div>
 
-      <section className="glass-card p-10 rounded-sm text-center border border-primary-ink/20" data-aos="zoom-in">
+      <div className="bg-primary-fixed py-16 md:py-20 px-margin-mobile md:px-margin-desktop">
+      <section className="card-cut bg-white p-10 text-center max-w-3xl mx-auto" data-aos="zoom-in">
         <h2 className="headline-sm text-primary mb-4">Ready to join?</h2>
         <p className="body-md text-on-surface-variant mb-8 max-w-xl mx-auto">
           {hasApplication
@@ -75,7 +78,7 @@ export default function Volunteer() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             to={authLoading || checking ? '/volunteer' : ctaHref}
-            className="btn-primary inline-flex px-10 py-4 rounded-full label-md font-black uppercase tracking-widest"
+            className="btn-primary btn-cutout-corner inline-flex px-10 py-4 label-md font-black uppercase tracking-widest"
           >
             {authLoading || checking ? 'Loading...' : ctaLabel}
           </Link>
@@ -86,6 +89,7 @@ export default function Volunteer() {
           </p>
         )}
       </section>
+      </div>
     </main>
   )
 }

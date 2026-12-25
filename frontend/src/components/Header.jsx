@@ -302,7 +302,7 @@ export default function Header() {
         </nav>
       </header>
 
-      <div className={`fixed inset-0 bg-background/98 backdrop-blur-3xl z-[110] flex flex-col items-center justify-center gap-6 transition-all duration-200 ease-in-out ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
+      <div className={`fixed inset-0 bg-background/98 backdrop-blur-3xl z-[110] flex flex-col items-center justify-start pt-24 pb-10 gap-5 overflow-y-auto transition-all duration-200 ease-in-out ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
         <div className="absolute top-0 left-0 w-full px-margin-mobile py-4 flex justify-between items-center border-b border-outline-variant/10">
           <img src={logo} alt="Ummah Tech Fest" className="h-10 w-auto object-contain" />
           <button type="button" onClick={toggleMenu} className="w-10 h-10 flex items-center justify-center text-primary-ink bg-surface-container/50 rounded-xl border border-outline-variant/30">
@@ -312,7 +312,7 @@ export default function Header() {
 
         {NAV_LINKS.map((item) => {
           const active = item.match(location.pathname)
-          const className = `text-2xl font-black uppercase tracking-tighter transition-all duration-300 ${active ? 'text-primary-ink scale-110' : 'text-primary hover:text-primary-ink'}`
+          const className = `text-xl font-black uppercase tracking-tighter transition-all duration-300 ${active ? 'text-primary-ink scale-110' : 'text-primary hover:text-primary-ink'}`
           if (item.gated) {
             return (
               <NavPageLink key={item.to} to={item.to} onClick={closeMenu} className={className}>
@@ -327,7 +327,7 @@ export default function Header() {
           )
         })}
 
-        <div className="mt-8 w-full px-margin-mobile flex flex-col gap-4 max-w-sm">
+        <div className="mt-4 w-full px-margin-mobile flex flex-col gap-3 max-w-sm">
           <Link to="/volunteer/apply" onClick={closeMenu} className="w-full btn-primary py-5 rounded-2xl flex items-center justify-center text-sm uppercase tracking-widest font-black">
             Apply to volunteer
           </Link>

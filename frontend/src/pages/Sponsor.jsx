@@ -132,24 +132,25 @@ export default function Sponsor() {
   }
 
   return (
-    <main className="pt-24 md:pt-32 pb-20">
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16 md:mb-24">
+    <main className="pb-20">
+      <section className="bg-forest-deep text-white pt-28 md:pt-36 pb-16 md:pb-24 mb-16 md:mb-24">
+       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="text-center lg:text-left" data-aos="fade-right">
-            <span className="label-md text-secondary-ink tracking-widest uppercase mb-4 block text-[10px] md:text-xs">Sponsor with us</span>
-            <h1 className="text-4xl md:headline-xl text-primary mb-6 uppercase leading-tight">
-              Empower the Future of <span className="text-primary-ink">Muslim Tech.</span>
+            <span className="font-technical font-bold text-primary-fixed tracking-[0.18em] uppercase mb-4 block text-[11px] md:text-xs">Sponsor with us</span>
+            <h1 className="text-4xl md:text-6xl font-headline font-bold text-white mb-6 leading-tight">
+              Empower the Future of <span className="text-primary-fixed">Muslim Tech.</span>
             </h1>
-            <p className="text-sm md:body-lg text-on-surface-variant mb-8 max-w-xl mx-auto lg:mx-0">
+            <p className="text-sm md:body-lg text-white/80 mb-8 max-w-xl mx-auto lg:mx-0">
               Join us in Accra for West Africa&apos;s most influential gathering of Muslim technologists, innovators, and entrepreneurs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a className="btn-primary w-full sm:w-auto text-center" href="#inquiry">Sponsor inquiry</a>
-              <a className="btn-secondary w-full sm:w-auto text-center" href="#tiers">View tiers</a>
+              <a className="w-full sm:w-auto text-center border border-white/80 text-white hover:bg-white hover:text-forest-deep transition-colors px-8 py-4 font-technical font-bold uppercase tracking-widest" href="#tiers">View tiers</a>
             </div>
           </div>
           <div className="relative hidden lg:block" data-aos="fade-left">
-            <div className="aspect-square rounded-2xl overflow-hidden kente-border">
+            <div className="aspect-square overflow-hidden border-[3px] border-primary-fixed">
               <SkeletonImage
                 src={heroImage || undefined}
                 alt=""
@@ -163,6 +164,7 @@ export default function Sponsor() {
             </div>
           </div>
         </div>
+       </div>
       </section>
 
       {submitted && (
@@ -177,7 +179,7 @@ export default function Sponsor() {
 
       <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24" id="tiers">
         <div className="text-center mb-12 md:mb-16" data-aos="fade-up">
-          <h2 className="text-3xl md:headline-lg text-primary mb-4 uppercase">
+          <h2 className="text-3xl md:headline-lg text-primary mb-4">
             Sponsorship <span className="text-primary-ink">Tiers</span>
           </h2>
           <div className="h-1 w-24 bg-primary-fixed mx-auto" />
@@ -234,12 +236,12 @@ export default function Sponsor() {
           {WHY_SPONSOR.map((item, i) => (
             <div
               key={item.title}
-              className="glass-panel p-10 rounded-sm relative overflow-hidden group hover:border-primary-ink transition-all duration-500"
+              className="card-cut bg-white p-10 relative overflow-hidden group transition-colors duration-300"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
               <span className="material-symbols-outlined text-primary-ink text-3xl mb-4">{item.icon}</span>
-              <h3 className="headline-sm text-primary mb-4 uppercase font-bold">{item.title}</h3>
+              <h3 className="headline-sm text-primary mb-4 font-bold">{item.title}</h3>
               <p className="text-sm md:body-md text-on-surface-variant relative z-10">{item.text}</p>
             </div>
           ))}

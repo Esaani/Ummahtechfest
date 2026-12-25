@@ -88,7 +88,7 @@ export default function Schedule() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 text-center md:text-left">
           <div className="max-w-2xl mx-auto md:mx-0">
             <span className="font-technical font-bold text-primary-fixed tracking-[0.18em] uppercase mb-4 block text-xs md:text-sm">Event Timeline</span>
-            <h1 className="text-4xl md:headline-xl text-white mb-6">
+            <h1 className="text-4xl md:text-6xl font-headline font-bold text-white mb-6">
               Summit <span className="text-primary-fixed">Agenda</span>
             </h1>
             <p className="body-md md:body-lg text-white/80 px-4 md:px-0">
