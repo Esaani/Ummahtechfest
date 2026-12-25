@@ -233,8 +233,12 @@ export default function Header() {
     if (location.hash) {
       // Let the target render, then jump to it (e.g. /#speakers)
       const id = location.hash.slice(1)
-      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150)
-      return () => clearTimeout(t)
+      // Content above the target (images, CMS data) can still be loading and shift the layout,
+      // so re-align a few times instead of scrolling once.
+      const timers = [150, 600, 1500].map((ms) =>
+        setTimeout(() => document.getElementById(id)?.scrollIntoView(), ms)
+      )
+      return () => timers.forEach(clearTimeout)
     }
     window.scrollTo(0, 0)
   }, [location])

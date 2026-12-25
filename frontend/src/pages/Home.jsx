@@ -326,9 +326,9 @@ function AttendeeVoices() {
 
 function SpeakerCardSkeleton() {
   return (
-    <div className="w-[calc(100vw-64px)] sm:w-[320px] shrink-0 snap-center animate-pulse">
-      <div className="kente-border p-1 bg-background">
-        <div className="aspect-[4/5] w-full bg-surface-container-high" />
+    <div className="w-[220px] sm:w-[230px] shrink-0 animate-pulse">
+      <div className="border-[3px] border-primary-fixed/50 bg-white">
+        <div className="aspect-square w-full bg-surface-container-high" />
       </div>
     </div>
   )
@@ -357,7 +357,7 @@ function Speakers() {
   const scrollBy = (direction) => {
     const el = scrollRef.current
     if (!el) return
-    const cardWidth = window.innerWidth < 640 ? window.innerWidth - 64 : 320
+    const cardWidth = window.innerWidth < 640 ? 220 : 230
     const gap = 24
     el.scrollBy({ left: direction * (cardWidth + gap), behavior: 'smooth' })
   }
@@ -365,24 +365,21 @@ function Speakers() {
   return (
     <section id="speakers" className="py-24 md:py-32 bg-surface-container-high border-y border-outline-variant/20 scroll-mt-20">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="mb-12 max-w-[1008px] lg:mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6" data-aos="fade-up">
-          <div className="text-center md:text-left md:max-w-[664px]">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-4 leading-tight">
-              Inspiring Voices, <span className="text-primary-ink">Real Impact</span>
-            </h2>
-            <p className="body-md text-on-surface-variant max-w-2xl text-sm md:text-base">
-              Connect with entrepreneurs, creators, engineers, and changemakers who are driving innovation across industries. Our speakers share authentic stories, lessons learned, and actionable knowledge to help you grow, build, and lead with purpose.
-            </p>
-          </div>
-          <div className="shrink-0 flex justify-center md:justify-start md:w-[320px]">
-            <Link to="/speaker/apply" className="bg-primary-fixed text-on-primary-fixed hover:bg-primary-ink hover:text-on-primary transition-colors px-8 py-3 uppercase tracking-widest font-bold text-xs w-full text-center btn-cutout md:py-4 md:text-sm">
-              Apply to Speak
-            </Link>
-          </div>
+        <div className="mb-12 md:mb-14 max-w-3xl mx-auto text-center" data-aos="fade-up">
+          <p className="section-eyebrow mb-3">Speakers</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4 leading-tight">
+            Inspiring voices, real impact
+          </h2>
+          <p className="body-md text-on-surface-variant text-sm md:text-base mb-8">
+            Connect with entrepreneurs, creators, engineers, and changemakers who are driving innovation across industries. Our speakers share authentic stories, lessons learned, and actionable knowledge to help you grow, build, and lead with purpose.
+          </p>
+          <Link to="/speaker/apply" className="inline-flex items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-colors px-8 py-3 uppercase tracking-widest font-technical font-bold text-xs md:text-sm">
+            Apply to speak
+          </Link>
         </div>
 
         {loading && (
-          <div className="flex gap-6 overflow-x-auto pb-8 pt-2 no-scrollbar lg:justify-center">
+          <div className="flex gap-6 overflow-x-auto pb-6 pt-2 no-scrollbar justify-center">
             <SpeakerCardSkeleton />
             <SpeakerCardSkeleton />
             <SpeakerCardSkeleton />
@@ -398,8 +395,8 @@ function Speakers() {
         {!loading && !loadError && (
           <div
             ref={scrollRef}
-            className={`flex gap-6 overflow-x-auto pb-8 pt-2 snap-x snap-mandatory scroll-smooth no-scrollbar ${
-              displaySpeakers.length <= 3 ? 'lg:justify-center' : ''
+            className={`flex gap-6 overflow-x-auto pb-6 pt-2 snap-x snap-mandatory scroll-smooth no-scrollbar ${
+              displaySpeakers.length <= 4 ? 'justify-center' : ''
             }`}
             data-aos="fade-up"
           >
@@ -410,22 +407,27 @@ function Speakers() {
                   key={s.id || i}
                   type="button"
                   onClick={() => setSelectedSpeaker(s)}
-                  className="group relative text-left cursor-pointer focus:outline-none w-[calc(100vw-64px)] sm:w-[320px] shrink-0 snap-center"
+                  className="group relative self-start text-left cursor-pointer focus:outline-none w-[220px] sm:w-[230px] shrink-0 snap-start"
                   aria-label={`View bio for ${s.name}`}
                 >
-                  <div className="kente-border p-1 bg-background">
-                    <div className="relative overflow-hidden aspect-[4/5] w-full">
+                  <div className="relative border-[3px] border-primary-fixed bg-white">
+                    <span className="absolute -top-[6px] -left-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
+                    <span className="absolute -top-[6px] -right-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
+                    <span className="absolute -bottom-[6px] -left-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
+                    <span className="absolute -bottom-[6px] -right-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
+                    <div className="relative overflow-hidden aspect-square w-full">
                       <SkeletonImage
                         src={image || undefined}
                         alt={s.name}
                         className="w-full h-full"
+                        imgClassName="object-cover object-top"
                         loading="lazy"
                       />
                     </div>
                   </div>
                   <div className="pt-4 text-center">
-                    <h4 className="headline-sm text-primary mb-1 group-hover:text-primary-ink transition-colors duration-300">{s.name}</h4>
-                    <p className="label-md text-on-surface-variant">{s.role}</p>
+                    <h4 className="font-headline text-base md:text-lg font-bold text-primary mb-1 group-hover:text-primary-ink transition-colors duration-300">{s.name}</h4>
+                    <p className="text-sm text-on-surface-variant">{s.role}</p>
                   </div>
                 </button>
               )
@@ -437,7 +439,7 @@ function Speakers() {
           <button
             type="button"
             onClick={() => scrollBy(-1)}
-            className="w-11 h-11 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all duration-300"
+            className="w-11 h-11 btn-cutout-corner bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim flex items-center justify-center transition-colors duration-200"
             aria-label="Previous speakers"
           >
             <span className="material-symbols-outlined">chevron_left</span>
@@ -445,7 +447,7 @@ function Speakers() {
           <button
             type="button"
             onClick={() => scrollBy(1)}
-            className="w-11 h-11 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all duration-300"
+            className="w-11 h-11 btn-cutout-corner bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim flex items-center justify-center transition-colors duration-200"
             aria-label="Next speakers"
           >
             <span className="material-symbols-outlined">chevron_right</span>
