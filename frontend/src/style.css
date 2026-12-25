@@ -198,3 +198,109 @@
   white-space: nowrap;
   direction: ltr;
 }
+/* ------------------------------------------------------------------
+   Admin re-skin (scoped to .admin-shell). Written outside any @layer so it
+   wins over Tailwind utilities without touching every admin page.
+   Matches the design prototype: square corners, angled cards, clean tables.
+   ------------------------------------------------------------------ */
+.admin-shell .rounded-md,
+.admin-shell .rounded-lg,
+.admin-shell .rounded-xl,
+.admin-shell .rounded-2xl,
+.admin-shell .rounded-3xl {
+  border-radius: 2px;
+}
+
+/* Angled bottom-right corner on card-style blocks (not on form panels, which can hold popovers) */
+.admin-shell .glass-card {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.admin-shell .btn-primary {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+/* Tables */
+.admin-shell table {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #c3cdc4;
+  border-collapse: collapse;
+}
+
+.admin-shell thead tr {
+  border-bottom: 1px solid #c3cdc4;
+}
+
+.admin-shell thead th {
+  padding: 14px 16px;
+  background: #f1f4ef;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3f5247;
+  white-space: nowrap;
+}
+
+.admin-shell tbody td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.admin-shell tbody tr {
+  border-bottom: 1px solid #e6ebe4;
+}
+
+.admin-shell tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.admin-shell tbody tr:hover {
+  background: #f6f8f4;
+}
+
+/* Table status pills and row action buttons */
+.admin-shell .pill {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #e6ebe4;
+  color: #3f5247;
+}
+
+.admin-shell .pill-live {
+  background: #a8e01f;
+  color: #1f3a2e;
+}
+
+.admin-shell .row-btn {
+  padding: 6px 12px;
+  border: 1px solid #c3cdc4;
+  background: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f3a2e;
+  transition: background-color 0.15s;
+}
+
+.admin-shell .row-btn:hover {
+  background: #f1f4ef;
+}
+
+.admin-shell .row-btn-danger {
+  border-color: #e3a9a4;
+  color: #ba1a1a;
+}
+
+.admin-shell .row-btn-danger:hover {
+  background: #fdf0ee;
+}
