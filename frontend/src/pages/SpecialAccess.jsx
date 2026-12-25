@@ -71,7 +71,7 @@ function SpecialAccessForm({ pass }) {
     <div className="min-h-screen bg-background text-on-background font-body kente-pattern">
       <main className="pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto min-h-screen flex flex-col lg:flex-row gap-12">
         <aside className="h-fit w-full lg:w-72 lg:sticky lg:top-32 hidden lg:block">
-          <div className="glass-card p-6 rounded-xl border border-outline-variant/30">
+          <div className="glass-card p-6 rounded-sm border border-outline-variant/30">
             <h2 className="headline-sm text-primary-ink">Registration</h2>
             <p className="body-md text-on-surface-variant mb-6">Ghana 2027 Edition</p>
             <Link to="/signup" className="label-md text-secondary-ink hover:underline">
@@ -97,7 +97,7 @@ function SpecialAccessForm({ pass }) {
 
           <form className="space-y-10 relative" onSubmit={handleSubmit}>
             <HoneypotField value={honeypot} onChange={setHoneypot} />
-            <div className="glass-card p-8 rounded-2xl border-l-4 border-l-primary-ink">
+            <div className="glass-card p-8 rounded-sm border-l-4 border-l-primary-ink">
               <h3 className="headline-sm text-primary mb-8">Institutional background</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2 md:col-span-2">
@@ -159,7 +159,7 @@ function SpecialAccessForm({ pass }) {
               </div>
             </div>
 
-            <div className="glass-card p-8 rounded-2xl border-l-4 border-l-primary-ink">
+            <div className="glass-card p-8 rounded-sm border-l-4 border-l-primary-ink">
               <h3 className="headline-sm text-primary mb-8">Contribution & impact</h3>
               <FormField label="How will you contribute to the ecosystem?" htmlFor="contribution" required error={fieldErrors.contribution_statement}>
                 <textarea
@@ -175,7 +175,7 @@ function SpecialAccessForm({ pass }) {
               </FormField>
             </div>
 
-            <div className="glass-card p-8 rounded-2xl border border-secondary-ink/30 bg-secondary/5">
+            <div className="glass-card p-8 rounded-sm border border-secondary-ink/30 bg-secondary/5">
               <div className="flex gap-3 items-start">
                 <span className="material-symbols-outlined text-secondary-ink">info</span>
                 <div>

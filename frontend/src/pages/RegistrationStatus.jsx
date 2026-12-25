@@ -82,7 +82,7 @@ export default function RegistrationStatus() {
       <h1 className="headline-lg text-primary mb-2">Your registration</h1>
       <p className="body-md text-on-surface-variant mb-8">Ghana 2027 Edition</p>
 
-      <div className="glass-card p-8 rounded-2xl border border-outline-variant/30 space-y-6">
+      <div className="glass-card p-8 rounded-sm border border-outline-variant/30 space-y-6">
         <div>
           <p className="label-md text-on-surface-variant uppercase tracking-wider">Pass type</p>
           <p className="headline-sm text-primary-ink">{data.pass_type?.name}</p>

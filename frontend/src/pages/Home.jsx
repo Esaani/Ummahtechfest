@@ -5,6 +5,7 @@ import DonationWidget from '../components/DonationWidget.jsx'
 import DonationModal from '../components/DonationModal.jsx'
 import SkeletonImage from '../components/SkeletonImage'
 import SpeakerBioModal from '../components/SpeakerBioModal'
+import SpeakerCard from '../components/SpeakerCard'
 import HoneypotField from '../components/HoneypotField'
 import { FormField, FormInput } from '../components/forms/FormField'
 import { useCmsSections } from '../hooks/useCmsSections'
@@ -405,38 +406,14 @@ function Speakers() {
             }`}
             data-aos="fade-up"
           >
-            {displaySpeakers.map((s, i) => {
-              const image = s.image || s.img || ''
-              return (
-                <button
-                  key={s.id || i}
-                  type="button"
-                  onClick={() => setSelectedSpeaker(s)}
-                  className="group relative self-start text-left cursor-pointer focus:outline-none w-[220px] sm:w-[230px] shrink-0 snap-start"
-                  aria-label={`View bio for ${s.name}`}
-                >
-                  <div className="relative border-[3px] border-primary-fixed bg-white">
-                    <span className="absolute -top-[6px] -left-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
-                    <span className="absolute -top-[6px] -right-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
-                    <span className="absolute -bottom-[6px] -left-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
-                    <span className="absolute -bottom-[6px] -right-[6px] w-3 h-3 bg-primary-fixed" aria-hidden="true" />
-                    <div className="relative overflow-hidden aspect-square w-full">
-                      <SkeletonImage
-                        src={image || undefined}
-                        alt={s.name}
-                        className="w-full h-full"
-                        imgClassName="object-cover object-top"
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                  <div className="pt-4 text-center">
-                    <h4 className="font-headline text-base md:text-lg font-bold text-primary mb-1 group-hover:text-primary-ink transition-colors duration-300">{s.name}</h4>
-                    <p className="text-sm text-on-surface-variant">{s.role}</p>
-                  </div>
-                </button>
-              )
-            })}
+            {displaySpeakers.map((s, i) => (
+              <SpeakerCard
+                key={s.id || i}
+                speaker={s}
+                onClick={() => setSelectedSpeaker(s)}
+                className="w-[220px] sm:w-[230px] shrink-0 snap-start"
+              />
+            ))}
           </div>
         )}
 

@@ -22,7 +22,7 @@ export default function SpeakerBioModal({ isOpen, onClose, speaker }) {
         aria-hidden="true"
       />
       <section
-        className="glass-panel w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl relative shadow-2xl kente-border"
+        className="glass-panel w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-sm relative shadow-2xl kente-border"
         role="dialog"
         aria-modal="true"
         aria-labelledby="speaker-modal-name"

@@ -5,7 +5,7 @@ export default function Success() {
   return (
     <div className="min-h-screen bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed font-body kente-pattern flex items-center justify-center p-6">
       <main className="max-w-3xl w-full" data-aos="zoom-in">
-        <div className="glass-card p-8 md:p-12 rounded-3xl kente-border text-center relative overflow-hidden">
+        <div className="glass-card p-8 md:p-12 rounded-sm kente-border text-center relative overflow-hidden">
           {/* Animated Background Element */}
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-fixed/10 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-gold/10 rounded-full blur-3xl"></div>
@@ -32,7 +32,7 @@ export default function Success() {
           </p>
 
           {/* Email Confirmation Status */}
-          <div className="glass-card bg-surface-bright/5 p-6 rounded-2xl border border-outline-variant/30 flex flex-col md:flex-row items-center gap-6 mb-12 max-w-lg mx-auto">
+          <div className="glass-card bg-surface-bright/5 p-6 rounded-sm border border-outline-variant/30 flex flex-col md:flex-row items-center gap-6 mb-12 max-w-lg mx-auto">
             <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-secondary-ink">mail</span>
             </div>

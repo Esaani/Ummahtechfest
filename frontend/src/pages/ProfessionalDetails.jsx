@@ -102,7 +102,7 @@ function ProfessionalDetailsForm({ pass }) {
             </p>
           </header>
 
-          <section className="glass-card p-8 rounded-xl kente-border">
+          <section className="glass-card p-8 rounded-sm kente-border">
             {error && (
               <p className="mb-6 p-3 rounded-lg bg-error/10 body-md" role="alert">
                 {error}

@@ -92,7 +92,7 @@ export default function VolunteerStatus() {
 
       {error && <p className="mb-4 text-error" role="alert">{error}</p>}
 
-      <div className="glass-card p-8 rounded-2xl border border-outline-variant/30 space-y-4">
+      <div className="glass-card p-8 rounded-sm border border-outline-variant/30 space-y-4">
         <p className="headline-sm text-primary-ink">{STATUS_LABELS[app.status] || app.status}</p>
         <p className="body-md text-on-surface-variant">
           Submitted {new Date(app.created_at).toLocaleDateString()}

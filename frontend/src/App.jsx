@@ -5,6 +5,7 @@ import Schedule from './pages/Schedule.jsx'
 import Ghana2026 from './pages/Ghana2026.jsx'
 import Tickets from './pages/Tickets.jsx'
 import Sponsor from './pages/Sponsor.jsx'
+import Speakers from './pages/Speakers.jsx'
 import ApplyToSpeak from './pages/ApplyToSpeak.jsx'
 import AcceptParticipantInvite from './pages/AcceptParticipantInvite.jsx'
 import SpeakerOnboarding from './pages/SpeakerOnboarding.jsx'
@@ -34,7 +35,6 @@ import AdminPortal from './pages/admin/AdminPortal.jsx'
 import GatedPage from './components/GatedPage.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
-import ParticleBackground from './components/ParticleBackground.jsx'
 import { PAGES } from './config/pages'
 
 import { useLocation } from 'react-router-dom'
@@ -50,7 +50,6 @@ function AppContent() {
 
   return (
     <div className="app-shell relative min-h-screen">
-      <ParticleBackground />
       <div className="relative z-[1]">
         {!hideNav && <Header />}
         <Routes>
@@ -80,6 +79,7 @@ function AppContent() {
           }
         />
         <Route path="/sponsor" element={<Sponsor />} />
+        <Route path="/speakers" element={<Speakers />} />
         <Route path="/register" element={<Navigate to="/create-account" replace />} />
         <Route path="/apply-to-speak" element={<Navigate to="/speaker/apply" replace />} />
         <Route path="/speaker/apply" element={<ApplyToSpeak />} />

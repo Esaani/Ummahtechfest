@@ -37,7 +37,7 @@ export default function PageComingSoon({ page }) {
           ))}
         </div>
 
-        <div className="glass-card p-6 rounded-2xl border border-outline-variant/30 text-left max-w-md mx-auto">
+        <div className="glass-card p-6 rounded-sm border border-outline-variant/30 text-left max-w-md mx-auto">
           <p className="label-md text-primary-ink uppercase tracking-widest mb-3">Available now</p>
           <ul className="space-y-2">
             <li>

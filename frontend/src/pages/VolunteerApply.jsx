@@ -336,7 +336,7 @@ export default function VolunteerApply() {
         </div>
       )}
 
-      <form onSubmit={step === 5 ? handleSubmit : (e) => e.preventDefault()} className="glass-card p-8 rounded-2xl border border-outline-variant/30 relative">
+      <form onSubmit={step === 5 ? handleSubmit : (e) => e.preventDefault()} className="glass-card p-8 rounded-sm border border-outline-variant/30 relative">
         <HoneypotField value={honeypot} onChange={setHoneypot} />
         {/* Step 1: Pathways */}
         {step === 1 && (

@@ -48,7 +48,7 @@ export default function VisaSupport() {
           <div className="lg:w-1/3 sticky top-32 space-y-6" data-aos="fade-up">
             <h2 className="text-3xl md:text-4xl font-black text-primary uppercase">Ghana's <span className="text-primary-ink">E-Visa</span> Process</h2>
             <p className="text-on-surface-variant">Follow this four-step digital application guide for international delegates traveling to Accra.</p>
-            <div className="p-6 glass-card border-l-4 border-l-primary-ink rounded-xl glow-lime">
+            <div className="p-6 glass-card border-l-4 border-l-primary-ink rounded-sm glow-lime">
               <span className="material-symbols-outlined text-primary-ink text-4xl mb-4">info</span>
               <p className="text-sm font-technical text-on-surface leading-relaxed">
                 Processing time is usually 3-5 business days. We recommend applying at least 3 weeks before departure.
@@ -84,7 +84,7 @@ export default function VisaSupport() {
             ].map((item, i) => (
               <div 
                 key={i} 
-                className={`glass-card p-8 md:p-10 rounded-2xl relative group transition-all duration-500 ${item.isLast ? 'border-2 border-primary-ink/30 shadow-[0_0_40px_rgba(163,250,1,0.1)]' : 'hover:border-primary-ink/50'}`}
+                className={`glass-card p-8 md:p-10 rounded-sm relative group transition-all duration-500 ${item.isLast ? 'border-2 border-primary-ink/30 shadow-[0_0_40px_rgba(163,250,1,0.1)]' : 'hover:border-primary-ink/50'}`}
                 data-aos="fade-left"
                 data-aos-delay={i * 100}
               >
@@ -120,25 +120,25 @@ export default function VisaSupport() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="md:col-span-2 glass-card p-8 md:p-12 rounded-3xl kente-border group" data-aos="fade-up">
+            <div className="md:col-span-2 glass-card p-8 md:p-12 rounded-sm kente-border group" data-aos="fade-up">
               <span className="material-symbols-outlined text-primary-ink text-6xl mb-8 group-hover:scale-110 transition-transform">passkey</span>
               <h4 className="text-2xl font-black text-primary mb-4 uppercase tracking-tight">Valid Passport</h4>
               <p className="text-on-surface-variant leading-relaxed">Passport must be valid for at least six months from the date of arrival in Ghana with at least two blank pages.</p>
             </div>
             
-            <div className="glass-card p-8 rounded-3xl hover:border-secondary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="100">
+            <div className="glass-card p-8 rounded-sm hover:border-secondary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="100">
               <span className="material-symbols-outlined text-secondary-ink text-5xl mb-6">vaccines</span>
               <h4 className="text-xl font-black text-primary mb-3 uppercase tracking-tight">Health Docs</h4>
               <p className="text-sm text-on-surface-variant leading-relaxed">Valid Yellow Fever Vaccination Certificate is mandatory for all travelers.</p>
             </div>
             
-            <div className="glass-card p-8 rounded-3xl hover:border-secondary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="200">
+            <div className="glass-card p-8 rounded-sm hover:border-secondary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="200">
               <span className="material-symbols-outlined text-secondary-ink text-5xl mb-6">photo_camera</span>
               <h4 className="text-xl font-black text-primary mb-3 uppercase tracking-tight">Photo</h4>
               <p className="text-sm text-on-surface-variant leading-relaxed">Recent color passport-size photo with a white background taken within 6 months.</p>
             </div>
             
-            <div className="md:col-span-2 glass-card p-8 md:p-10 rounded-3xl hover:border-primary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="300">
+            <div className="md:col-span-2 glass-card p-8 md:p-10 rounded-sm hover:border-primary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="300">
               <div className="flex items-start gap-6">
                 <span className="material-symbols-outlined text-primary-ink text-5xl shrink-0">description</span>
                 <div>
@@ -148,7 +148,7 @@ export default function VisaSupport() {
               </div>
             </div>
             
-            <div className="md:col-span-2 glass-card p-8 md:p-10 rounded-3xl hover:border-primary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="400">
+            <div className="md:col-span-2 glass-card p-8 md:p-10 rounded-sm hover:border-primary-ink/50 transition-colors" data-aos="fade-up" data-aos-delay="400">
               <div className="flex items-start gap-6">
                 <span className="material-symbols-outlined text-primary-ink text-5xl shrink-0">flight_land</span>
                 <div>

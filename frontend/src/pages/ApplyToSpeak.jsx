@@ -284,7 +284,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
           </ol>
         </nav>
 
-        <div className="glass-panel p-6 md:p-10 rounded-2xl border border-outline-variant/30">
+        <div className="glass-panel p-6 md:p-10 rounded-sm border border-outline-variant/30">
           {error && (
             <div className="mb-6 p-4 rounded-xl bg-error/10 border border-error/30 body-md" role="alert">
               {error}

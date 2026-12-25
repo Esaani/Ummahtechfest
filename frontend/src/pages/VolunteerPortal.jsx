@@ -21,7 +21,7 @@ function TaskCard({ task, onToggle, toggling }) {
   const meta = TASK_STATUS_META[task.status] || TASK_STATUS_META.pending
 
   return (
-    <div className={`glass-card p-5 rounded-2xl border transition-all ${isDone ? 'border-primary-ink/20 opacity-70' : 'border-outline-variant/30'}`}>
+    <div className={`glass-card p-5 rounded-sm border transition-all ${isDone ? 'border-primary-ink/20 opacity-70' : 'border-outline-variant/30'}`}>
       <div className="flex items-start gap-4">
         <button
           type="button"
@@ -62,7 +62,7 @@ function TaskCard({ task, onToggle, toggling }) {
 
 function AnnouncementCard({ item }) {
   return (
-    <div className="glass-card p-6 rounded-2xl border border-outline-variant/30">
+    <div className="glass-card p-6 rounded-sm border border-outline-variant/30">
       <div className="flex items-start justify-between gap-4 mb-2">
         <h3 className="headline-sm text-primary-ink">{item.title}</h3>
         {item.target_role_name && (
@@ -415,7 +415,7 @@ export default function VolunteerPortal() {
                   { label: 'Completed',  value: task_summary?.done ?? 0,       icon: 'task_alt',               color: 'text-primary-ink' },
                   { label: 'Progress',   value: `${completionPct}%`,            icon: 'donut_large',            color: 'text-secondary-ink' },
                 ].map((s) => (
-                  <div key={s.label} className="glass-card p-5 rounded-2xl border border-outline-variant/30 text-center">
+                  <div key={s.label} className="glass-card p-5 rounded-sm border border-outline-variant/30 text-center">
                     <span className={`material-symbols-outlined text-3xl mb-2 ${s.color}`}>{s.icon}</span>
                     <p className="headline-md text-on-surface font-bold">{s.value}</p>
                     <p className="label-md text-on-surface-variant text-sm">{s.label}</p>
@@ -423,7 +423,7 @@ export default function VolunteerPortal() {
                 ))}
               </div>
 
-              <div className="glass-card p-6 rounded-2xl border border-primary-ink/20">
+              <div className="glass-card p-6 rounded-sm border border-primary-ink/20">
                 <h2 className="headline-sm text-primary mb-3 flex items-center gap-2">
                   <span className="material-symbols-outlined">badge</span>
                   Assignment
@@ -478,7 +478,7 @@ export default function VolunteerPortal() {
               )}
 
               {totalTasks === 0 && recent_announcements.length === 0 && (
-                <div className="glass-card p-10 rounded-2xl text-center border border-outline-variant/30">
+                <div className="glass-card p-10 rounded-sm text-center border border-outline-variant/30">
                   <span className="material-symbols-outlined text-5xl text-on-surface-variant mb-4 block">volunteer_activism</span>
                   <p className="headline-sm text-on-surface mb-2">You're all set</p>
                   <p className="body-md text-on-surface-variant">Tasks and announcements from the organising team will appear here.</p>
@@ -512,7 +512,7 @@ export default function VolunteerPortal() {
               {tasksLoading ? (
                 <p className="body-md text-on-surface-variant">Loading tasks…</p>
               ) : filteredTasks.length === 0 ? (
-                <div className="glass-card p-10 rounded-2xl text-center border border-outline-variant/30">
+                <div className="glass-card p-10 rounded-sm text-center border border-outline-variant/30">
                   <span className="material-symbols-outlined text-4xl text-on-surface-variant mb-3 block">task_alt</span>
                   <p className="body-md text-on-surface-variant">
                     {taskFilter === 'all' ? 'No tasks assigned yet.' : `No ${taskFilter.replace('_', ' ')} tasks.`}
@@ -534,7 +534,7 @@ export default function VolunteerPortal() {
               {announcementsLoading ? (
                 <p className="body-md text-on-surface-variant">Loading announcements…</p>
               ) : announcements.length === 0 ? (
-                <div className="glass-card p-10 rounded-2xl text-center border border-outline-variant/30">
+                <div className="glass-card p-10 rounded-sm text-center border border-outline-variant/30">
                   <span className="material-symbols-outlined text-4xl text-on-surface-variant mb-3 block">campaign</span>
                   <p className="body-md text-on-surface-variant">No announcements yet.</p>
                 </div>

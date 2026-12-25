@@ -17,7 +17,7 @@ export default function PassComingSoonModal({ pass, onClose }) {
       aria-modal="true"
       aria-labelledby="pass-soon-title"
     >
-      <div className="glass-card max-w-md w-full p-8 rounded-2xl border border-outline-variant/30 relative">
+      <div className="glass-card max-w-md w-full p-8 rounded-sm border border-outline-variant/30 relative">
         <button
           type="button"
           onClick={onClose}

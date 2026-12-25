@@ -22,7 +22,7 @@ export default function SessionModal({ isOpen, onClose, session }) {
       ></div>
 
       {/* Modal Container */}
-      <section className="glass-panel w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl relative shadow-2xl kente-border animate-in zoom-in-95 fade-in duration-300">
+      <section className="glass-panel w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-sm relative shadow-2xl kente-border animate-in zoom-in-95 fade-in duration-300">
         {/* Close Button */}
         <button 
           onClick={onClose}
@@ -93,7 +93,7 @@ export default function SessionModal({ isOpen, onClose, session }) {
 
             {/* Right: Speaker Profile */}
             <aside className="space-y-6">
-              <div className="glass-panel p-6 rounded-2xl border border-outline-variant/30 overflow-hidden relative group">
+              <div className="glass-panel p-6 rounded-sm border border-outline-variant/30 overflow-hidden relative group">
                 <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                   <span className="material-symbols-outlined text-6xl">school</span>
                 </div>

@@ -25,7 +25,7 @@ export default function Tickets() {
             <p className="text-sm md:body-lg text-on-surface-variant max-w-xl mb-8 mx-auto lg:mx-0">
               Join 2,000+ tech visionaries, developers, and entrepreneurs in Accra. Experience the fusion of heritage and high-tech.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 items-center p-6 glass-panel rounded-2xl border-l-4 border-primary-ink shadow-xl text-left">
+            <div className="flex flex-col sm:flex-row gap-4 items-center p-6 glass-panel rounded-sm border-l-4 border-primary-ink shadow-xl text-left">
               <span className="material-symbols-outlined text-primary-ink text-4xl hidden sm:block">event_seat</span>
               <div>
                 <p className="text-[10px] md:label-md text-primary-ink font-black uppercase tracking-widest">Limited Capacity</p>
@@ -37,7 +37,7 @@ export default function Tickets() {
             <div className="aspect-video rounded-2xl overflow-hidden kente-border">
               <img className="w-full h-full object-cover transition-all duration-1000" src="/assets/images/tickets-hero.jpg" loading="lazy"/>
             </div>
-            <div className="absolute -bottom-6 -right-6 p-8 glass-panel rounded-xl border border-primary-ink/30 shadow-2xl group-hover:-translate-y-2 transition-transform duration-500">
+            <div className="absolute -bottom-6 -right-6 p-8 glass-panel rounded-sm border border-primary-ink/30 shadow-2xl group-hover:-translate-y-2 transition-transform duration-500">
               <div className="text-center">
                 <p className="headline-sm text-secondary-ink font-bold uppercase tracking-tighter">JAN 15-18</p>
                 <p className="label-md uppercase tracking-widest text-primary-ink">ACCRA, GHANA</p>
@@ -51,7 +51,7 @@ export default function Tickets() {
       <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-gutter items-stretch">
           {/* Early Bird */}
-          <div className="glass-panel p-8 md:p-10 rounded-2xl flex flex-col hover:border-primary-ink transition-all duration-500 group" data-aos="fade-up">
+          <div className="glass-panel p-8 md:p-10 rounded-sm flex flex-col hover:border-primary-ink transition-all duration-500 group" data-aos="fade-up">
             <div className="mb-8 md:mb-10">
               <span className="bg-primary-fixed/10 text-primary-ink text-[10px] md:label-md px-4 py-1 rounded-full border border-primary-ink/20 uppercase tracking-widest font-black">Limited Offer</span>
               <h3 className="text-xl md:headline-sm mt-6 uppercase font-bold">Early Bird</h3>
@@ -78,7 +78,7 @@ export default function Tickets() {
               </li>
             </ul>
             <div className="space-y-4">
-              <div className="flex items-center justify-between glass-panel p-2 rounded-xl border-outline-variant/30">
+              <div className="flex items-center justify-between glass-panel p-2 rounded-sm border-outline-variant/30">
                 <button onClick={() => updateQuantity('earlyBird', -1)} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-primary-fixed/10 rounded-full transition-colors">-</button>
                 <span className="text-lg md:headline-sm font-black">{quantities.earlyBird}</span>
                 <button onClick={() => updateQuantity('earlyBird', 1)} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-primary-fixed/10 rounded-full transition-colors">+</button>
@@ -88,7 +88,7 @@ export default function Tickets() {
           </div>
 
           {/* Standard */}
-          <div className="glass-panel p-8 md:p-10 rounded-2xl flex flex-col relative overflow-hidden border-primary-ink md:scale-105 z-10 shadow-[0_0_50px_rgba(163,250,1,0.15)] group" data-aos="zoom-in">
+          <div className="glass-panel p-8 md:p-10 rounded-sm flex flex-col relative overflow-hidden border-primary-ink md:scale-105 z-10 shadow-[0_0_50px_rgba(163,250,1,0.15)] group" data-aos="zoom-in">
             <div className="absolute top-0 right-0 bg-primary-fixed text-on-primary-fixed px-6 py-2 md:px-8 md:py-3 text-[10px] md:label-md font-bold rounded-bl-2xl uppercase tracking-widest">
               POPULAR
             </div>
@@ -118,7 +118,7 @@ export default function Tickets() {
               </li>
             </ul>
             <div className="space-y-4">
-              <div className="flex items-center justify-between glass-panel p-2 rounded-xl border-primary-ink/30">
+              <div className="flex items-center justify-between glass-panel p-2 rounded-sm border-primary-ink/30">
                 <button onClick={() => updateQuantity('standard', -1)} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-primary-fixed/10 rounded-full transition-colors">-</button>
                 <span className="text-lg md:headline-sm font-black">{quantities.standard}</span>
                 <button onClick={() => updateQuantity('standard', 1)} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-primary-fixed/10 rounded-full transition-colors">+</button>
@@ -128,7 +128,7 @@ export default function Tickets() {
           </div>
 
           {/* VIP */}
-          <div className="glass-panel p-8 md:p-10 rounded-2xl flex flex-col hover:border-secondary-ink transition-all duration-500 group" data-aos="fade-up">
+          <div className="glass-panel p-8 md:p-10 rounded-sm flex flex-col hover:border-secondary-ink transition-all duration-500 group" data-aos="fade-up">
             <div className="mb-8 md:mb-10">
               <span className="bg-secondary/10 text-secondary-ink text-[10px] md:label-md px-4 py-1 rounded-full border border-secondary-ink/20 uppercase tracking-widest font-black">Executive</span>
               <h3 className="text-xl md:headline-sm mt-6 uppercase font-bold">VIP Platinum</h3>
@@ -155,7 +155,7 @@ export default function Tickets() {
               </li>
             </ul>
             <div className="space-y-4">
-              <div className="flex items-center justify-between glass-panel p-2 rounded-xl border-secondary-ink/30">
+              <div className="flex items-center justify-between glass-panel p-2 rounded-sm border-secondary-ink/30">
                 <button onClick={() => updateQuantity('vip', -1)} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-secondary/10 rounded-full transition-colors">-</button>
                 <span className="text-lg md:headline-sm font-black">{quantities.vip}</span>
                 <button onClick={() => updateQuantity('vip', 1)} className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center hover:bg-secondary/10 rounded-full transition-colors">+</button>
@@ -184,7 +184,7 @@ export default function Tickets() {
               <div className="w-12 h-12 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center z-10 font-black headline-sm shrink-0 shadow-[0_0_15px_rgba(163,250,1,0.5)]">
                 {item.step}
               </div>
-              <div className="glass-panel p-6 md:p-8 rounded-2xl flex-grow hover:bg-surface-container transition-colors w-full">
+              <div className="glass-panel p-6 md:p-8 rounded-sm flex-grow hover:bg-surface-container transition-colors w-full">
                 <h4 className="text-lg md:headline-sm text-primary-ink mb-3 md:mb-4 uppercase font-bold">{item.title}</h4>
                 <p className="text-sm md:body-md text-on-surface-variant">{item.desc}</p>
               </div>

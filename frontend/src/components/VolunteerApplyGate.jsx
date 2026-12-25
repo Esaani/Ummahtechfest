@@ -21,7 +21,7 @@ export default function VolunteerApplyGate() {
         </p>
       </header>
 
-      <div className="glass-card p-8 rounded-2xl border border-outline-variant/30 space-y-4">
+      <div className="glass-card p-8 rounded-sm border border-outline-variant/30 space-y-4">
         <Link
           to="/login"
           state={{ from: '/volunteer/apply' }}

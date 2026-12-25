@@ -13,7 +13,7 @@ export default function PassSignupCard({ pass, index = 0, onSelect }) {
 
   return (
     <div
-      className={`glass-card p-8 rounded-xl flex flex-col justify-between transition-all duration-300 group hover:border-primary-ink/40 hover:shadow-[0_0_20px_rgba(163,250,1,0.1)] ${pass.colSpan || ''}`}
+      className={`glass-card p-8 rounded-sm flex flex-col justify-between transition-all duration-300 group hover:border-primary-ink/40 hover:shadow-[0_0_20px_rgba(163,250,1,0.1)] ${pass.colSpan || ''}`}
       data-aos="fade-up"
       data-aos-delay={index * 50}
     >

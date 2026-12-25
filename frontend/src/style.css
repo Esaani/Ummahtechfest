@@ -31,7 +31,7 @@
 
 @layer components {
   .glass-panel {
-    @apply bg-white/70 backdrop-blur-[8px] border border-black/[0.08];
+    @apply bg-white border border-outline-variant/40;
     will-change: transform, opacity;
   }
 
@@ -99,7 +99,7 @@
   }
 
   .glass-card {
-    @apply bg-white/75 backdrop-blur-[12px] border border-black/[0.08];
+    @apply bg-white border border-outline-variant/40;
   }
 
   .glow-lime {

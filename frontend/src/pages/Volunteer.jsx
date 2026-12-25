@@ -51,7 +51,7 @@ export default function Volunteer() {
 
       <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
         {PATHWAYS.map((p) => (
-          <div key={p.title} className="glass-card p-8 rounded-2xl border border-outline-variant/30" data-aos="fade-up">
+          <div key={p.title} className="glass-card p-8 rounded-sm border border-outline-variant/30" data-aos="fade-up">
             <h2 className="headline-sm text-primary-ink mb-4">{p.title}</h2>
             <ul className="space-y-2 body-md text-on-surface-variant">
               {p.items.map((item) => (
@@ -65,7 +65,7 @@ export default function Volunteer() {
         ))}
       </section>
 
-      <section className="glass-card p-10 rounded-2xl text-center border border-primary-ink/20" data-aos="zoom-in">
+      <section className="glass-card p-10 rounded-sm text-center border border-primary-ink/20" data-aos="zoom-in">
         <h2 className="headline-sm text-primary mb-4">Ready to join?</h2>
         <p className="body-md text-on-surface-variant mb-8 max-w-xl mx-auto">
           {hasApplication

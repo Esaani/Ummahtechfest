@@ -51,7 +51,7 @@ export default function Ghana2026() {
               <p className="text-xs md:body-md text-on-surface-variant max-w-md">Ghana's premier hub for diplomacy transformed into a state-of-the-art tech arena.</p>
             </div>
           </div>
-          <div className="md:col-span-4 glass-panel p-6 md:p-8 rounded-2xl flex flex-col justify-between border-l-4 border-l-primary-ink shadow-xl" data-aos="fade-left">
+          <div className="md:col-span-4 glass-panel p-6 md:p-8 rounded-sm flex flex-col justify-between border-l-4 border-l-primary-ink shadow-xl" data-aos="fade-left">
             <div className="space-y-4 md:space-y-6">
               <span className="material-symbols-outlined text-primary-ink text-4xl md:text-5xl">location_on</span>
               <h4 className="text-xl md:headline-sm text-secondary-ink font-bold">Prime Location</h4>
@@ -78,11 +78,11 @@ export default function Ghana2026() {
             <h2 className="text-3xl md:headline-lg text-primary uppercase">Heritage Meets <span className="text-primary-ink">Digital Future</span></h2>
             <p className="text-sm md:body-lg text-on-surface-variant">Experience the "Year of Return" legacy through a lens of digital sovereignty. Ghana is a partner in the global Ummah's technological advancement.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-              <div className="glass-panel p-6 rounded-xl border-l-2 border-l-secondary-ink text-left">
+              <div className="glass-panel p-6 rounded-sm border-l-2 border-l-secondary-ink text-left">
                 <h5 className="text-[10px] md:label-md text-secondary-ink mb-2 uppercase font-black">Tech Ecosystem</h5>
                 <p className="text-xs md:body-md text-on-surface-variant">Home to global AI Research labs and rising unicorns.</p>
               </div>
-              <div className="glass-panel p-6 rounded-xl border-l-2 border-l-secondary-ink text-left">
+              <div className="glass-panel p-6 rounded-sm border-l-2 border-l-secondary-ink text-left">
                 <h5 className="text-[10px] md:label-md text-secondary-ink mb-2 uppercase font-black">Islamic Legacy</h5>
                 <p className="text-xs md:body-md text-on-surface-variant">Vibrant Muslim communities and historic architecture.</p>
               </div>
@@ -126,7 +126,7 @@ export default function Ghana2026() {
               to: "/visa-support"
             }
           ].map((item, i) => (
-            <div key={i} className="glass-panel p-8 md:p-10 rounded-2xl border border-outline-variant/20 hover:border-primary-ink transition-all group relative overflow-hidden" data-aos="fade-up" data-aos-delay={i * 100}>
+            <div key={i} className="glass-panel p-8 md:p-10 rounded-sm border border-outline-variant/20 hover:border-primary-ink transition-all group relative overflow-hidden" data-aos="fade-up" data-aos-delay={i * 100}>
               {item.tag && <div className="absolute top-0 right-0 bg-secondary text-on-secondary px-4 py-1 text-[10px] font-black uppercase">{item.tag}</div>}
               <div className="bg-primary-fixed/10 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-6 md:mb-8 group-hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined text-primary-ink text-3xl md:text-4xl">{item.icon}</span>

@@ -157,7 +157,7 @@ export default function Sponsor() {
                 loading="eager"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-xl border-l-4 border-primary-ink max-w-xs shadow-2xl">
+            <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-sm border-l-4 border-primary-ink max-w-xs shadow-2xl">
               <p className="headline-sm text-primary-ink mb-1">{heroStat.value}</p>
               <p className="label-md text-on-surface uppercase text-[10px] tracking-widest font-black">{heroStat.label}</p>
             </div>
@@ -167,7 +167,7 @@ export default function Sponsor() {
 
       {submitted && (
         <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12">
-          <div className="glass-panel p-8 rounded-2xl border border-primary-ink/30 text-center">
+          <div className="glass-panel p-8 rounded-sm border border-primary-ink/30 text-center">
             <span className="material-symbols-outlined text-primary-ink text-5xl mb-4">check_circle</span>
             <h2 className="headline-sm text-primary mb-2">Inquiry received</h2>
             <p className="body-md text-on-surface-variant">Our sponsorship team will contact you within 24 hours.</p>
@@ -186,7 +186,7 @@ export default function Sponsor() {
           <p className="text-center body-md text-on-surface-variant">Loading tiers…</p>
         ) : (
           <div className="overflow-x-auto no-scrollbar pb-8" data-aos="fade-up">
-            <table className="w-full border-collapse glass-panel rounded-2xl overflow-hidden min-w-[800px]">
+            <table className="w-full border-collapse glass-panel rounded-sm overflow-hidden min-w-[800px]">
               <thead>
                 <tr className="bg-surface-container-high text-left">
                   <th className="p-8 headline-sm text-primary">Benefits</th>
@@ -234,7 +234,7 @@ export default function Sponsor() {
           {WHY_SPONSOR.map((item, i) => (
             <div
               key={item.title}
-              className="glass-panel p-10 rounded-2xl relative overflow-hidden group hover:border-primary-ink transition-all duration-500"
+              className="glass-panel p-10 rounded-sm relative overflow-hidden group hover:border-primary-ink transition-all duration-500"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
@@ -247,7 +247,7 @@ export default function Sponsor() {
       </section>
 
       <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop" id="inquiry">
-        <div className="glass-panel rounded-3xl overflow-hidden border border-outline-variant/30 shadow-2xl">
+        <div className="glass-panel rounded-sm overflow-hidden border border-outline-variant/30 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             <div className="p-8 md:p-10 lg:p-12 bg-surface-container-high/50 lg:border-r border-outline-variant/20 flex flex-col gap-8">
               <div>
@@ -271,7 +271,7 @@ export default function Sponsor() {
                 ))}
               </ul>
 
-              <div className="glass-panel rounded-xl p-5 border border-primary-ink/20">
+              <div className="glass-panel rounded-sm p-5 border border-primary-ink/20">
                 <p className="label-md text-on-surface-variant uppercase text-[10px] tracking-widest mb-2">Selected tier</p>
                 <p className="headline-sm text-primary-ink">{selectedTier?.label}</p>
                 {selectedTier?.description && (
