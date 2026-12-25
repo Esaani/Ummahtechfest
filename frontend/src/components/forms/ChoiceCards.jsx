@@ -32,11 +32,11 @@ export default function ChoiceCards({
               aria-checked={selected}
               onClick={() => onChange(opt.value)}
               className={[
-                `${pad} rounded-xl border text-left transition-all duration-200`,
+                `${pad} rounded-sm border text-left transition-all duration-200`,
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink/40',
                 selected
                   ? 'border-primary-ink/60 bg-primary-fixed/10 shadow-[inset_0_0_0_1px_rgba(168,224,31,0.25)]'
-                  : 'border-outline-variant/35 bg-surface-container-high/40 hover:border-outline-variant/55 hover:bg-surface-container-high/70',
+                  : 'border-outline-variant bg-white hover:border-primary-ink/50',
               ].join(' ')}
             >
               <span className="flex items-start justify-between gap-2">

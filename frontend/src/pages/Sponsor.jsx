@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTurnstile } from '../components/useTurnstile'
 import { ApiError, cmsApi, outreachApi } from '../api/client'
 import HoneypotField from '../components/HoneypotField'
-import SkeletonImage from '../components/SkeletonImage'
 import ChoiceCards from '../components/forms/ChoiceCards'
 import { FormField, FormInput, FormTextarea } from '../components/forms/FormField'
 import { validateSponsorInquiry } from '../utils/formValidation'
@@ -134,230 +133,222 @@ export default function Sponsor() {
     }
   }
 
+  const stats = [
+    heroStat?.value && { value: heroStat.value, label: heroStat.label },
+    tiers.length > 0 && { value: String(tiers.length), label: tiers.length === 1 ? 'sponsorship tier' : 'sponsorship tiers' },
+    { value: 'Jan 15–17', label: '2027' },
+    { value: 'Accra', label: 'Ghana' },
+  ].filter(Boolean)
+
   return (
-    <main className="pb-20">
-      <section className="bg-forest-deep text-white pt-28 md:pt-36 pb-16 md:pb-24 mb-16 md:mb-24">
-       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="text-center lg:text-left" data-aos="fade-right">
-            <span className="font-technical font-bold text-primary-fixed tracking-[0.18em] uppercase mb-4 block text-[11px] md:text-xs">Sponsor with us</span>
-            <h1 className="text-4xl md:text-6xl font-headline font-bold text-white mb-6 leading-tight">
-              Empower the Future of <span className="text-primary-fixed">Muslim Tech.</span>
-            </h1>
-            <p className="text-sm md:body-lg text-white/80 mb-8 max-w-xl mx-auto lg:mx-0">
-              Join us in Accra for West Africa&apos;s most influential gathering of Muslim technologists, innovators, and entrepreneurs.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a className="btn-primary w-full sm:w-auto text-center" href="#inquiry">Sponsor inquiry</a>
-              <a className="w-full sm:w-auto text-center border border-white/80 text-white hover:bg-white hover:text-forest-deep transition-colors px-8 py-4 font-technical font-bold uppercase tracking-widest" href="#tiers">View tiers</a>
-            </div>
-          </div>
-          <div className="relative hidden lg:block" data-aos="fade-left">
-            <div className="aspect-square overflow-hidden border-[3px] border-primary-fixed">
-              <SkeletonImage
-                src={heroImage || undefined}
-                alt=""
-                className="w-full h-full"
-                loading="eager"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-sm border-l-4 border-primary-ink max-w-xs shadow-2xl">
-              <p className="headline-sm text-primary-ink mb-1">{heroStat.value}</p>
-              <p className="label-md text-on-surface uppercase text-[10px] tracking-widest font-black">{heroStat.label}</p>
-            </div>
-          </div>
-        </div>
-       </div>
-      </section>
-
-      {submitted && (
-        <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12">
-          <div className="glass-panel p-8 rounded-sm border border-primary-ink/30 text-center">
-            <span className="material-symbols-outlined text-primary-ink text-5xl mb-4">check_circle</span>
-            <h2 className="headline-sm text-primary mb-2">Inquiry received</h2>
-            <p className="body-md text-on-surface-variant">Our sponsorship team will contact you within 24 hours.</p>
-          </div>
-        </section>
-      )}
-
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24" id="tiers">
-        <div className="text-center mb-12 md:mb-16" data-aos="fade-up">
-          <h2 className="text-3xl md:headline-lg text-primary mb-4">
-            Sponsorship <span className="text-primary-ink">Tiers</span>
-          </h2>
-          <div className="h-1 w-24 bg-primary-fixed mx-auto" />
-        </div>
-        {cmsLoading ? (
-          <p className="text-center body-md text-on-surface-variant">Loading tiers…</p>
-        ) : (
-          <div className="overflow-x-auto no-scrollbar pb-8" data-aos="fade-up">
-            <table className="w-full border-collapse glass-panel rounded-sm overflow-hidden min-w-[800px]">
-              <thead>
-                <tr className="bg-surface-container-high text-left">
-                  <th className="p-8 headline-sm text-primary">Benefits</th>
-                  {columns.map((col) => (
-                    <th
-                      key={col.slug}
-                      className={`p-8 text-center border-x border-outline-variant/30 ${
-                        col.highlight_column ? 'bg-primary-fixed/5' : ''
-                      }`}
-                    >
-                      <div className={`headline-sm uppercase ${col.highlight_column ? 'text-primary-ink' : 'text-secondary-ink'}`}>
-                        {col.name}
-                      </div>
-                      {col.price_display && (
-                        <div className="label-md text-on-surface-variant font-normal mt-2">{col.price_display}</div>
-                      )}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="text-on-surface">
-                {tableRows.map((row) => (
-                  <tr key={row.key || row.label} className="border-t border-outline-variant/20 hover:bg-surface-container transition-colors">
-                    <td className="p-6 label-md text-primary font-bold uppercase">{row.label}</td>
-                    {columns.map((col) => (
-                      <td
-                        key={col.slug}
-                        className={`p-6 text-center border-x border-outline-variant/20 text-sm md:text-base ${
-                          col.highlight_column ? 'bg-primary-fixed/5 font-bold text-primary-ink' : ''
-                        }`}
-                      >
-                        {row.values?.[col.slug] ?? '—'}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+    <main>
+      {/* Hero band */}
+      <section className="relative overflow-hidden bg-forest-deep text-white pt-28 md:pt-40 pb-16 md:pb-24">
+        {heroImage && (
+          <>
+            <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-20" />
+            <div className="absolute inset-0 bg-forest-deep/70" />
+          </>
         )}
+        <div className="relative max-w-3xl mx-auto px-margin-mobile text-center">
+          <span className="section-eyebrow inline-block border border-primary-fixed/60 px-4 py-1.5 !text-primary-fixed">Partner with us</span>
+          <h1 className="mt-6 font-headline font-bold text-4xl md:text-6xl leading-tight">
+            Empower the future of <span className="text-primary-fixed">Muslim tech</span>
+          </h1>
+          <p className="mt-5 text-base md:text-lg text-white/80 max-w-2xl mx-auto">
+            Join us in Accra for West Africa&apos;s most influential gathering of Muslim technologists, innovators, and entrepreneurs.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <a className="btn-primary w-full sm:w-auto text-center" href="#inquiry">Sponsor inquiry</a>
+            <a className="w-full sm:w-auto text-center border border-white/70 text-white hover:bg-white hover:text-forest-deep transition-colors px-8 py-4 font-technical font-bold uppercase tracking-widest" href="#tiers">View tiers</a>
+          </div>
+        </div>
       </section>
 
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {WHY_SPONSOR.map((item, i) => (
-            <div
-              key={item.title}
-              className="card-cut bg-white p-10 relative overflow-hidden group transition-colors duration-300"
-              data-aos="fade-up"
-              data-aos-delay={i * 100}
-            >
-              <span className="material-symbols-outlined text-primary-ink text-3xl mb-4">{item.icon}</span>
-              <h3 className="headline-sm text-primary mb-4 font-bold">{item.title}</h3>
-              <p className="text-sm md:body-md text-on-surface-variant relative z-10">{item.text}</p>
+      {/* Lime at-a-glance band */}
+      <section className="bg-primary-fixed py-10 md:py-14" aria-label="Event at a glance">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {stats.map((st) => (
+            <div key={st.label} className="card-cut bg-white px-5 py-6 text-center">
+              <p className="font-headline text-2xl md:text-4xl font-bold text-primary">{st.value}</p>
+              <p className="mt-1 text-xs md:text-sm text-on-surface-variant">{st.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop" id="inquiry">
-        <div className="glass-panel rounded-sm overflow-hidden border border-outline-variant/30 shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2">
-            <div className="p-8 md:p-10 lg:p-12 bg-surface-container-high/50 lg:border-r border-outline-variant/20 flex flex-col gap-8">
-              <div>
-                <h2 className="text-2xl md:headline-md text-primary mb-4 uppercase font-bold">
-                  Sponsor <span className="text-primary-ink">Inquiry</span>
-                </h2>
-                <p className="text-sm md:body-md text-on-surface-variant">
-                  Tell us about your company and sponsorship goals. Our team will follow up within 24 hours at the email you provide.
-                </p>
+      {submitted && (
+        <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-12">
+          <div className="card-cut bg-white border border-primary-fixed p-8 text-center">
+            <span className="material-symbols-outlined text-primary-ink text-5xl mb-4">check_circle</span>
+            <h2 className="font-headline text-xl font-bold text-primary mb-2">Inquiry received</h2>
+            <p className="text-sm text-on-surface-variant">Our sponsorship team will contact you within 24 hours.</p>
+          </div>
+        </section>
+      )}
+
+      {/* What partners get */}
+      <section className="bg-surface-container-high py-16 md:py-24">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+          <div className="text-center mb-10 md:mb-14">
+            <p className="section-eyebrow">What partners get</p>
+            <h2 className="mt-2 font-headline font-bold text-3xl md:text-4xl text-primary">Visibility that matters</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {WHY_SPONSOR.map((item) => (
+              <div key={item.title} className="card-cut bg-white p-8 text-center">
+                <span className="material-symbols-outlined text-primary-ink text-3xl mb-3">{item.icon}</span>
+                <h3 className="font-headline text-lg font-bold text-primary mb-2">{item.title}</h3>
+                <p className="text-sm text-on-surface-variant">{item.text}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <ul className="space-y-5">
-                {WHY_SPONSOR.map((item) => (
-                  <li key={item.title} className="flex gap-4">
-                    <span className="material-symbols-outlined text-primary-ink shrink-0">{item.icon}</span>
-                    <div>
-                      <p className="label-md text-primary font-bold uppercase text-xs tracking-wider">{item.title}</p>
-                      <p className="text-sm text-on-surface-variant mt-1">{item.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+      {/* Tiers */}
+      <section className="bg-white py-16 md:py-24" id="tiers">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+          <div className="text-center mb-10 md:mb-14">
+            <p className="section-eyebrow">Packages</p>
+            <h2 className="mt-2 font-headline font-bold text-3xl md:text-4xl text-primary">Sponsorship tiers</h2>
+          </div>
+          {cmsLoading ? (
+            <p className="text-center text-sm text-on-surface-variant">Loading tiers…</p>
+          ) : (
+            <div className="overflow-x-auto no-scrollbar pb-4">
+              <table className="w-full border-collapse border border-outline-variant/40 min-w-[800px]">
+                <thead>
+                  <tr className="bg-forest text-white text-left">
+                    <th className="p-6 font-headline text-lg font-bold">Benefits</th>
+                    {columns.map((col) => (
+                      <th
+                        key={col.slug}
+                        className={`p-6 text-center border-l border-white/15 ${col.highlight_column ? 'bg-forest-deep' : ''}`}
+                      >
+                        <div className={`font-headline text-lg font-bold uppercase ${col.highlight_column ? 'text-primary-fixed' : ''}`}>
+                          {col.name}
+                        </div>
+                        {col.price_display && (
+                          <div className="text-xs text-white/70 font-normal mt-1">{col.price_display}</div>
+                        )}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="text-on-surface">
+                  {tableRows.map((row) => (
+                    <tr key={row.key || row.label} className="border-t border-outline-variant/30 hover:bg-surface transition-colors">
+                      <td className="p-5 text-sm font-bold text-primary">{row.label}</td>
+                      {columns.map((col) => (
+                        <td
+                          key={col.slug}
+                          className={`p-5 text-center border-l border-outline-variant/30 text-sm ${
+                            col.highlight_column ? 'bg-primary-fixed/15 font-bold text-primary' : ''
+                          }`}
+                        >
+                          {row.values?.[col.slug] ?? '—'}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
 
-              <div className="glass-panel rounded-sm p-5 border border-primary-ink/20">
-                <p className="label-md text-on-surface-variant uppercase text-[10px] tracking-widest mb-2">Selected tier</p>
-                <p className="headline-sm text-primary-ink">{selectedTier?.label}</p>
+      {/* Enquiry */}
+      <section className="bg-background py-16 md:py-24" id="inquiry">
+        <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 lg:gap-16">
+            <div>
+              <h2 className="font-headline font-bold text-2xl md:text-3xl text-primary mb-2">Partnership enquiry</h2>
+              <p className="text-sm text-on-surface-variant mb-8">
+                Tell us about your company and sponsorship goals. Our team will follow up within 24 hours at the email you provide.
+              </p>
+        {error && <p className="mb-4 p-3 bg-error/10 body-md" role="alert">{error}</p>}
+        <form className="space-y-6 relative" onSubmit={handleSubmit}>
+          <HoneypotField value={honeypot} onChange={setHoneypot} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <FormField label="Full name" htmlFor="full_name" required error={fieldErrors.full_name}>
+              <FormInput
+                id="full_name"
+                autoComplete="name"
+                value={form.full_name}
+                onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+                hasError={!!fieldErrors.full_name}
+              />
+            </FormField>
+            <FormField label="Company" htmlFor="company_name" required error={fieldErrors.company_name}>
+              <FormInput
+                id="company_name"
+                autoComplete="organization"
+                value={form.company_name}
+                onChange={(e) => setForm({ ...form, company_name: e.target.value })}
+                hasError={!!fieldErrors.company_name}
+              />
+            </FormField>
+            <div className="md:col-span-2">
+              <FormField label="Work email" htmlFor="email" required error={fieldErrors.email}>
+                <FormInput
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  hasError={!!fieldErrors.email}
+                />
+              </FormField>
+            </div>
+          </div>
+          <FormField label="Sponsorship level" required>
+            <ChoiceCards
+              name="Sponsorship level"
+              value={form.tier_interest}
+              onChange={(v) => setForm({ ...form, tier_interest: v })}
+              options={tiers}
+              columns={2}
+            />
+          </FormField>
+          <FormField label="Message" htmlFor="requirements" hint="Optional — booth needs, speaking interest, timeline, etc.">
+            <FormTextarea
+              id="requirements"
+              rows={3}
+              placeholder="Share anything helpful for our sponsorship team…"
+              value={form.requirements}
+              onChange={(e) => setForm({ ...form, requirements: e.target.value })}
+            />
+          </FormField>
+          {turnstile}
+          <button
+            type="submit"
+            disabled={submitting || submitted}
+            className="w-full btn-primary py-4 disabled:opacity-60"
+          >
+            {submitting ? 'Sending…' : submitted ? 'Sent' : 'Send request'}
+          </button>
+        </form>
+            </div>
+
+            <aside className="space-y-8 lg:pt-14">
+              <div className="card-cut bg-white border border-outline-variant/40 p-6">
+                <p className="section-eyebrow mb-2">Selected tier</p>
+                <p className="font-headline text-xl font-bold text-primary">{selectedTier?.label}</p>
                 {selectedTier?.description && (
                   <p className="text-sm text-on-surface-variant mt-2">{selectedTier.description}</p>
                 )}
               </div>
-
               <div>
-                <p className="label-md text-primary font-bold uppercase text-xs tracking-wider mb-3">What happens next</p>
+                <h3 className="font-headline text-xl font-bold text-primary mb-3">What happens next</h3>
                 <ol className="space-y-2 list-decimal list-inside text-sm text-on-surface-variant">
                   {NEXT_STEPS.map((step) => (
                     <li key={step}>{step}</li>
                   ))}
                 </ol>
               </div>
-            </div>
-
-            <div className="p-8 md:p-10 lg:p-12">
-              {error && <p className="mb-4 p-3 rounded-lg bg-error/10 body-md" role="alert">{error}</p>}
-              <form className="space-y-6 relative" onSubmit={handleSubmit}>
-                <HoneypotField value={honeypot} onChange={setHoneypot} />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <FormField label="Full name" htmlFor="full_name" required error={fieldErrors.full_name}>
-                    <FormInput
-                      id="full_name"
-                      autoComplete="name"
-                      value={form.full_name}
-                      onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                      hasError={!!fieldErrors.full_name}
-                    />
-                  </FormField>
-                  <FormField label="Company" htmlFor="company_name" required error={fieldErrors.company_name}>
-                    <FormInput
-                      id="company_name"
-                      autoComplete="organization"
-                      value={form.company_name}
-                      onChange={(e) => setForm({ ...form, company_name: e.target.value })}
-                      hasError={!!fieldErrors.company_name}
-                    />
-                  </FormField>
-                  <div className="md:col-span-2">
-                    <FormField label="Work email" htmlFor="email" required error={fieldErrors.email}>
-                      <FormInput
-                        id="email"
-                        type="email"
-                        autoComplete="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        hasError={!!fieldErrors.email}
-                      />
-                    </FormField>
-                  </div>
-                </div>
-                <FormField label="Sponsorship level" required>
-                  <ChoiceCards
-                    name="Sponsorship level"
-                    value={form.tier_interest}
-                    onChange={(v) => setForm({ ...form, tier_interest: v })}
-                    options={tiers}
-                    columns={2}
-                  />
-                </FormField>
-                <FormField label="Message" htmlFor="requirements" hint="Optional — booth needs, speaking interest, timeline, etc.">
-                  <FormTextarea
-                    id="requirements"
-                    rows={3}
-                    placeholder="Share anything helpful for our sponsorship team…"
-                    value={form.requirements}
-                    onChange={(e) => setForm({ ...form, requirements: e.target.value })}
-                  />
-                </FormField>
-                {turnstile}
-                <button
-                  type="submit"
-                  disabled={submitting || submitted}
-                  className="w-full btn-primary py-4 rounded-xl disabled:opacity-60"
-                >
-                  {submitting ? 'Sending…' : submitted ? 'Sent' : 'Send request'}
-                </button>
-              </form>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
