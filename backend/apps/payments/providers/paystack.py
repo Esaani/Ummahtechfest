@@ -94,9 +94,16 @@ class PaystackBackend(PaymentProviderBackend):
     def verify(self, reference: str) -> dict[str, Any]:
         body = self._request('GET', f'/transaction/verify/{reference}')
         data = body.get('data') or {}
-        status = data.get('status', '').lower()
+        provider_status = (data.get('status') or '').lower()
+        if provider_status == 'success':
+            status = 'success'
+        elif provider_status in ('failed', 'reversed'):
+            status = 'failed'
+        else:
+            # ongoing / pending / processing / queued / abandoned: not final yet.
+            status = 'pending'
         return {
-            'status': 'success' if status == 'success' else 'failed',
+            'status': status,
             'provider_reference': str(data.get('id', '')),
             'amount': data.get('amount'),
             'currency': data.get('currency'),
@@ -105,16 +112,22 @@ class PaystackBackend(PaymentProviderBackend):
 
     def validate_webhook(self, request) -> dict[str, Any]:
         signature = request.headers.get('x-paystack-signature', '')
-        secret = getattr(settings, 'PAYSTACK_WEBHOOK_SECRET', '') or self.secret_key
-        if not secret:
+        # Paystack signs webhooks with the account secret key; also accept a
+        # separately configured webhook secret if one is set.
+        secrets = [s for s in (getattr(settings, 'PAYSTACK_WEBHOOK_SECRET', ''), self.secret_key) if s]
+        if not secrets:
             raise PaymentProviderError(
                 'Paystack webhook secret is not set in server environment.',
                 code='PAYMENT_UNAVAILABLE',
             )
 
         body = request.body
-        expected = hmac.new(secret.encode('utf-8'), body, hashlib.sha512).hexdigest()
-        if not hmac.compare_digest(expected, signature):
+        valid = any(
+            hmac.compare_digest(hmac.new(sec.encode('utf-8'), body, hashlib.sha512).hexdigest(), signature)
+            for sec in secrets
+        )
+        if not valid:
+            logger.warning('paystack_webhook_bad_signature')
             raise PaymentProviderError('Invalid webhook signature.')
 
         try:

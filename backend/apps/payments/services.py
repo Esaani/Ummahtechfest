@@ -70,7 +70,12 @@ def mark_payment_success(payment: Payment, provider_reference: str = '', *, noti
             logger.info('pass_registration_paid registration_id=%s payment=%s', reg.id, payment.reference)
 
     if notify:
-        _notify_payment_success(payment)
+        # The payment is already saved. A broker/email/Telegram outage must never
+        # roll back the record of a charge that really happened.
+        try:
+            _notify_payment_success(payment)
+        except Exception:
+            logger.exception('payment_success_notification_failed reference=%s', payment.reference)
 
     return payment
 

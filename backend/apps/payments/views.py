@@ -170,8 +170,9 @@ class VerifyPaymentView(APIView):
 
         if result['status'] == 'success':
             mark_payment_success(payment, result.get('provider_reference', ''))
-        else:
+        elif result['status'] == 'failed':
             mark_payment_failed(payment)
+        # 'pending': leave as-is; the user can re-check or the webhook will finish it.
 
         payment.refresh_from_db()
         return Response({'data': PaymentSerializer(payment).data})
