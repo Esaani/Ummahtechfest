@@ -80,17 +80,18 @@ export default function Schedule() {
   const trackFilters = SCHEDULE_TRACK_OPTIONS.filter((t) => t.value)
 
   return (
-    <main className="pt-24 md:pt-32 pb-20">
+    <main className="pb-20">
       <SessionModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} session={selectedSession} />
 
-      <section className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-12 md:mb-16" data-aos="fade-up">
+      <section className="bg-forest-deep text-white pt-28 md:pt-36 mb-12 md:mb-16" data-aos="fade-up">
+       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 text-center md:text-left">
           <div className="max-w-2xl mx-auto md:mx-0">
-            <span className="label-md text-secondary-ink tracking-widest uppercase mb-4 block text-xs md:text-sm">Event Timeline</span>
-            <h1 className="text-4xl md:headline-xl text-primary mb-6">
-              Summit <span className="text-primary-ink">Agenda</span>
+            <span className="font-technical font-bold text-primary-fixed tracking-[0.18em] uppercase mb-4 block text-xs md:text-sm">Event Timeline</span>
+            <h1 className="text-4xl md:headline-xl text-white mb-6">
+              Summit <span className="text-primary-fixed">Agenda</span>
             </h1>
-            <p className="body-md md:body-lg text-on-surface-variant px-4 md:px-0">
+            <p className="body-md md:body-lg text-white/80 px-4 md:px-0">
               Three days of deep dives into ethical technology, Ghanaian innovation, and the global Muslim tech ecosystem.
             </p>
           </div>
@@ -98,8 +99,8 @@ export default function Schedule() {
             <button
               type="button"
               onClick={() => setActiveTrack('')}
-              className={`px-4 md:px-5 py-2 rounded-lg label-md text-xs ${
-                !activeTrack ? 'bg-primary-fixed text-on-primary-fixed shadow-lg' : 'glass-panel hover:border-primary-ink'
+              className={`px-4 md:px-5 py-2 label-md text-xs ${
+                !activeTrack ? 'bg-primary-fixed text-on-primary-fixed' : 'border border-white/30 text-white hover:border-primary-fixed hover:text-primary-fixed'
               }`}
             >
               All Tracks
@@ -109,8 +110,8 @@ export default function Schedule() {
                 key={t.value}
                 type="button"
                 onClick={() => setActiveTrack(t.value)}
-                className={`px-4 md:px-5 py-2 rounded-lg label-md text-xs ${
-                  activeTrack === t.value ? 'bg-primary-fixed text-on-primary-fixed' : 'glass-panel hover:border-primary-ink'
+                className={`px-4 md:px-5 py-2 label-md text-xs ${
+                  activeTrack === t.value ? 'bg-primary-fixed text-on-primary-fixed' : 'border border-white/30 text-white hover:border-primary-fixed hover:text-primary-fixed'
                 }`}
               >
                 {t.label}
@@ -119,7 +120,7 @@ export default function Schedule() {
           </div>
         </div>
 
-        <div className="mt-12 flex border-b border-outline-variant/30 overflow-x-auto no-scrollbar">
+        <div className="mt-12 flex border-b border-white/20 overflow-x-auto no-scrollbar">
           {days.map((d) => {
             const meta = dayMeta(d)
             return (
@@ -129,25 +130,26 @@ export default function Schedule() {
                 onClick={() => setActiveDay(d)}
                 className={`px-6 md:px-8 py-4 headline-sm whitespace-nowrap text-lg md:text-2xl ${
                   activeDay === d
-                    ? 'text-primary-ink border-b-4 border-primary-ink'
-                    : 'text-on-surface-variant hover:text-primary'
+                    ? 'text-primary-fixed border-b-4 border-primary-fixed'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
                 {meta.label}
                 {meta.date && (
-                  <span className="block label-md text-on-surface-variant text-[10px] md:text-sm">{meta.date}</span>
+                  <span className="block label-md text-white/60 text-[10px] md:text-sm">{meta.date}</span>
                 )}
               </button>
             )
           })}
         </div>
+       </div>
       </section>
 
       <section className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-8 md:space-y-12">
         {loading && <p className="body-md text-on-surface-variant text-center">Loading schedule…</p>}
 
         {!loading && filtered.length === 0 && (
-          <div className="glass-panel p-10 rounded-2xl text-center">
+          <div className="card-cut bg-white p-10 text-center">
             <p className="body-md text-on-surface-variant">No sessions published for this day yet. Check back soon.</p>
           </div>
         )}
@@ -163,7 +165,7 @@ export default function Schedule() {
                 s.item_type === 'break' ? (
                   <div
                     key={s.id}
-                    className="flex items-center gap-4 md:gap-6 py-6 border-y border-outline-variant/10 bg-surface-container/20 px-6 md:px-8 rounded-lg"
+                    className="flex items-center gap-4 md:gap-6 py-6 bg-surface-container-high px-6 md:px-8"
                   >
                     <span className="material-symbols-outlined text-secondary-ink text-2xl md:text-3xl">restaurant</span>
                     <span className="text-[10px] md:label-md text-secondary-ink uppercase tracking-[0.2em] font-bold">
@@ -177,13 +179,13 @@ export default function Schedule() {
                     tabIndex={0}
                     onClick={() => openSession(s)}
                     onKeyDown={(e) => e.key === 'Enter' && openSession(s)}
-                    className={`glass-panel p-6 md:p-8 rounded-xl flex flex-col gap-4 cursor-pointer hover:bg-surface-container/60 transition-colors border border-outline-variant/20 ${
-                      s.is_live_highlight ? 'border-l-4 border-l-primary-ink' : 'border-l-2 border-l-outline-variant/30'
+                    className={`card-cut bg-white p-6 md:p-8 flex flex-col gap-4 cursor-pointer hover:bg-surface-container-lowest transition-colors ${
+                      s.is_live_highlight ? 'border-l-4 border-l-primary-fixed' : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-3">
                       {s.track_label && (
-                        <span className="bg-primary-fixed/20 text-primary-ink px-3 py-1 rounded text-[10px] font-bold uppercase">
+                        <span className="bg-forest text-primary-fixed px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
                           {s.track_label}
                         </span>
                       )}
