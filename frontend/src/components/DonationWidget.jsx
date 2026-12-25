@@ -82,7 +82,7 @@ export default function DonationWidget({ isModal = false }) {
       {isModal && (
         <div className="mb-6 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed/10 rounded-full border border-primary-ink/20 mb-3 mx-auto sm:mx-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-pulse shadow-[0_0_10px_#A3FA01]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-pulse shadow-[0_0_10px_#A8E01F]" />
             <span className="text-[10px] font-black text-primary-ink uppercase tracking-[0.2em]">Support the cause</span>
           </div>
           <h2 id="donation-modal-title" className="text-2xl md:text-4xl font-headline text-primary uppercase leading-[0.9] mb-3">

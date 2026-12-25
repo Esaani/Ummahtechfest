@@ -125,7 +125,7 @@ export default function Home() {
   return (
     <main>
       <section className="relative min-h-[90vh] flex items-center py-12 md:py-24 pt-24 md:pt-32 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none bg-background overflow-hidden">
+        <div className="absolute inset-0 z-0 pointer-events-none bg-forest-deep overflow-hidden">
           {hero.video_url ? (
             <video
               key={hero.video_url}
@@ -142,33 +142,33 @@ export default function Home() {
           ) : hero.poster_url ? (
             <img src={hero.poster_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
           ) : null}
-          <div className="absolute inset-0 w-full h-full bg-background/75" />
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-forest/85 via-forest-deep/75 to-forest-deep/90" />
         </div>
 
         <div className="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
           <div className="flex flex-col items-center justify-center max-w-4xl mx-auto h-full text-center">
             <div className="space-y-6 md:space-y-8" data-aos="fade-up">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant/30 mx-auto">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-forest/80 rounded-sm border border-primary-fixed/30 mx-auto">
                 <span className="w-2 h-2 rounded-full bg-primary-fixed animate-pulse" />
-                <span className="label-md text-secondary-ink uppercase tracking-widest text-[10px] md:text-xs">{hero.badge}</span>
+                <span className="label-md text-primary-fixed font-semibold uppercase tracking-widest text-[10px] md:text-xs">{hero.badge}</span>
               </div>
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline text-primary uppercase leading-[1.1] md:leading-[1.1]">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline text-white font-bold leading-[1.1] md:leading-[1.1]">
                 {hero.headline} <br className="md:hidden" />
-                <span className="text-primary-ink">{hero.headline_highlight}</span>
+                <span className="text-primary-fixed">{hero.headline_highlight}</span>
                 {hero.headline_suffix ? ` ${hero.headline_suffix}` : ''}
               </h1>
-              <p className="text-sm md:text-base lg:text-lg text-on-surface-variant max-w-xl mx-auto px-4 md:px-0">
+              <p className="text-sm md:text-base lg:text-lg text-white/85 max-w-xl mx-auto px-4 md:px-0">
                 <span className="md:hidden">{hero.subtitle_mobile || hero.subtitle}</span>
                 <span className="hidden md:inline">{hero.subtitle}</span>
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link to="/create-account" className="btn-primary w-full sm:w-auto px-10 py-4 font-bold uppercase tracking-widest text-sm text-center">
-                  Register
+                <Link to="/create-account" className="btn-primary btn-cutout-corner w-full sm:w-auto px-10 py-4 font-bold uppercase tracking-widest text-sm text-center">
+                  Register Free
                 </Link>
-                <Link to="/volunteer/apply" className="btn-secondary w-full sm:w-auto px-10 py-4 font-bold uppercase tracking-widest flex items-center justify-center gap-2 text-sm">
+                <Link to="/volunteer/apply" className="w-full sm:w-auto border border-white/80 text-white hover:bg-white hover:text-forest-deep transition-colors px-8 py-4 font-technical font-bold uppercase tracking-widest flex items-center justify-center gap-2 text-sm">
                   Apply to Volunteer
                 </Link>
-                <Link to="/schedule" className="hidden md:inline-flex btn-secondary px-10 py-4 font-bold uppercase tracking-widest items-center justify-center gap-2 text-sm">
+                <Link to="/schedule" className="hidden md:inline-flex border border-white/80 text-white hover:bg-white hover:text-forest-deep transition-colors px-8 py-4 font-technical font-bold uppercase tracking-widest items-center justify-center gap-2 text-sm">
                   View Agenda
                 </Link>
               </div>
@@ -179,7 +179,7 @@ export default function Home() {
 
       <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
-          <h2 className="headline-lg text-primary uppercase">
+          <h2 className="headline-lg text-primary">
             {whyBuild.title} <span className="text-primary-ink">{whyBuild.title_highlight}</span>
           </h2>
           <div className="w-24 h-1 bg-primary-fixed mt-4 mx-auto md:mx-0" />
@@ -188,7 +188,7 @@ export default function Home() {
           {whyCards.map((card, i) => (
             <div
               key={i}
-              className="glass-panel group overflow-hidden rounded-xl border border-outline-variant/20 hover:border-primary-ink transition-all duration-500"
+              className="card-cut group overflow-hidden bg-white hover:bg-surface-container-lowest transition-colors duration-300"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
@@ -216,7 +216,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12 border-y border-outline-variant/10 overflow-hidden">
+      <section className="py-12 bg-white border-y border-outline-variant/20 overflow-hidden">
         <p className="text-center label-md text-on-surface-variant uppercase tracking-widest mb-10 text-[10px] md:text-xs">
           {partners.title}
         </p>
@@ -243,7 +243,7 @@ export default function Home() {
           {statItems.map((stat, i) => (
             <div
               key={i}
-              className="glass-panel p-6 md:p-10 flex flex-col items-center text-center rounded-2xl border border-outline-variant/20 shadow-2xl hover:border-primary-ink/30 transition-all duration-500"
+              className="card-cut bg-white p-6 md:p-10 flex flex-col items-center text-center transition-colors duration-300"
               data-aos="zoom-in"
               data-aos-delay={i * 100}
             >
@@ -293,7 +293,7 @@ function AttendeeVoices() {
   return (
     <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
       <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
-        <h2 className="headline-lg text-primary uppercase">
+        <h2 className="headline-lg text-primary">
           Attendee <span className="text-primary-ink">Voices</span>
         </h2>
         <p className="body-md text-on-surface-variant mt-4 text-sm md:text-base">Real impact from our global community of innovators.</p>
@@ -302,7 +302,7 @@ function AttendeeVoices() {
         {voices.map((v, i) => (
           <div
             key={i}
-            className={`glass-panel p-6 md:p-8 relative rounded-2xl border border-outline-variant/20 ${v.color === 'secondary' ? 'border-l-4 border-l-secondary-ink' : ''}`}
+            className={`card-cut bg-white p-6 md:p-8 relative ${v.color === 'secondary' ? 'border-l-4 border-l-secondary-ink' : ''}`}
             data-aos="fade-up"
             data-aos-delay={i * 100}
           >
@@ -363,11 +363,11 @@ function Speakers() {
   }
 
   return (
-    <section className="py-24 md:py-32 bg-surface-container-low/30 border-y border-outline-variant/10">
+    <section className="py-24 md:py-32 bg-surface-container-high border-y border-outline-variant/20">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-12 max-w-[1008px] lg:mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6" data-aos="fade-up">
           <div className="text-center md:text-left md:max-w-[664px]">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary uppercase mb-4 leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-4 leading-tight">
               Inspiring Voices, <span className="text-primary-ink">Real Impact</span>
             </h2>
             <p className="body-md text-on-surface-variant max-w-2xl text-sm md:text-base">
@@ -495,7 +495,7 @@ function AgendaPreview() {
     <section className="py-24 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
       <div className="flex flex-col lg:flex-row gap-12 md:gap-20">
         <div className="lg:w-1/3 text-center lg:text-left" data-aos="fade-right">
-          <h2 className="headline-lg text-primary uppercase mb-6 leading-none">
+          <h2 className="headline-lg text-primary mb-6 leading-none">
             The <span className="text-secondary-ink italic">Blueprint</span>
           </h2>
           <p className="body-md text-on-surface-variant mb-8 md:mb-10 text-sm md:text-base">Three days of intensive learning, networking, and spiritual growth in the heart of Accra.</p>
@@ -561,7 +561,7 @@ function Waitlist() {
     <section id="tickets" className="py-10 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="text-center lg:text-left" data-aos="fade-up">
-          <h2 className="headline-lg text-primary uppercase mb-6">
+          <h2 className="headline-lg text-primary mb-6">
             Join the <span className="text-primary-ink">Waitlist</span>
           </h2>
           <p className="body-lg text-on-surface-variant max-w-md mb-8 md:mb-10 mx-auto lg:mx-0 text-sm md:text-base">

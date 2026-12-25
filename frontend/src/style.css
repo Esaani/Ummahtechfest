@@ -14,12 +14,12 @@
 
 @layer base {
   :root {
-    --primary-neon: #a3fa01;
+    --primary-neon: #a8e01f;
     --secondary-gold: #e9c349;
     /* Legible twins of the brand colours for text/borders on white */
-    --primary-ink: #3f6600;
+    --primary-ink: #2a4a3c;
     --secondary-ink: #6b5300;
-    --bg-deep: #f5f7f0;
+    --bg-deep: #f1f4ef;
   }
 
   body {
@@ -36,7 +36,7 @@
     width: 100%;
     height: 100%;
     background-image:
-      radial-gradient(circle at 10% 20%, rgba(163, 250, 0, 0.07) 0%, transparent 40%),
+      radial-gradient(circle at 10% 20%, rgba(168, 224, 31, 0.07) 0%, transparent 40%),
       radial-gradient(circle at 90% 80%, rgba(233, 195, 73, 0.06) 0%, transparent 40%);
     pointer-events: none;
     z-index: -1;
@@ -64,7 +64,7 @@
   }
 
   .neon-glow:hover {
-    box-shadow: 0 0 0 3px rgba(163, 250, 0, 0.45), 0 8px 24px rgba(63, 102, 0, 0.18);
+    box-shadow: 0 0 0 3px rgba(168, 224, 31, 0.45), 0 8px 24px rgba(31, 58, 46, 0.18);
     @apply scale-[1.02];
   }
 
@@ -73,12 +73,27 @@
   }
 
   .btn-primary:hover {
-    box-shadow: 0 0 0 3px rgba(163, 250, 0, 0.45), 0 8px 24px rgba(63, 102, 0, 0.22);
+    box-shadow: 0 0 0 3px rgba(168, 224, 31, 0.45), 0 8px 24px rgba(31, 58, 46, 0.22);
     @apply scale-[1.02];
   }
 
   .btn-cutout {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 20px calc(100% - 20px), 0 calc(100% - 20px));
+  }
+
+  /* Angled bottom-left corner used on primary CTAs in the prototype */
+  .btn-cutout-corner {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+
+  /* Square card with one angled corner (bottom-right), from the design prototype */
+  .card-cut {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  }
+
+  /* Small green label above a section heading */
+  .section-eyebrow {
+    @apply font-technical text-[11px] md:text-xs font-bold uppercase tracking-[0.18em] text-primary-ink;
   }
 
   .btn-secondary {
@@ -94,7 +109,7 @@
   }
 
   .text-glow-lime {
-    text-shadow: 0 1px 0 rgba(163, 250, 1, 0.55);
+    text-shadow: 0 1px 0 rgba(168, 224, 31, 0.55);
   }
 
   .glass-card {
@@ -102,7 +117,7 @@
   }
 
   .glow-lime {
-    box-shadow: 0 4px 20px rgba(63, 102, 0, 0.14);
+    box-shadow: 0 4px 20px rgba(31, 58, 46, 0.14);
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -122,15 +137,15 @@
 
   .kente-pattern {
     background-image:
-      linear-gradient(45deg, rgba(63, 102, 0, 0.05) 25%, transparent 25%),
-      linear-gradient(-45deg, rgba(63, 102, 0, 0.05) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, rgba(63, 102, 0, 0.05) 75%),
-      linear-gradient(-45deg, transparent 75%, rgba(63, 102, 0, 0.05) 75%);
+      linear-gradient(45deg, rgba(31, 58, 46, 0.05) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(31, 58, 46, 0.05) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(31, 58, 46, 0.05) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(31, 58, 46, 0.05) 75%);
     background-size: 40px 40px;
   }
 
   .glow-bg {
-    background: radial-gradient(circle at center, rgba(163, 250, 1, 0.28) 0%, transparent 70%);
+    background: radial-gradient(circle at center, rgba(168, 224, 31, 0.28) 0%, transparent 70%);
   }
 
   .form-control {
@@ -144,7 +159,7 @@
 
   .form-select option {
     background-color: #ffffff;
-    color: #1a1c17;
+    color: #17261e;
     padding: 0.5rem;
   }
 }

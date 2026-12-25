@@ -54,18 +54,18 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
         ref={btnRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="hidden xl:inline-flex items-center gap-3 rounded-full border border-outline-variant/40 bg-surface-container/40 hover:bg-surface-container/70 px-2 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink"
+        className="hidden xl:inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-2 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed"
         aria-haspopup="menu"
         aria-expanded={open ? 'true' : 'false'}
         aria-label="Account menu"
       >
-        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed/15 text-primary-ink font-black text-xs">
+        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed font-black text-xs">
           {initialsForUser(user)}
         </span>
-        <span className="hidden 2xl:block text-[10px] font-black uppercase tracking-widest text-on-surface-variant max-w-[160px] truncate">
+        <span className="hidden 2xl:block text-[10px] font-black uppercase tracking-widest text-white max-w-[160px] truncate">
           {displayName}
         </span>
-        <span className="material-symbols-outlined text-on-surface-variant text-xl">expand_more</span>
+        <span className="material-symbols-outlined text-white text-xl">expand_more</span>
       </button>
 
       {open && (
@@ -152,7 +152,7 @@ function DesktopAuthActions({ onNavigate, hasRegistration, hasVolunteerPortal })
         <button
           type="button"
           onClick={() => { logout(); onNavigate?.() }}
-          className="xl:hidden inline-flex items-center text-on-surface-variant hover:text-primary-ink px-2 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap"
+          className="xl:hidden inline-flex items-center text-white hover:text-primary-fixed px-2 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap"
         >
           Log out
         </button>
@@ -165,14 +165,14 @@ function DesktopAuthActions({ onNavigate, hasRegistration, hasVolunteerPortal })
       <Link
         to="/login"
         onClick={onNavigate}
-        className="hidden xl:inline-flex items-center text-on-surface-variant hover:text-primary-ink px-2 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all"
+        className="hidden xl:inline-flex items-center text-white hover:text-primary-fixed px-2 py-2 text-xs font-bold uppercase tracking-widest transition-colors"
       >
         Login
       </Link>
       <Link
         to="/create-account"
         onClick={onNavigate}
-        className="hidden xl:inline-flex items-center bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest active:scale-95 transition-all whitespace-nowrap"
+        className="hidden xl:inline-flex items-center bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim px-5 py-2.5 text-xs font-bold uppercase tracking-widest active:scale-95 transition-all whitespace-nowrap btn-cutout-corner"
       >
         Register
       </Link>
@@ -241,11 +241,11 @@ export default function Header() {
   const closeMenu = () => setIsMenuOpen(false)
 
   const linkClass = (active) =>
-    `nav-link text-[10px] 2xl:text-xs uppercase font-black tracking-widest whitespace-nowrap shrink-0 ${active ? 'nav-link-active' : ''}`
+    `font-technical text-xs 2xl:text-sm font-semibold tracking-wide whitespace-nowrap shrink-0 transition-colors ${active ? 'text-primary-fixed' : 'text-white hover:text-primary-fixed'}`
 
   return (
     <>
-      <header className={`fixed top-0 w-full z-[100] transition-all duration-200 ${isScrolled ? 'bg-background/95 backdrop-blur-xl py-0' : 'bg-transparent py-2'}`}>
+      <header className={`fixed top-0 w-full z-[100] transition-all duration-200 bg-forest ${isScrolled ? 'shadow-lg shadow-black/20' : ''}`}>
         <nav className="grid grid-cols-[auto_1fr_auto] items-center w-full px-margin-mobile xl:px-margin-desktop h-16 xl:h-20 max-w-container-max mx-auto gap-3 xl:gap-6">
           <Link
             to="/"
@@ -278,7 +278,7 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleMenu}
-              className="xl:hidden w-10 h-10 flex items-center justify-center text-primary-ink bg-surface-container/50 rounded-xl border border-outline-variant/30"
+              className="xl:hidden w-10 h-10 flex items-center justify-center text-white bg-white/10 rounded-xl border border-white/25"
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             >
               <span className="material-symbols-outlined text-2xl">{isMenuOpen ? 'close' : 'menu'}</span>

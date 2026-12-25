@@ -38,7 +38,7 @@
     from 0deg,
     transparent 0deg 260deg,
     rgba(63, 102, 0, 0.18) 280deg,
-    #3f6600 310deg,
+    #2a4a3c 310deg,
     #6b5300 330deg,
     transparent 360deg
   );
@@ -90,7 +90,7 @@
   width: 42%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, transparent, #3f6600 45%, #6b5300 55%, transparent);
+  background: linear-gradient(90deg, transparent, #2a4a3c 45%, #6b5300 55%, transparent);
   animation: boot-shimmer 1.1s ease-in-out infinite;
 }
 
@@ -146,7 +146,7 @@
   display: inline-block;
   padding: 0.55rem 1.5rem;
   border-radius: 999px;
-  background: #a3fa01;
+  background: #a8e01f;
   color: #112000;
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-size: 0.78rem;
