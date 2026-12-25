@@ -19,7 +19,7 @@ export function FormField({ label, htmlFor, hint, error, required, children, cla
 
 export function formControlClass(hasError = false) {
   return [
-    'form-control w-full rounded-xl border bg-surface-container-high/80 text-on-surface',
+    'form-control w-full rounded-sm border bg-surface-container-high/80 text-on-surface',
     'px-4 py-3 text-sm leading-relaxed placeholder:text-on-surface-variant/75',
     'transition-colors duration-200',
     'focus:outline-none focus:ring-2 focus:ring-primary-ink/35 focus:border-primary-ink/50',

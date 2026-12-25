@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { registrationsApi, volunteerApi } from '../api/client'
 import NavPageLink from './NavPageLink.jsx'
+import SocialIcons from './SocialIcons.jsx'
 import logo from '../assets/logo.png'
 
 function initialsForUser(user) {
@@ -186,8 +187,8 @@ const NAV_LINKS = [
   { to: '/schedule', label: 'Schedule', gated: true, match: (p) => p === '/schedule' },
   { to: '/#speakers', label: 'Speakers', match: () => false },
   { to: '/tickets', label: 'Tickets', gated: true, match: (p) => p === '/tickets' },
-  { to: '/volunteer', label: 'Volunteer', match: (p) => p.startsWith('/volunteer') },
   { to: '/sponsor', label: 'Sponsor', match: (p) => p === '/sponsor' },
+  { to: '/volunteer', label: 'Volunteer', match: (p) => p.startsWith('/volunteer') },
 ]
 
 export default function Header() {
@@ -257,7 +258,7 @@ export default function Header() {
   return (
     <>
       <header className={`fixed top-0 w-full z-[100] transition-all duration-200 bg-forest ${isScrolled ? 'shadow-lg shadow-black/20' : ''}`}>
-        <nav className="grid grid-cols-[auto_1fr_auto] items-center w-full px-margin-mobile xl:px-margin-desktop h-16 xl:h-20 max-w-container-max mx-auto gap-3 xl:gap-6">
+        <nav className="grid grid-cols-[auto_1fr_auto] items-center w-full px-margin-mobile xl:px-margin-desktop h-16 xl:h-20 max-w-[1440px] mx-auto gap-3 xl:gap-6">
           <Link
             to="/"
             className={`flex items-center shrink-0 min-w-0 transition-all duration-200 ${isFooterInView ? 'opacity-0 pointer-events-none' : ''}`}
@@ -285,6 +286,9 @@ export default function Header() {
           </div>
 
           <div className="flex items-center justify-end gap-2 shrink-0 min-w-0">
+            <div className="hidden min-[1500px]:flex items-center gap-1 mr-2">
+              <SocialIcons linkClassName="w-8 h-8 flex items-center justify-center text-white/85 hover:text-primary-fixed transition-colors" />
+            </div>
             <DesktopAuthActions onNavigate={closeMenu} hasRegistration={hasRegistration} hasVolunteerPortal={hasVolunteerPortal} />
             <button
               type="button"

@@ -126,7 +126,9 @@ export default function Home() {
     <main>
       <section className="relative min-h-[90vh] flex items-center py-12 md:py-24 pt-24 md:pt-32 overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none bg-forest-deep overflow-hidden">
-          {hero.video_url ? (
+          {hero.slides?.length > 1 ? (
+            <HeroSlides slides={hero.slides} />
+          ) : hero.video_url ? (
             <video
               key={hero.video_url}
               autoPlay
@@ -177,47 +179,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
-          <h2 className="headline-lg text-primary">
-            {whyBuild.title} <span className="text-primary-ink">{whyBuild.title_highlight}</span>
-          </h2>
-          <div className="w-24 h-1 bg-primary-fixed mt-4 mx-auto md:mx-0" />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-gutter">
-          {whyCards.map((card, i) => (
-            <div
-              key={i}
-              className="card-cut group overflow-hidden bg-white hover:bg-surface-container-lowest transition-colors duration-300"
-              data-aos="fade-up"
-              data-aos-delay={i * 100}
-            >
-              {(() => {
-                const src = cmsMediaUrl(card.image_url, '')
-                const imgSrc = src
-                  ? src.startsWith('http') ? `${src}${src.includes('?') ? '&' : '?'}w=800` : src
-                  : undefined
-                return (
-                  <SkeletonImage
-                    src={imgSrc}
-                    alt={card.title}
-                    className="aspect-video"
-                    imgClassName="object-cover transition-transform duration-500 md:group-hover:scale-110"
-                    loading="lazy"
-                  />
-                )
-              })()}
-              <div className="p-6 md:p-8">
-                <h4 className="headline-sm text-primary mb-3 text-lg md:text-xl">{card.title}</h4>
-                <p className="body-md text-on-surface-variant text-sm md:text-base">{card.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="py-12 bg-white border-y border-outline-variant/20 overflow-hidden">
-        <p className="text-center label-md text-on-surface-variant uppercase tracking-widest mb-10 text-[10px] md:text-xs">
+        <p className="text-center section-eyebrow mb-8">
           {partners.title}
         </p>
         <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
@@ -238,6 +201,53 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-surface-container-high py-16 md:py-24">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div className="mb-12 md:mb-16 text-center" data-aos="fade-up">
+          <p className="section-eyebrow mb-3">{whyBuild.eyebrow || "Who's in the room"}</p>
+          <h2 className="headline-lg text-primary">
+            {whyBuild.title} <span className="text-primary-ink">{whyBuild.title_highlight}</span>
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-gutter">
+          {whyCards.map((card, i) => (
+            <div
+              key={i}
+              className="card-cut group overflow-hidden bg-white hover:bg-surface-container-lowest transition-colors duration-300"
+              data-aos="fade-up"
+              data-aos-delay={i * 100}
+            >
+              {(() => {
+                const src = cmsMediaUrl(card.image_url, '')
+                const imgSrc = src
+                  ? src.startsWith('http') ? `${src}${src.includes('?') ? '&' : '?'}w=800` : src
+                  : undefined
+                if (!imgSrc) return <div className="aspect-video bg-forest" aria-hidden="true" />
+                return (
+                  <SkeletonImage
+                    src={imgSrc}
+                    alt={card.title}
+                    className="aspect-video"
+                    imgClassName="object-cover transition-transform duration-500 md:group-hover:scale-110"
+                    loading="lazy"
+                  />
+                )
+              })()}
+              <div className="p-6 md:p-8 text-center">
+                <h4 className="headline-sm text-primary mb-3 text-lg md:text-xl">{card.title}</h4>
+                <p className="body-md text-on-surface-variant text-sm md:text-base">{card.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      </section>
+
+      {/* Remaining sections stay static until wired in CMS */}
+      <Speakers />
+      <AgendaPreview />
+      <Waitlist />
+      <AttendeeVoices />
       <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter">
           {statItems.map((stat, i) => (
@@ -255,11 +265,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Remaining sections stay static until wired in CMS */}
-      <AttendeeVoices />
-      <Speakers />
-      <AgendaPreview />
-      <Waitlist />
       <FinalCta cta={finalCta} onDonateClick={() => setIsDonationModalOpen(true)} />
       <DonationModal isOpen={isDonationModalOpen} onClose={() => setIsDonationModalOpen(false)} />
     </main>
@@ -291,34 +296,34 @@ function AttendeeVoices() {
     },
   ]
   return (
-    <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
-      <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
-        <h2 className="headline-lg text-primary">
-          Attendee <span className="text-primary-ink">Voices</span>
-        </h2>
-        <p className="body-md text-on-surface-variant mt-4 text-sm md:text-base">Real impact from our global community of innovators.</p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-        {voices.map((v, i) => (
-          <div
-            key={i}
-            className={`card-cut bg-white p-6 md:p-8 relative ${v.color === 'secondary' ? 'border-l-4 border-l-secondary-ink' : ''}`}
-            data-aos="fade-up"
-            data-aos-delay={i * 100}
-          >
-            <span className={`material-symbols-outlined text-${v.color}/10 text-5xl md:text-7xl absolute top-4 right-4`}>format_quote</span>
-            <p className="body-lg text-primary italic mb-6 relative z-10 text-base md:text-lg">&ldquo;{v.text}&rdquo;</p>
-            <div className="flex items-center gap-4">
-              <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full bg-surface-variant border border-${v.color}/30 overflow-hidden`}>
-                <img alt={v.name} className="w-full h-full object-cover" src={`${v.img}&w=200`} loading="lazy" />
-              </div>
-              <div>
-                <h5 className="label-md text-primary text-xs md:text-sm">{v.name}</h5>
-                <p className="text-[8px] md:text-[10px] text-on-surface-variant uppercase tracking-widest">{v.role}</p>
+    <section className="bg-primary-fixed py-16 md:py-24 overflow-hidden">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div className="mb-10 md:mb-14 text-center" data-aos="fade-up">
+          <p className="section-eyebrow mb-3">From our community</p>
+          <h2 className="headline-lg text-on-primary-fixed">Attendee voices</h2>
+          <p className="text-on-primary-fixed/80 mt-3 text-sm md:text-base">Real impact from our global community of innovators.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {voices.map((v, i) => (
+            <div
+              key={i}
+              className="card-cut bg-white p-6 md:p-8 relative flex flex-col"
+              data-aos="fade-up"
+              data-aos-delay={i * 100}
+            >
+              <p className="text-on-surface text-base md:text-lg mb-6 flex-grow">&ldquo;{v.text}&rdquo;</p>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-surface-variant overflow-hidden shrink-0">
+                  <img alt={v.name} className="w-full h-full object-cover" src={`${v.img}&w=200`} loading="lazy" />
+                </div>
+                <div>
+                  <h5 className="font-headline font-bold text-primary text-sm md:text-base">{v.name}</h5>
+                  <p className="text-xs md:text-sm text-on-surface-variant">{v.role}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -363,7 +368,7 @@ function Speakers() {
   }
 
   return (
-    <section id="speakers" className="py-24 md:py-32 bg-surface-container-high border-y border-outline-variant/20 scroll-mt-20">
+    <section id="speakers" className="py-20 md:py-28 bg-white scroll-mt-20">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-12 md:mb-14 max-w-3xl mx-auto text-center" data-aos="fade-up">
           <p className="section-eyebrow mb-3">Speakers</p>
@@ -493,37 +498,35 @@ function AgendaPreview() {
   }, [])
 
   return (
-    <section className="py-24 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-      <div className="flex flex-col lg:flex-row gap-12 md:gap-20">
-        <div className="lg:w-1/3 text-center lg:text-left" data-aos="fade-right">
-          <h2 className="headline-lg text-primary mb-6 leading-none">
-            The <span className="text-secondary-ink italic">Blueprint</span>
-          </h2>
-          <p className="body-md text-on-surface-variant mb-8 md:mb-10 text-sm md:text-base">Three days of intensive learning, networking, and spiritual growth in the heart of Accra.</p>
-          <Link to="/schedule" className="inline-flex items-center gap-4 text-primary-ink label-md uppercase tracking-widest group font-bold text-xs md:text-sm">
-            Full Schedule
-            <span className="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
-          </Link>
+    <section className="bg-surface-container-high py-20 md:py-28">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div className="text-center mb-10 md:mb-14" data-aos="fade-up">
+          <p className="section-eyebrow mb-3">Programme</p>
+          <h2 className="headline-lg text-primary mb-4">The Blueprint</h2>
+          <p className="body-md text-on-surface-variant text-sm md:text-base max-w-2xl mx-auto">
+            Three days of intensive learning, networking, and spiritual growth in the heart of Accra.
+          </p>
         </div>
-        <div className="lg:w-2/3 space-y-4 px-4 md:px-0" data-aos="fade-left">
+        <div className="max-w-3xl mx-auto border-t border-outline-variant" data-aos="fade-up">
           {items.map((a, i) => (
-            <div
-              key={i}
-              className={`glass-panel p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-8 group hover:bg-primary-fixed/5 transition-all duration-300 rounded-2xl border border-outline-variant/20 ${a.live ? 'border-l-4 border-l-primary-ink' : ''}`}
-            >
-              <div className="flex flex-col items-center">
-                <span className="label-md text-primary-ink uppercase text-[10px]">Day</span>
-                <span className="text-2xl md:text-3xl font-headline text-primary">{a.day}</span>
+            <div key={i} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-8 py-5 border-b border-outline-variant">
+              <div className="sm:w-40 shrink-0">
+                <span className={`font-technical font-bold text-sm text-primary ${a.live ? 'animate-pulse' : ''}`}>
+                  {a.time || `Day ${a.day}`}
+                </span>
               </div>
-              <div className="flex-grow text-center sm:text-left">
-                <h4 className="text-base md:text-lg font-headline text-primary group-hover:text-primary-ink transition-colors">{a.title}</h4>
-                <p className="text-xs md:text-sm text-on-surface-variant">{a.desc}</p>
-              </div>
-              <div className="mt-2 sm:mt-0">
-                <span className={`text-[10px] md:label-md ${a.live ? 'text-secondary-ink animate-pulse font-bold' : 'text-on-surface-variant'}`}>{a.time}</span>
+              <div>
+                <h4 className="font-headline font-bold text-primary text-base md:text-lg">{a.title}</h4>
+                <p className="text-sm text-on-surface-variant">{a.desc}</p>
               </div>
             </div>
           ))}
+        </div>
+        <div className="text-center mt-10">
+          <Link to="/schedule" className="inline-flex items-center gap-3 border border-primary text-primary hover:bg-primary hover:text-white transition-colors px-8 py-3 uppercase tracking-widest font-technical font-bold text-xs md:text-sm">
+            Full schedule
+            <span className="material-symbols-outlined text-base">arrow_forward</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -559,17 +562,18 @@ function Waitlist() {
   }
 
   return (
-    <section id="tickets" className="py-10 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
-        <div className="text-center lg:text-left" data-aos="fade-up">
-          <h2 className="headline-lg text-primary mb-6">
-            Join the <span className="text-primary-ink">Waitlist</span>
+    <section id="tickets" className="bg-white py-16 md:py-24 scroll-mt-20">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div className="text-center mb-10 md:mb-12" data-aos="fade-up">
+          <p className="section-eyebrow mb-3">Tickets</p>
+          <h2 className="headline-lg text-primary mb-4">
+            Join the <span className="text-primary-ink">waitlist</span>
           </h2>
-          <p className="body-lg text-on-surface-variant max-w-md mb-8 md:mb-10 mx-auto lg:mx-0 text-sm md:text-base">
+          <p className="body-lg text-on-surface-variant max-w-md mx-auto text-sm md:text-base">
             Be the first to know when ticket sales go live.
           </p>
         </div>
-        <div className="glass-panel p-6 md:p-10 rounded-3xl border border-outline-variant/30 shadow-2xl relative overflow-hidden" data-aos="zoom-in">
+        <div className="card-cut max-w-lg mx-auto bg-surface border border-primary-fixed p-6 md:p-10 relative overflow-hidden" data-aos="zoom-in">
           {submitted ? (
             <div className="text-center py-6">
               <span className="material-symbols-outlined text-primary-ink text-5xl mb-4">check_circle</span>
@@ -615,46 +619,65 @@ function Waitlist() {
 }
 
 function FinalCta({ cta, onDonateClick }) {
+  const cardClass = 'card-cut bg-white p-6 md:p-8 text-center transition-colors hover:bg-surface-container-lowest flex flex-col items-center justify-center'
   return (
-    <section className="py-10 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-6 md:mb-20">
-      <div className="relative bg-primary-fixed p-8 md:p-12 lg:p-16 overflow-hidden rounded-3xl group shadow-[0_20px_50px_-12px_rgba(63,102,0,0.35)]">
-        <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-black/5 rounded-full -mr-32 md:-mr-64 -mt-32 md:-mt-64 transition-transform duration-1000 group-hover:scale-125" />
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="inline-block px-4 md:px-6 py-1 md:py-2 bg-black text-primary-fixed text-[10px] md:label-md rounded-full mb-6 uppercase tracking-widest font-black">
-              {cta.badge}
-            </div>
-            <h2 className="text-3xl md:text-5xl lg:headline-xl text-on-primary-fixed uppercase mb-6 max-w-4xl leading-tight">
-              {cta.headline}
-            </h2>
-            <p className="body-md md:body-lg text-on-primary-fixed-variant mb-8 max-w-2xl font-medium opacity-90 text-sm md:text-base">
-              {cta.body}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <Link
-                to={cta.button_url || '/volunteer/apply'}
-                className="bg-background text-primary-ink px-12 md:px-16 py-4 md:py-6 text-base md:headline-sm font-black uppercase tracking-[0.1em] hover:scale-105 transition-all duration-500 shadow-2xl rounded-xl text-center"
-              >
-                {cta.button_text}
-              </Link>
-            </div>
-          </div>
-
-          <div className="glass-panel p-8 md:p-10 rounded-2xl border border-black/10 bg-black/5 backdrop-blur-sm flex flex-col items-center text-center">
-            <span className="material-symbols-outlined text-black text-5xl mb-6 opacity-40">volunteer_activism</span>
-            <h3 className="headline-sm text-on-primary-fixed uppercase mb-4">Support the Mission</h3>
-            <p className="body-md text-on-primary-fixed-variant mb-8 opacity-80">
-              Help us provide scholarships, workshops, and community tools. Your contribution drives the future of Muslim Tech.
-            </p>
-            <button
-              onClick={onDonateClick}
-              className="w-full bg-black text-primary-fixed py-4 rounded-xl label-md font-black uppercase tracking-widest hover:scale-105 transition-all duration-500"
+    <section className="bg-primary-fixed py-16 md:py-24">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div className="text-center mb-10 md:mb-12 max-w-3xl mx-auto">
+          {cta.badge && <p className="section-eyebrow mb-3">{cta.badge}</p>}
+          <h2 className="headline-lg text-on-primary-fixed mb-4">{cta.headline}</h2>
+          {cta.body && <p className="text-on-primary-fixed/80 text-sm md:text-base">{cta.body}</p>}
+        </div>
+        {cta.button_text && (
+          <div className="text-center -mt-4 mb-10 md:mb-12">
+            <Link
+              to={cta.button_url || '/volunteer/apply'}
+              className="inline-flex items-center justify-center bg-forest-deep text-white hover:bg-forest px-10 py-4 font-technical font-bold uppercase tracking-widest text-sm btn-cutout-corner transition-colors"
             >
-              Donate Now
-            </button>
+              {cta.button_text}
+            </Link>
           </div>
+        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Link to="/sponsor" className={cardClass}>
+            <h3 className="headline-sm text-primary mb-2">Sponsor &rarr;</h3>
+            <p className="text-sm text-on-surface-variant">Put your brand in front of Africa&apos;s next generation of tech talent.</p>
+          </Link>
+          <Link to="/speaker/apply" className={cardClass}>
+            <h3 className="headline-sm text-primary mb-2">Speak &rarr;</h3>
+            <p className="text-sm text-on-surface-variant">Share what you know on stage or in a workshop.</p>
+          </Link>
+          <Link to="/volunteer/apply" className={cardClass}>
+            <h3 className="headline-sm text-primary mb-2">Volunteer &rarr;</h3>
+            <p className="text-sm text-on-surface-variant">Help run the event and meet the community.</p>
+          </Link>
+          <button type="button" onClick={onDonateClick} className={`${cardClass} cursor-pointer`}>
+            <h3 className="headline-sm text-primary mb-2">Donate &rarr;</h3>
+            <p className="text-sm text-on-surface-variant">Help fund scholarships, workshops and community tools.</p>
+          </button>
         </div>
       </div>
     </section>
+  )
+}
+
+function HeroSlides({ slides }) {
+  const [index, setIndex] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined
+    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 6000)
+    return () => clearInterval(id)
+  }, [slides.length])
+  return (
+    <>
+      {slides.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === index ? 'opacity-60' : 'opacity-0'}`}
+        />
+      ))}
+    </>
   )
 }
