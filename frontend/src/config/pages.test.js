@@ -9,9 +9,9 @@ describe('pages config', () => {
     expect(PAGES.register.live).toBe(true)
   })
 
-  it('gates ghana and schedule, and keeps tickets live', () => {
+  it('gates ghana, and keeps schedule and tickets live', () => {
     expect(isPageLive('/ghana-2026')).toBe(false)
-    expect(isPageLive('/schedule')).toBe(false)
+    expect(isPageLive('/schedule')).toBe(true)
     expect(isPageLive('/tickets')).toBe(true)
   })
 

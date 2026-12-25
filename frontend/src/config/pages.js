@@ -52,7 +52,7 @@ export const PAGES = {
   schedule: {
     path: '/schedule',
     title: 'Schedule',
-    live: false,
+    live: true,
     icon: 'calendar_month',
     headline: 'Event schedule',
     message:
