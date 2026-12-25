@@ -34,6 +34,7 @@ services:
       dockerfile: Dockerfile.prod
       args:
         VITE_API_BASE_URL: /api/v1
+        VITE_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
     container_name: utf_frontend
     ports:
       - "127.0.0.1:${FRONTEND_STATIC_PORT:-8081}:80"

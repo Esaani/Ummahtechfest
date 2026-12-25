@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ApiError, paymentsApi } from '../api/client'
 import HoneypotField from './HoneypotField'
+import { useTurnstile } from './useTurnstile.jsx'
 import { FormField, FormInput } from './forms/FormField'
 
 const PRESET_AMOUNTS = [50, 100, 200, 500]
@@ -15,6 +16,7 @@ export default function DonationWidget({ isModal = false }) {
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
 
   const resolveAmount = () => {
     if (selectedPreset != null) return selectedPreset
@@ -45,7 +47,7 @@ export default function DonationWidget({ isModal = false }) {
         donor_email: donorEmail.trim(),
         message: message.trim(),
         website: honeypot,
-      })
+      }, { turnstileToken: getToken() })
       const url = res.data?.authorization_url
       if (!url) {
         setError('Could not start checkout. Please try again.')
@@ -59,6 +61,7 @@ export default function DonationWidget({ isModal = false }) {
           : 'We could not process your donation right now. Please try again later.',
       )
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -193,6 +196,8 @@ export default function DonationWidget({ isModal = false }) {
             maxLength={500}
           />
         </div>
+
+        {turnstile}
 
         <button
           type="submit"

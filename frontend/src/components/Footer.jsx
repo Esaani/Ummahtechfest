@@ -4,25 +4,28 @@ import NavPageLink from './NavPageLink.jsx'
 import { outreachApi } from '../api/client.js'
 import logo from '../assets/logo.png'
 import SocialIcons from './SocialIcons.jsx'
+import { useTurnstile } from './useTurnstile.jsx'
 
 export default function Footer() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
 
   async function handleSubscribe(e) {
     e.preventDefault()
     setError('')
     setLoading(true)
     try {
-      await outreachApi.subscribeNewsletter({ email })
+      await outreachApi.subscribeNewsletter({ email }, { turnstileToken: getToken() })
       setSuccess(true)
       setEmail('')
     } catch (err) {
       const msg = err?.details?.email?.[0] || err?.message || 'Something went wrong. Please try again.'
       setError(msg)
     } finally {
+      resetTurnstile()
       setLoading(false)
     }
   }
@@ -97,6 +100,7 @@ export default function Footer() {
               </button>
             </form>
           )}
+          {!success && turnstile && <div className="mt-3">{turnstile}</div>}
           {error && <p className="mt-2 text-sm text-red-300">{error}</p>}
         </div>
       </div>

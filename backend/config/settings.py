@@ -216,6 +216,9 @@ PASS_DEFAULT_PRICES_GHS = {
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Cloudflare Turnstile (bot protection on public forms). Empty secret = disabled.
+TURNSTILE_SECRET_KEY = env('TURNSTILE_SECRET_KEY', default='')
+
 CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=['http://localhost:5173', 'http://localhost'])
 CORS_ALLOW_CREDENTIALS = True
 

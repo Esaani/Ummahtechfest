@@ -51,15 +51,15 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('auth:session-expired', onExpired)
   }, [])
 
-  const login = async (email, password, website = '') => {
-    const res = await authApi.login({ email, password, website })
+  const login = async (email, password, website = '', opts) => {
+    const res = await authApi.login({ email, password, website }, opts)
     setTokens(res.tokens)
     setUser(res.data)
     return res.data
   }
 
-  const register = async (payload) => {
-    const res = await authApi.register({ website: '', ...payload })
+  const register = async (payload, opts) => {
+    const res = await authApi.register({ website: '', ...payload }, opts)
     setTokens(res.tokens)
     setUser(res.data)
     return res.data

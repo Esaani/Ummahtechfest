@@ -1,5 +1,6 @@
 import logging
 
+from common.turnstile import RequireTurnstile
 from django.conf import settings
 from django.db import transaction
 from django.core.cache import cache
@@ -179,7 +180,7 @@ class VerifyPaymentView(APIView):
 
 
 class DonationCreateView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'public_form'
 

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { ApiError } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import HoneypotField from '../components/HoneypotField'
+import { useTurnstile } from '../components/useTurnstile'
 import logo from '../assets/logo.png'
 
 export default function Login() {
@@ -12,6 +13,7 @@ export default function Login() {
   const [honeypot, setHoneypot] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -21,7 +23,7 @@ export default function Login() {
     setError('')
     setSubmitting(true)
     try {
-      await login(email, password, honeypot)
+      await login(email, password, honeypot, { turnstileToken: getToken() })
       const to = location.state?.from || '/'
       navigate(to)
     } catch (err) {
@@ -38,6 +40,7 @@ export default function Login() {
         setError('Unable to sign in. Please try again.')
       }
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -160,6 +163,8 @@ export default function Login() {
                   </div>
                   <label className="label-md text-on-surface-variant cursor-pointer hover:text-on-surface transition-colors" htmlFor="keep-logged">Keep me logged in</label>
                 </div>
+
+                {turnstile}
 
                 {/* Sign In Button */}
                 <button className="w-full bg-primary-fixed text-on-primary-fixed mt-4 py-4 rounded-xl label-md font-bold shadow-[0_6px_18px_rgba(63,102,0,0.20)] hover:shadow-[0_10px_28px_rgba(63,102,0,0.32)] hover:scale-[1.02] active:scale-95 transition-all uppercase tracking-widest border border-primary-ink/50 relative overflow-hidden group" type="submit" disabled={submitting}>

@@ -1,5 +1,6 @@
 import logging
 
+from common.turnstile import RequireTurnstile
 from rest_framework import status
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -51,7 +52,7 @@ class OutreachOptionsView(APIView):
 
 
 class SponsorInquiryCreateView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'public_form'
 
@@ -105,7 +106,7 @@ class SpeakerApplicationMeView(APIView):
 
 
 class SpeakerApplicationCreateView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'public_form'
     parser_classes = [MultiPartParser, FormParser]
@@ -146,7 +147,7 @@ class SpeakerApplicationCreateView(APIView):
 
 
 class TicketWaitlistCreateView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'public_form'
 
@@ -172,7 +173,7 @@ class TicketWaitlistCreateView(APIView):
 
 
 class NewsletterSubscribeView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'public_form'
 

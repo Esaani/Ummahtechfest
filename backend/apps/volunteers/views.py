@@ -1,5 +1,6 @@
 import logging
 
+from common.turnstile import RequireTurnstile
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from rest_framework import status
@@ -51,7 +52,7 @@ class VolunteerApplicationEligibilityView(APIView):
 
 
 class VolunteerApplicationCreateView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, RequireTurnstile]
     throttle_classes = [ScopedUserRateThrottle]
     throttle_scope = 'authenticated_form'
 

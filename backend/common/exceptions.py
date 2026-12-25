@@ -47,6 +47,13 @@ def custom_exception_handler(exc, context):
     request_id = _get_request_id(context)
     response = drf_exception_handler(exc, context)
 
+    if getattr(exc, 'default_code', None) == 'turnstile_failed':
+        from rest_framework.response import Response
+        return Response(
+            _build_error('CAPTCHA_FAILED', str(exc.detail)),
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
     if isinstance(exc, AuthenticationFailed):
         security_logger.warning('auth_failed request_id=%s', request_id)
         from rest_framework.response import Response

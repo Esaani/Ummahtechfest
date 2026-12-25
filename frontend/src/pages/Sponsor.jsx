@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useTurnstile } from '../components/useTurnstile'
 import { ApiError, cmsApi, outreachApi } from '../api/client'
 import HoneypotField from '../components/HoneypotField'
 import SkeletonImage from '../components/SkeletonImage'
@@ -57,6 +58,7 @@ export default function Sponsor() {
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
   const [submitted, setSubmitted] = useState(false)
   const [honeypot, setHoneypot] = useState('')
 
@@ -121,12 +123,13 @@ export default function Sponsor() {
     setError('')
     setSubmitting(true)
     try {
-      await outreachApi.submitSponsorInquiry({ ...form, website: honeypot })
+      await outreachApi.submitSponsorInquiry({ ...form, website: honeypot }, { turnstileToken: getToken() })
       setSubmitted(true)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to send inquiry. Please try again.')
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -345,6 +348,7 @@ export default function Sponsor() {
                     onChange={(e) => setForm({ ...form, requirements: e.target.value })}
                   />
                 </FormField>
+                {turnstile}
                 <button
                   type="submit"
                   disabled={submitting || submitted}

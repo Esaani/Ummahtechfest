@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ApiError, authApi } from '../api/client'
 import AuthPageShell from '../components/AuthPageShell'
 import HoneypotField from '../components/HoneypotField'
+import { useTurnstile } from '../components/useTurnstile'
 import { FormField, FormInput } from '../components/forms/FormField'
 import { isValidEmail } from '../utils/formValidation'
 
@@ -12,6 +13,7 @@ export default function ForgotPassword() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [sent, setSent] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -22,11 +24,12 @@ export default function ForgotPassword() {
     setError('')
     setSubmitting(true)
     try {
-      await authApi.requestPasswordReset({ email: email.trim(), website: honeypot })
+      await authApi.requestPasswordReset({ email: email.trim(), website: honeypot }, { turnstileToken: getToken() })
       setSent(true)
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to send reset email. Please try again.')
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -91,6 +94,7 @@ export default function ForgotPassword() {
                 />
               </div>
             </FormField>
+            {turnstile}
             <button
               type="submit"
               disabled={submitting}

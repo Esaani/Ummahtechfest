@@ -110,15 +110,18 @@ export async function apiRequest(path, options = {}) {
   return parseResponse(response)
 }
 
+// Cloudflare Turnstile token travels in a header so request bodies stay unchanged.
+const turnstileHeaders = (opts) => (opts?.turnstileToken ? { 'X-Turnstile-Token': opts.turnstileToken } : undefined)
+
 export const authApi = {
-  sendSignupOtp: (data) => apiRequest('/auth/signup/verify-email/send/', { method: 'POST', body: data }),
+  sendSignupOtp: (data, opts) => apiRequest('/auth/signup/verify-email/send/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   confirmSignupOtp: (data) => apiRequest('/auth/signup/verify-email/confirm/', { method: 'POST', body: data }),
-  resendSignupOtp: (data) => apiRequest('/auth/signup/verify-email/resend/', { method: 'POST', body: data }),
-  register: (data) => apiRequest('/auth/register/', { method: 'POST', body: data }),
-  login: (data) => apiRequest('/auth/login/', { method: 'POST', body: data }),
+  resendSignupOtp: (data, opts) => apiRequest('/auth/signup/verify-email/resend/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
+  register: (data, opts) => apiRequest('/auth/register/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
+  login: (data, opts) => apiRequest('/auth/login/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   me: () => apiRequest('/auth/me/'),
   logout: (refresh) => apiRequest('/auth/logout/', { method: 'POST', body: { refresh } }),
-  requestPasswordReset: (data) => apiRequest('/auth/password-reset/request/', { method: 'POST', body: data }),
+  requestPasswordReset: (data, opts) => apiRequest('/auth/password-reset/request/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   confirmPasswordReset: (data) => apiRequest('/auth/password-reset/confirm/', { method: 'POST', body: data }),
   acceptStaffInvite: (data) => apiRequest('/auth/staff-invite/accept/', { method: 'POST', body: data }),
   adminUsers: (staffOnly) =>
@@ -143,10 +146,10 @@ export const registrationsApi = {
 
 export const outreachApi = {
   options: () => apiRequest('/outreach/options/'),
-  submitSponsorInquiry: (data) => apiRequest('/outreach/sponsor-inquiries/', { method: 'POST', body: data }),
+  submitSponsorInquiry: (data, opts) => apiRequest('/outreach/sponsor-inquiries/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   speakerApplicationMe: () => apiRequest('/outreach/speaker-applications/me/'),
-  submitSpeakerApplication: (data) => apiRequest('/outreach/speaker-applications/', { method: 'POST', body: data }),
-  submitTicketWaitlist: (data) => apiRequest('/outreach/ticket-waitlist/', { method: 'POST', body: data }),
+  submitSpeakerApplication: (data, opts) => apiRequest('/outreach/speaker-applications/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
+  submitTicketWaitlist: (data, opts) => apiRequest('/outreach/ticket-waitlist/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   adminSponsorInquiries: (status) =>
     apiRequest(`/outreach/admin/sponsor-inquiries/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
   updateSponsorInquiry: (id, data) =>
@@ -160,7 +163,7 @@ export const outreachApi = {
     apiRequest(`/outreach/admin/ticket-waitlist/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
   updateTicketWaitlist: (id, data) =>
     apiRequest(`/outreach/admin/ticket-waitlist/${id}/`, { method: 'PATCH', body: data }),
-  subscribeNewsletter: (data) => apiRequest('/outreach/subscribe/', { method: 'POST', body: data }),
+  subscribeNewsletter: (data, opts) => apiRequest('/outreach/subscribe/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
 }
 
 export const cmsApi = {
@@ -216,7 +219,7 @@ export const cmsApi = {
 export const paymentsApi = {
   initializePassPayment: () => apiRequest('/payments/initialize/', { method: 'POST', body: {} }),
   verify: (reference) => apiRequest(`/payments/verify/${encodeURIComponent(reference)}/`),
-  donate: (data) => apiRequest('/payments/donations/', { method: 'POST', body: data }),
+  donate: (data, opts) => apiRequest('/payments/donations/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   adminDonations: (status) =>
     apiRequest(`/payments/admin/donations/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
   adminWithdrawals: () => apiRequest('/payments/admin/withdrawals/'),
@@ -251,7 +254,7 @@ export const volunteerApi = {
   /** Volunteer pathway options (event support, creative media, etc.) */
   listPathways: () => apiRequest('/volunteers/roles/'),
   eligibility: () => apiRequest('/volunteers/applications/eligibility/'),
-  submitApplication: (data) => apiRequest('/volunteers/applications/', { method: 'POST', body: data }),
+  submitApplication: (data, opts) => apiRequest('/volunteers/applications/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   myApplication: () => apiRequest('/volunteers/applications/me/'),
   withdraw: () => apiRequest('/volunteers/applications/me/', { method: 'PATCH', body: {} }),
 

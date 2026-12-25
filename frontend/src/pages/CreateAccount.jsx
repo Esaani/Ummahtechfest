@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { useRegistration } from '../context/RegistrationContext'
 import { getPass, isPassRegistrationPubliclyOpen } from '../config/passes'
 import HoneypotField from '../components/HoneypotField'
+import { useTurnstile } from '../components/useTurnstile'
 import logo from '../assets/logo.png'
 import { mapPassFromConfig, mapPassTypeFromApi } from '../utils/passHelpers'
 
@@ -35,6 +36,7 @@ export default function CreateAccount() {
   const [fieldErrors, setFieldErrors] = useState({})
   const [info, setInfo] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
   const [resendCooldown, setResendCooldown] = useState(0)
   const [resolvedPass, setResolvedPass] = useState(null)
   const { register } = useAuth()
@@ -96,7 +98,7 @@ export default function CreateAccount() {
     setInfo('')
     setSubmitting(true)
     try {
-      const res = await authApi.sendSignupOtp({ email, website: honeypot })
+      const res = await authApi.sendSignupOtp({ email, website: honeypot }, { turnstileToken: getToken() })
       setVerificationId(res.data.verification_id)
       setStep('otp')
       setResendCooldown(60)
@@ -104,6 +106,7 @@ export default function CreateAccount() {
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to send verification code.')
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -126,6 +129,7 @@ export default function CreateAccount() {
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Invalid or expired code.')
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -136,12 +140,13 @@ export default function CreateAccount() {
     setInfo('')
     setSubmitting(true)
     try {
-      await authApi.resendSignupOtp({ verification_id: verificationId, website: honeypot })
+      await authApi.resendSignupOtp({ verification_id: verificationId, website: honeypot }, { turnstileToken: getToken() })
       setResendCooldown(60)
       setInfo('A new code was sent to your email.')
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to resend code.')
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -157,7 +162,7 @@ export default function CreateAccount() {
         last_name: form.last_name,
         password: form.password,
         website: honeypot,
-      })
+      }, { turnstileToken: getToken() })
       navigate(redirectTo)
     } catch (err) {
       if (err instanceof ApiError && err.details) {
@@ -181,6 +186,7 @@ export default function CreateAccount() {
         setError(err instanceof ApiError ? err.message : 'Unable to create account. Please try again.')
       }
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -261,6 +267,7 @@ export default function CreateAccount() {
                   autoComplete="email"
                 />
               </div>
+              {turnstile}
               <button
                 className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-lg uppercase tracking-widest disabled:opacity-60"
                 type="submit"
@@ -295,6 +302,7 @@ export default function CreateAccount() {
               >
                 {submitting ? 'Verifying…' : 'Verify email'}
               </button>
+              {turnstile}
               <button
                 type="button"
                 className="w-full body-md text-secondary-ink hover:underline disabled:opacity-50"
@@ -355,6 +363,7 @@ export default function CreateAccount() {
                   </p>
                 )}
               </div>
+              {turnstile}
               <button
                 className="w-full h-14 bg-primary-fixed text-on-primary-fixed label-md font-bold rounded-lg uppercase tracking-widest disabled:opacity-60"
                 type="submit"

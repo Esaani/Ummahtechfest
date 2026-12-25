@@ -7,6 +7,7 @@ import SkeletonImage from '../components/SkeletonImage'
 import SpeakerBioModal from '../components/SpeakerBioModal'
 import SpeakerCard from '../components/SpeakerCard'
 import HoneypotField from '../components/HoneypotField'
+import { useTurnstile } from '../components/useTurnstile'
 import { FormField, FormInput } from '../components/forms/FormField'
 import { useCmsSections } from '../hooks/useCmsSections'
 import { validateWaitlist } from '../utils/formValidation'
@@ -516,6 +517,7 @@ function Waitlist() {
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
   const [submitted, setSubmitted] = useState(false)
 
   const handleSubmit = async (e) => {
@@ -529,11 +531,12 @@ function Waitlist() {
     setError('')
     setSubmitting(true)
     try {
-      await outreachApi.submitTicketWaitlist({ ...form, website: honeypot })
+      await outreachApi.submitTicketWaitlist({ ...form, website: honeypot }, { turnstileToken: getToken() })
       setSubmitted(true)
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to join waitlist. Please try again.')
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -584,6 +587,7 @@ function Waitlist() {
                   hasError={!!fieldErrors.email}
                 />
               </FormField>
+              {turnstile}
               <button type="submit" disabled={submitting} className="w-full btn-primary py-4 disabled:opacity-60">
                 {submitting ? 'Joining…' : 'Pre-register'}
               </button>

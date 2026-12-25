@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ApiError, volunteerApi } from '../api/client'
 import HoneypotField from '../components/HoneypotField'
+import { useTurnstile } from '../components/useTurnstile'
 import VolunteerApplyGate from '../components/VolunteerApplyGate.jsx'
 import { useAuth } from '../context/AuthContext'
 
@@ -80,6 +81,7 @@ export default function VolunteerApply() {
   const [pathways, setPathways] = useState([])
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
   const [error, setError] = useState('')
   const [errorDetails, setErrorDetails] = useState([])
   const [fieldErrors, setFieldErrors] = useState({})
@@ -213,7 +215,7 @@ export default function VolunteerApply() {
       if (form.profile_photo) body.append('profile_photo', form.profile_photo)
       if (honeypot) body.append('website', honeypot)
 
-      await volunteerApi.submitApplication(body)
+      await volunteerApi.submitApplication(body, { turnstileToken: getToken() })
       navigate('/volunteer/status')
     } catch (err) {
       if (err instanceof ApiError && err.details) {
@@ -250,6 +252,7 @@ export default function VolunteerApply() {
         setErrorDetails([])
       }
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -643,6 +646,8 @@ export default function VolunteerApply() {
             </label>
           </div>
         )}
+
+        {step === 5 && turnstile && <div className="mt-8">{turnstile}</div>}
 
         {/* Navigation */}
         <div className="flex justify-between items-center gap-4 mt-10 pt-6 border-t border-outline-variant/20">

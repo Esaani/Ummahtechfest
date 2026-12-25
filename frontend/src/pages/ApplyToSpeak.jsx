@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ApiError, outreachApi } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import HoneypotField from '../components/HoneypotField'
+import { useTurnstile } from '../components/useTurnstile'
 import SpeakerApplyGate from '../components/SpeakerApplyGate.jsx'
 import ChoiceCards from '../components/forms/ChoiceCards'
 import { FormField, FormInput, FormTextarea } from '../components/forms/FormField'
@@ -44,6 +45,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
   const [agreed, setAgreed] = useState(false)
   const [honeypot, setHoneypot] = useState('')
   const [formData, setFormData] = useState({
@@ -179,7 +181,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
       body.append('tech_requirements', formData.techRequirements.trim())
       body.append('co_speakers', formData.coSpeakers.trim())
       if (honeypot) body.append('website', honeypot)
-      await outreachApi.submitSpeakerApplication(body)
+      await outreachApi.submitSpeakerApplication(body, { turnstileToken: getToken() })
       setIsSubmitted(true)
       window.scrollTo(0, 0)
     } catch (err) {
@@ -193,6 +195,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
         setError(err instanceof ApiError ? err.message : 'Unable to submit application. Please try again.')
       }
     } finally {
+      resetTurnstile()
       setSubmitting(false)
     }
   }
@@ -608,6 +611,8 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                 </label>
               </div>
             )}
+
+            {step === 3 && turnstile}
 
             <div className="flex justify-between gap-4 pt-2 border-t border-outline-variant/20">
               <button

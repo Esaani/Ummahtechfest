@@ -1,5 +1,6 @@
 import logging
 
+from common.turnstile import RequireTurnstile
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -39,7 +40,7 @@ def _verification_error_response(exc):
 
 
 class SendSignupOtpView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'otp_send'
 
@@ -84,7 +85,7 @@ class ConfirmSignupOtpView(APIView):
 
 
 class ResendSignupOtpView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'otp_resend'
 
@@ -105,7 +106,7 @@ class ResendSignupOtpView(APIView):
 
 
 class RegisterView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'auth'
 
@@ -131,7 +132,7 @@ class RegisterView(APIView):
 
 
 class LoginView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'auth'
 
@@ -179,7 +180,7 @@ class RefreshTokenView(TokenRefreshView):
 
 
 class PasswordResetRequestView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'password_reset'
 

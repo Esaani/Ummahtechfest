@@ -31,6 +31,7 @@ services:
       - /app/node_modules
     environment:
       VITE_API_BASE_URL: /api/v1
+      VITE_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
       VITE_DEV_SERVER_PORT: ${VOLUNTEER_APP_CONTAINER_PORT:-5173}
       VITE_PROXY_TARGET: http://backend:8000
 
