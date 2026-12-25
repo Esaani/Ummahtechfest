@@ -38,15 +38,15 @@ export default function ForgotPassword() {
       footer={
         <p className="body-md text-on-surface-variant text-center md:text-left">
           Remember your password?{' '}
-          <Link to="/login" className="text-primary-fixed font-bold hover:underline">
+          <Link to="/login" className="text-primary-ink font-bold hover:underline">
             Sign in
           </Link>
         </p>
       }
     >
       {sent ? (
-        <div className="rounded-xl border border-primary-fixed/30 bg-primary-fixed/10 p-6 text-center md:text-left">
-          <span className="material-symbols-outlined text-primary-fixed text-4xl mb-3">mark_email_read</span>
+        <div className="rounded-xl border border-primary-ink/30 bg-primary-fixed/10 p-6 text-center md:text-left">
+          <span className="material-symbols-outlined text-primary-ink text-4xl mb-3">mark_email_read</span>
           <h2 className="headline-sm text-primary mb-2">Check your inbox</h2>
           <p className="body-md text-on-surface-variant">
             If an account exists for <strong className="text-on-surface">{email}</strong>, you will receive reset
@@ -56,7 +56,7 @@ export default function ForgotPassword() {
             Did not receive it? Check spam or{' '}
             <button
               type="button"
-              className="text-primary-fixed font-bold hover:underline"
+              className="text-primary-ink font-bold hover:underline"
               onClick={() => setSent(false)}
             >
               try again
@@ -75,7 +75,7 @@ export default function ForgotPassword() {
             <HoneypotField value={honeypot} onChange={setHoneypot} />
             <FormField label="Email address" htmlFor="email" required>
               <div className="relative group">
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary-fixed transition-colors">
+                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary-ink transition-colors">
                   mail
                 </span>
                 <FormInput

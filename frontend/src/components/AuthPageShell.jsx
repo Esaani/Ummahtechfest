@@ -6,24 +6,24 @@ import logo from '../assets/logo.png'
  */
 export default function AuthPageShell({ title, subtitle, children, footer }) {
   return (
-    <div className="bg-[#050505] text-[#e5e2e1] min-h-screen flex items-center justify-center p-4 py-8 md:p-6 font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <div className="bg-background text-on-background min-h-screen flex items-center justify-center p-4 py-8 md:p-6 font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1200&auto=format&fit=crop"
             alt=""
-            className="w-full h-full object-cover opacity-20 grayscale mix-blend-overlay"
+            className="w-full h-full object-cover opacity-[0.12] grayscale mix-blend-multiply"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#050505] via-transparent to-[#050505] opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-background via-transparent to-background opacity-90" />
         </div>
         <div className="absolute inset-0 kente-pattern opacity-5" />
         <div className="absolute inset-0 kente-tech-pattern opacity-20" />
-        <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-primary-fixed/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-secondary-gold/5 rounded-full blur-[120px]" />
+        <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-primary-fixed/20 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px]" />
       </div>
 
       <main className="relative z-10 w-full max-w-4xl" data-aos="zoom-in">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] min-h-[520px] rounded-[24px] overflow-hidden border border-outline-variant/30 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.8)]">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] min-h-[520px] rounded-[24px] overflow-hidden border border-outline-variant/30 shadow-[0_24px_60px_-16px_rgba(26,28,23,0.18)]">
           <section className="bg-surface-container-lowest p-6 md:p-8 flex flex-col items-center justify-between relative border-b md:border-b-0 md:border-r border-outline-variant/10 overflow-hidden">
             <div className="absolute inset-0 kente-tech-pattern opacity-10 pointer-events-none" />
             <div className="flex-1 flex flex-col items-center justify-center text-center">
@@ -36,7 +36,7 @@ export default function AuthPageShell({ title, subtitle, children, footer }) {
               </p>
               <Link
                 to="/"
-                className="flex items-center gap-2 px-6 py-2 md:px-8 md:py-3 border border-outline-variant/50 rounded-xl label-md font-bold text-on-surface hover:bg-surface-bright/10 transition-all group"
+                className="flex items-center gap-2 px-6 py-2 md:px-8 md:py-3 border border-outline-variant/50 rounded-xl label-md font-bold text-on-surface hover:bg-surface-container-high transition-all group"
               >
                 <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform text-sm">arrow_back</span>
                 Back to home

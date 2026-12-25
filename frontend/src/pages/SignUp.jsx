@@ -81,7 +81,7 @@ export default function SignUp() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent flex items-end p-8 md:p-12">
             <div className="max-w-xl">
-              <h2 className="headline-md text-white mb-2">Be part of the movement.</h2>
+              <h2 className="headline-md text-primary mb-2">Be part of the movement.</h2>
               <p className="text-on-surface-variant body-md">
                 Join 5,000+ tech visionaries and digital leaders at Ummah Tech Fest, shaping the technological landscape of the African continent and the Ummah.
               </p>

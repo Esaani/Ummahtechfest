@@ -41,7 +41,7 @@ export default function Footer() {
           <div className="flex gap-4">
             {/* Facebook */}
             <a
-              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
+              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
               href="https://www.facebook.com/share/1Axmq4Sbh1/?mibextid=wwXIfr"
               target="_blank"
               rel="noreferrer"
@@ -51,7 +51,7 @@ export default function Footer() {
             </a>
             {/* Instagram */}
             <a
-              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
+              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
               href="https://www.instagram.com/ummahtechfest?igsh=bDNjc3E5cXE3MXZi&utm_source=qr"
               target="_blank"
               rel="noreferrer"
@@ -61,7 +61,7 @@ export default function Footer() {
             </a>
             {/* TikTok */}
             <a
-              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
+              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
               href="https://www.tiktok.com/@ummahtechfest?_r=1&_t=ZS-96nlsy1Of6j"
               target="_blank"
               rel="noreferrer"
@@ -71,7 +71,7 @@ export default function Footer() {
             </a>
             {/* WhatsApp group */}
             <a
-              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
+              className="w-10 h-10 flex items-center justify-center bg-surface-container/50 border border-outline-variant/30 rounded-lg text-secondary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90"
               href="https://chat.whatsapp.com/J9Sb6IZinng9whYsboVIqd"
               target="_blank"
               rel="noreferrer"
@@ -87,36 +87,36 @@ export default function Footer() {
         
         {/* Conference Links */}
         <div className="lg:col-span-2">
-          <h5 className="text-[10px] md:label-md text-primary font-black uppercase tracking-widest mb-6 border-l-2 border-primary-fixed pl-3">Conference</h5>
+          <h5 className="text-[10px] md:label-md text-primary font-black uppercase tracking-widest mb-6 border-l-2 border-primary-ink pl-3">Conference</h5>
           <ul className="space-y-4">
-            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/ghana-2026">Ghana 2027</NavPageLink></li>
-            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/schedule">Schedule</NavPageLink></li>
-            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/tickets">Tickets</NavPageLink></li>
-            <li><Link className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/sponsor">Sponsor</Link></li>
-            <li><Link className="text-xs md:label-md text-on-surface-variant hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/volunteer">Volunteer Program</Link></li>
-            <li><Link className="text-xs md:label-md text-primary-fixed hover:text-primary-fixed transition-colors uppercase font-bold tracking-wider" to="/volunteer/apply">Apply to Volunteer</Link></li>
+            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-ink transition-colors uppercase font-bold tracking-wider" to="/ghana-2026">Ghana 2027</NavPageLink></li>
+            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-ink transition-colors uppercase font-bold tracking-wider" to="/schedule">Schedule</NavPageLink></li>
+            <li><NavPageLink className="text-xs md:label-md text-on-surface-variant hover:text-primary-ink transition-colors uppercase font-bold tracking-wider" to="/tickets">Tickets</NavPageLink></li>
+            <li><Link className="text-xs md:label-md text-on-surface-variant hover:text-primary-ink transition-colors uppercase font-bold tracking-wider" to="/sponsor">Sponsor</Link></li>
+            <li><Link className="text-xs md:label-md text-on-surface-variant hover:text-primary-ink transition-colors uppercase font-bold tracking-wider" to="/volunteer">Volunteer Program</Link></li>
+            <li><Link className="text-xs md:label-md text-primary-ink hover:text-primary-ink transition-colors uppercase font-bold tracking-wider" to="/volunteer/apply">Apply to Volunteer</Link></li>
           </ul>
         </div>
         
         {/* Information Links */}
         <div className="lg:col-span-2">
-          <h5 className="text-[10px] md:label-md text-primary font-black uppercase tracking-widest mb-6 border-l-2 border-secondary pl-3">Information</h5>
+          <h5 className="text-[10px] md:label-md text-primary font-black uppercase tracking-widest mb-6 border-l-2 border-secondary-ink pl-3">Information</h5>
           <ul className="space-y-4">
-            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary transition-colors uppercase font-bold tracking-wider" href="#">Privacy Policy</a></li>
-            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary transition-colors uppercase font-bold tracking-wider" href="#">Code of Conduct</a></li>
-            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary transition-colors uppercase font-bold tracking-wider" href="#">Contact Us</a></li>
-            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary transition-colors uppercase font-bold tracking-wider" href="#">Press Kit</a></li>
+            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary-ink transition-colors uppercase font-bold tracking-wider" href="#">Privacy Policy</a></li>
+            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary-ink transition-colors uppercase font-bold tracking-wider" href="#">Code of Conduct</a></li>
+            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary-ink transition-colors uppercase font-bold tracking-wider" href="#">Contact Us</a></li>
+            <li><a className="text-xs md:label-md text-on-surface-variant hover:text-secondary-ink transition-colors uppercase font-bold tracking-wider" href="#">Press Kit</a></li>
           </ul>
         </div>
 
         {/* Subscribe Section */}
         <div className="lg:col-span-4">
-          <h5 className="text-[10px] md:label-md text-primary font-black uppercase tracking-widest mb-4 border-l-2 border-primary-fixed pl-3">Stay Updated</h5>
+          <h5 className="text-[10px] md:label-md text-primary font-black uppercase tracking-widest mb-4 border-l-2 border-primary-ink pl-3">Stay Updated</h5>
           <p className="text-sm text-on-surface-variant mb-6">
             Subscribe to our newsletter to receive the latest updates, speaker announcements, and exclusive early-bird ticket offers.
           </p>
           {success ? (
-            <div className="bg-primary-fixed/10 border border-primary-fixed/30 rounded-lg px-4 py-3 text-sm text-primary-fixed flex items-center gap-2">
+            <div className="bg-primary-fixed/10 border border-primary-ink/30 rounded-lg px-4 py-3 text-sm text-primary-ink flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               Thanks for subscribing! We&apos;ll keep you updated.
             </div>
@@ -127,7 +127,7 @@ export default function Footer() {
                 placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setError('') }}
-                className="flex-1 bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 text-sm text-on-surface focus:outline-none focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed transition-all"
+                className="flex-1 bg-surface-container border border-outline-variant/30 rounded-lg px-4 py-3 text-sm text-on-surface focus:outline-none focus:border-primary-ink focus:ring-1 focus:ring-primary-ink transition-all"
                 required
                 disabled={loading}
               />
@@ -147,9 +147,9 @@ export default function Footer() {
       </div>
       
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-        <p className="text-[10px] md:label-md text-on-surface-variant/60 uppercase tracking-widest">© 2026 Ummah Tech Fest Ghana. Crafted with Iman and Innovation.</p>
+        <p className="text-[10px] md:label-md text-on-surface-variant/75 uppercase tracking-widest">© 2026 Ummah Tech Fest Ghana. Crafted with Iman and Innovation.</p>
         <div className="flex gap-6">
-           <span className="text-[10px] text-secondary font-black uppercase tracking-widest">Shared with the Ummah</span>
+           <span className="text-[10px] text-secondary-ink font-black uppercase tracking-widest">Shared with the Ummah</span>
         </div>
       </div>
     </footer>

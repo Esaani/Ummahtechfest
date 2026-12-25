@@ -37,13 +37,13 @@ function StatCard({ icon, label, value, sub, accent = false, to }) {
     <div
       className={`glass-card rounded-2xl p-6 flex flex-col gap-3 border transition-all duration-300 hover:scale-[1.02] ${
         accent
-          ? 'border-[var(--primary-neon)]/30 hover:border-[var(--primary-neon)]/60 hover:shadow-[0_0_24px_rgba(163,250,1,0.15)]'
-          : 'border-white/10 hover:border-white/20'
+          ? 'border-[var(--primary-ink)]/30 hover:border-[var(--primary-ink)]/60 hover:shadow-[0_0_24px_rgba(163,250,1,0.15)]'
+          : 'border-outline-variant/70 hover:border-outline-variant'
       }`}
     >
       <div className="flex items-center justify-between">
         <span
-          className={`material-symbols-outlined text-3xl ${accent ? 'text-[var(--primary-neon)]' : 'text-primary-fixed'}`}
+          className={`material-symbols-outlined text-3xl ${accent ? 'text-[var(--primary-ink)]' : 'text-primary-ink'}`}
         >
           {icon}
         </span>
@@ -74,7 +74,7 @@ function ProgressBar({ label, value, total, color = '#a3fa01' }) {
           {fmt(value)} <span className="opacity-50">/ {fmt(total)}</span>
         </span>
       </div>
-      <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+      <div className="h-2 bg-surface-container-high rounded-full overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-700"
           style={{ width: `${pct}%`, background: color }}
@@ -88,13 +88,13 @@ function SectionTitle({ icon, title, to, linkLabel }) {
   return (
     <div className="flex items-center justify-between mb-4">
       <div className="flex items-center gap-2">
-        <span className="material-symbols-outlined text-xl text-primary-fixed">{icon}</span>
+        <span className="material-symbols-outlined text-xl text-primary-ink">{icon}</span>
         <h2 className="headline-sm text-on-surface">{title}</h2>
       </div>
       {to && (
         <Link
           to={to}
-          className="text-xs font-technical text-[var(--primary-neon)] hover:opacity-80 transition-opacity flex items-center gap-1"
+          className="text-xs font-technical text-[var(--primary-ink)] hover:opacity-80 transition-opacity flex items-center gap-1"
         >
           {linkLabel || 'View all'}
           <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -107,9 +107,9 @@ function SectionTitle({ icon, title, to, linkLabel }) {
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="glass-panel rounded-xl px-4 py-2 border border-white/15 text-sm">
+      <div className="glass-panel rounded-xl px-4 py-2 border border-outline-variant text-sm">
         <p className="font-technical text-on-surface-variant">{label}</p>
-        <p className="font-bold text-[var(--primary-neon)]">{payload[0].value} registrations</p>
+        <p className="font-bold text-[var(--primary-ink)]">{payload[0].value} registrations</p>
       </div>
     )
   }
@@ -209,14 +209,14 @@ export default function AdminDashboard() {
       </div>
 
       {/* ── Registration Trend ─────────────────────────────── */}
-      <div className="glass-card rounded-2xl p-6 border border-white/10">
+      <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
         <SectionTitle icon="trending_up" title="Registration Trend — Last 30 Days" />
         {loading ? (
-          <div className="h-48 flex items-center justify-center text-on-surface-variant/50 font-technical text-sm animate-pulse">
+          <div className="h-48 flex items-center justify-center text-on-surface-variant/70 font-technical text-sm animate-pulse">
             Loading chart…
           </div>
         ) : trendData.length === 0 ? (
-          <div className="h-48 flex items-center justify-center text-on-surface-variant/40 font-technical text-sm">
+          <div className="h-48 flex items-center justify-center text-on-surface-variant/70 font-technical text-sm">
             No registrations in the last 30 days.
           </div>
         ) : (
@@ -259,7 +259,7 @@ export default function AdminDashboard() {
       {/* ── Speaker Stats + Volunteer Stats ────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Speakers */}
-        <div className="glass-card rounded-2xl p-6 border border-white/10">
+        <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
           <SectionTitle
             icon="record_voice_over"
             title="Speaker Applications"
@@ -270,24 +270,24 @@ export default function AdminDashboard() {
             <ProgressBar label="Approved" value={spk.approved} total={spk.total} color="#a3fa01" />
             <ProgressBar label="Rejected" value={spk.rejected} total={spk.total} color="#f87171" />
           </div>
-          <div className="mt-5 pt-4 border-t border-white/10 flex gap-4 text-sm font-technical text-on-surface-variant">
+          <div className="mt-5 pt-4 border-t border-outline-variant/70 flex gap-4 text-sm font-technical text-on-surface-variant">
             <div>
               <span className="text-on-surface font-bold text-lg">{fmt(spk.total)}</span>
               <span className="ml-1">total</span>
             </div>
             <div>
-              <span className="text-[var(--secondary-gold)] font-bold text-lg">{fmt(spk.pending)}</span>
+              <span className="text-[var(--secondary-ink)] font-bold text-lg">{fmt(spk.pending)}</span>
               <span className="ml-1">pending</span>
             </div>
             <div>
-              <span className="text-[var(--primary-neon)] font-bold text-lg">{fmt(spk.approved)}</span>
+              <span className="text-[var(--primary-ink)] font-bold text-lg">{fmt(spk.approved)}</span>
               <span className="ml-1">approved</span>
             </div>
           </div>
         </div>
 
         {/* Volunteers */}
-        <div className="glass-card rounded-2xl p-6 border border-white/10">
+        <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
           <SectionTitle
             icon="group"
             title="Volunteer Applications"
@@ -298,17 +298,17 @@ export default function AdminDashboard() {
             <ProgressBar label="Approved" value={vol.approved} total={vol.total} color="#a3fa01" />
             <ProgressBar label="Rejected" value={vol.rejected} total={vol.total} color="#f87171" />
           </div>
-          <div className="mt-5 pt-4 border-t border-white/10 flex gap-4 text-sm font-technical text-on-surface-variant">
+          <div className="mt-5 pt-4 border-t border-outline-variant/70 flex gap-4 text-sm font-technical text-on-surface-variant">
             <div>
               <span className="text-on-surface font-bold text-lg">{fmt(vol.total)}</span>
               <span className="ml-1">total</span>
             </div>
             <div>
-              <span className="text-[var(--secondary-gold)] font-bold text-lg">{fmt(vol.pending)}</span>
+              <span className="text-[var(--secondary-ink)] font-bold text-lg">{fmt(vol.pending)}</span>
               <span className="ml-1">pending</span>
             </div>
             <div>
-              <span className="text-[var(--primary-neon)] font-bold text-lg">{fmt(vol.approved)}</span>
+              <span className="text-[var(--primary-ink)] font-bold text-lg">{fmt(vol.approved)}</span>
               <span className="ml-1">approved</span>
             </div>
           </div>
@@ -318,21 +318,21 @@ export default function AdminDashboard() {
       {/* ── Donations & Sponsors + Schedule ────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Donations */}
-        <div className="glass-card rounded-2xl p-6 border border-white/10 col-span-1 md:col-span-2">
+        <div className="glass-card rounded-2xl p-6 border border-outline-variant/70 col-span-1 md:col-span-2">
           <SectionTitle icon="payments" title="Donations & Sponsors" />
           <div className="grid grid-cols-2 gap-6">
             <div className="flex flex-col gap-2">
               <p className="text-xs font-technical text-on-surface-variant uppercase tracking-widest">
                 Total Donations
               </p>
-              <p className="text-3xl font-headline font-bold text-[var(--primary-neon)]">
+              <p className="text-3xl font-headline font-bold text-[var(--primary-ink)]">
                 {loading ? '…' : fmtGhs(don.total_amount)}
               </p>
               <p className="text-sm text-on-surface-variant font-technical">
                 {fmt(don.count)} successful donation{don.count !== 1 ? 's' : ''}
               </p>
               <div className="mt-auto pt-4">
-                <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-surface-container-high rounded-full overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-[#a3fa01] to-[#e9c349] transition-all duration-700"
                     style={{ width: don.count > 0 ? '100%' : '0%' }}
@@ -340,11 +340,11 @@ export default function AdminDashboard() {
                 </div>
               </div>
             </div>
-            <div className="flex flex-col gap-2 pl-6 border-l border-white/10">
+            <div className="flex flex-col gap-2 pl-6 border-l border-outline-variant/70">
               <p className="text-xs font-technical text-on-surface-variant uppercase tracking-widest">
                 Sponsor Inquiries
               </p>
-              <p className="text-3xl font-headline font-bold text-[var(--secondary-gold)]">
+              <p className="text-3xl font-headline font-bold text-[var(--secondary-ink)]">
                 {loading ? '…' : fmt(spo.total)}
               </p>
               <p className="text-sm text-on-surface-variant font-technical">
@@ -352,7 +352,7 @@ export default function AdminDashboard() {
               </p>
               <Link
                 to="sponsors"
-                className="mt-auto text-xs font-technical text-[var(--primary-neon)] hover:opacity-80 flex items-center gap-1 transition-opacity"
+                className="mt-auto text-xs font-technical text-[var(--primary-ink)] hover:opacity-80 flex items-center gap-1 transition-opacity"
               >
                 Manage sponsors
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -362,10 +362,10 @@ export default function AdminDashboard() {
         </div>
 
         {/* Schedule */}
-        <div className="glass-card rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+        <div className="glass-card rounded-2xl p-6 border border-outline-variant/70 flex flex-col justify-between">
           <SectionTitle icon="calendar_month" title="Session Schedule" to="schedule" />
           <div className="flex-1 flex flex-col items-center justify-center py-4 gap-3">
-            <span className="material-symbols-outlined text-6xl text-primary-fixed/60">
+            <span className="material-symbols-outlined text-6xl text-primary-ink/80">
               event_note
             </span>
             <p className="text-4xl font-headline font-bold text-on-surface">
@@ -377,7 +377,7 @@ export default function AdminDashboard() {
           </div>
           <Link
             to="schedule"
-            className="w-full text-center py-3 rounded-xl border border-primary-fixed/30 text-primary-fixed font-technical text-sm font-semibold hover:bg-primary-fixed/10 transition-colors"
+            className="w-full text-center py-3 rounded-xl border border-primary-ink/30 text-primary-ink font-technical text-sm font-semibold hover:bg-primary-fixed/10 transition-colors"
           >
             Manage Schedule
           </Link>
@@ -385,14 +385,14 @@ export default function AdminDashboard() {
       </div>
 
       {/* ── Quick Actions ───────────────────────────────────── */}
-      <div className="glass-card rounded-2xl p-6 border border-white/10">
+      <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
         <SectionTitle icon="bolt" title="Quick Actions" />
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {QUICK_ACTIONS.map((action) => (
             <Link
               key={action.to + action.label}
               to={action.to}
-              className="flex flex-col items-center gap-2 p-4 rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 transition-all duration-200 group"
+              className="flex flex-col items-center gap-2 p-4 rounded-xl border border-outline-variant/70 hover:border-outline-variant hover:bg-surface-container transition-all duration-200 group"
             >
               <span
                 className="material-symbols-outlined text-3xl transition-transform duration-200 group-hover:scale-110"
@@ -409,18 +409,18 @@ export default function AdminDashboard() {
       </div>
 
       {/* ── Registration status breakdown ──────────────────── */}
-      <div className="glass-card rounded-2xl p-6 border border-white/10">
+      <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
         <SectionTitle icon="donut_large" title="Registration Status Breakdown" to="submissions" />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
             { label: 'Total', value: reg.total, color: 'text-on-surface' },
-            { label: 'Pending / Under Review', value: reg.pending, color: 'text-[var(--secondary-gold)]' },
-            { label: 'Approved', value: reg.approved, color: 'text-[var(--primary-neon)]' },
+            { label: 'Pending / Under Review', value: reg.pending, color: 'text-[var(--secondary-ink)]' },
+            { label: 'Approved', value: reg.approved, color: 'text-[var(--primary-ink)]' },
             { label: 'Paid', value: reg.paid, color: 'text-blue-400' },
           ].map((item) => (
             <div
               key={item.label}
-              className="flex flex-col items-center justify-center gap-1 py-5 px-3 rounded-xl bg-white/5 border border-white/10"
+              className="flex flex-col items-center justify-center gap-1 py-5 px-3 rounded-xl bg-surface-container border border-outline-variant/70"
             >
               <p className={`text-3xl font-headline font-bold ${item.color}`}>
                 {loading ? '…' : fmt(item.value)}
@@ -434,7 +434,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* ── Footer note ─────────────────────────────────────── */}
-      <p className="text-xs font-technical text-on-surface-variant/40 text-center pb-4">
+      <p className="text-xs font-technical text-on-surface-variant/70 text-center pb-4">
         Ummah Tech Fest Ghana 2027 · Admin Portal · Data updates in real time
       </p>
     </div>

@@ -74,7 +74,7 @@ export default function ResetPassword() {
         subtitle="Your password has been changed successfully."
       >
         <div className="text-center md:text-left space-y-6">
-          <span className="material-symbols-outlined text-primary-fixed text-5xl">check_circle</span>
+          <span className="material-symbols-outlined text-primary-ink text-5xl">check_circle</span>
           <button
             type="button"
             className="w-full bg-primary-fixed text-on-primary-fixed py-4 rounded-xl label-md font-bold uppercase tracking-widest"
@@ -93,7 +93,7 @@ export default function ResetPassword() {
       subtitle="Use at least 8 characters with a mix you have not used here before."
       footer={
         <p className="body-md text-on-surface-variant text-center md:text-left">
-          <Link to="/login" className="text-primary-fixed font-bold hover:underline">
+          <Link to="/login" className="text-primary-ink font-bold hover:underline">
             Back to sign in
           </Link>
         </p>
@@ -108,7 +108,7 @@ export default function ResetPassword() {
         <HoneypotField value={honeypot} onChange={setHoneypot} />
         <FormField label="New password" htmlFor="password" required>
           <div className="relative group">
-            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary-fixed">
+            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary-ink">
               lock
             </span>
             <FormInput
@@ -123,7 +123,7 @@ export default function ResetPassword() {
             />
             <button
               type="button"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary-fixed p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary-ink p-1"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
@@ -135,7 +135,7 @@ export default function ResetPassword() {
         </FormField>
         <FormField label="Confirm password" htmlFor="password_confirm" required>
           <div className="relative group">
-            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary-fixed">
+            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary-ink">
               lock
             </span>
             <FormInput

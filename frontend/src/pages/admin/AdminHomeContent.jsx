@@ -138,7 +138,7 @@ export default function AdminHomeContent() {
       </p>
 
       {error && <p className="mb-4 p-3 rounded-lg bg-error/10 body-md" role="alert">{error}</p>}
-      {message && <p className="mb-4 p-3 rounded-lg bg-primary-fixed/10 body-md text-primary-fixed">{message}</p>}
+      {message && <p className="mb-4 p-3 rounded-lg bg-primary-fixed/10 body-md text-primary-ink">{message}</p>}
 
       <form onSubmit={handleSave} className="space-y-10">
         <section className="glass-card p-6 rounded-2xl border border-outline-variant/30 space-y-4">

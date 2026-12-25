@@ -136,9 +136,9 @@ export default function Sponsor() {
       <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16 md:mb-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="text-center lg:text-left" data-aos="fade-right">
-            <span className="label-md text-secondary tracking-widest uppercase mb-4 block text-[10px] md:text-xs">Sponsor with us</span>
+            <span className="label-md text-secondary-ink tracking-widest uppercase mb-4 block text-[10px] md:text-xs">Sponsor with us</span>
             <h1 className="text-4xl md:headline-xl text-primary mb-6 uppercase leading-tight">
-              Empower the Future of <span className="text-primary-fixed">Muslim Tech.</span>
+              Empower the Future of <span className="text-primary-ink">Muslim Tech.</span>
             </h1>
             <p className="text-sm md:body-lg text-on-surface-variant mb-8 max-w-xl mx-auto lg:mx-0">
               Join us in Accra for West Africa&apos;s most influential gathering of Muslim technologists, innovators, and entrepreneurs.
@@ -157,8 +157,8 @@ export default function Sponsor() {
                 loading="eager"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-xl border-l-4 border-primary-fixed max-w-xs shadow-2xl">
-              <p className="headline-sm text-primary-fixed mb-1">{heroStat.value}</p>
+            <div className="absolute -bottom-6 -left-6 glass-panel p-6 rounded-xl border-l-4 border-primary-ink max-w-xs shadow-2xl">
+              <p className="headline-sm text-primary-ink mb-1">{heroStat.value}</p>
               <p className="label-md text-on-surface uppercase text-[10px] tracking-widest font-black">{heroStat.label}</p>
             </div>
           </div>
@@ -167,8 +167,8 @@ export default function Sponsor() {
 
       {submitted && (
         <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12">
-          <div className="glass-panel p-8 rounded-2xl border border-primary-fixed/30 text-center">
-            <span className="material-symbols-outlined text-primary-fixed text-5xl mb-4">check_circle</span>
+          <div className="glass-panel p-8 rounded-2xl border border-primary-ink/30 text-center">
+            <span className="material-symbols-outlined text-primary-ink text-5xl mb-4">check_circle</span>
             <h2 className="headline-sm text-primary mb-2">Inquiry received</h2>
             <p className="body-md text-on-surface-variant">Our sponsorship team will contact you within 24 hours.</p>
           </div>
@@ -178,7 +178,7 @@ export default function Sponsor() {
       <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24" id="tiers">
         <div className="text-center mb-12 md:mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:headline-lg text-primary mb-4 uppercase">
-            Sponsorship <span className="text-primary-fixed">Tiers</span>
+            Sponsorship <span className="text-primary-ink">Tiers</span>
           </h2>
           <div className="h-1 w-24 bg-primary-fixed mx-auto" />
         </div>
@@ -197,7 +197,7 @@ export default function Sponsor() {
                         col.highlight_column ? 'bg-primary-fixed/5' : ''
                       }`}
                     >
-                      <div className={`headline-sm uppercase ${col.highlight_column ? 'text-primary-fixed' : 'text-secondary'}`}>
+                      <div className={`headline-sm uppercase ${col.highlight_column ? 'text-primary-ink' : 'text-secondary-ink'}`}>
                         {col.name}
                       </div>
                       {col.price_display && (
@@ -209,13 +209,13 @@ export default function Sponsor() {
               </thead>
               <tbody className="text-on-surface">
                 {tableRows.map((row) => (
-                  <tr key={row.key || row.label} className="border-t border-outline-variant/20 hover:bg-white/5 transition-colors">
+                  <tr key={row.key || row.label} className="border-t border-outline-variant/20 hover:bg-surface-container transition-colors">
                     <td className="p-6 label-md text-primary font-bold uppercase">{row.label}</td>
                     {columns.map((col) => (
                       <td
                         key={col.slug}
                         className={`p-6 text-center border-x border-outline-variant/20 text-sm md:text-base ${
-                          col.highlight_column ? 'bg-primary-fixed/5 font-bold text-primary-fixed' : ''
+                          col.highlight_column ? 'bg-primary-fixed/5 font-bold text-primary-ink' : ''
                         }`}
                       >
                         {row.values?.[col.slug] ?? '—'}
@@ -234,11 +234,11 @@ export default function Sponsor() {
           {WHY_SPONSOR.map((item, i) => (
             <div
               key={item.title}
-              className="glass-panel p-10 rounded-2xl relative overflow-hidden group hover:border-primary-fixed transition-all duration-500"
+              className="glass-panel p-10 rounded-2xl relative overflow-hidden group hover:border-primary-ink transition-all duration-500"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
-              <span className="material-symbols-outlined text-primary-fixed text-3xl mb-4">{item.icon}</span>
+              <span className="material-symbols-outlined text-primary-ink text-3xl mb-4">{item.icon}</span>
               <h3 className="headline-sm text-primary mb-4 uppercase font-bold">{item.title}</h3>
               <p className="text-sm md:body-md text-on-surface-variant relative z-10">{item.text}</p>
             </div>
@@ -252,7 +252,7 @@ export default function Sponsor() {
             <div className="p-8 md:p-10 lg:p-12 bg-surface-container-high/50 lg:border-r border-outline-variant/20 flex flex-col gap-8">
               <div>
                 <h2 className="text-2xl md:headline-md text-primary mb-4 uppercase font-bold">
-                  Sponsor <span className="text-primary-fixed">Inquiry</span>
+                  Sponsor <span className="text-primary-ink">Inquiry</span>
                 </h2>
                 <p className="text-sm md:body-md text-on-surface-variant">
                   Tell us about your company and sponsorship goals. Our team will follow up within 24 hours at the email you provide.
@@ -262,7 +262,7 @@ export default function Sponsor() {
               <ul className="space-y-5">
                 {WHY_SPONSOR.map((item) => (
                   <li key={item.title} className="flex gap-4">
-                    <span className="material-symbols-outlined text-primary-fixed shrink-0">{item.icon}</span>
+                    <span className="material-symbols-outlined text-primary-ink shrink-0">{item.icon}</span>
                     <div>
                       <p className="label-md text-primary font-bold uppercase text-xs tracking-wider">{item.title}</p>
                       <p className="text-sm text-on-surface-variant mt-1">{item.text}</p>
@@ -271,9 +271,9 @@ export default function Sponsor() {
                 ))}
               </ul>
 
-              <div className="glass-panel rounded-xl p-5 border border-primary-fixed/20">
+              <div className="glass-panel rounded-xl p-5 border border-primary-ink/20">
                 <p className="label-md text-on-surface-variant uppercase text-[10px] tracking-widest mb-2">Selected tier</p>
-                <p className="headline-sm text-primary-fixed">{selectedTier?.label}</p>
+                <p className="headline-sm text-primary-ink">{selectedTier?.label}</p>
                 {selectedTier?.description && (
                   <p className="text-sm text-on-surface-variant mt-2">{selectedTier.description}</p>
                 )}

@@ -749,7 +749,7 @@ function SponsorPagePanel({ onError }) {
       <p className="body-md text-on-surface-variant">
         Hero image on the public <strong>/sponsor</strong> page (large image beside the headline on desktop).
       </p>
-      {message && <p className="p-3 rounded-lg bg-primary-fixed/10 body-md text-primary-fixed">{message}</p>}
+      {message && <p className="p-3 rounded-lg bg-primary-fixed/10 body-md text-primary-ink">{message}</p>}
       <MediaUploadField
         label="Hero image"
         folder="sponsor"

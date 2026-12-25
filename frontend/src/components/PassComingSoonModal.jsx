@@ -12,7 +12,7 @@ export default function PassComingSoonModal({ pass, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pass-soon-title"
@@ -27,7 +27,7 @@ export default function PassComingSoonModal({ pass, onClose }) {
           <span className="material-symbols-outlined">close</span>
         </button>
         <div className="text-center mb-6">
-          <span className="material-symbols-outlined text-5xl text-secondary mb-4">
+          <span className="material-symbols-outlined text-5xl text-secondary-ink mb-4">
             {isWaitlist ? 'confirmation_number' : pass.flow === 'volunteer' ? 'volunteer_activism' : 'schedule'}
           </span>
           <h2 id="pass-soon-title" className="headline-sm text-primary mb-2">

@@ -10,8 +10,8 @@ export default function RegistrationStepGate({ stepKey }) {
 
   return (
     <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-secondary/15 border border-secondary/30 mb-8">
-        <span className="material-symbols-outlined text-secondary text-4xl">{step.icon}</span>
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-secondary/15 border border-secondary-ink/30 mb-8">
+        <span className="material-symbols-outlined text-secondary-ink text-4xl">{step.icon}</span>
       </div>
       <h1 className="headline-lg text-primary mb-4">{step.title} — coming soon</h1>
       <p className="body-lg text-on-surface-variant mb-10">{step.message}</p>

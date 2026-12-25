@@ -15,7 +15,7 @@ const TASK_STATUS_OPTIONS = [
 const STATUS_COLORS = {
   pending:     'text-on-surface-variant border-outline-variant/40',
   in_progress: 'text-primary border-primary/40',
-  done:        'text-primary-fixed border-primary-fixed/40',
+  done:        'text-primary-ink border-primary-ink/40',
 }
 
 function formatDate(iso) {
@@ -111,7 +111,7 @@ function TaskForm({ volunteers, roles, initial, onSave, onCancel, saving }) {
                   value={opt}
                   checked={form.assign_to === opt}
                   onChange={() => set('assign_to', opt)}
-                  className="accent-primary"
+                  className="accent-primary-ink"
                 />
                 <span className="body-md text-sm">{opt === 'volunteer' ? 'Specific volunteer' : 'Entire role'}</span>
               </label>
@@ -230,7 +230,7 @@ function AnnouncementForm({ roles, initial, onSave, onCancel, saving }) {
               type="checkbox"
               checked={form.is_published}
               onChange={(e) => set('is_published', e.target.checked)}
-              className="accent-primary w-4 h-4"
+              className="accent-primary-ink w-4 h-4"
             />
             <span className="body-md text-sm">Published (visible to volunteers)</span>
           </label>
@@ -392,7 +392,7 @@ export default function AdminVolunteerPortal() {
             onClick={() => setTab(t.id)}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg label-md transition-colors ${
               tab === t.id
-                ? 'bg-primary-fixed/15 text-primary-fixed border border-primary-fixed/30 font-bold'
+                ? 'bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold'
                 : 'text-on-surface-variant border border-outline-variant/30 hover:bg-surface-bright/20'
             }`}
           >
@@ -489,7 +489,7 @@ export default function AdminVolunteerPortal() {
                       type="button"
                       onClick={() => handleDeleteTask(task.id)}
                       disabled={deletingId === task.id}
-                      className="p-1.5 rounded-lg hover:bg-error/10 text-error/70 disabled:opacity-50"
+                      className="p-1.5 rounded-lg hover:bg-error/10 text-error disabled:opacity-50"
                       aria-label="Delete task"
                     >
                       <span className="material-symbols-outlined text-[18px]">delete</span>
@@ -572,7 +572,7 @@ export default function AdminVolunteerPortal() {
                         type="button"
                         onClick={() => handleDeleteAnn(ann.id)}
                         disabled={deletingId === ann.id}
-                        className="p-1.5 rounded-lg hover:bg-error/10 text-error/70 disabled:opacity-50"
+                        className="p-1.5 rounded-lg hover:bg-error/10 text-error disabled:opacity-50"
                         aria-label="Delete announcement"
                       >
                         <span className="material-symbols-outlined text-[18px]">delete</span>

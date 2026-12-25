@@ -60,7 +60,7 @@ export default function AdminSections() {
             <Link
               key={s.id}
               to={`/admin/sections/${s.id}`}
-              className="glass-card flex items-center justify-between p-5 rounded-xl border border-outline-variant/30 hover:border-primary-fixed/40 transition-all"
+              className="glass-card flex items-center justify-between p-5 rounded-xl border border-outline-variant/30 hover:border-primary-ink/40 transition-all"
             >
               <div>
                 <p className="headline-sm text-primary">{s.label}</p>
@@ -70,7 +70,7 @@ export default function AdminSections() {
                 <span
                   className={`label-md px-3 py-1 rounded-full text-xs uppercase ${
                     s.is_published
-                      ? 'bg-primary-fixed/20 text-primary-fixed'
+                      ? 'bg-primary-fixed/20 text-primary-ink'
                       : 'bg-surface-variant text-on-surface-variant'
                   }`}
                 >
@@ -83,7 +83,7 @@ export default function AdminSections() {
           {sections.length === 0 && (
             <p className="body-md text-on-surface-variant">
               No sections for this page. Run{' '}
-              <code className="text-primary-fixed">python manage.py seed</code>.
+              <code className="text-primary-ink">python manage.py seed</code>.
             </p>
           )}
         </div>

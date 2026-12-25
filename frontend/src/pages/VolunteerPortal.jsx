@@ -13,7 +13,7 @@ const TABS = [
 const TASK_STATUS_META = {
   pending:     { label: 'Pending',     color: 'text-on-surface-variant border-outline-variant/40' },
   in_progress: { label: 'In Progress', color: 'text-primary border-primary/40' },
-  done:        { label: 'Done',        color: 'text-primary-fixed border-primary-fixed/40' },
+  done:        { label: 'Done',        color: 'text-primary-ink border-primary-ink/40' },
 }
 
 function TaskCard({ task, onToggle, toggling }) {
@@ -21,7 +21,7 @@ function TaskCard({ task, onToggle, toggling }) {
   const meta = TASK_STATUS_META[task.status] || TASK_STATUS_META.pending
 
   return (
-    <div className={`glass-card p-5 rounded-2xl border transition-all ${isDone ? 'border-primary-fixed/20 opacity-70' : 'border-outline-variant/30'}`}>
+    <div className={`glass-card p-5 rounded-2xl border transition-all ${isDone ? 'border-primary-ink/20 opacity-70' : 'border-outline-variant/30'}`}>
       <div className="flex items-start gap-4">
         <button
           type="button"
@@ -30,8 +30,8 @@ function TaskCard({ task, onToggle, toggling }) {
           aria-label={isDone ? 'Mark as pending' : 'Mark as done'}
           className={`mt-0.5 flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all disabled:opacity-50 ${
             isDone
-              ? 'bg-primary-fixed border-primary-fixed text-on-primary-fixed'
-              : 'border-outline-variant hover:border-primary-fixed'
+              ? 'bg-primary-fixed border-primary-ink text-on-primary-fixed'
+              : 'border-outline-variant hover:border-primary-ink'
           }`}
         >
           {isDone && <span className="material-symbols-outlined text-[14px]">check</span>}
@@ -64,7 +64,7 @@ function AnnouncementCard({ item }) {
   return (
     <div className="glass-card p-6 rounded-2xl border border-outline-variant/30">
       <div className="flex items-start justify-between gap-4 mb-2">
-        <h3 className="headline-sm text-primary-fixed">{item.title}</h3>
+        <h3 className="headline-sm text-primary-ink">{item.title}</h3>
         {item.target_role_name && (
           <span className="text-xs border border-primary/30 text-primary px-2 py-0.5 rounded-full whitespace-nowrap">
             {item.target_role_name}
@@ -93,7 +93,7 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
   })()
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 xl:w-72 shrink-0 fixed top-0 left-0 h-screen bg-[#131313] border-r border-outline-variant/10 z-40">
+    <aside className="hidden lg:flex flex-col w-64 xl:w-72 shrink-0 fixed top-0 left-0 h-screen bg-surface-container-low border-r border-outline-variant/10 z-40">
       {/* Logo */}
       <div className="px-6 py-5 border-b border-outline-variant/10">
         <Link to="/">
@@ -104,7 +104,7 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
       {/* User profile */}
       <div className="px-6 py-5 border-b border-outline-variant/10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-primary-fixed/15 flex items-center justify-center text-primary-fixed font-black text-sm shrink-0">
+          <div className="w-10 h-10 rounded-full bg-primary-fixed/15 flex items-center justify-center text-primary-ink font-black text-sm shrink-0">
             {initials}
           </div>
           <div className="min-w-0">
@@ -120,7 +120,7 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        <p className="px-3 mb-2 text-[10px] font-black uppercase tracking-widest text-on-surface-variant/50">Portal</p>
+        <p className="px-3 mb-2 text-[10px] font-black uppercase tracking-widest text-on-surface-variant/70">Portal</p>
         {TABS.map((t) => {
           const active = tab === t.id
           return (
@@ -130,11 +130,11 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
               onClick={() => setTab(t.id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                 active
-                  ? 'bg-primary-fixed/15 text-primary-fixed'
-                  : 'text-on-surface-variant hover:bg-white/5 hover:text-on-surface'
+                  ? 'bg-primary-fixed/15 text-primary-ink'
+                  : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
               }`}
             >
-              <span className={`material-symbols-outlined text-xl ${active ? 'text-primary-fixed' : 'text-on-surface-variant'}`}>
+              <span className={`material-symbols-outlined text-xl ${active ? 'text-primary-ink' : 'text-on-surface-variant'}`}>
                 {t.icon}
               </span>
               <span className="flex-1 text-left">{t.label}</span>
@@ -152,7 +152,7 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
       <div className="px-3 py-4 border-t border-outline-variant/10 space-y-1">
         <Link
           to="/volunteer"
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
         >
           <span className="material-symbols-outlined text-xl">arrow_back</span>
           Back to site
@@ -160,7 +160,7 @@ function Sidebar({ tab, setTab, summary, user, logout }) {
         <button
           type="button"
           onClick={logout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-error/80 hover:bg-error/10 hover:text-error transition-colors"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-error hover:bg-error/10 hover:text-error transition-colors"
         >
           <span className="material-symbols-outlined text-xl">logout</span>
           Log out
@@ -185,12 +185,12 @@ function MobileTopBar({ tab, user, summary, logout }) {
 
   return (
     <>
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-[#131313]/95 backdrop-blur-xl border-b border-outline-variant/10 h-14 flex items-center justify-between px-4">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-surface-container-low/95 backdrop-blur-xl border-b border-outline-variant/10 h-14 flex items-center justify-between px-4">
         <div className="flex items-center gap-3">
           <Link to="/">
             <img src={logo} alt="Ummah Tech Fest" className="h-7 w-auto object-contain" />
           </Link>
-          <span className="text-outline-variant/40 text-lg">/</span>
+          <span className="text-outline text-lg">/</span>
           <span className="text-sm font-bold text-on-surface">{tabLabel}</span>
         </div>
         <button
@@ -198,7 +198,7 @@ function MobileTopBar({ tab, user, summary, logout }) {
           onClick={() => setMenuOpen((v) => !v)}
           className="w-9 h-9 flex items-center justify-center rounded-xl bg-surface-container/40 border border-outline-variant/20"
         >
-          <div className="w-5 h-5 flex items-center justify-center rounded-full bg-primary-fixed/15 text-primary-fixed font-black text-[10px]">
+          <div className="w-5 h-5 flex items-center justify-center rounded-full bg-primary-fixed/15 text-primary-ink font-black text-[10px]">
             {initials}
           </div>
         </button>
@@ -215,7 +215,7 @@ function MobileTopBar({ tab, user, summary, logout }) {
           </div>
           <div className="flex-1 overflow-y-auto p-4 space-y-2">
             <div className="flex items-center gap-3 p-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-primary-fixed/15 flex items-center justify-center text-primary-fixed font-black text-sm shrink-0">
+              <div className="w-10 h-10 rounded-full bg-primary-fixed/15 flex items-center justify-center text-primary-ink font-black text-sm shrink-0">
                 {initials}
               </div>
               <div>
@@ -248,7 +248,7 @@ function MobileBottomNav({ tab, setTab, taskSummary }) {
   const pendingCount = taskSummary ? taskSummary.pending + taskSummary.in_progress : 0
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#131313]/95 backdrop-blur-xl border-t border-outline-variant/10 flex">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface-container-low/95 backdrop-blur-xl border-t border-outline-variant/10 flex">
       {TABS.map((t) => {
         const active = tab === t.id
         return (
@@ -257,11 +257,11 @@ function MobileBottomNav({ tab, setTab, taskSummary }) {
             type="button"
             onClick={() => setTab(t.id)}
             className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 transition-colors relative ${
-              active ? 'text-primary-fixed' : 'text-on-surface-variant'
+              active ? 'text-primary-ink' : 'text-on-surface-variant'
             }`}
           >
             <span className="relative inline-flex">
-              <span className={`material-symbols-outlined text-2xl ${active ? 'text-primary-fixed' : ''}`}>{t.icon}</span>
+              <span className={`material-symbols-outlined text-2xl ${active ? 'text-primary-ink' : ''}`}>{t.icon}</span>
               {t.id === 'tasks' && pendingCount > 0 && (
                 <span className="absolute -top-1 -right-1 bg-primary text-on-primary text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
                   {pendingCount > 9 ? '9+' : pendingCount}
@@ -386,7 +386,7 @@ export default function VolunteerPortal() {
 
           {/* Page header */}
           <header className="mb-8">
-            <p className="label-md text-primary-fixed uppercase tracking-widest mb-1">Volunteer Portal</p>
+            <p className="label-md text-primary-ink uppercase tracking-widest mb-1">Volunteer Portal</p>
             <h1 className="headline-lg text-primary">
               {tab === 'home' && `Welcome back${user?.first_name ? `, ${user.first_name}` : ''}.`}
               {tab === 'tasks' && 'Your Tasks'}
@@ -394,7 +394,7 @@ export default function VolunteerPortal() {
             </h1>
             {tab === 'home' && assignedRole && (
               <p className="body-lg text-on-surface-variant mt-1">
-                Role: <span className="text-primary-fixed font-semibold">{assignedRole.name}</span>
+                Role: <span className="text-primary-ink font-semibold">{assignedRole.name}</span>
               </p>
             )}
           </header>
@@ -412,8 +412,8 @@ export default function VolunteerPortal() {
                 {[
                   { label: 'Pending',    value: task_summary?.pending ?? 0,    icon: 'radio_button_unchecked', color: 'text-on-surface-variant' },
                   { label: 'In Progress',value: task_summary?.in_progress ?? 0,icon: 'pending',                color: 'text-primary' },
-                  { label: 'Completed',  value: task_summary?.done ?? 0,       icon: 'task_alt',               color: 'text-primary-fixed' },
-                  { label: 'Progress',   value: `${completionPct}%`,            icon: 'donut_large',            color: 'text-secondary-fixed' },
+                  { label: 'Completed',  value: task_summary?.done ?? 0,       icon: 'task_alt',               color: 'text-primary-ink' },
+                  { label: 'Progress',   value: `${completionPct}%`,            icon: 'donut_large',            color: 'text-secondary-ink' },
                 ].map((s) => (
                   <div key={s.label} className="glass-card p-5 rounded-2xl border border-outline-variant/30 text-center">
                     <span className={`material-symbols-outlined text-3xl mb-2 ${s.color}`}>{s.icon}</span>
@@ -423,14 +423,14 @@ export default function VolunteerPortal() {
                 ))}
               </div>
 
-              <div className="glass-card p-6 rounded-2xl border border-primary-fixed/20">
+              <div className="glass-card p-6 rounded-2xl border border-primary-ink/20">
                 <h2 className="headline-sm text-primary mb-3 flex items-center gap-2">
                   <span className="material-symbols-outlined">badge</span>
                   Assignment
                 </h2>
                 {assignedRole ? (
                   <div className="space-y-1">
-                    <p className="body-lg font-semibold text-primary-fixed">{assignedRole.name}</p>
+                    <p className="body-lg font-semibold text-primary-ink">{assignedRole.name}</p>
                     {assignedRole.description && (
                       <p className="body-md text-on-surface-variant">{assignedRole.description}</p>
                     )}
@@ -451,11 +451,11 @@ export default function VolunteerPortal() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="headline-sm text-primary">Tasks</h2>
-                    <button type="button" onClick={() => setTab('tasks')} className="text-sm text-primary-fixed hover:underline">
+                    <button type="button" onClick={() => setTab('tasks')} className="text-sm text-primary-ink hover:underline">
                       View all →
                     </button>
                   </div>
-                  <button type="button" onClick={() => setTab('tasks')} className="text-sm text-primary-fixed hover:underline">
+                  <button type="button" onClick={() => setTab('tasks')} className="text-sm text-primary-ink hover:underline">
                     Open task board →
                   </button>
                 </div>
@@ -465,7 +465,7 @@ export default function VolunteerPortal() {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="headline-sm text-primary">Latest Announcements</h2>
-                    <button type="button" onClick={() => setTab('announcements')} className="text-sm text-primary-fixed hover:underline">
+                    <button type="button" onClick={() => setTab('announcements')} className="text-sm text-primary-ink hover:underline">
                       View all →
                     </button>
                   </div>
@@ -499,7 +499,7 @@ export default function VolunteerPortal() {
                       onClick={() => setTaskFilter(f)}
                       className={`px-3 py-1 rounded-lg label-md text-sm transition-colors ${
                         taskFilter === f
-                          ? 'bg-primary-fixed/15 text-primary-fixed border border-primary-fixed/30'
+                          ? 'bg-primary-fixed/15 text-primary-ink border border-primary-ink/30'
                           : 'text-on-surface-variant border border-outline-variant/30 hover:bg-surface-bright/20'
                       }`}
                     >

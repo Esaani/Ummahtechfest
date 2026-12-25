@@ -72,9 +72,9 @@ function SpecialAccessForm({ pass }) {
       <main className="pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto min-h-screen flex flex-col lg:flex-row gap-12">
         <aside className="h-fit w-full lg:w-72 lg:sticky lg:top-32 hidden lg:block">
           <div className="glass-card p-6 rounded-xl border border-outline-variant/30">
-            <h2 className="headline-sm text-primary-fixed">Registration</h2>
+            <h2 className="headline-sm text-primary-ink">Registration</h2>
             <p className="body-md text-on-surface-variant mb-6">Ghana 2027 Edition</p>
-            <Link to="/signup" className="label-md text-secondary-fixed hover:underline">
+            <Link to="/signup" className="label-md text-secondary-ink hover:underline">
               Change pass
             </Link>
           </div>
@@ -97,8 +97,8 @@ function SpecialAccessForm({ pass }) {
 
           <form className="space-y-10 relative" onSubmit={handleSubmit}>
             <HoneypotField value={honeypot} onChange={setHoneypot} />
-            <div className="glass-card p-8 rounded-2xl border-l-4 border-l-primary-fixed">
-              <h3 className="headline-sm text-white mb-8">Institutional background</h3>
+            <div className="glass-card p-8 rounded-2xl border-l-4 border-l-primary-ink">
+              <h3 className="headline-sm text-primary mb-8">Institutional background</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2 md:col-span-2">
                   <FormField label="Organization name" htmlFor="organization_name" required error={fieldErrors.organization_name}>
@@ -147,9 +147,9 @@ function SpecialAccessForm({ pass }) {
                   )}
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <label className="label-md text-secondary uppercase tracking-wider block">Official website (optional)</label>
+                  <label className="label-md text-secondary-ink uppercase tracking-wider block">Official website (optional)</label>
                   <input
-                    className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface outline-none focus:border-primary-fixed"
+                    className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 text-on-surface outline-none focus:border-primary-ink"
                     placeholder="https://organization.gov.gh"
                     type="url"
                     value={form.organization_website}
@@ -159,12 +159,12 @@ function SpecialAccessForm({ pass }) {
               </div>
             </div>
 
-            <div className="glass-card p-8 rounded-2xl border-l-4 border-l-primary-fixed">
-              <h3 className="headline-sm text-white mb-8">Contribution & impact</h3>
+            <div className="glass-card p-8 rounded-2xl border-l-4 border-l-primary-ink">
+              <h3 className="headline-sm text-primary mb-8">Contribution & impact</h3>
               <FormField label="How will you contribute to the ecosystem?" htmlFor="contribution" required error={fieldErrors.contribution_statement}>
                 <textarea
                   id="contribution"
-                  className="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-4 px-4 text-on-surface outline-none focus:border-primary-fixed resize-none min-h-[120px]"
+                  className="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-4 px-4 text-on-surface outline-none focus:border-primary-ink resize-none min-h-[120px]"
                   rows={5}
                   value={form.contribution_statement}
                   onChange={(e) => {
@@ -175,11 +175,11 @@ function SpecialAccessForm({ pass }) {
               </FormField>
             </div>
 
-            <div className="glass-card p-8 rounded-2xl border border-secondary/30 bg-secondary/5">
+            <div className="glass-card p-8 rounded-2xl border border-secondary-ink/30 bg-secondary/5">
               <div className="flex gap-3 items-start">
-                <span className="material-symbols-outlined text-secondary">info</span>
+                <span className="material-symbols-outlined text-secondary-ink">info</span>
                 <div>
-                  <p className="label-md font-bold text-secondary mb-1">Document upload — coming soon</p>
+                  <p className="label-md font-bold text-secondary-ink mb-1">Document upload — coming soon</p>
                   <p className="body-md text-on-surface-variant text-sm">
                     You can submit your application now. We may request ID or institutional proof by email during review.
                   </p>

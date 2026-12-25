@@ -13,18 +13,18 @@ export default function AdminLayout() {
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-16 flex items-center justify-between gap-4">
           <Link to="/admin" className="flex items-center gap-3">
             <img src={logo} alt="" className="h-8 w-auto" />
-            <span className="label-md text-primary-fixed font-bold uppercase tracking-widest hidden sm:inline">
+            <span className="label-md text-primary-ink font-bold uppercase tracking-widest hidden sm:inline">
               CMS Admin
             </span>
           </Link>
           <div className="flex items-center gap-4">
-            <Link to="/" className="label-md text-on-surface-variant hover:text-primary-fixed hidden md:inline">
+            <Link to="/" className="label-md text-on-surface-variant hover:text-primary-ink hidden md:inline">
               View site
             </Link>
             <span className="label-md text-on-surface-variant truncate max-w-[180px]" title={user?.email}>
               {user?.admin_role_label || user?.email}
             </span>
-            <button type="button" onClick={logout} className="label-md text-secondary-fixed hover:underline">
+            <button type="button" onClick={logout} className="label-md text-secondary-ink hover:underline">
               Log out
             </button>
           </div>
@@ -44,7 +44,7 @@ export default function AdminLayout() {
                     item.isSubItem ? 'pl-11 pr-4 text-[13px]' : 'px-4'
                   } ${
                     isActive
-                      ? 'bg-primary-fixed/15 text-primary-fixed border border-primary-fixed/30 font-bold'
+                      ? 'bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold'
                       : 'text-on-surface-variant hover:bg-surface-bright/20'
                   }`
                 }

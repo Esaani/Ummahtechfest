@@ -67,8 +67,8 @@ export default function PaymentVerify() {
 
   return (
     <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center kente-pattern">
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/15 border border-primary-fixed/30 mb-8">
-        <span className="material-symbols-outlined text-primary-fixed text-4xl">
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-8">
+        <span className="material-symbols-outlined text-primary-ink text-4xl">
           {success ? 'check_circle' : 'hourglass_top'}
         </span>
       </div>

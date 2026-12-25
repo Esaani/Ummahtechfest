@@ -122,14 +122,14 @@ export default function PassRegistrationGate({ children, expectedFlow }) {
 export function SelectedPassBanner({ pass }) {
   if (!pass) return null
   return (
-    <div className="mb-8 flex flex-wrap items-center gap-3 p-4 rounded-xl bg-primary-fixed/10 border border-primary-fixed/20">
-      <span className="material-symbols-outlined text-primary-fixed">{pass.icon}</span>
+    <div className="mb-8 flex flex-wrap items-center gap-3 p-4 rounded-xl bg-primary-fixed/10 border border-primary-ink/20">
+      <span className="material-symbols-outlined text-primary-ink">{pass.icon}</span>
       <div>
         <p className="label-md text-on-surface-variant uppercase tracking-wider">Selected pass</p>
-        <p className="headline-sm text-primary-fixed">{pass.title}</p>
+        <p className="headline-sm text-primary-ink">{pass.title}</p>
       </div>
       {isPassRegistrationPubliclyOpen() && (
-        <Link to="/signup" className="ml-auto label-md text-secondary-fixed hover:underline">
+        <Link to="/signup" className="ml-auto label-md text-secondary-ink hover:underline">
           Change pass
         </Link>
       )}

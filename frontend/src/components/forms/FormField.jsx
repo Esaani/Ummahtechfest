@@ -3,7 +3,7 @@ export function FormField({ label, htmlFor, hint, error, required, children, cla
     <div className={`space-y-1.5 ${className}`}>
       <label htmlFor={htmlFor} className="block text-sm font-medium text-on-surface">
         {label}
-        {required && <span className="text-primary-fixed ml-0.5" aria-hidden="true">*</span>}
+        {required && <span className="text-primary-ink ml-0.5" aria-hidden="true">*</span>}
       </label>
       {hint && <p className="text-xs text-on-surface-variant leading-relaxed">{hint}</p>}
       {children}
@@ -20,9 +20,9 @@ export function FormField({ label, htmlFor, hint, error, required, children, cla
 export function formControlClass(hasError = false) {
   return [
     'form-control w-full rounded-xl border bg-surface-container-high/80 text-on-surface',
-    'px-4 py-3 text-sm leading-relaxed placeholder:text-on-surface-variant/60',
+    'px-4 py-3 text-sm leading-relaxed placeholder:text-on-surface-variant/75',
     'transition-colors duration-200',
-    'focus:outline-none focus:ring-2 focus:ring-primary-fixed/35 focus:border-primary-fixed/50',
+    'focus:outline-none focus:ring-2 focus:ring-primary-ink/35 focus:border-primary-ink/50',
     hasError ? 'border-error/50' : 'border-outline-variant/40 hover:border-outline-variant/60',
   ].join(' ')
 }

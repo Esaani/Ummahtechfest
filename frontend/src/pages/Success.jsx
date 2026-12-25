@@ -16,15 +16,15 @@ export default function Success() {
           </div>
 
           {/* Success Icon */}
-          <div className="mb-10 inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary-fixed/20 border-2 border-primary-fixed relative">
-            <span className="material-symbols-outlined text-primary-fixed text-5xl">verified</span>
+          <div className="mb-10 inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary-fixed/20 border-2 border-primary-ink relative">
+            <span className="material-symbols-outlined text-primary-ink text-5xl">verified</span>
             <div className="absolute inset-0 rounded-full animate-ping bg-primary-fixed/20"></div>
           </div>
 
           {/* Content */}
           <h1 className="headline-md text-primary mb-6 leading-tight">
             You're One Step Closer <br />
-            <span className="text-primary-fixed">to the Stage.</span>
+            <span className="text-primary-ink">to the Stage.</span>
           </h1>
           
           <p className="body-lg text-on-surface-variant mb-10 max-w-xl mx-auto leading-relaxed">
@@ -34,7 +34,7 @@ export default function Success() {
           {/* Email Confirmation Status */}
           <div className="glass-card bg-surface-bright/5 p-6 rounded-2xl border border-outline-variant/30 flex flex-col md:flex-row items-center gap-6 mb-12 max-w-lg mx-auto">
             <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-secondary">mail</span>
+              <span className="material-symbols-outlined text-secondary-ink">mail</span>
             </div>
             <div className="text-left">
               <p className="label-md font-bold text-on-surface uppercase tracking-widest">Confirmation Sent</p>
@@ -59,7 +59,7 @@ export default function Success() {
           </div>
         </div>
 
-        <p className="mt-12 text-center label-md text-on-surface-variant/40 uppercase tracking-[0.3em]">
+        <p className="mt-12 text-center label-md text-on-surface-variant/70 uppercase tracking-[0.3em]">
           Innovating with Ihsaan &bull; Ghana 2027
         </p>
       </main>

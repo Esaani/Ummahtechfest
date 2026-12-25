@@ -17,7 +17,7 @@ export default function NavPageLink({ to, className, children, onClick }) {
     >
       {children}
       {!live && (
-        <span className="ml-1 inline-block px-1 py-px rounded text-[7px] xl:text-[8px] font-black uppercase tracking-wider bg-secondary/20 text-secondary align-middle leading-none">
+        <span className="ml-1 inline-block px-1 py-px rounded text-[7px] xl:text-[8px] font-black uppercase tracking-wider bg-secondary/20 text-secondary-ink align-middle leading-none">
           Soon
         </span>
       )}

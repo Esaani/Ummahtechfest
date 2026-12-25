@@ -25,7 +25,7 @@ function formatMoney(amount, currency = 'GHS') {
 }
 
 function statusClass(status) {
-  if (status === 'success') return 'bg-primary-fixed/15 text-primary-fixed border-primary-fixed/30'
+  if (status === 'success') return 'bg-primary-fixed/15 text-primary-ink border-primary-ink/30'
   if (status === 'failed') return 'bg-error/10 text-error border-error/20'
   return 'bg-surface-container-high text-on-surface-variant border-outline-variant/30'
 }
@@ -87,7 +87,7 @@ export default function AdminDonations() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <div className="glass-panel rounded-xl border border-outline-variant/30 p-5">
           <p className="label-md text-on-surface-variant uppercase tracking-widest text-[10px] mb-2">Paid total</p>
-          <p className="headline-sm text-primary-fixed">{formatMoney(totals.paid, 'GHS')}</p>
+          <p className="headline-sm text-primary-ink">{formatMoney(totals.paid, 'GHS')}</p>
         </div>
         <div className="glass-panel rounded-xl border border-outline-variant/30 p-5">
           <p className="label-md text-on-surface-variant uppercase tracking-widest text-[10px] mb-2">Paid gifts</p>
@@ -132,7 +132,7 @@ export default function AdminDonations() {
                         </span>
                       )}
                     </div>
-                    <a href={`mailto:${row.donor_email}`} className="text-sm text-secondary-fixed">
+                    <a href={`mailto:${row.donor_email}`} className="text-sm text-secondary-ink">
                       {row.donor_email}
                     </a>
                   </td>

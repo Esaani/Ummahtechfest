@@ -42,7 +42,7 @@ export default function Volunteer() {
   return (
     <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
       <header className="mb-16 text-center" data-aos="fade-up">
-        <p className="label-md text-primary-fixed uppercase tracking-widest mb-4">Serve the Ummah</p>
+        <p className="label-md text-primary-ink uppercase tracking-widest mb-4">Serve the Ummah</p>
         <h1 className="headline-lg text-primary mb-6">Volunteer Program</h1>
         <p className="body-lg text-on-surface-variant max-w-3xl mx-auto">
           Help deliver workshops, guest experiences, and the digital presence of Ummah Tech Fest Ghana 2027.
@@ -52,11 +52,11 @@ export default function Volunteer() {
       <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
         {PATHWAYS.map((p) => (
           <div key={p.title} className="glass-card p-8 rounded-2xl border border-outline-variant/30" data-aos="fade-up">
-            <h2 className="headline-sm text-primary-fixed mb-4">{p.title}</h2>
+            <h2 className="headline-sm text-primary-ink mb-4">{p.title}</h2>
             <ul className="space-y-2 body-md text-on-surface-variant">
               {p.items.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span className="text-primary-fixed">•</span>
+                  <span className="text-primary-ink">•</span>
                   {item}
                 </li>
               ))}
@@ -65,8 +65,8 @@ export default function Volunteer() {
         ))}
       </section>
 
-      <section className="glass-card p-10 rounded-2xl text-center border border-primary-fixed/20" data-aos="zoom-in">
-        <h2 className="headline-sm text-white mb-4">Ready to join?</h2>
+      <section className="glass-card p-10 rounded-2xl text-center border border-primary-ink/20" data-aos="zoom-in">
+        <h2 className="headline-sm text-primary mb-4">Ready to join?</h2>
         <p className="body-md text-on-surface-variant mb-8 max-w-xl mx-auto">
           {hasApplication
             ? 'You have already submitted your volunteer application. Track its status below.'

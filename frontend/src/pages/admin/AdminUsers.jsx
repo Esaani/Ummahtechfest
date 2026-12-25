@@ -100,7 +100,7 @@ export default function AdminUsers() {
             {inviting ? 'Sending…' : 'Send invite'}
           </button>
         </form>
-        {inviteSuccess && <p className="mt-4 body-md text-primary-fixed">{inviteSuccess}</p>}
+        {inviteSuccess && <p className="mt-4 body-md text-primary-ink">{inviteSuccess}</p>}
       </div>
 
       {error && <p className="mb-4 p-3 rounded-lg bg-error/10 body-md" role="alert">{error}</p>}
@@ -134,7 +134,7 @@ export default function AdminUsers() {
                   </td>
                   <td className="py-4 pr-4">
                     {row.is_superuser ? (
-                      <span className="label-md text-primary-fixed">Superadmin</span>
+                      <span className="label-md text-primary-ink">Superadmin</span>
                     ) : (
                       <select
                         className="bg-surface-container border border-outline-variant/40 rounded-lg px-2 py-1 text-xs max-w-[200px]"

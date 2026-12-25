@@ -17,7 +17,7 @@ export default function SpeakerBioModal({ isOpen, onClose, speaker }) {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-surface-container-lowest/90 backdrop-blur-sm"
+        className="absolute inset-0 bg-on-surface/40 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -30,7 +30,7 @@ export default function SpeakerBioModal({ isOpen, onClose, speaker }) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 text-on-surface-variant hover:text-primary-fixed p-2 z-10"
+          className="absolute top-4 right-4 text-on-surface-variant hover:text-primary-ink p-2 z-10"
           aria-label="Close"
         >
           <span className="material-symbols-outlined text-2xl">close</span>
@@ -42,13 +42,13 @@ export default function SpeakerBioModal({ isOpen, onClose, speaker }) {
               <SkeletonImage
                 src={image}
                 alt=""
-                className="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-xl border-2 border-primary-fixed/30"
+                className="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-xl border-2 border-primary-ink/30"
               />
             )}
             <div className="text-center sm:text-left min-w-0">
               <h2 id="speaker-modal-name" className="headline-sm text-primary uppercase">{speaker.name}</h2>
               {speaker.role && (
-                <p className="label-md text-primary-fixed uppercase tracking-widest text-[10px] mt-1">{speaker.role}</p>
+                <p className="label-md text-primary-ink uppercase tracking-widest text-[10px] mt-1">{speaker.role}</p>
               )}
             </div>
           </div>

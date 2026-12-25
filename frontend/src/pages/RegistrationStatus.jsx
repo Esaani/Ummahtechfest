@@ -4,10 +4,10 @@ import { ApiError, registrationsApi } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 
 const STATUS_LABELS = {
-  pending_payment: { label: 'Pending payment', color: 'text-secondary' },
-  paid: { label: 'Paid', color: 'text-primary-fixed' },
-  submitted: { label: 'Under review', color: 'text-secondary' },
-  approved: { label: 'Approved', color: 'text-primary-fixed' },
+  pending_payment: { label: 'Pending payment', color: 'text-secondary-ink' },
+  paid: { label: 'Paid', color: 'text-primary-ink' },
+  submitted: { label: 'Under review', color: 'text-secondary-ink' },
+  approved: { label: 'Approved', color: 'text-primary-ink' },
   rejected: { label: 'Not approved', color: 'text-error' },
 }
 
@@ -85,7 +85,7 @@ export default function RegistrationStatus() {
       <div className="glass-card p-8 rounded-2xl border border-outline-variant/30 space-y-6">
         <div>
           <p className="label-md text-on-surface-variant uppercase tracking-wider">Pass type</p>
-          <p className="headline-sm text-primary-fixed">{data.pass_type?.name}</p>
+          <p className="headline-sm text-primary-ink">{data.pass_type?.name}</p>
         </div>
         <div>
           <p className="label-md text-on-surface-variant uppercase tracking-wider">Status</p>
@@ -106,8 +106,8 @@ export default function RegistrationStatus() {
       </div>
 
       {data.status === 'pending_payment' && (
-        <div className="mt-8 p-6 rounded-xl bg-primary-fixed/10 border border-primary-fixed/30">
-          <p className="label-md text-primary-fixed font-bold mb-2">Payment required</p>
+        <div className="mt-8 p-6 rounded-xl bg-primary-fixed/10 border border-primary-ink/30">
+          <p className="label-md text-primary-ink font-bold mb-2">Payment required</p>
           <p className="body-md text-on-surface-variant mb-4">
             Complete your pass payment securely (card or mobile money).
           </p>
@@ -121,7 +121,7 @@ export default function RegistrationStatus() {
         <Link to="/signup" className="btn-secondary px-6 py-3 rounded-full label-md font-bold">
           Pass types
         </Link>
-        <Link to="/" className="label-md text-secondary-fixed hover:underline py-3">
+        <Link to="/" className="label-md text-secondary-ink hover:underline py-3">
           Back to home
         </Link>
       </div>

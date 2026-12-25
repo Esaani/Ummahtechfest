@@ -49,9 +49,9 @@ export default function Accommodation() {
         </div>
         <div className="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
           <div className="max-w-3xl" data-aos="fade-right">
-            <span className="label-md text-primary-fixed uppercase tracking-[0.3em] mb-4 block text-xs md:text-sm">Official Partner Stays</span>
+            <span className="label-md text-primary-ink uppercase tracking-[0.3em] mb-4 block text-xs md:text-sm">Official Partner Stays</span>
             <h1 className="headline-xl mb-6 leading-tight uppercase tracking-tighter">
-              Curated Stays in <span className="text-secondary">Accra</span>
+              Curated Stays in <span className="text-secondary-ink">Accra</span>
             </h1>
             <p className="body-lg text-on-surface-variant max-w-xl leading-relaxed">
               Experience Ghanaian hospitality at its finest. We've partnered with luxury and boutique hotels near the venue to offer exclusive delegate rates and faith-friendly amenities.
@@ -64,15 +64,15 @@ export default function Accommodation() {
       <section className="px-margin-mobile md:px-margin-desktop mb-16 max-w-container-max mx-auto -mt-12 relative z-20">
         <div className="glass-card p-6 md:p-8 rounded-[32px] flex flex-wrap gap-6 items-end border border-outline-variant/20 shadow-2xl backdrop-blur-2xl" data-aos="fade-up">
           <div className="flex-1 min-w-[280px]">
-            <label className="block label-md text-primary-fixed mb-4 uppercase tracking-widest text-xs">Filter by Amenities</label>
+            <label className="block label-md text-primary-ink mb-4 uppercase tracking-widest text-xs">Filter by Amenities</label>
             <div className="flex flex-wrap gap-3">
               {[
                 { icon: 'restaurant', label: 'Halal-friendly' },
                 { icon: 'mosque', label: 'Prayer room' },
                 { icon: 'airport_shuttle', label: 'Shuttle Service' }
               ].map((filter, i) => (
-                <button key={i} className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant/40 hover:border-primary-fixed hover:bg-primary-fixed/5 transition-all text-on-surface label-md text-xs group">
-                  <span className="material-symbols-outlined text-sm group-hover:text-primary-fixed transition-colors">{filter.icon}</span>
+                <button key={i} className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant/40 hover:border-primary-ink hover:bg-primary-fixed/5 transition-all text-on-surface label-md text-xs group">
+                  <span className="material-symbols-outlined text-sm group-hover:text-primary-ink transition-colors">{filter.icon}</span>
                   {filter.label}
                 </button>
               ))}
@@ -92,7 +92,7 @@ export default function Accommodation() {
           {accommodations.map((hotel, index) => (
             <div 
               key={index} 
-              className="group glass-card rounded-[32px] overflow-hidden flex flex-col border border-outline-variant/10 hover:border-primary-fixed/40 transition-all duration-500 hover:-translate-y-2"
+              className="group glass-card rounded-[32px] overflow-hidden flex flex-col border border-outline-variant/10 hover:border-primary-ink/40 transition-all duration-500 hover:-translate-y-2"
               data-aos="fade-up"
               data-aos-delay={index * 100}
             >
@@ -112,13 +112,13 @@ export default function Accommodation() {
               <div className="p-8 flex-1 flex flex-col relative kente-border">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="headline-sm text-primary uppercase tracking-tighter">{hotel.name}</h3>
-                  <div className="flex items-center text-secondary bg-secondary/10 px-2 py-1 rounded-lg">
+                  <div className="flex items-center text-secondary-ink bg-secondary/10 px-2 py-1 rounded-lg">
                     <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                     <span className="ml-1 label-md text-xs font-bold">{hotel.rating}</span>
                   </div>
                 </div>
                 <p className="text-on-surface-variant body-md mb-6 flex items-center gap-2 text-sm">
-                  <span className="material-symbols-outlined text-primary-fixed text-lg">{hotel.icon}</span>
+                  <span className="material-symbols-outlined text-primary-ink text-lg">{hotel.icon}</span>
                   {hotel.distance}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-8">
@@ -131,9 +131,9 @@ export default function Accommodation() {
                 <div className="mt-auto flex items-center justify-between gap-4 pt-6 border-t border-outline-variant/10">
                   <div>
                     <span className="block text-on-surface-variant text-[10px] uppercase font-black tracking-[0.2em] mb-1">Delegate Rate</span>
-                    <span className="headline-sm text-primary-fixed">${hotel.price}<span className="text-sm font-normal text-on-surface-variant tracking-normal">/night</span></span>
+                    <span className="headline-sm text-primary-ink">${hotel.price}<span className="text-sm font-normal text-on-surface-variant tracking-normal">/night</span></span>
                   </div>
-                  <button className="bg-surface-container-high border border-outline-variant/30 text-primary-fixed px-6 py-3 rounded-xl font-black label-md text-[10px] uppercase tracking-widest hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-95 shadow-xl">
+                  <button className="bg-surface-container-high border border-outline-variant/30 text-primary-ink px-6 py-3 rounded-xl font-black label-md text-[10px] uppercase tracking-widest hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-95 shadow-xl">
                     Book Now
                   </button>
                 </div>
@@ -145,11 +145,11 @@ export default function Accommodation() {
 
       {/* CTA Section */}
       <section className="px-margin-mobile md:px-margin-desktop pb-32 max-w-container-max mx-auto text-center" data-aos="zoom-in">
-        <div className="glass-card py-20 px-8 rounded-[48px] border border-primary-fixed/20 relative overflow-hidden group">
+        <div className="glass-card py-20 px-8 rounded-[48px] border border-primary-ink/20 relative overflow-hidden group">
           <div className="absolute inset-0 bg-primary-fixed/5 pointer-events-none group-hover:bg-primary-fixed/10 transition-colors"></div>
           <div className="relative z-10">
             <h2 className="headline-lg mb-6 max-w-3xl mx-auto uppercase tracking-tighter">
-              Still Haven't Registered for the <span className="text-primary-fixed animate-pulse">Fest</span>?
+              Still Haven't Registered for the <span className="text-primary-ink animate-pulse">Fest</span>?
             </h2>
             <p className="body-lg text-on-surface-variant mb-10 max-w-xl mx-auto leading-relaxed">
               Join 5,000+ tech visionaries and cultural leaders. Register today to unlock exclusive accommodation discounts and full access to all tracks.
@@ -158,7 +158,7 @@ export default function Accommodation() {
               <Link to="/tickets" className="w-full sm:w-auto bg-primary-fixed text-on-primary-fixed px-12 py-5 rounded-2xl font-black uppercase tracking-widest label-md shadow-2xl shadow-primary-fixed/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center">
                 GET YOUR PASS
               </Link>
-              <Link to="/schedule" className="w-full sm:w-auto border-2 border-secondary text-secondary px-12 py-5 rounded-2xl font-black uppercase tracking-widest label-md hover:bg-secondary/10 hover:scale-105 active:scale-95 transition-all">
+              <Link to="/schedule" className="w-full sm:w-auto border-2 border-secondary-ink text-secondary-ink px-12 py-5 rounded-2xl font-black uppercase tracking-widest label-md hover:bg-secondary/10 hover:scale-105 active:scale-95 transition-all">
                 VIEW AGENDA
               </Link>
             </div>

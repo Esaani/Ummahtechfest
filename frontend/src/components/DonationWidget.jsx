@@ -81,12 +81,12 @@ export default function DonationWidget({ isModal = false }) {
 
       {isModal && (
         <div className="mb-6 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed/10 rounded-full border border-primary-fixed/20 mb-3 mx-auto sm:mx-0">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-fixed/10 rounded-full border border-primary-ink/20 mb-3 mx-auto sm:mx-0">
             <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed animate-pulse shadow-[0_0_10px_#A3FA01]" />
-            <span className="text-[10px] font-black text-primary-fixed uppercase tracking-[0.2em]">Support the cause</span>
+            <span className="text-[10px] font-black text-primary-ink uppercase tracking-[0.2em]">Support the cause</span>
           </div>
           <h2 id="donation-modal-title" className="text-2xl md:text-4xl font-headline text-primary uppercase leading-[0.9] mb-3">
-            Empower the <br /> <span className="text-primary-fixed italic font-black">Next Generation</span>
+            Empower the <br /> <span className="text-primary-ink italic font-black">Next Generation</span>
           </h2>
           <p className="text-on-surface-variant text-[13px] md:text-base max-w-xs opacity-70 leading-relaxed font-medium">
             Your contribution directly funds Africa's largest gathering of Muslim tech talent. Every GHS builds the future.
@@ -106,7 +106,7 @@ export default function DonationWidget({ isModal = false }) {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="label-md text-on-surface-variant font-black uppercase tracking-[0.15em] text-[11px] opacity-60">Select Amount (GHS)</span>
-            {selectedPreset && <span className="text-primary-fixed text-xs font-black animate-in fade-in zoom-in">Excellent choice!</span>}
+            {selectedPreset && <span className="text-primary-ink text-xs font-black animate-in fade-in zoom-in">Excellent choice!</span>}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 md:gap-3">
             {PRESET_AMOUNTS.map((amt) => (
@@ -120,8 +120,8 @@ export default function DonationWidget({ isModal = false }) {
                 }}
                 className={`group relative px-4 py-3 md:py-4 rounded-xl label-md font-black transition-all duration-500 border-2 overflow-hidden ${
                   selectedPreset === amt
-                    ? 'bg-primary-fixed border-primary-fixed text-on-primary-fixed shadow-[0_15px_30px_rgba(163,250,1,0.25)] scale-105'
-                    : 'bg-surface-container-high/30 border-outline-variant/10 text-primary hover:border-primary-fixed/40 hover:bg-primary-fixed/5'
+                    ? 'bg-primary-fixed border-primary-ink text-on-primary-fixed shadow-[0_15px_30px_rgba(163,250,1,0.25)] scale-105'
+                    : 'bg-surface-container-high/30 border-outline-variant/10 text-primary hover:border-primary-ink/40 hover:bg-primary-fixed/5'
                 }`}
               >
                 <span className="relative z-10">{amt}</span>
@@ -150,7 +150,7 @@ export default function DonationWidget({ isModal = false }) {
                 setSelectedPreset(null)
                 setFieldErrors((f) => ({ ...f, amount: '' }))
               }}
-              className="!bg-surface-container-high/30 !border-outline-variant/10 !rounded-xl !py-2.5 md:!py-3 focus:!border-primary-fixed focus:!bg-surface-container-high/50 transition-all text-xs md:text-sm"
+              className="!bg-surface-container-high/30 !border-outline-variant/10 !rounded-xl !py-2.5 md:!py-3 focus:!border-primary-ink focus:!bg-surface-container-high/50 transition-all text-xs md:text-sm"
             />
           </FormField>
 
@@ -163,7 +163,7 @@ export default function DonationWidget({ isModal = false }) {
                 setDonorName(e.target.value)
                 setFieldErrors((f) => ({ ...f, donorName: '' }))
               }}
-              className="!bg-surface-container-high/30 !border-outline-variant/10 !rounded-xl !py-2.5 md:!py-3 focus:!border-primary-fixed focus:!bg-surface-container-high/50 transition-all text-xs md:text-sm"
+              className="!bg-surface-container-high/30 !border-outline-variant/10 !rounded-xl !py-2.5 md:!py-3 focus:!border-primary-ink focus:!bg-surface-container-high/50 transition-all text-xs md:text-sm"
             />
           </FormField>
         </div>
@@ -178,7 +178,7 @@ export default function DonationWidget({ isModal = false }) {
               setDonorEmail(e.target.value)
               setFieldErrors((f) => ({ ...f, donorEmail: '' }))
             }}
-            className="!bg-surface-container-high/30 !border-outline-variant/10 !rounded-xl !py-2.5 md:!py-3 focus:!border-primary-fixed focus:!bg-surface-container-high/50 transition-all text-xs md:text-sm"
+            className="!bg-surface-container-high/30 !border-outline-variant/10 !rounded-xl !py-2.5 md:!py-3 focus:!border-primary-ink focus:!bg-surface-container-high/50 transition-all text-xs md:text-sm"
           />
         </FormField>
 
@@ -187,7 +187,7 @@ export default function DonationWidget({ isModal = false }) {
           <textarea
             id="donate-message"
             placeholder="Share a word of encouragement..."
-            className="w-full bg-surface-container-high/30 border border-outline-variant/10 rounded-xl py-3 px-5 text-primary outline-none focus:border-primary-fixed focus:bg-surface-container-high/50 transition-all min-h-[80px] md:min-h-[100px] text-xs md:text-sm resize-none"
+            className="w-full bg-surface-container-high/30 border border-outline-variant/10 rounded-xl py-3 px-5 text-primary outline-none focus:border-primary-ink focus:bg-surface-container-high/50 transition-all min-h-[80px] md:min-h-[100px] text-xs md:text-sm resize-none"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             maxLength={500}

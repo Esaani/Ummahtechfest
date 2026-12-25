@@ -125,7 +125,7 @@ export default function Home() {
   return (
     <main>
       <section className="relative min-h-[90vh] flex items-center py-12 md:py-24 pt-24 md:pt-32 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none bg-black overflow-hidden">
+        <div className="absolute inset-0 z-0 pointer-events-none bg-background overflow-hidden">
           {hero.video_url ? (
             <video
               key={hero.video_url}
@@ -142,7 +142,7 @@ export default function Home() {
           ) : hero.poster_url ? (
             <img src={hero.poster_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
           ) : null}
-          <div className="absolute inset-0 w-full h-full bg-black/40" />
+          <div className="absolute inset-0 w-full h-full bg-background/75" />
         </div>
 
         <div className="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
@@ -150,11 +150,11 @@ export default function Home() {
             <div className="space-y-6 md:space-y-8" data-aos="fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-surface-container rounded-full border border-outline-variant/30 mx-auto">
                 <span className="w-2 h-2 rounded-full bg-primary-fixed animate-pulse" />
-                <span className="label-md text-secondary uppercase tracking-widest text-[10px] md:text-xs">{hero.badge}</span>
+                <span className="label-md text-secondary-ink uppercase tracking-widest text-[10px] md:text-xs">{hero.badge}</span>
               </div>
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline text-primary uppercase leading-[1.1] md:leading-[1.1]">
                 {hero.headline} <br className="md:hidden" />
-                <span className="text-primary-fixed">{hero.headline_highlight}</span>
+                <span className="text-primary-ink">{hero.headline_highlight}</span>
                 {hero.headline_suffix ? ` ${hero.headline_suffix}` : ''}
               </h1>
               <p className="text-sm md:text-base lg:text-lg text-on-surface-variant max-w-xl mx-auto px-4 md:px-0">
@@ -180,7 +180,7 @@ export default function Home() {
       <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
           <h2 className="headline-lg text-primary uppercase">
-            {whyBuild.title} <span className="text-primary-fixed">{whyBuild.title_highlight}</span>
+            {whyBuild.title} <span className="text-primary-ink">{whyBuild.title_highlight}</span>
           </h2>
           <div className="w-24 h-1 bg-primary-fixed mt-4 mx-auto md:mx-0" />
         </div>
@@ -188,7 +188,7 @@ export default function Home() {
           {whyCards.map((card, i) => (
             <div
               key={i}
-              className="glass-panel group overflow-hidden rounded-xl border border-outline-variant/20 hover:border-primary-fixed transition-all duration-500"
+              className="glass-panel group overflow-hidden rounded-xl border border-outline-variant/20 hover:border-primary-ink transition-all duration-500"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
@@ -222,13 +222,13 @@ export default function Home() {
         </p>
         <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
           {partnerNames.length === 0 ? (
-            <p className="text-center text-sm text-on-surface-variant/60 py-2">Partner announcements coming soon</p>
+            <p className="text-center text-sm text-on-surface-variant/75 py-2">Partner announcements coming soon</p>
           ) : (
             <div className="flex gap-16 md:gap-24 w-max animate-marquee">
               {[...partnerNames, ...partnerNames].map((name, i) => (
                 <div
                   key={`${name}-${i}`}
-                  className="text-sm md:text-xl font-headline text-primary opacity-50 hover:opacity-100 hover:text-primary-fixed transition-all duration-300 whitespace-nowrap shrink-0"
+                  className="text-sm md:text-xl font-headline text-primary opacity-50 hover:opacity-100 hover:text-primary-ink transition-all duration-300 whitespace-nowrap shrink-0"
                 >
                   {name}
                 </div>
@@ -243,12 +243,12 @@ export default function Home() {
           {statItems.map((stat, i) => (
             <div
               key={i}
-              className="glass-panel p-6 md:p-10 flex flex-col items-center text-center rounded-2xl border border-outline-variant/20 shadow-2xl hover:border-primary-fixed/30 transition-all duration-500"
+              className="glass-panel p-6 md:p-10 flex flex-col items-center text-center rounded-2xl border border-outline-variant/20 shadow-2xl hover:border-primary-ink/30 transition-all duration-500"
               data-aos="zoom-in"
               data-aos-delay={i * 100}
             >
-              <span className="material-symbols-outlined text-primary-fixed text-3xl md:text-4xl mb-4 md:mb-6">{stat.icon}</span>
-              <h3 className="text-2xl md:text-4xl lg:text-5xl font-headline text-primary-fixed mb-1 md:mb-2 font-black">{stat.value}</h3>
+              <span className="material-symbols-outlined text-primary-ink text-3xl md:text-4xl mb-4 md:mb-6">{stat.icon}</span>
+              <h3 className="text-2xl md:text-4xl lg:text-5xl font-headline text-primary-ink mb-1 md:mb-2 font-black">{stat.value}</h3>
               <p className="text-[8px] md:text-xs lg:label-md text-primary font-bold uppercase tracking-widest leading-tight">{stat.label}</p>
             </div>
           ))}
@@ -294,7 +294,7 @@ function AttendeeVoices() {
     <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
       <div className="mb-12 md:mb-16 text-center md:text-left" data-aos="fade-up">
         <h2 className="headline-lg text-primary uppercase">
-          Attendee <span className="text-primary-fixed">Voices</span>
+          Attendee <span className="text-primary-ink">Voices</span>
         </h2>
         <p className="body-md text-on-surface-variant mt-4 text-sm md:text-base">Real impact from our global community of innovators.</p>
       </div>
@@ -302,7 +302,7 @@ function AttendeeVoices() {
         {voices.map((v, i) => (
           <div
             key={i}
-            className={`glass-panel p-6 md:p-8 relative rounded-2xl border border-outline-variant/20 ${v.color === 'secondary' ? 'border-l-4 border-l-secondary' : ''}`}
+            className={`glass-panel p-6 md:p-8 relative rounded-2xl border border-outline-variant/20 ${v.color === 'secondary' ? 'border-l-4 border-l-secondary-ink' : ''}`}
             data-aos="fade-up"
             data-aos-delay={i * 100}
           >
@@ -368,14 +368,14 @@ function Speakers() {
         <div className="mb-12 max-w-[1008px] lg:mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6" data-aos="fade-up">
           <div className="text-center md:text-left md:max-w-[664px]">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary uppercase mb-4 leading-tight">
-              Inspiring Voices, <span className="text-primary-fixed">Real Impact</span>
+              Inspiring Voices, <span className="text-primary-ink">Real Impact</span>
             </h2>
             <p className="body-md text-on-surface-variant max-w-2xl text-sm md:text-base">
               Connect with entrepreneurs, creators, engineers, and changemakers who are driving innovation across industries. Our speakers share authentic stories, lessons learned, and actionable knowledge to help you grow, build, and lead with purpose.
             </p>
           </div>
           <div className="shrink-0 flex justify-center md:justify-start md:w-[320px]">
-            <Link to="/speaker/apply" className="bg-primary-fixed text-on-primary-fixed hover:bg-white hover:text-black transition-colors px-8 py-3 uppercase tracking-widest font-bold text-xs w-full text-center btn-cutout md:py-4 md:text-sm">
+            <Link to="/speaker/apply" className="bg-primary-fixed text-on-primary-fixed hover:bg-primary-ink hover:text-on-primary transition-colors px-8 py-3 uppercase tracking-widest font-bold text-xs w-full text-center btn-cutout md:py-4 md:text-sm">
               Apply to Speak
             </Link>
           </div>
@@ -423,8 +423,8 @@ function Speakers() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
                       <div className="absolute bottom-6 left-6 right-6">
-                        <h4 className="headline-sm text-primary mb-1 group-hover:text-primary-fixed transition-colors duration-300">{s.name}</h4>
-                        <p className="label-md text-primary-fixed uppercase tracking-tighter">{s.role}</p>
+                        <h4 className="headline-sm text-primary mb-1 group-hover:text-primary-ink transition-colors duration-300">{s.name}</h4>
+                        <p className="label-md text-primary-ink uppercase tracking-tighter">{s.role}</p>
                       </div>
                     </div>
                   </div>
@@ -438,7 +438,7 @@ function Speakers() {
           <button
             type="button"
             onClick={() => scrollBy(-1)}
-            className="w-11 h-11 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-fixed hover:bg-primary-fixed hover:text-on-primary-fixed transition-all duration-300"
+            className="w-11 h-11 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all duration-300"
             aria-label="Previous speakers"
           >
             <span className="material-symbols-outlined">chevron_left</span>
@@ -446,7 +446,7 @@ function Speakers() {
           <button
             type="button"
             onClick={() => scrollBy(1)}
-            className="w-11 h-11 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-fixed hover:bg-primary-fixed hover:text-on-primary-fixed transition-all duration-300"
+            className="w-11 h-11 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all duration-300"
             aria-label="Next speakers"
           >
             <span className="material-symbols-outlined">chevron_right</span>
@@ -496,10 +496,10 @@ function AgendaPreview() {
       <div className="flex flex-col lg:flex-row gap-12 md:gap-20">
         <div className="lg:w-1/3 text-center lg:text-left" data-aos="fade-right">
           <h2 className="headline-lg text-primary uppercase mb-6 leading-none">
-            The <span className="text-secondary italic">Blueprint</span>
+            The <span className="text-secondary-ink italic">Blueprint</span>
           </h2>
           <p className="body-md text-on-surface-variant mb-8 md:mb-10 text-sm md:text-base">Three days of intensive learning, networking, and spiritual growth in the heart of Accra.</p>
-          <Link to="/schedule" className="inline-flex items-center gap-4 text-primary-fixed label-md uppercase tracking-widest group font-bold text-xs md:text-sm">
+          <Link to="/schedule" className="inline-flex items-center gap-4 text-primary-ink label-md uppercase tracking-widest group font-bold text-xs md:text-sm">
             Full Schedule
             <span className="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
           </Link>
@@ -508,18 +508,18 @@ function AgendaPreview() {
           {items.map((a, i) => (
             <div
               key={i}
-              className={`glass-panel p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-8 group hover:bg-primary-fixed/5 transition-all duration-300 rounded-2xl border border-outline-variant/20 ${a.live ? 'border-l-4 border-l-primary-fixed' : ''}`}
+              className={`glass-panel p-6 md:p-8 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-8 group hover:bg-primary-fixed/5 transition-all duration-300 rounded-2xl border border-outline-variant/20 ${a.live ? 'border-l-4 border-l-primary-ink' : ''}`}
             >
               <div className="flex flex-col items-center">
-                <span className="label-md text-primary-fixed uppercase text-[10px]">Day</span>
+                <span className="label-md text-primary-ink uppercase text-[10px]">Day</span>
                 <span className="text-2xl md:text-3xl font-headline text-primary">{a.day}</span>
               </div>
               <div className="flex-grow text-center sm:text-left">
-                <h4 className="text-base md:text-lg font-headline text-primary group-hover:text-primary-fixed transition-colors">{a.title}</h4>
+                <h4 className="text-base md:text-lg font-headline text-primary group-hover:text-primary-ink transition-colors">{a.title}</h4>
                 <p className="text-xs md:text-sm text-on-surface-variant">{a.desc}</p>
               </div>
               <div className="mt-2 sm:mt-0">
-                <span className={`text-[10px] md:label-md ${a.live ? 'text-secondary animate-pulse font-bold' : 'text-on-surface-variant'}`}>{a.time}</span>
+                <span className={`text-[10px] md:label-md ${a.live ? 'text-secondary-ink animate-pulse font-bold' : 'text-on-surface-variant'}`}>{a.time}</span>
               </div>
             </div>
           ))}
@@ -562,7 +562,7 @@ function Waitlist() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="text-center lg:text-left" data-aos="fade-up">
           <h2 className="headline-lg text-primary uppercase mb-6">
-            Join the <span className="text-primary-fixed">Waitlist</span>
+            Join the <span className="text-primary-ink">Waitlist</span>
           </h2>
           <p className="body-lg text-on-surface-variant max-w-md mb-8 md:mb-10 mx-auto lg:mx-0 text-sm md:text-base">
             Be the first to know when ticket sales go live.
@@ -571,7 +571,7 @@ function Waitlist() {
         <div className="glass-panel p-6 md:p-10 rounded-3xl border border-outline-variant/30 shadow-2xl relative overflow-hidden" data-aos="zoom-in">
           {submitted ? (
             <div className="text-center py-6">
-              <span className="material-symbols-outlined text-primary-fixed text-5xl mb-4">check_circle</span>
+              <span className="material-symbols-outlined text-primary-ink text-5xl mb-4">check_circle</span>
               <p className="headline-sm text-primary mb-2">You&apos;re on the list</p>
               <p className="body-md text-on-surface-variant">We&apos;ll email you when tickets go on sale.</p>
             </div>
@@ -616,7 +616,7 @@ function Waitlist() {
 function FinalCta({ cta, onDonateClick }) {
   return (
     <section className="py-10 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-6 md:mb-20">
-      <div className="relative bg-primary-fixed p-8 md:p-12 lg:p-16 overflow-hidden rounded-3xl group shadow-[0_20px_50px_rgba(163,250,1,0.3)]">
+      <div className="relative bg-primary-fixed p-8 md:p-12 lg:p-16 overflow-hidden rounded-3xl group shadow-[0_20px_50px_-12px_rgba(63,102,0,0.35)]">
         <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-black/5 rounded-full -mr-32 md:-mr-64 -mt-32 md:-mt-64 transition-transform duration-1000 group-hover:scale-125" />
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
@@ -632,7 +632,7 @@ function FinalCta({ cta, onDonateClick }) {
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
               <Link
                 to={cta.button_url || '/volunteer/apply'}
-                className="bg-background text-primary-fixed px-12 md:px-16 py-4 md:py-6 text-base md:headline-sm font-black uppercase tracking-[0.1em] hover:scale-105 transition-all duration-500 shadow-2xl rounded-xl text-center"
+                className="bg-background text-primary-ink px-12 md:px-16 py-4 md:py-6 text-base md:headline-sm font-black uppercase tracking-[0.1em] hover:scale-105 transition-all duration-500 shadow-2xl rounded-xl text-center"
               >
                 {cta.button_text}
               </Link>

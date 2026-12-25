@@ -72,7 +72,7 @@ export default function AdminMedia() {
           placeholder="Folder filter (e.g. home)"
           value={folder}
           onChange={(e) => setFolder(e.target.value)}
-          className="flex-1 h-12 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 outline-none focus:border-primary-fixed"
+          className="flex-1 h-12 bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 outline-none focus:border-primary-ink"
         />
         <label className="btn-primary px-6 py-3 rounded-lg font-bold uppercase tracking-widest cursor-pointer text-center">
           {uploading ? 'Uploading…' : 'Upload file'}
@@ -102,7 +102,7 @@ export default function AdminMedia() {
                   <button
                     type="button"
                     onClick={() => copyUrl(asset)}
-                    className="flex-1 py-2 text-[10px] uppercase tracking-widest border border-outline-variant/40 rounded-md hover:border-primary-fixed"
+                    className="flex-1 py-2 text-[10px] uppercase tracking-widest border border-outline-variant/40 rounded-md hover:border-primary-ink"
                   >
                     {copiedId === asset.id ? 'Copied' : 'Copy URL'}
                   </button>

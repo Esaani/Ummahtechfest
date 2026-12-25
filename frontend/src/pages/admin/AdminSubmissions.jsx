@@ -224,7 +224,7 @@ export default function AdminSubmissions() {
             {inviting ? 'Sending…' : 'Send invite'}
           </button>
         </form>
-        {inviteSuccess && <p className="mt-3 body-md text-primary-fixed">{inviteSuccess}</p>}
+        {inviteSuccess && <p className="mt-3 body-md text-primary-ink">{inviteSuccess}</p>}
       </section>
 
       <div className="flex flex-wrap gap-2 mb-8">
@@ -235,7 +235,7 @@ export default function AdminSubmissions() {
             onClick={() => setTab(t.id)}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg label-md transition-colors ${
               tab === t.id
-                ? 'bg-primary-fixed/15 text-primary-fixed border border-primary-fixed/30 font-bold'
+                ? 'bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold'
                 : 'text-on-surface-variant border border-outline-variant/30 hover:bg-surface-bright/20'
             }`}
           >
@@ -307,7 +307,7 @@ export default function AdminSubmissions() {
                         </td>
                         <td className="py-4 pr-4">
                           <div>{row.full_name}</div>
-                          <a href={`mailto:${row.email}`} className="text-sm text-secondary-fixed">{row.email}</a>
+                          <a href={`mailto:${row.email}`} className="text-sm text-secondary-ink">{row.email}</a>
                         </td>
                         <td className="py-4 pr-4">{row.tier_interest_label || row.tier_interest}</td>
                       </>
@@ -317,7 +317,7 @@ export default function AdminSubmissions() {
                         <td className="py-4 pr-4">
                           <button
                             type="button"
-                            className="text-left font-medium text-primary-fixed hover:underline"
+                            className="text-left font-medium text-primary-ink hover:underline"
                             onClick={() => toggleExpand(row.id)}
                           >
                             {row.full_name}
@@ -332,7 +332,7 @@ export default function AdminSubmissions() {
                       <>
                         <td className="py-4 pr-4 font-medium text-primary">{row.full_name}</td>
                         <td className="py-4 pr-4">
-                          <a href={`mailto:${row.email}`} className="text-secondary-fixed">{row.email}</a>
+                          <a href={`mailto:${row.email}`} className="text-secondary-ink">{row.email}</a>
                         </td>
                         <td className="py-4 pr-4">{row.tier_interest_label || row.tier_interest}</td>
                       </>
@@ -347,7 +347,7 @@ export default function AdminSubmissions() {
                           >
                             {row.user?.full_name || row.user?.email}
                           </button>
-                          <a href={`mailto:${row.user?.email}`} className="text-sm text-secondary-fixed block">
+                          <a href={`mailto:${row.user?.email}`} className="text-sm text-secondary-ink block">
                             {row.user?.email}
                           </a>
                         </td>
@@ -548,7 +548,7 @@ export default function AdminSubmissions() {
                                         href={detail.cv_url}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary-fixed/10 text-secondary-fixed hover:bg-secondary-fixed/20 transition-all text-xs font-semibold"
+                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary-fixed/10 text-secondary-ink hover:bg-secondary-fixed/20 transition-all text-xs font-semibold"
                                       >
                                         <span className="material-symbols-outlined text-sm">download</span>
                                         Download CV / Resume
@@ -660,7 +660,7 @@ export default function AdminSubmissions() {
                                         href={detail.cv_url}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary-fixed/10 text-secondary-fixed hover:bg-secondary-fixed/20 transition-all text-xs font-semibold"
+                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary-fixed/10 text-secondary-ink hover:bg-secondary-fixed/20 transition-all text-xs font-semibold"
                                       >
                                         <span className="material-symbols-outlined text-sm">download</span>
                                         Download CV / Resume
@@ -755,7 +755,7 @@ export default function AdminSubmissions() {
                                     <label className="block">
                                       <span className="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider block">Private Admin Review Notes</span>
                                       <textarea
-                                        className="mt-2 w-full bg-surface-container border border-outline-variant/40 rounded-xl px-4 py-3 text-sm min-h-[120px] focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-on-surface-variant/40"
+                                        className="mt-2 w-full bg-surface-container border border-outline-variant/40 rounded-xl px-4 py-3 text-sm min-h-[120px] focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-on-surface-variant/70"
                                         placeholder="Add private notes only visible to staff..."
                                         defaultValue={detail.admin_notes || ''}
                                         disabled={updatingId === detail.id}

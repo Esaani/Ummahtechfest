@@ -12,10 +12,10 @@ export default class AppErrorBoundary extends Component {
       return (
         <main
           className="min-h-screen flex items-center justify-center px-6 py-16"
-          style={{ background: '#131313', color: '#e5e2e1' }}
+          style={{ background: '#f5f7f0', color: '#1a1c17' }}
         >
           <div className="max-w-lg space-y-6 text-center">
-            <h1 className="text-xl font-bold text-primary-fixed">Something went wrong</h1>
+            <h1 className="text-xl font-bold text-primary-ink">Something went wrong</h1>
             <p className="text-sm text-on-surface-variant">
               An unexpected error occurred. Try refreshing the page — if the problem persists,
               please contact our support team.

@@ -54,14 +54,14 @@ export default function AdminSectionEdit() {
     return (
       <div>
         <p className="text-error body-md mb-4">{error}</p>
-        <Link to="/admin/sections" className="text-secondary-fixed label-md">← Back</Link>
+        <Link to="/admin/sections" className="text-secondary-ink label-md">← Back</Link>
       </div>
     )
   }
 
   return (
     <div>
-      <Link to="/admin/sections" className="label-md text-secondary-fixed hover:underline mb-6 inline-flex items-center gap-1">
+      <Link to="/admin/sections" className="label-md text-secondary-ink hover:underline mb-6 inline-flex items-center gap-1">
         <span className="material-symbols-outlined text-sm">arrow_back</span>
         Sections
       </Link>
@@ -74,17 +74,17 @@ export default function AdminSectionEdit() {
             type="checkbox"
             checked={isPublished}
             onChange={(e) => setIsPublished(e.target.checked)}
-            className="w-5 h-5 accent-primary-fixed"
+            className="w-5 h-5 accent-primary-ink"
           />
           <span className="label-md">Published (visible on public site)</span>
         </label>
 
         <div>
-          <label className="block label-md text-secondary uppercase tracking-wider mb-2">
+          <label className="block label-md text-secondary-ink uppercase tracking-wider mb-2">
             Content (JSON)
           </label>
           <textarea
-            className="w-full min-h-[320px] font-mono text-sm bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 text-on-surface outline-none focus:border-primary-fixed"
+            className="w-full min-h-[320px] font-mono text-sm bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 text-on-surface outline-none focus:border-primary-ink"
             value={contentJson}
             onChange={(e) => setContentJson(e.target.value)}
             spellCheck={false}

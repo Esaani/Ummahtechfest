@@ -86,9 +86,9 @@ export default function Schedule() {
       <section className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-12 md:mb-16" data-aos="fade-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 text-center md:text-left">
           <div className="max-w-2xl mx-auto md:mx-0">
-            <span className="label-md text-secondary tracking-widest uppercase mb-4 block text-xs md:text-sm">Event Timeline</span>
+            <span className="label-md text-secondary-ink tracking-widest uppercase mb-4 block text-xs md:text-sm">Event Timeline</span>
             <h1 className="text-4xl md:headline-xl text-primary mb-6">
-              Summit <span className="text-primary-fixed">Agenda</span>
+              Summit <span className="text-primary-ink">Agenda</span>
             </h1>
             <p className="body-md md:body-lg text-on-surface-variant px-4 md:px-0">
               Three days of deep dives into ethical technology, Ghanaian innovation, and the global Muslim tech ecosystem.
@@ -99,7 +99,7 @@ export default function Schedule() {
               type="button"
               onClick={() => setActiveTrack('')}
               className={`px-4 md:px-5 py-2 rounded-lg label-md text-xs ${
-                !activeTrack ? 'bg-primary-fixed text-on-primary-fixed shadow-lg' : 'glass-panel hover:border-primary-fixed'
+                !activeTrack ? 'bg-primary-fixed text-on-primary-fixed shadow-lg' : 'glass-panel hover:border-primary-ink'
               }`}
             >
               All Tracks
@@ -110,7 +110,7 @@ export default function Schedule() {
                 type="button"
                 onClick={() => setActiveTrack(t.value)}
                 className={`px-4 md:px-5 py-2 rounded-lg label-md text-xs ${
-                  activeTrack === t.value ? 'bg-primary-fixed text-on-primary-fixed' : 'glass-panel hover:border-primary-fixed'
+                  activeTrack === t.value ? 'bg-primary-fixed text-on-primary-fixed' : 'glass-panel hover:border-primary-ink'
                 }`}
               >
                 {t.label}
@@ -129,7 +129,7 @@ export default function Schedule() {
                 onClick={() => setActiveDay(d)}
                 className={`px-6 md:px-8 py-4 headline-sm whitespace-nowrap text-lg md:text-2xl ${
                   activeDay === d
-                    ? 'text-primary-fixed border-b-4 border-primary-fixed'
+                    ? 'text-primary-ink border-b-4 border-primary-ink'
                     : 'text-on-surface-variant hover:text-primary'
                 }`}
               >
@@ -165,8 +165,8 @@ export default function Schedule() {
                     key={s.id}
                     className="flex items-center gap-4 md:gap-6 py-6 border-y border-outline-variant/10 bg-surface-container/20 px-6 md:px-8 rounded-lg"
                   >
-                    <span className="material-symbols-outlined text-secondary text-2xl md:text-3xl">restaurant</span>
-                    <span className="text-[10px] md:label-md text-secondary uppercase tracking-[0.2em] font-bold">
+                    <span className="material-symbols-outlined text-secondary-ink text-2xl md:text-3xl">restaurant</span>
+                    <span className="text-[10px] md:label-md text-secondary-ink uppercase tracking-[0.2em] font-bold">
                       {s.title}
                     </span>
                   </div>
@@ -178,17 +178,17 @@ export default function Schedule() {
                     onClick={() => openSession(s)}
                     onKeyDown={(e) => e.key === 'Enter' && openSession(s)}
                     className={`glass-panel p-6 md:p-8 rounded-xl flex flex-col gap-4 cursor-pointer hover:bg-surface-container/60 transition-colors border border-outline-variant/20 ${
-                      s.is_live_highlight ? 'border-l-4 border-l-primary-fixed' : 'border-l-2 border-l-outline-variant/30'
+                      s.is_live_highlight ? 'border-l-4 border-l-primary-ink' : 'border-l-2 border-l-outline-variant/30'
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-3">
                       {s.track_label && (
-                        <span className="bg-primary-fixed/20 text-primary-fixed px-3 py-1 rounded text-[10px] font-bold uppercase">
+                        <span className="bg-primary-fixed/20 text-primary-ink px-3 py-1 rounded text-[10px] font-bold uppercase">
                           {s.track_label}
                         </span>
                       )}
                       {s.is_live_highlight && (
-                        <span className="flex items-center gap-1 text-secondary text-[10px] font-bold uppercase animate-pulse">
+                        <span className="flex items-center gap-1 text-secondary-ink text-[10px] font-bold uppercase animate-pulse">
                           <span className="material-symbols-outlined text-sm">podcasts</span>
                           Live
                         </span>

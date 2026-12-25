@@ -212,7 +212,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
   if (isSubmitted) {
     return (
       <main className="pt-24 md:pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
-        <span className="material-symbols-outlined text-primary-fixed text-6xl mb-6">check_circle</span>
+        <span className="material-symbols-outlined text-primary-ink text-6xl mb-6">check_circle</span>
         <h1 className="headline-lg text-primary mb-4 uppercase">Application received</h1>
         <p className="body-lg text-on-surface-variant max-w-xl mx-auto mb-8">
           Thank you for {variant === 'onboarding' ? 'completing your speaker profile' : 'applying to speak'} at Ummah
@@ -232,14 +232,14 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
   return (
     <main className="pt-24 md:pt-32 pb-20">
       <section className="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop mb-10">
-        <p className="label-md text-secondary uppercase tracking-widest mb-2">
+        <p className="label-md text-secondary-ink uppercase tracking-widest mb-2">
           {variant === 'onboarding' ? 'Speaker onboarding' : 'Call for speakers'}
         </p>
         <h1 className="headline-lg text-primary mb-3 uppercase">
           {variant === 'onboarding' ? (
-            <>Complete your <span className="text-primary-fixed">profile</span></>
+            <>Complete your <span className="text-primary-ink">profile</span></>
           ) : (
-            <>Speaker <span className="text-primary-fixed">application</span></>
+            <>Speaker <span className="text-primary-ink">application</span></>
           )}
         </h1>
         <p className="body-md text-on-surface-variant max-w-xl">
@@ -264,7 +264,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                     step > s.id
                       ? 'bg-primary-fixed text-on-primary-fixed'
                       : step === s.id
-                        ? 'bg-primary-fixed text-on-primary-fixed ring-4 ring-primary-fixed/20'
+                        ? 'bg-primary-fixed text-on-primary-fixed ring-4 ring-primary-ink/20'
                         : 'bg-surface-container-high text-on-surface-variant border border-outline-variant/40'
                   }`}
                 >
@@ -382,7 +382,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                             id="profilePhoto"
                             type="file"
                             accept="image/jpeg,image/png,image/webp"
-                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-fixed file:font-bold file:uppercase file:text-[10px]"
+                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
                             onChange={(e) => {
                               const file = e.target.files?.[0]
                               if (!file) return
@@ -413,7 +413,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                             id="cv"
                             type="file"
                             accept=".pdf,.doc,.docx"
-                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-fixed file:font-bold file:uppercase file:text-[10px]"
+                            className="block w-full text-xs text-on-surface-variant file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-primary-fixed/15 file:text-primary-ink file:font-bold file:uppercase file:text-[10px]"
                             onChange={(e) => {
                               const file = e.target.files?.[0]
                               if (!file) return
@@ -430,7 +430,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                             }}
                           />
                           {formData.cvName && (
-                            <span className="text-[10px] text-secondary font-medium truncate italic">
+                            <span className="text-[10px] text-secondary-ink font-medium truncate italic">
                               Selected: {formData.cvName}
                             </span>
                           )}
@@ -559,7 +559,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                   </div>
                 </dl>
                 <details className="rounded-xl border border-outline-variant/30 overflow-hidden">
-                  <summary className="px-4 py-3 text-sm font-medium text-secondary cursor-pointer hover:bg-surface-container-high/50">
+                  <summary className="px-4 py-3 text-sm font-medium text-secondary-ink cursor-pointer hover:bg-surface-container-high/50">
                     Optional — links & logistics
                   </summary>
                   <div className="p-4 pt-0 grid grid-cols-1 md:grid-cols-2 gap-5 border-t border-outline-variant/20">
@@ -598,7 +598,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                 <label className="flex items-start gap-3 cursor-pointer rounded-xl border border-outline-variant/30 p-4 hover:border-outline-variant/50 transition-colors">
                   <input
                     type="checkbox"
-                    className="mt-0.5 w-4 h-4 rounded border-outline-variant accent-primary-fixed"
+                    className="mt-0.5 w-4 h-4 rounded border-outline-variant accent-primary-ink"
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
                   />

@@ -176,7 +176,7 @@ export default function AdminSpeakers() {
               )}
               <div className="flex-1 min-w-0">
                 <p className="headline-sm text-primary">{s.name}</p>
-                <p className="label-md text-primary-fixed">{s.role}</p>
+                <p className="label-md text-primary-ink">{s.role}</p>
                 <p className="label-md text-on-surface-variant mt-1">
                   Order {s.sort_order} · {s.is_published ? 'Published' : 'Draft'}
                   {s.bio ? ' · Bio set' : ' · No bio'}

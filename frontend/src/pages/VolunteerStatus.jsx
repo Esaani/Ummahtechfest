@@ -85,7 +85,7 @@ export default function VolunteerStatus() {
       <h1 className="headline-lg text-primary mb-6">Application Status</h1>
 
       {infoMessage && (
-        <p className="mb-4 p-4 rounded-xl bg-primary-fixed/10 border border-primary-fixed/30 body-md text-on-surface">
+        <p className="mb-4 p-4 rounded-xl bg-primary-fixed/10 border border-primary-ink/30 body-md text-on-surface">
           {infoMessage}
         </p>
       )}
@@ -93,7 +93,7 @@ export default function VolunteerStatus() {
       {error && <p className="mb-4 text-error" role="alert">{error}</p>}
 
       <div className="glass-card p-8 rounded-2xl border border-outline-variant/30 space-y-4">
-        <p className="headline-sm text-primary-fixed">{STATUS_LABELS[app.status] || app.status}</p>
+        <p className="headline-sm text-primary-ink">{STATUS_LABELS[app.status] || app.status}</p>
         <p className="body-md text-on-surface-variant">
           Submitted {new Date(app.created_at).toLocaleDateString()}
         </p>
@@ -139,7 +139,7 @@ export default function VolunteerStatus() {
         )}
       </div>
 
-      <Link to="/volunteer" className="inline-block mt-8 text-primary-fixed label-md">
+      <Link to="/volunteer" className="inline-block mt-8 text-primary-ink label-md">
         ← Back to program
       </Link>
     </main>

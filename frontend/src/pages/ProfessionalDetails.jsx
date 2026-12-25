@@ -70,7 +70,7 @@ function ProfessionalDetailsForm({ pass }) {
       <div className="flex max-w-container-max mx-auto pt-24 min-h-screen">
         <aside className="hidden lg:flex flex-col p-6 gap-4 h-[calc(100vh-6rem)] sticky top-24 bg-surface-container-low/60 backdrop-blur-md border-r border-outline-variant/30 w-80">
           <div className="mb-8">
-            <h2 className="headline-sm text-primary-fixed">Registration</h2>
+            <h2 className="headline-sm text-primary-ink">Registration</h2>
             <p className="body-md text-on-surface-variant">Ghana 2027 Edition</p>
           </div>
           <nav className="space-y-2">
@@ -78,11 +78,11 @@ function ProfessionalDetailsForm({ pass }) {
               <span className="material-symbols-outlined">confirmation_number</span>
               <span className="label-md">Pass Selection</span>
             </Link>
-            <div className="flex items-center gap-3 p-3 bg-primary-fixed/10 text-primary-fixed border border-primary-fixed/20 rounded-lg font-bold">
+            <div className="flex items-center gap-3 p-3 bg-primary-fixed/10 text-primary-ink border border-primary-ink/20 rounded-lg font-bold">
               <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
               <span className="label-md">Details</span>
             </div>
-            <div className="flex items-center gap-3 p-3 text-on-surface-variant/40 opacity-50">
+            <div className="flex items-center gap-3 p-3 text-on-surface-variant/70 opacity-50">
               <span className="material-symbols-outlined">payments</span>
               <span className="label-md">Payment (after submit)</span>
             </div>
@@ -183,7 +183,7 @@ function ProfessionalDetailsForm({ pass }) {
                 </div>
               </div>
               <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-outline-variant/30">
-                <Link to={`/create-account?pass=${pass.id}`} className="flex items-center gap-2 label-md text-on-surface-variant hover:text-primary-fixed">
+                <Link to={`/create-account?pass=${pass.id}`} className="flex items-center gap-2 label-md text-on-surface-variant hover:text-primary-ink">
                   <span className="material-symbols-outlined">arrow_back</span>
                   Back
                 </Link>

@@ -8,13 +8,13 @@ export default function SpeakerApplyGate({ onboarding = false }) {
 
   return (
     <main className="pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-lg mx-auto">
-      <Link to="/" className="label-md text-primary-fixed hover:underline">
+      <Link to="/" className="label-md text-primary-ink hover:underline">
         ← Home
       </Link>
 
       <header className="mt-6 mb-10 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed/15 border border-primary-fixed/30 mb-6">
-          <span className="material-symbols-outlined text-primary-fixed text-3xl">mic</span>
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-6">
+          <span className="material-symbols-outlined text-primary-ink text-3xl">mic</span>
         </div>
         <h1 className="headline-lg text-primary mb-3">
           {onboarding ? 'Complete your speaker profile' : 'Register to apply'}
@@ -37,7 +37,7 @@ export default function SpeakerApplyGate({ onboarding = false }) {
         <Link
           to="/create-account"
           state={{ from: returnPath }}
-          className="w-full py-4 rounded-xl font-bold uppercase tracking-widest text-center block border-2 border-primary-fixed text-primary-fixed hover:bg-primary-fixed/10 transition-all"
+          className="w-full py-4 rounded-xl font-bold uppercase tracking-widest text-center block border-2 border-primary-ink text-primary-ink hover:bg-primary-fixed/10 transition-all"
         >
           Register
         </Link>
@@ -45,7 +45,7 @@ export default function SpeakerApplyGate({ onboarding = false }) {
 
       <p className="body-md text-on-surface-variant text-center mt-8 text-sm">
         Volunteering instead?{' '}
-        <Link to="/volunteer/apply" className="text-primary-fixed font-bold hover:underline">
+        <Link to="/volunteer/apply" className="text-primary-ink font-bold hover:underline">
           Apply to volunteer
         </Link>
       </p>

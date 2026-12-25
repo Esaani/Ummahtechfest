@@ -27,12 +27,12 @@ export default function RegistrationConfirmation() {
 
   return (
     <main className="min-h-screen bg-background pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center kente-pattern">
-      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/15 border border-primary-fixed/30 mb-8">
-        <span className="material-symbols-outlined text-primary-fixed text-4xl">{copy.icon}</span>
+      <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-8">
+        <span className="material-symbols-outlined text-primary-ink text-4xl">{copy.icon}</span>
       </div>
       <h1 className="headline-lg text-primary mb-4">{copy.title}</h1>
       {pass && (
-        <p className="label-md text-secondary-fixed uppercase tracking-widest mb-4">{pass.title}</p>
+        <p className="label-md text-secondary-ink uppercase tracking-widest mb-4">{pass.title}</p>
       )}
       <p className="body-lg text-on-surface-variant mb-10">{copy.body}</p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">

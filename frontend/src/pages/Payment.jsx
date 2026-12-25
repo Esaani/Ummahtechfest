@@ -95,13 +95,13 @@ export default function Payment() {
   return (
     <main className="min-h-screen bg-background pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto kente-pattern">
       <div className="glass-card p-8 md:p-10 rounded-2xl border border-outline-variant/30 text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed/15 border border-primary-fixed/30 mb-6">
-          <span className="material-symbols-outlined text-primary-fixed text-3xl">payments</span>
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-fixed/15 border border-primary-ink/30 mb-6">
+          <span className="material-symbols-outlined text-primary-ink text-3xl">payments</span>
           </div>
         <h1 className="headline-lg text-primary mb-2">Complete payment</h1>
-        <p className="label-md text-secondary-fixed uppercase tracking-widest mb-6">{passName}</p>
+        <p className="label-md text-secondary-ink uppercase tracking-widest mb-6">{passName}</p>
         {price != null && (
-          <p className="headline-sm text-primary-fixed mb-6">
+          <p className="headline-sm text-primary-ink mb-6">
             {Number(price).toLocaleString()} GHS
           </p>
         )}
@@ -121,7 +121,7 @@ export default function Payment() {
         >
           {paying ? 'Redirecting…' : 'Secure Payment'}
               </button>
-        <Link to="/registration/status" className="label-md text-on-surface-variant hover:text-primary-fixed">
+        <Link to="/registration/status" className="label-md text-on-surface-variant hover:text-primary-ink">
           View registration status
         </Link>
       </div>

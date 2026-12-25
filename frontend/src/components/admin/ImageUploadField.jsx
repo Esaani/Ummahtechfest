@@ -71,7 +71,7 @@ export default function ImageUploadField({
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="px-4 py-2 rounded-lg border-2 border-primary-fixed text-primary-fixed label-md font-bold uppercase tracking-wider hover:bg-primary-fixed/10 disabled:opacity-50"
+          className="px-4 py-2 rounded-lg border-2 border-primary-ink text-primary-ink label-md font-bold uppercase tracking-wider hover:bg-primary-fixed/10 disabled:opacity-50"
         >
           {uploading ? 'Uploading…' : displayUrl ? 'Replace image' : 'Upload image'}
         </button>

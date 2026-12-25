@@ -33,9 +33,9 @@ export default function ChoiceCards({
               onClick={() => onChange(opt.value)}
               className={[
                 `${pad} rounded-xl border text-left transition-all duration-200`,
-                'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed/40',
+                'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink/40',
                 selected
-                  ? 'border-primary-fixed/60 bg-primary-fixed/10 shadow-[inset_0_0_0_1px_rgba(163,250,1,0.25)]'
+                  ? 'border-primary-ink/60 bg-primary-fixed/10 shadow-[inset_0_0_0_1px_rgba(163,250,1,0.25)]'
                   : 'border-outline-variant/35 bg-surface-container-high/40 hover:border-outline-variant/55 hover:bg-surface-container-high/70',
               ].join(' ')}
             >
@@ -44,7 +44,7 @@ export default function ChoiceCards({
                 <span
                   className={[
                     'shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5',
-                    selected ? 'border-primary-fixed bg-primary-fixed' : 'border-outline-variant/50',
+                    selected ? 'border-primary-ink bg-primary-fixed' : 'border-outline-variant/50',
                   ].join(' ')}
                   aria-hidden="true"
                 >

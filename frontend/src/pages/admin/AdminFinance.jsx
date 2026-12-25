@@ -35,13 +35,13 @@ function StatCard({ icon, label, value, sub, accent = false }) {
     <div
       className={`glass-card rounded-2xl p-6 flex flex-col gap-3 border transition-all duration-300 ${
         accent
-          ? 'border-[var(--primary-neon)]/30 shadow-[0_0_24px_rgba(163,250,1,0.15)]'
-          : 'border-white/10'
+          ? 'border-[var(--primary-ink)]/30 shadow-[0_0_24px_rgba(163,250,1,0.15)]'
+          : 'border-outline-variant/70'
       }`}
     >
       <div className="flex items-center justify-between">
         <span
-          className={`material-symbols-outlined text-3xl ${accent ? 'text-[var(--primary-neon)]' : 'text-primary-fixed'}`}
+          className={`material-symbols-outlined text-3xl ${accent ? 'text-[var(--primary-ink)]' : 'text-primary-ink'}`}
         >
           {icon}
         </span>
@@ -65,7 +65,7 @@ function ProgressBar({ label, current, target, color = '#a3fa01' }) {
           {fmtGhs(current)} <span className="opacity-50">/ {fmtGhs(target)}</span>
         </span>
       </div>
-      <div className="h-2.5 bg-white/10 rounded-full overflow-hidden">
+      <div className="h-2.5 bg-surface-container-high rounded-full overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-700"
           style={{ width: `${pct}%`, background: color }}
@@ -212,7 +212,7 @@ export default function AdminFinance() {
       </div>
 
       {error && <p className="p-3 rounded-lg bg-error/10 text-error body-md" role="alert">{error}</p>}
-      {successMsg && <p className="p-3 rounded-lg bg-primary-fixed/10 text-primary-fixed body-md" role="alert">{successMsg}</p>}
+      {successMsg && <p className="p-3 rounded-lg bg-primary-fixed/10 text-primary-ink body-md" role="alert">{successMsg}</p>}
 
       {loading && !overview ? (
         <p className="text-on-surface-variant animate-pulse">Loading finance data…</p>
@@ -230,16 +230,16 @@ export default function AdminFinance() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="glass-card rounded-2xl p-6 border border-white/10">
+                <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
                   <h2 className="headline-sm mb-4">Revenue Breakdown</h2>
                   <div className="space-y-4">
                     <ProgressBar label="Pass Registrations" current={overview?.total_passes || 0} target={overview?.total_revenue || 1} color="#a3fa01" />
                     <ProgressBar label="Donations" current={overview?.total_donations || 0} target={overview?.total_revenue || 1} color="#e9c349" />
                   </div>
                 </div>
-                <div className="glass-card rounded-2xl p-6 border border-white/10">
+                <div className="glass-card rounded-2xl p-6 border border-outline-variant/70">
                   <h2 className="headline-sm mb-4">Financial Health</h2>
-                  <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10 mb-4">
+                  <div className="flex items-center justify-between p-4 bg-surface-container rounded-xl border border-outline-variant/70 mb-4">
                     <div className="text-on-surface-variant font-technical">Total Withdrawals (Paid out)</div>
                     <div className="font-bold text-xl">{fmtGhs(overview?.total_withdrawals)}</div>
                   </div>
@@ -262,17 +262,17 @@ export default function AdminFinance() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {wallets.map(w => (
-                  <div key={w.id} className="glass-card p-5 rounded-2xl border border-white/10 relative overflow-hidden">
+                  <div key={w.id} className="glass-card p-5 rounded-2xl border border-outline-variant/70 relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-4 opacity-10 material-symbols-outlined text-8xl">account_balance_wallet</div>
                     <h3 className="font-bold text-lg mb-1 relative z-10">{w.name}</h3>
-                    <p className="text-3xl font-headline font-bold text-[var(--primary-neon)] mb-2 relative z-10">{fmtGhs(w.balance)}</p>
+                    <p className="text-3xl font-headline font-bold text-[var(--primary-ink)] mb-2 relative z-10">{fmtGhs(w.balance)}</p>
                     <p className="text-xs text-on-surface-variant relative z-10">{w.description}</p>
                   </div>
                 ))}
                 {wallets.length === 0 && <p className="text-on-surface-variant">No wallets defined.</p>}
               </div>
 
-              <div className="flex justify-between items-center mt-12 pt-8 border-t border-white/10">
+              <div className="flex justify-between items-center mt-12 pt-8 border-t border-outline-variant/70">
                 <h2 className="headline-sm">Financial Goals</h2>
                 <button onClick={() => { setFormData({}); setShowModal('goal') }} className="btn-secondary px-4 py-2 rounded-lg text-sm">
                   + Add Goal
@@ -280,7 +280,7 @@ export default function AdminFinance() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {goals.map(g => (
-                  <div key={g.id} className="glass-card p-6 rounded-2xl border border-white/10">
+                  <div key={g.id} className="glass-card p-6 rounded-2xl border border-outline-variant/70">
                     <h3 className="font-bold text-lg mb-4 flex justify-between">
                       {g.name}
                       {g.deadline && <span className="text-xs font-normal text-on-surface-variant">By {formatDate(g.deadline)}</span>}
@@ -321,7 +321,7 @@ export default function AdminFinance() {
                       <tr key={row.id} className="border-b border-outline-variant/20 body-md last:border-0 hover:bg-surface-bright/20">
                         <td className="py-4 px-4 font-technical text-sm">{formatDate(row.created_at)}</td>
                         <td className="py-4 px-4 font-medium">{row.requested_by_email}</td>
-                        <td className="py-4 px-4 font-bold text-[var(--secondary-gold)]">{fmtGhs(row.amount)}</td>
+                        <td className="py-4 px-4 font-bold text-[var(--secondary-ink)]">{fmtGhs(row.amount)}</td>
                         <td className="py-4 px-4">
                           <div className="text-sm font-medium">{row.account_name}</div>
                           <div className="text-xs text-on-surface-variant">{row.method.toUpperCase()} - {row.bank_or_network} ({row.account_number})</div>
@@ -343,7 +343,7 @@ export default function AdminFinance() {
                         </td>
                         <td className="py-4 px-4 text-sm">
                           {row.status === 'pending' && isSuperAdmin && (
-                            <button onClick={() => { setFormData({ id: row.id, status: 'approved', proof_notes: '', ...row }); setShowModal('review_withdrawal') }} className="text-[var(--primary-neon)] font-bold hover:underline">
+                            <button onClick={() => { setFormData({ id: row.id, status: 'approved', proof_notes: '', ...row }); setShowModal('review_withdrawal') }} className="text-[var(--primary-ink)] font-bold hover:underline">
                               Review
                             </button>
                           )}
@@ -365,7 +365,7 @@ export default function AdminFinance() {
               {/* Bills */}
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="headline-sm text-[var(--secondary-gold)] flex items-center gap-2">
+                  <h2 className="headline-sm text-[var(--secondary-ink)] flex items-center gap-2">
                     <span className="material-symbols-outlined">receipt</span> Pending Bills
                   </h2>
                   <button onClick={() => { setFormData({ status: 'pending' }); setShowModal('bill') }} className="btn-secondary px-4 py-2 rounded-lg text-sm">
@@ -374,7 +374,7 @@ export default function AdminFinance() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {bills.map(b => (
-                    <div key={b.id} className="glass-card p-5 rounded-xl border border-white/10 flex flex-col justify-between">
+                    <div key={b.id} className="glass-card p-5 rounded-xl border border-outline-variant/70 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start mb-2">
                           <h3 className="font-bold text-lg leading-tight">{b.name}</h3>
@@ -387,7 +387,7 @@ export default function AdminFinance() {
                         </div>
                       </div>
                       {b.status !== 'paid' && (
-                        <button onClick={() => handlePayBill(b)} className="mt-4 w-full py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm font-bold transition-colors">
+                        <button onClick={() => handlePayBill(b)} className="mt-4 w-full py-2 bg-surface-container hover:bg-surface-container-high rounded-lg text-sm font-bold transition-colors">
                           Mark as Paid
                         </button>
                       )}
@@ -400,7 +400,7 @@ export default function AdminFinance() {
               {/* Expenses */}
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="headline-sm text-[var(--primary-neon)] flex items-center gap-2">
+                  <h2 className="headline-sm text-[var(--primary-ink)] flex items-center gap-2">
                     <span className="material-symbols-outlined">outbound</span> Paid Expenses
                   </h2>
                   <button onClick={() => { setFormData({}); setShowModal('expense') }} className="btn-secondary px-4 py-2 rounded-lg text-sm">
@@ -442,7 +442,7 @@ export default function AdminFinance() {
 
       {/* ─── MODALS ───────────────────────────────────────────────────────────── */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4 overflow-y-auto">
           <div className="bg-surface border border-outline-variant/30 p-6 rounded-2xl max-w-md w-full shadow-xl my-8">
             
             {showModal === 'withdrawal' && (

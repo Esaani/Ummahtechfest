@@ -17,7 +17,7 @@ export default function SessionModal({ isOpen, onClose, session }) {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-surface-container-lowest/90 backdrop-blur-sm transition-opacity"
+        className="absolute inset-0 bg-on-surface/40 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       ></div>
 
@@ -26,7 +26,7 @@ export default function SessionModal({ isOpen, onClose, session }) {
         {/* Close Button */}
         <button 
           onClick={onClose}
-          className="absolute top-6 right-6 text-on-surface-variant hover:text-primary-fixed hover:scale-110 transition-all p-2 z-[70]"
+          className="absolute top-6 right-6 text-on-surface-variant hover:text-primary-ink hover:scale-110 transition-all p-2 z-[70]"
         >
           <span className="material-symbols-outlined text-3xl">close</span>
         </button>
@@ -35,15 +35,15 @@ export default function SessionModal({ isOpen, onClose, session }) {
           {/* Modal Header */}
           <header className="mb-10">
             <div className="flex flex-wrap items-center gap-4 mb-6">
-              <span className="px-4 py-1 bg-primary-fixed/20 text-primary-fixed rounded-full label-md text-xs border border-primary-fixed/30 uppercase tracking-widest font-bold">
+              <span className="px-4 py-1 bg-primary-fixed/20 text-primary-ink rounded-full label-md text-xs border border-primary-ink/30 uppercase tracking-widest font-bold">
                 Track: {session.track}
               </span>
               <div className="flex items-center gap-2 text-on-surface-variant label-md text-xs uppercase tracking-wider">
-                <span className="material-symbols-outlined text-primary-fixed text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>schedule</span>
+                <span className="material-symbols-outlined text-primary-ink text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>schedule</span>
                 {session.time}
               </div>
               <div className="flex items-center gap-2 text-on-surface-variant label-md text-xs uppercase tracking-wider">
-                <span className="material-symbols-outlined text-secondary text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>location_on</span>
+                <span className="material-symbols-outlined text-secondary-ink text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>location_on</span>
                 {session.location}
               </div>
             </div>
@@ -56,13 +56,13 @@ export default function SessionModal({ isOpen, onClose, session }) {
             {/* Left: Description & Outcomes */}
             <div className="lg:col-span-2 space-y-10">
               <section>
-                <h3 className="headline-sm text-secondary mb-4 uppercase tracking-widest">Session Description</h3>
+                <h3 className="headline-sm text-secondary-ink mb-4 uppercase tracking-widest">Session Description</h3>
                 <p className="body-lg text-on-surface-variant leading-relaxed">
                   {session.description || "This session explores the profound intersections between Islamic legal theory and contemporary technological challenges. Join us for a deep dive into ethics, innovation, and community impact."}
                 </p>
               </section>
 
-              <section className="bg-surface-container-low p-8 rounded-2xl border-l-4 border-primary-fixed shadow-inner">
+              <section className="bg-surface-container-low p-8 rounded-2xl border-l-4 border-primary-ink shadow-inner">
                 <h3 className="headline-sm text-primary mb-6 uppercase tracking-widest">What to expect</h3>
                 <ul className="space-y-4">
                   {(session.outcomes || [
@@ -71,7 +71,7 @@ export default function SessionModal({ isOpen, onClose, session }) {
                     "Interactive Q&A session with industry leaders."
                   ]).map((outcome, i) => (
                     <li key={i} className="flex gap-4 items-start">
-                      <span className="material-symbols-outlined text-primary-fixed shrink-0 mt-0.5">check_circle</span>
+                      <span className="material-symbols-outlined text-primary-ink shrink-0 mt-0.5">check_circle</span>
                       <p className="body-md text-on-surface">{outcome}</p>
                     </li>
                   ))}
@@ -84,7 +84,7 @@ export default function SessionModal({ isOpen, onClose, session }) {
                   <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>calendar_add_on</span>
                   Add to Calendar
                 </button>
-                <button className="border-2 border-secondary text-secondary font-bold px-8 py-4 rounded-xl flex items-center gap-3 hover:bg-secondary/10 hover:scale-105 transition-all uppercase tracking-widest label-md">
+                <button className="border-2 border-secondary-ink text-secondary-ink font-bold px-8 py-4 rounded-xl flex items-center gap-3 hover:bg-secondary/10 hover:scale-105 transition-all uppercase tracking-widest label-md">
                   <span className="material-symbols-outlined">share</span>
                   Share Session
                 </button>
@@ -100,11 +100,11 @@ export default function SessionModal({ isOpen, onClose, session }) {
                 <SkeletonImage
                   src={session.speaker?.image || undefined}
                   alt={session.speaker?.name}
-                  className="aspect-square rounded-xl mb-6 border-2 border-primary-fixed/20"
+                  className="aspect-square rounded-xl mb-6 border-2 border-primary-ink/20"
                   imgClassName="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100"
                 />
-                <h4 className="headline-sm text-primary-fixed mb-1 uppercase tracking-tighter">{session.speaker?.name || "Dr. Omar Al-Faruqi"}</h4>
-                <p className="label-md text-secondary uppercase tracking-widest mb-4 text-xs">{session.speaker?.role || "Lead Ethicist, Tech Council"}</p>
+                <h4 className="headline-sm text-primary-ink mb-1 uppercase tracking-tighter">{session.speaker?.name || "Dr. Omar Al-Faruqi"}</h4>
+                <p className="label-md text-secondary-ink uppercase tracking-widest mb-4 text-xs">{session.speaker?.role || "Lead Ethicist, Tech Council"}</p>
                 <p className="body-md text-on-surface-variant mb-6 italic leading-relaxed">
                   "{session.speaker?.quote || "Bridging the gap between revelation and the algorithm to ensure a human-centric digital future."}"
                 </p>
@@ -115,16 +115,16 @@ export default function SessionModal({ isOpen, onClose, session }) {
                     { icon: 'description', label: 'Paper' },
                     { icon: 'link', label: 'Social' }
                   ].map((social, i) => (
-                    <a key={i} className="p-3 bg-surface-container-high rounded-xl text-primary-fixed hover:bg-primary-fixed hover:text-on-primary-fixed transition-all hover:scale-110" href="#" title={social.label}>
+                    <a key={i} className="p-3 bg-surface-container-high rounded-xl text-primary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all hover:scale-110" href="#" title={social.label}>
                       <span className="material-symbols-outlined text-xl">{social.icon}</span>
                     </a>
                   ))}
                 </div>
               </div>
 
-              <div className="p-6 border border-outline-variant/20 rounded-2xl bg-surface-container-lowest/50 group cursor-pointer hover:border-primary-fixed/50 transition-colors">
+              <div className="p-6 border border-outline-variant/20 rounded-2xl bg-surface-container-lowest/50 group cursor-pointer hover:border-primary-ink/50 transition-colors">
                 <p className="label-md text-on-surface-variant mb-3 uppercase tracking-widest text-[10px]">Recommended Pre-reading</p>
-                <a className="text-primary-fixed font-bold flex items-center gap-2 hover:translate-x-1 transition-transform" href="#">
+                <a className="text-primary-ink font-bold flex items-center gap-2 hover:translate-x-1 transition-transform" href="#">
                   <span className="material-symbols-outlined text-sm">open_in_new</span>
                   Maqasid Principles in Tech
                 </a>
