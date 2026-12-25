@@ -363,7 +363,7 @@ function Speakers() {
   }
 
   return (
-    <section className="py-24 md:py-32 bg-surface-container-high border-y border-outline-variant/20">
+    <section id="speakers" className="py-24 md:py-32 bg-surface-container-high border-y border-outline-variant/20 scroll-mt-20">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-12 max-w-[1008px] lg:mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6" data-aos="fade-up">
           <div className="text-center md:text-left md:max-w-[664px]">
@@ -421,12 +421,11 @@ function Speakers() {
                         className="w-full h-full"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
-                      <div className="absolute bottom-6 left-6 right-6">
-                        <h4 className="headline-sm text-primary mb-1 group-hover:text-primary-ink transition-colors duration-300">{s.name}</h4>
-                        <p className="label-md text-primary-ink uppercase tracking-tighter">{s.role}</p>
-                      </div>
                     </div>
+                  </div>
+                  <div className="pt-4 text-center">
+                    <h4 className="headline-sm text-primary mb-1 group-hover:text-primary-ink transition-colors duration-300">{s.name}</h4>
+                    <p className="label-md text-on-surface-variant">{s.role}</p>
                   </div>
                 </button>
               )

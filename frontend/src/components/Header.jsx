@@ -184,6 +184,7 @@ const NAV_LINKS = [
   { to: '/', label: 'Home', match: (p) => p === '/' },
   { to: '/ghana-2026', label: 'Ghana 2027', gated: true, match: (p) => p === '/ghana-2026' },
   { to: '/schedule', label: 'Schedule', gated: true, match: (p) => p === '/schedule' },
+  { to: '/#speakers', label: 'Speakers', match: () => false },
   { to: '/tickets', label: 'Tickets', gated: true, match: (p) => p === '/tickets' },
   { to: '/volunteer', label: 'Volunteer', match: (p) => p.startsWith('/volunteer') },
   { to: '/sponsor', label: 'Sponsor', match: (p) => p === '/sponsor' },
@@ -229,6 +230,12 @@ export default function Header() {
   useEffect(() => {
     setIsMenuOpen(false)
     document.body.style.overflow = ''
+    if (location.hash) {
+      // Let the target render, then jump to it (e.g. /#speakers)
+      const id = location.hash.slice(1)
+      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView(), 150)
+      return () => clearTimeout(t)
+    }
     window.scrollTo(0, 0)
   }, [location])
 
