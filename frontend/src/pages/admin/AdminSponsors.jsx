@@ -338,28 +338,44 @@ function SponsorshipPackagesPanel({ onError }) {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="space-y-3">
-          {items.map((p) => (
-            <div key={p.id} className="glass-card flex items-center justify-between gap-4 p-5 rounded-xl border border-outline-variant/30">
-              <div>
-                <p className="headline-sm text-primary">{p.name}</p>
-                <p className="label-md text-on-surface-variant">
-                  {p.price_display || 'No price listed'} · Order {p.sort_order}
-                  {p.is_published ? ' · Live' : ' · Draft'}
-                  {p.highlight_column ? ' · Highlighted' : ''}
-                </p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button type="button" onClick={() => startEdit(p)} className="px-4 py-2 rounded-lg border border-outline-variant/40 label-md">Edit</button>
-                <button type="button" onClick={() => handleDelete(p.id)} className="px-4 py-2 rounded-lg border border-error/40 text-error label-md">Delete</button>
-              </div>
-            </div>
-          ))}
-          {!items.length && (
-            <p className="body-md text-on-surface-variant">
-              No tiers yet. Add your first sponsorship tier using the form above.
-            </p>
-          )}
+        <div className="overflow-x-auto">
+          <table className="text-left min-w-[560px]">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Price</th>
+                <th>Order</th>
+                <th>Status</th>
+                <th className="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((p) => (
+                <tr key={p.id}>
+                  <td className="font-bold text-primary">{p.name}</td>
+                  <td className="text-on-surface-variant">{p.price_display || 'No price listed'}</td>
+                  <td className="text-on-surface-variant">{p.sort_order}</td>
+                  <td>
+                    <div className="flex flex-wrap gap-1">
+                      <span className={`pill ${p.is_published ? 'pill-live' : ''}`}>{p.is_published ? 'Live' : 'Draft'}</span>
+                      {p.highlight_column && <span className="pill">Highlighted</span>}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-end gap-2">
+                      <button type="button" onClick={() => startEdit(p)} className="row-btn">Edit</button>
+                      <button type="button" onClick={() => handleDelete(p.id)} className="row-btn row-btn-danger">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {!items.length && (
+                <tr>
+                  <td colSpan={5} className="text-center text-on-surface-variant py-8">No tiers yet. Add your first sponsorship tier using the form above.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       )}
     </div>
@@ -477,30 +493,45 @@ function BenefitRowsPanel({ onError }) {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="space-y-3">
-          {items.map((r) => (
-            <div key={r.id} className="glass-card flex items-center justify-between gap-4 p-5 rounded-xl border border-outline-variant/30">
-              <div>
-                <p className="headline-sm text-primary">{r.label}</p>
-                <p className="label-md text-on-surface-variant">Order {r.sort_order}</p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
+        <div className="overflow-x-auto">
+          <table className="text-left min-w-[560px]">
+            <thead>
+              <tr>
+                <th>Row label</th>
+                <th>Order</th>
+                <th className="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((r) => (
+                <tr key={r.id}>
+                  <td className="font-bold text-primary">{r.label}</td>
+                  <td className="text-on-surface-variant">{r.sort_order}</td>
+                  <td>
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
                     setEditingId(r.id)
                     setEditingKey(r.key)
                     setForm({ label: r.label, sort_order: r.sort_order })
-                  }}
-                  className="px-4 py-2 rounded-lg border border-outline-variant/40 label-md"
-                >
-                  Edit
-                </button>
-                <button type="button" onClick={() => handleDelete(r.id)} className="px-4 py-2 rounded-lg border border-error/40 text-error label-md">Delete</button>
-              </div>
-            </div>
-          ))}
-          {!items.length && <p className="body-md text-on-surface-variant">No comparison rows yet.</p>}
+                        }}
+                        className="row-btn"
+                      >
+                        Edit
+                      </button>
+                      <button type="button" onClick={() => handleDelete(r.id)} className="row-btn row-btn-danger">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {!items.length && (
+                <tr>
+                  <td colSpan={3} className="text-center text-on-surface-variant py-8">No comparison rows yet.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       )}
     </div>
@@ -634,20 +665,37 @@ function HomepageLogosPanel({ onError }) {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="space-y-3">
-          {items.map((s) => (
-            <div key={s.id} className="glass-card flex items-center justify-between gap-4 p-5 rounded-xl border border-outline-variant/30">
-              <div className="flex items-center gap-4 min-w-0">
-                {s.logo && <img src={s.logo} alt="" className="w-12 h-12 object-contain rounded" />}
-                <div>
-                  <p className="headline-sm text-primary">{s.name}</p>
-                  <p className="label-md text-on-surface-variant">Order {s.sort_order} · {s.is_published ? 'Published' : 'Draft'}</p>
-                </div>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
+        <div className="overflow-x-auto">
+          <table className="text-left min-w-[560px]">
+            <thead>
+              <tr>
+                <th>Logo</th>
+                <th>Name</th>
+                <th>Order</th>
+                <th>Status</th>
+                <th className="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((s) => (
+                <tr key={s.id}>
+                  <td>
+                    {s.logo ? (
+                      <img src={s.logo} alt="" className="w-12 h-10 object-contain" />
+                    ) : (
+                      <span className="w-12 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
+                        {(s.name || '?').slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                  </td>
+                  <td className="font-bold text-primary">{s.name}</td>
+                  <td className="text-on-surface-variant">{s.sort_order}</td>
+                  <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
+                  <td>
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
                     setEditingId(s.id)
                     setForm({
                       name: s.name,
@@ -659,16 +707,23 @@ function HomepageLogosPanel({ onError }) {
                       sort_order: s.sort_order,
                       is_published: s.is_published,
                     })
-                  }}
-                  className="px-4 py-2 rounded-lg border border-outline-variant/40 label-md"
-                >
-                  Edit
-                </button>
-                <button type="button" onClick={() => handleDelete(s.id)} className="px-4 py-2 rounded-lg border border-error/40 text-error label-md">Delete</button>
-              </div>
-            </div>
-          ))}
-          {!items.length && <p className="body-md text-on-surface-variant">No entries in this tier yet.</p>}
+                        }}
+                        className="row-btn"
+                      >
+                        Edit
+                      </button>
+                      <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {!items.length && (
+                <tr>
+                  <td colSpan={5} className="text-center text-on-surface-variant py-8">No entries in this tier yet.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

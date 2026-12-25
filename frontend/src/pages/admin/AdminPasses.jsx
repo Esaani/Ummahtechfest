@@ -260,21 +260,40 @@ export default function AdminPasses() {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="space-y-3">
-          {items.map((p) => (
-            <div key={p.id} className="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-xl border border-outline-variant/30">
-              <div>
-                <p className="headline-sm text-primary">{p.name}</p>
-                <p className="label-md text-on-surface-variant">
-                  {FLOW_LABELS[p.flow] || p.flow} · {p.is_wired ? 'Live' : 'Coming soon'}
-                  {p.show_on_signup ? '' : ' · Hidden from signup'}
-                </p>
-              </div>
-              <button type="button" onClick={() => startEdit(p)} className="px-4 py-2 rounded-lg border border-outline-variant/40 label-md shrink-0">
-                Edit
-              </button>
-            </div>
-          ))}
+        <div className="overflow-x-auto">
+          <table className="text-left min-w-[560px]">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Flow</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Signup</th>
+                <th className="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((p) => (
+                <tr key={p.id}>
+                  <td className="font-bold text-primary">{p.name}</td>
+                  <td className="text-on-surface-variant">{FLOW_LABELS[p.flow] || p.flow}</td>
+                  <td className="text-on-surface-variant">{p.price_ghs != null && p.price_ghs !== '' && Number(p.price_ghs) > 0 ? `GHS ${p.price_ghs}` : 'Free'}</td>
+                  <td><span className={`pill ${p.is_wired ? 'pill-live' : ''}`}>{p.is_wired ? 'Live' : 'Coming soon'}</span></td>
+                  <td className="text-on-surface-variant">{p.show_on_signup ? 'Shown' : 'Hidden'}</td>
+                  <td>
+                    <div className="flex justify-end gap-2">
+                      <button type="button" onClick={() => startEdit(p)} className="row-btn">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {!items.length && (
+                <tr>
+                  <td colSpan={6} className="text-center text-on-surface-variant py-8">No passes yet.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

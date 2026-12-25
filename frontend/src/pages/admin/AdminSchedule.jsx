@@ -397,25 +397,46 @@ export default function AdminSchedule() {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="space-y-3">
-          {items.map((s) => (
-            <div key={s.id} className="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-xl border border-outline-variant/30">
-              <div>
-                <p className="headline-sm text-primary">{s.title}</p>
-                <p className="label-md text-on-surface-variant">
-                  Day {s.event_day} · {s.time_label}
-                  {s.track_label ? ` · ${s.track_label}` : ''}
-                  {s.show_on_home ? ' · Homepage' : ''}
-                  {!s.is_published ? ' · Draft' : ''}
-                </p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button type="button" onClick={() => startEdit(s)} className="px-4 py-2 rounded-lg border border-outline-variant/40 label-md">Edit</button>
-                <button type="button" onClick={() => handleDelete(s.id)} className="px-4 py-2 rounded-lg border border-error/40 text-error label-md">Delete</button>
-              </div>
-            </div>
-          ))}
-          {!items.length && <p className="body-md text-on-surface-variant">No schedule items yet.</p>}
+        <div className="overflow-x-auto">
+          <table className="text-left min-w-[560px]">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th>Session</th>
+                <th>Track</th>
+                <th>Status</th>
+                <th className="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((s) => (
+                <tr key={s.id}>
+                  <td className="text-on-surface-variant whitespace-nowrap">Day {s.event_day}</td>
+                  <td className="text-on-surface-variant whitespace-nowrap">{s.time_label}</td>
+                  <td className="font-bold text-primary">{s.title}</td>
+                  <td className="text-on-surface-variant">{s.track_label || '—'}</td>
+                  <td>
+                    <div className="flex flex-wrap gap-1">
+                      <span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span>
+                      {s.show_on_home && <span className="pill">Homepage</span>}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-end gap-2">
+                      <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
+                      <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {!items.length && (
+                <tr>
+                  <td colSpan={6} className="text-center text-on-surface-variant py-8">No schedule items yet.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

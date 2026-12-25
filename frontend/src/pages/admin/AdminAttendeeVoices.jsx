@@ -169,27 +169,51 @@ export default function AdminAttendeeVoices() {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="space-y-3">
-          {items.map((s) => (
-            <div key={s.id} className="glass-card flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-xl border border-outline-variant/30">
-              {s.image && (
-                <img src={s.image} alt="" className="w-16 h-20 object-cover rounded-lg grayscale" />
+        <div className="overflow-x-auto">
+          <table className="text-left min-w-[560px]">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Quote</th>
+                <th>Order</th>
+                <th>Status</th>
+                <th className="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((s) => (
+                <tr key={s.id}>
+                  <td>
+                    {s.image ? (
+                      <img src={s.image} alt="" className="w-10 h-10 object-cover object-top border-2 border-primary-fixed" />
+                    ) : (
+                      <span className="w-10 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
+                        {(s.name || '?').slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                  </td>
+                  <td className="font-bold text-primary">{s.name}</td>
+                  <td className="text-on-surface-variant">{s.role}</td>
+                  <td className="text-on-surface-variant max-w-[280px]"><span className="line-clamp-2">{s.quote}</span></td>
+                  <td className="text-on-surface-variant">{s.sort_order}</td>
+                  <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
+                  <td>
+                    <div className="flex justify-end gap-2">
+                      <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
+                      <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {!items.length && (
+                <tr>
+                  <td colSpan={7} className="text-center text-on-surface-variant py-8">No voices yet. Add your first attendee voice above.</td>
+                </tr>
               )}
-              <div className="flex-1 min-w-0">
-                <p className="headline-sm text-primary">{s.name}</p>
-                <p className="label-md text-primary-ink">{s.role}</p>
-                <p className="label-md text-on-surface-variant mt-1">
-                  Order {s.sort_order} · {s.is_published ? 'Published' : 'Draft'}
-                </p>
-                <p className="body-md text-on-surface line-clamp-2 mt-2">{s.quote}</p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button type="button" onClick={() => startEdit(s)} className="px-4 py-2 rounded-lg border border-outline-variant/40 label-md">Edit</button>
-                <button type="button" onClick={() => handleDelete(s.id)} className="px-4 py-2 rounded-lg border border-error/40 text-error label-md">Delete</button>
-              </div>
-            </div>
-          ))}
-          {!items.length && <p className="body-md text-on-surface-variant">No voices yet. Add your first attendee voice above.</p>}
+            </tbody>
+          </table>
         </div>
       )}
     </div>
