@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { registrationsApi } from '../api/client'
+import { isPageLive } from '../config/pages'
 
 const FAQ = [
   {
@@ -25,6 +26,8 @@ function priceLabel(pass) {
 }
 
 function PassCard({ pass }) {
+  // Registration itself lives behind /signup; while that page is gated, send people to the waitlist instead
+  const signupLive = isPageLive('/signup')
   const open = pass.wired && pass.is_open_for_registration
   const features = Array.isArray(pass.features) ? pass.features : []
   return (
@@ -48,7 +51,14 @@ function PassCard({ pass }) {
         </ul>
       )}
       <div className="mt-8">
-        {open ? (
+        {open && !signupLive ? (
+          <Link
+            to="/#tickets"
+            className="bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim btn-cutout-corner w-full flex items-center justify-center py-3.5 text-xs font-bold uppercase tracking-widest transition-colors"
+          >
+            Join the waitlist
+          </Link>
+        ) : open ? (
           <Link
             to="/signup"
             className="bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim btn-cutout-corner w-full flex items-center justify-center py-3.5 text-xs font-bold uppercase tracking-widest transition-colors"

@@ -65,7 +65,7 @@ export const PAGES = {
   tickets: {
     path: '/tickets',
     title: 'Tickets',
-    live: false,
+    live: true,
     icon: 'confirmation_number',
     headline: 'Tickets & passes',
     message:

@@ -9,10 +9,10 @@ describe('pages config', () => {
     expect(PAGES.register.live).toBe(true)
   })
 
-  it('gates ghana, schedule, and tickets', () => {
+  it('gates ghana and schedule, and keeps tickets live', () => {
     expect(isPageLive('/ghana-2026')).toBe(false)
     expect(isPageLive('/schedule')).toBe(false)
-    expect(isPageLive('/tickets')).toBe(false)
+    expect(isPageLive('/tickets')).toBe(true)
   })
 
   it('returns page metadata by path', () => {
