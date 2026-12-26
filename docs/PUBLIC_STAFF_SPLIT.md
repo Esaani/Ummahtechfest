@@ -3,15 +3,21 @@
 The public site no longer has accounts. Visitors register for the event by email, apply to speak or volunteer
 by email, and use a private emailed link to check a volunteer application. Staff sign in on their own host.
 
-## Build modes
+## Two frontends, one API
 
-One codebase, three build modes, chosen with `VITE_APP_MODE` (`frontend/src/config/appMode.js`):
+Two containers, two ports, built from the same code and both calling the same backend API:
 
-| Mode | Used for | Routes |
+| | Public site | Staff site |
 |---|---|---|
-| `all` (default) | local development; today's single production site | everything, including the legacy account/pass pages |
-| `public` | ummahtechfest.com after cutover | marketing + registration pages only. Old `/login`, `/admin`, `/accept-invite`, `/reset-password` links forward to `VITE_STAFF_URL`. Legacy account/pass pages redirect to `/` |
-| `staff` | staff.ummahtechfest.com | `/login`, `/forgot-password`, `/reset-password`, `/accept-invite`, `/admin/*`, `/volunteer/portal`; `/` goes to `/admin`; no public header/footer |
+| Build mode | `VITE_APP_MODE=public` | `VITE_APP_MODE=staff` |
+| Dev (`docker compose up -d`) | http://localhost:5173 | http://localhost:5174 (`STAFF_APP_PORT`) |
+| Prod container | `frontend` on 127.0.0.1:8081 | `staff-frontend` on 127.0.0.1:8083 (`STAFF_STATIC_PORT`) |
+| Prod domain | ummahtechfest.com | staff.ummahtechfest.com |
+| Serves | marketing + free registration, speaker and volunteer applications | `/login`, password reset, invite acceptance, `/admin/*` |
+
+The public build forwards old `/login`, `/admin`, `/accept-invite`, `/reset-password` links to the staff site
+(`STAFF_URL`). The staff build sends `/` to `/admin`. A third mode, `all`, (everything in one app) is only the
+default when running `npm run dev` without a mode; the compose files never use it. See `frontend/src/config/appMode.js`.
 
 ## What identifies people now
 
@@ -28,14 +34,14 @@ One codebase, three build modes, chosen with `VITE_APP_MODE` (`frontend/src/conf
 2. `.env`: `STAFF_FRONTEND_URL=https://staff.ummahtechfest.com`, add it to `CORS_ALLOWED_ORIGINS`, allow the hostname
    in the Cloudflare Turnstile widget.
 3. `make prod-migrate` (volunteers.0006, outreach.0008, cms.0011).
-4. Start the staff site: `docker compose -f docker-compose.prod.yml --profile staff up -d --build staff-frontend`.
-   Verify staff login there before touching the public site.
-5. Switch the public site: set `FRONTEND_APP_MODE=public` and `STAFF_URL=https://staff.ummahtechfest.com`, then
-   `docker compose -f docker-compose.prod.yml up -d --build frontend`.
+4. Set `STAFF_URL=https://staff.ummahtechfest.com` and `PUBLIC_URL=https://ummahtechfest.com` in `.env`, then
+   `docker compose -f docker-compose.prod.yml up -d --build frontend staff-frontend` (both start together).
+   Verify staff login on the staff host first: until it works, nobody can reach the admin, because the public
+   build no longer serves it.
 6. Verify: public `/login` forwards to the staff host with its query string; an old invite link still works;
    a free registration, a speaker application and a volunteer application each send their email.
 
-Rollback: set `FRONTEND_APP_MODE=all` and rebuild `frontend`; the staff site can stay up.
+Rollback: set `VITE_APP_MODE: all` for `frontend` in `docker-compose.prod.yml` and rebuild it (the public host serves everything again).
 Staff sessions are per host (localStorage), so staff sign in again on the staff host.
 
 ## Accounts are invite-only

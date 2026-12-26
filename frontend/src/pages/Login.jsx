@@ -45,22 +45,14 @@ export default function Login() {
     }
   }
 
-  const fromVolunteer = location.state?.from?.startsWith('/volunteer')
   return (
     <AuthPageShell
-      title={fromVolunteer ? 'Sign in to volunteer' : "Let's get you signed in"}
-      subtitle={
-        fromVolunteer
-          ? 'Use your account to continue your volunteer application.'
-          : 'Enter your registration email & password to access your pass.'
-      }
-      blurb="Where Africa's innovators, investors, and leaders connect. Sign in to access your Ummah Tech Fest Ghana account and join the summit."
+      title="Staff sign in"
+      subtitle="Enter your staff email and password to open the admin portal."
+      blurb="Ummah Tech Fest Ghana team. Accounts are created by invitation only."
       footer={
         <div className="text-center space-y-4">
-          <p className="text-sm text-on-surface-variant">
-            Don&apos;t have an account yet?
-            <Link className="text-primary-ink font-bold hover:underline ml-2" to="/volunteer/apply">Apply to volunteer</Link>
-          </p>
+          <p className="text-sm text-on-surface-variant">Accounts are created by invitation from an administrator.</p>
           <p className="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/70">
             &copy; 2026 Ummah Tech Fest Ghana. All rights reserved.
           </p>

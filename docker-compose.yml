@@ -34,6 +34,30 @@ services:
       VITE_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
       VITE_DEV_SERVER_PORT: ${VOLUNTEER_APP_CONTAINER_PORT:-5173}
       VITE_PROXY_TARGET: http://backend:8000
+      VITE_APP_MODE: public
+      VITE_STAFF_URL: http://localhost:${STAFF_APP_PORT:-5174}
+
+  # Staff site: login + admin portal. Same code and the same API as `frontend`, on its own port.
+  staff:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VOLUNTEER_APP_CONTAINER_PORT: ${VOLUNTEER_APP_CONTAINER_PORT:-5173}
+    container_name: utf_staff
+    env_file: .env
+    ports:
+      - "${STAFF_APP_PORT:-5174}:${VOLUNTEER_APP_CONTAINER_PORT:-5173}"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      VITE_API_BASE_URL: /api/v1
+      VITE_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      VITE_DEV_SERVER_PORT: ${VOLUNTEER_APP_CONTAINER_PORT:-5173}
+      VITE_PROXY_TARGET: http://backend:8000
+      VITE_APP_MODE: staff
+      VITE_PUBLIC_URL: http://localhost:${VOLUNTEER_APP_PORT:-5173}
 
   redis:
     image: redis:7-alpine
