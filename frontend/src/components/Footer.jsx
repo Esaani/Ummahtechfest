@@ -30,7 +30,7 @@ export default function Footer() {
   }
   const linkCls = 'text-sm text-white/75 hover:text-primary-fixed transition-colors'
   return (
-    <footer className="bg-forest-deep text-white">
+    <footer className="site-footer bg-forest-deep text-white">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 py-14 md:py-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         {/* Brand & socials */}
         <div className="lg:col-span-6">

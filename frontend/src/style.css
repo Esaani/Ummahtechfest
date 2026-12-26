@@ -392,3 +392,53 @@ a.card-cut:hover {
 @media print {
   [data-reveal] { opacity: 1 !important; translate: none !important; animation: none !important; }
 }
+
+/* ------------------------------------------------------------------
+   Section edges: instead of ruler-straight cuts, each coloured section starts with
+   a wave or a slant. The edge is a ::before that inherits the section's own background
+   and rises into the section above (no clipping of the section itself, so modals inside
+   sections are unaffected). Pattern repeats: wave, slant, wave, slant the other way.
+   ------------------------------------------------------------------ */
+:root { --edge: 64px; }
+@media (max-width: 767px) { :root { --edge: 34px; } }
+
+main > section[class*='bg-']:not(:first-child),
+footer.site-footer {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+main > section[class*='bg-']:not(:first-child)::before,
+footer.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(1px - var(--edge));
+  height: var(--edge);
+  background: inherit;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22C200 0 400 0 600 22S1000 44 1200 22V44H0Z'/%3E%3C/svg%3E") center bottom / max(900px, 70%) 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22C200 0 400 0 600 22S1000 44 1200 22V44H0Z'/%3E%3C/svg%3E") center bottom / max(900px, 70%) 100% repeat-x;
+}
+@media (max-width: 767px) {
+  main > section[class*='bg-']:not(:first-child)::before,
+  footer.site-footer::before { -webkit-mask-size: 640px 100%; mask-size: 640px 100%; }
+}
+main > section[class*='bg-']:not(:first-child):nth-child(4n+3)::before {
+  -webkit-mask: none;
+  mask: none;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+main > section[class*='bg-']:not(:first-child):nth-child(4n+1)::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22C200 44 400 44 600 22S1000 0 1200 22V44H0Z'/%3E%3C/svg%3E") center bottom / max(900px, 70%) 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22C200 44 400 44 600 22S1000 0 1200 22V44H0Z'/%3E%3C/svg%3E") center bottom / max(900px, 70%) 100% repeat-x;
+}
+main > section[class*='bg-']:not(:first-child):nth-child(4n)::before {
+  -webkit-mask: none;
+  mask: none;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+/* The thin logo strip needs room so the next section's wave never covers it */
+main > section.border-y { padding-bottom: calc(var(--edge) + 1rem); }
