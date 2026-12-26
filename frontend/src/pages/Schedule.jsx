@@ -173,85 +173,70 @@ export default function Schedule() {
         </section>
       )}
 
-      <section className="mt-12 md:mt-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-8 md:space-y-12">
-        {loading && <p className="body-md text-on-surface-variant text-center">Loading schedule…</p>}
-
-        {!loading && filtered.length === 0 && (
-          <div className="card-cut bg-white p-10 text-center">
-            <p className="body-md text-on-surface-variant">No sessions published for this day yet. Check back soon.</p>
+      <section className="bg-background py-14 md:py-20 px-margin-mobile md:px-margin-desktop">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-10 md:mb-12">
+            <p className="section-eyebrow mb-3">Full agenda</p>
+            <h2 className="headline-lg text-primary">The programme</h2>
           </div>
-        )}
 
-        {groupedByTime.map(([timeKey, block]) => (
-          <div key={timeKey} className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-12" data-aos="fade-up">
-            <div className="md:pt-2 flex md:flex-col items-baseline md:items-start gap-2">
-              <span className="text-2xl md:headline-sm text-primary">{timeKey}</span>
-              <span className="label-md text-on-surface-variant uppercase text-[10px] md:text-sm tracking-widest">GMT</span>
+          {loading && <p className="body-md text-on-surface-variant text-center">Loading schedule…</p>}
+
+          {!loading && filtered.length === 0 && (
+            <div className="card-cut bg-white p-10 text-center">
+              <p className="body-md text-on-surface-variant">No sessions published for this day yet. Check back soon.</p>
             </div>
-            <div className="space-y-4">
-              {block.map((s) =>
-                s.item_type === 'break' ? (
-                  <div
-                    key={s.id}
-                    className="flex items-center gap-4 md:gap-6 py-6 bg-surface-container-high px-6 md:px-8"
-                  >
-                    <span className="material-symbols-outlined text-secondary-ink text-2xl md:text-3xl">restaurant</span>
-                    <span className="text-[10px] md:label-md text-secondary-ink uppercase tracking-[0.2em] font-bold">
+          )}
+
+          <ul className="space-y-3">
+            {groupedByTime.flatMap(([timeKey, block]) => block.map((s) => ({ s, timeKey }))).map(({ s, timeKey }) => {
+              const isBreak = s.item_type === 'break'
+              const pill = isBreak ? 'Break' : s.track_label
+              const detail = [s.speaker?.name, s.location].filter(Boolean).join(' · ')
+              const rowClass = `card-cut flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 px-5 md:px-6 py-4 ${
+                isBreak ? 'bg-surface-container-high' : 'bg-white cursor-pointer hover:bg-surface-container-lowest transition-colors'
+              } ${s.is_live_highlight ? 'border-l-4 border-l-primary-fixed' : ''}`
+              const content = (
+                <>
+                  <span className="sm:w-52 shrink-0 text-sm font-bold text-primary">{s.time_label || timeKey}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-headline text-base md:text-lg font-bold text-primary">
                       {s.title}
+                      {s.is_live_highlight && <span className="ml-2 text-[10px] font-bold uppercase tracking-widest text-primary-ink animate-pulse">Live</span>}
                     </span>
-                  </div>
-                ) : (
-                  <div
-                    key={s.id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => openSession(s)}
-                    onKeyDown={(e) => e.key === 'Enter' && openSession(s)}
-                    className={`card-cut bg-white p-6 md:p-8 flex flex-col gap-4 cursor-pointer hover:bg-surface-container-lowest transition-colors ${
-                      s.is_live_highlight ? 'border-l-4 border-l-primary-fixed' : ''
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center gap-3">
-                      {s.track_label && (
-                        <span className="bg-forest text-primary-fixed px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
-                          {s.track_label}
-                        </span>
-                      )}
-                      {s.is_live_highlight && (
-                        <span className="flex items-center gap-1 text-secondary-ink text-[10px] font-bold uppercase animate-pulse">
-                          <span className="material-symbols-outlined text-sm">podcasts</span>
-                          Live
-                        </span>
-                      )}
+                    {s.subtitle && <span className="block text-sm text-on-surface-variant">{s.subtitle}</span>}
+                    {detail && <span className="block text-xs text-on-surface-variant mt-1">{detail}</span>}
+                  </span>
+                  {pill && (
+                    <span
+                      className="self-start sm:self-center shrink-0 bg-forest text-primary-fixed px-3 py-1 text-[10px] font-bold uppercase tracking-widest"
+                      style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)' }}
+                    >
+                      {pill}
+                    </span>
+                  )}
+                </>
+              )
+              return (
+                <li key={s.id}>
+                  {isBreak ? (
+                    <div className={rowClass}>{content}</div>
+                  ) : (
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => openSession(s)}
+                      onKeyDown={(e) => e.key === 'Enter' && openSession(s)}
+                      className={rowClass}
+                    >
+                      {content}
                     </div>
-                    <h3 className="text-xl md:headline-md text-primary">{s.title}</h3>
-                    {s.subtitle && <p className="text-sm md:body-md text-on-surface-variant">{s.subtitle}</p>}
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                      {s.speaker?.name && (
-                        <div className="flex items-center gap-3">
-                          {s.speaker.image && (
-                            <img src={s.speaker.image} alt="" className="w-10 h-10 rounded-full object-cover" />
-                          )}
-                          <div>
-                            <p className="text-xs md:label-md text-primary font-bold">{s.speaker.name}</p>
-                            <p className="text-[10px] text-on-surface-variant">{s.speaker.role}</p>
-                          </div>
-                        </div>
-                      )}
-                      <span className="text-sm text-on-surface-variant">{s.time_label}</span>
-                    </div>
-                    {s.location && (
-                      <div className="flex items-center gap-2 text-on-surface-variant">
-                        <span className="material-symbols-outlined text-base">location_on</span>
-                        <span className="text-[10px] md:label-md">{s.location}</span>
-                      </div>
-                    )}
-                  </div>
-                ),
-              )}
-            </div>
-          </div>
-        ))}
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </section>
     </main>
   )
