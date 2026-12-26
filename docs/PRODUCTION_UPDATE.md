@@ -18,7 +18,7 @@ Companion docs: `docs/PUBLIC_STAFF_SPLIT.md` (why there are two sites), `.env.ex
 1. **Back up the database** (host Postgres). Take a dump and keep it until the update is verified.
 2. **Cloudflare Turnstile**: in the Cloudflare dashboard, add `staff.ummahtechfest.com` to the widget's allowed hostnames. Have the site key and secret key ready.
 3. **DNS and TLS** for `staff.ummahtechfest.com` (certificate, then the `staff.ummahtechfest.com` server block from `nginx/host-production.conf`).
-4. Decide `NUM_PROXIES`: **1** if only nginx is in front of the app, **2** if Cloudflare proxying is on as well.
+4. `NUM_PROXIES`: the domain is behind Cloudflare and nginx appends to `X-Forwarded-For`, so use **2** (Cloudflare + nginx). Use 1 only if Cloudflare proxying is ever switched off.
 
 ## 1. Update the server `.env`
 
@@ -31,7 +31,7 @@ ENABLE_API_DOCS=False
 DJANGO_SECRET_KEY=<unique, 32+ characters>
 TURNSTILE_SITE_KEY=<from Cloudflare>
 TURNSTILE_SECRET_KEY=<from Cloudflare>
-NUM_PROXIES=1
+NUM_PROXIES=2
 STAFF_URL=https://staff.ummahtechfest.com
 PUBLIC_URL=https://ummahtechfest.com
 STAFF_FRONTEND_URL=https://staff.ummahtechfest.com
