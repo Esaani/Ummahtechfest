@@ -32,7 +32,7 @@ EMAIL_TEMPLATES = {
         'template': 'emails/pass_registration_received.html',
     },
     'ticket_waitlist_received': {
-        'subject': "You're on the Ummah Tech Fest ticket waitlist",
+        'subject': 'We received your Ummah Tech Fest registration',
         'template': 'emails/ticket_waitlist_received.html',
     },
     'password_reset': {

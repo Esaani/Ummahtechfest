@@ -24,6 +24,7 @@ export function validateWaitlist(form) {
   const nameErr = validatePersonName(form.full_name, 'Full name')
   if (nameErr) errors.full_name = nameErr
   if (!isValidEmail(form.email)) errors.email = 'Enter a valid email address.'
+  if (form.phone && !/^\+?[\d\s\-().]{7,25}$/.test(form.phone.trim())) errors.phone = 'Enter a valid phone number.'
   return errors
 }
 

@@ -146,6 +146,19 @@ class TicketWaitlistTier(models.TextChoices):
     VIP = 'vip', 'VIP'
 
 
+class TicketAttendeeType(models.TextChoices):
+    STUDENT = 'student', 'Student'
+    PROFESSIONAL = 'professional', 'Young professional'
+    FOUNDER = 'founder', 'Founder'
+    COMMUNITY_LEADER = 'community_leader', 'Community leader'
+    OTHER = 'other', 'Other'
+
+
+class TicketAttendanceMode(models.TextChoices):
+    IN_PERSON = 'in_person', 'In person'
+    ONLINE = 'online', 'Online'
+
+
 class TicketWaitlistStatus(models.TextChoices):
     NEW = 'new', 'New'
     CONTACTED = 'contacted', 'Contacted'
@@ -161,6 +174,14 @@ class TicketWaitlist(BaseModel):
         choices=TicketWaitlistTier.choices,
         default=TicketWaitlistTier.GENERAL,
     )
+    phone = models.CharField(max_length=30, blank=True)
+    attendee_type = models.CharField(max_length=32, choices=TicketAttendeeType.choices, blank=True)
+    attendance_mode = models.CharField(
+        max_length=16,
+        choices=TicketAttendanceMode.choices,
+        default=TicketAttendanceMode.IN_PERSON,
+    )
+    organisation = models.CharField(max_length=200, blank=True)
     status = models.CharField(
         max_length=32,
         choices=TicketWaitlistStatus.choices,

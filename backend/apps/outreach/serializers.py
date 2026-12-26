@@ -1,3 +1,4 @@
+import re
 import mimetypes
 
 from rest_framework import serializers
@@ -13,6 +14,8 @@ from apps.outreach.models import (
     SponsorInquiry,
     SponsorInquiryStatus,
     TicketWaitlist,
+    TicketAttendanceMode,
+    TicketAttendeeType,
     TicketWaitlistStatus,
     TicketWaitlistTier,
     NewsletterSubscriber,
@@ -323,7 +326,22 @@ class SpeakerApplicationAdminSerializer(serializers.ModelSerializer):
 class TicketWaitlistCreateSerializer(HoneypotSerializerMixin, serializers.ModelSerializer):
     class Meta:
         model = TicketWaitlist
-        fields = ['full_name', 'email', 'tier_interest']
+        fields = ['full_name', 'email', 'tier_interest', 'phone', 'attendee_type', 'attendance_mode', 'organisation']
+        extra_kwargs = {
+            'phone': {'required': False, 'allow_blank': True},
+            'attendee_type': {'required': False, 'allow_blank': True},
+            'attendance_mode': {'required': False},
+            'organisation': {'required': False, 'allow_blank': True},
+        }
+
+    def validate_phone(self, value):
+        value = (value or '').strip()
+        if value and not re.fullmatch(r'\+?[\d\s\-().]{7,25}', value):
+            raise serializers.ValidationError('Enter a valid phone number.')
+        return value
+
+    def validate_organisation(self, value):
+        return (value or '').strip()
 
     def validate_full_name(self, value):
         return validate_person_name(value, 'Full name')
@@ -331,7 +349,7 @@ class TicketWaitlistCreateSerializer(HoneypotSerializerMixin, serializers.ModelS
     def validate_email(self, value):
         value = validate_email_field(value)
         if TicketWaitlist.objects.filter(email__iexact=value).exists():
-            raise serializers.ValidationError('This email is already on the waitlist.')
+            raise serializers.ValidationError('This email is already registered.')
         return value
 
     def validate_tier_interest(self, value):
@@ -356,9 +374,13 @@ class TicketWaitlistAdminSerializer(serializers.ModelSerializer):
         model = TicketWaitlist
         fields = [
             'id', 'full_name', 'email', 'tier_interest', 'tier_interest_label',
+            'phone', 'attendee_type', 'attendance_mode', 'organisation',
             'status', 'created_at', 'updated_at',
         ]
-        read_only_fields = ['id', 'full_name', 'email', 'tier_interest', 'created_at', 'updated_at']
+        read_only_fields = [
+            'id', 'full_name', 'email', 'tier_interest', 'phone', 'attendee_type',
+            'attendance_mode', 'organisation', 'created_at', 'updated_at',
+        ]
 
     def validate_status(self, value):
         if value not in TicketWaitlistStatus.values:

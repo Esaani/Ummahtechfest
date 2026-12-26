@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ApiError, cmsApi, outreachApi } from '../api/client'
+import { cmsApi } from '../api/client'
 import DonationWidget from '../components/DonationWidget.jsx'
 import DonationModal from '../components/DonationModal.jsx'
 import SkeletonImage from '../components/SkeletonImage'
 import SpeakerBioModal from '../components/SpeakerBioModal'
 import SpeakerCard from '../components/SpeakerCard'
-import HoneypotField from '../components/HoneypotField'
-import { useTurnstile } from '../components/useTurnstile'
-import { FormField, FormInput } from '../components/forms/FormField'
+import GeneralPassCard, { GENERAL_PASS } from '../components/GeneralPassCard'
 import { useCmsSections } from '../hooks/useCmsSections'
-import { validateWaitlist } from '../utils/formValidation'
 import { cmsMediaUrl } from '../utils/mediaUrl'
 
 const DEFAULT_HERO = {
@@ -555,87 +552,22 @@ function AgendaPreview() {
 }
 
 function Waitlist() {
-  const [form, setForm] = useState({ full_name: '', email: '', tier_interest: 'general' })
-  const [honeypot, setHoneypot] = useState('')
-  const [error, setError] = useState('')
-  const [fieldErrors, setFieldErrors] = useState({})
-  const [submitting, setSubmitting] = useState(false)
-  const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    const errs = validateWaitlist(form)
-    if (Object.keys(errs).length) {
-      setFieldErrors(errs)
-      return
-    }
-    setFieldErrors({})
-    setError('')
-    setSubmitting(true)
-    try {
-      await outreachApi.submitTicketWaitlist({ ...form, website: honeypot }, { turnstileToken: getToken() })
-      setSubmitted(true)
-    } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Unable to join waitlist. Please try again.')
-    } finally {
-      resetTurnstile()
-      setSubmitting(false)
-    }
-  }
-
   return (
     <section id="tickets" className="bg-white py-16 md:py-24 scroll-mt-20">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="text-center mb-10 md:mb-12" data-aos="fade-up">
           <p className="section-eyebrow mb-3">Tickets</p>
-          <h2 className="headline-lg text-primary mb-4">
-            Join the <span className="text-primary-ink">waitlist</span>
-          </h2>
-          <p className="body-lg text-on-surface-variant max-w-md mx-auto text-sm md:text-base">
-            Be the first to know when ticket sales go live.
+          <h2 className="headline-lg text-primary mb-4">Entry is free. Seats are limited.</h2>
+          <p className="text-on-surface-variant max-w-md mx-auto text-sm md:text-base">
+            {GENERAL_PASS.capacity.replace(' · ', ', plus ')}.
           </p>
         </div>
-        <div className="card-cut max-w-lg mx-auto bg-surface border border-primary-fixed p-6 md:p-10 relative overflow-hidden" data-aos="zoom-in">
-          {submitted ? (
-            <div className="text-center py-6">
-              <span className="material-symbols-outlined text-primary-ink text-5xl mb-4">check_circle</span>
-              <p className="headline-sm text-primary mb-2">You&apos;re on the list</p>
-              <p className="body-md text-on-surface-variant">We&apos;ll email you when tickets go on sale.</p>
-            </div>
-          ) : (
-            <form className="space-y-5 relative z-10" onSubmit={handleSubmit}>
-              <HoneypotField value={honeypot} onChange={setHoneypot} />
-              {error && (
-                <div className="p-3 rounded-lg bg-error/10 border border-error/30 text-sm" role="alert">
-                  {error}
-                </div>
-              )}
-              <FormField label="Full name" htmlFor="waitlist-name" required error={fieldErrors.full_name}>
-                <FormInput
-                  id="waitlist-name"
-                  autoComplete="name"
-                  value={form.full_name}
-                  onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                  hasError={!!fieldErrors.full_name}
-                />
-              </FormField>
-              <FormField label="Email" htmlFor="waitlist-email" required error={fieldErrors.email}>
-                <FormInput
-                  id="waitlist-email"
-                  type="email"
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  hasError={!!fieldErrors.email}
-                />
-              </FormField>
-              {turnstile}
-              <button type="submit" disabled={submitting} className="w-full btn-primary py-4 disabled:opacity-60">
-                {submitting ? 'Joining…' : 'Pre-register'}
-              </button>
-            </form>
-          )}
+        <div className="max-w-xl mx-auto" data-aos="zoom-in">
+          <GeneralPassCard>
+            <Link to="/tickets" className="mt-8 w-full btn-primary py-4 text-center block">
+              Register for free
+            </Link>
+          </GeneralPassCard>
         </div>
       </div>
     </section>

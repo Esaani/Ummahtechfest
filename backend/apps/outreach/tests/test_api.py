@@ -146,6 +146,37 @@ class OutreachAPITest(TestCase):
         self.assertEqual(r.status_code, status.HTTP_201_CREATED)
         self.assertEqual(r.data['data']['status'], 'new')
 
+    def test_free_seat_registration_stores_attendee_details(self):
+        r = self.client.post('/api/v1/outreach/ticket-waitlist/', {
+            'full_name': 'Kojo Mensah',
+            'email': 'kojo@example.com',
+            'phone': '+233 24 086 3405',
+            'attendee_type': 'student',
+            'attendance_mode': 'online',
+            'organisation': 'University of Ghana',
+        }, format='json')
+        self.assertEqual(r.status_code, status.HTTP_201_CREATED, r.content)
+        from apps.outreach.models import TicketWaitlist
+        entry = TicketWaitlist.objects.get(email='kojo@example.com')
+        self.assertEqual(entry.attendee_type, 'student')
+        self.assertEqual(entry.attendance_mode, 'online')
+        self.assertEqual(entry.organisation, 'University of Ghana')
+        self.assertEqual(entry.phone, '+233 24 086 3405')
+
+    def test_free_seat_registration_defaults_to_in_person_and_details_optional(self):
+        r = self.client.post('/api/v1/outreach/ticket-waitlist/', {
+            'full_name': 'Ama Boateng', 'email': 'ama@example.com',
+        }, format='json')
+        self.assertEqual(r.status_code, status.HTTP_201_CREATED, r.content)
+        from apps.outreach.models import TicketWaitlist
+        self.assertEqual(TicketWaitlist.objects.get(email='ama@example.com').attendance_mode, 'in_person')
+
+    def test_free_seat_registration_rejects_bad_phone_type_and_mode(self):
+        base = {'full_name': 'Ama Boateng', 'email': 'ama2@example.com'}
+        for extra in ({'phone': 'call me maybe'}, {'attendee_type': 'vip'}, {'attendance_mode': 'teleport'}):
+            r = self.client.post('/api/v1/outreach/ticket-waitlist/', {**base, **extra}, format='json')
+            self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST, extra)
+
     def test_ticket_waitlist_honeypot_rejected(self):
         r = self.client.post('/api/v1/outreach/ticket-waitlist/', {
             'full_name': 'Bot User',

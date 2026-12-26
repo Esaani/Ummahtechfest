@@ -1,13 +1,13 @@
 {% extends "emails/base.html" %}
 
-{% block title %}You're on the waitlist — {{ site_name }}{% endblock %}
+{% block title %}We received your registration — {{ site_name }}{% endblock %}
 
-{% block preheader %}You're on the waitlist — we'll email you the moment tickets open up.{% endblock %}
+{% block preheader %}We received your registration — we'll email your pass and joining details.{% endblock %}
 
 {% block content %}
 <h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name|default:"there" }},</h1>
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  You're on the waitlist for <strong>{{ site_name }}</strong>. We'll email you the moment tickets open up — you won't need to check back.
+  Thank you for registering for <strong>{{ site_name }}</strong>. Entry is free. We'll email your pass and joining details to this address — you don't need to do anything else.
 </p>
 <div style="margin: 32px 0; text-align: center;">
   <a href="{{ site_url }}" class="button">Visit Ummah Tech Fest</a>
