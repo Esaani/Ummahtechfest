@@ -1,12 +1,59 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// Same rule as the server: no HTML tags, script URLs or control characters in any text field
+const MARKUP_RE = /<\s*\/?\s*[a-zA-Z!?]|javascript\s*:|data\s*:\s*text\/html/i
+// eslint-disable-next-line no-control-regex
+const CONTROL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/
 
 export function isValidEmail(email) {
-  return EMAIL_RE.test((email || '').trim())
+  const v = (email || '').trim()
+  return v.length <= 254 && !v.includes('..') && EMAIL_RE.test(v)
+}
+
+/** Returns an error message when the text has markup/script or control characters, else ''. */
+export function unsafeTextError(value) {
+  const v = String(value ?? '')
+  if (MARKUP_RE.test(v)) return 'Remove HTML or script from this field.'
+  if (CONTROL_RE.test(v)) return 'This field contains invalid characters.'
+  return ''
+}
+
+/** Adds a markup error for each listed field of `values` that has one (does not overwrite an existing error). */
+export function addUnsafeTextErrors(errors, values, keys) {
+  keys.forEach((key) => {
+    if (errors[key]) return
+    const msg = unsafeTextError(values[key])
+    if (msg) errors[key] = msg
+  })
+  return errors
 }
 
 export function validatePersonName(name, label = 'Name') {
   const v = (name || '').trim()
   if (v.length < 2) return `${label} must be at least 2 characters.`
+  if (v.length > 120) return `${label} is too long.`
+  const letters = [...v].filter((ch) => /\p{L}/u.test(ch)).length
+  if (letters < 2 || [...v].some((ch) => !/\p{L}/u.test(ch) && !" .,'’-".includes(ch))) {
+    return `${label} can only contain letters, spaces, apostrophes and hyphens.`
+  }
+  return ''
+}
+
+const CV_TYPES = /\.(pdf|doc|docx)$/i
+const IMAGE_TYPES = /\.(jpe?g|png|webp)$/i
+
+export function validateCvFile(file) {
+  if (!file) return 'Upload your CV/Resume (PDF or Word).'
+  if (!CV_TYPES.test(file.name || '')) return 'CV must be a PDF or Word document.'
+  if (file.size > 10 * 1024 * 1024) return 'CV must be 10 MB or smaller.'
+  return ''
+}
+
+export function validatePhotoFile(file) {
+  if (!file) return 'Upload a photo.'
+  if (!IMAGE_TYPES.test(file.name || '') || (file.type && !file.type.startsWith('image/'))) {
+    return 'Photo must be a JPG, PNG or WebP image.'
+  }
+  if (file.size > 5 * 1024 * 1024) return 'Photo must be 5 MB or smaller.'
   return ''
 }
 
@@ -17,7 +64,7 @@ export function validateSponsorInquiry(form) {
   if ((form.company_name || '').trim().length < 2) errors.company_name = 'Company name is required.'
   if (!isValidEmail(form.email)) errors.email = 'Enter a valid email address.'
   if (form.phone && !/^\+?[\d\s\-().]{7,25}$/.test(form.phone.trim())) errors.phone = 'Enter a valid phone number.'
-  return errors
+  return addUnsafeTextErrors(errors, form, ['company_name', 'requirements'])
 }
 
 export function validateWaitlist(form) {
@@ -26,7 +73,7 @@ export function validateWaitlist(form) {
   if (nameErr) errors.full_name = nameErr
   if (!isValidEmail(form.email)) errors.email = 'Enter a valid email address.'
   if (form.phone && !/^\+?[\d\s\-().]{7,25}$/.test(form.phone.trim())) errors.phone = 'Enter a valid phone number.'
-  return errors
+  return addUnsafeTextErrors(errors, form, ['organisation'])
 }
 
 export function validateSpeakerStep1(data) {
@@ -45,7 +92,9 @@ export function validateSpeakerStep1(data) {
   if ((data.bio || '').trim().length < 40) errors.bio = 'Bio must be at least 40 characters.'
   if (!data.profilePhoto) errors.profilePhoto = 'Upload a professional headshot.'
   if (!data.cv) errors.cv = 'Upload your CV/Resume.'
-  return errors
+  else if (validateCvFile(data.cv)) errors.cv = validateCvFile(data.cv)
+  if (data.profilePhoto && validatePhotoFile(data.profilePhoto)) errors.profilePhoto = validatePhotoFile(data.profilePhoto)
+  return addUnsafeTextErrors(errors, data, ['roleCustom', 'organization', 'occupation', 'role', 'bio'])
 }
 
 export function validateSpeakerStep2(data) {
@@ -55,5 +104,5 @@ export function validateSpeakerStep2(data) {
   if (!data.format) errors.format = 'Select a session format.'
   if ((data.abstract || '').trim().length < 80) errors.abstract = 'Abstract must be at least 80 characters.'
   if ((data.keyTakeaways || '').trim().length < 20) errors.keyTakeaways = 'Key takeaways must be at least 20 characters.'
-  return errors
+  return addUnsafeTextErrors(errors, data, ['sessionTitle', 'abstract', 'keyTakeaways'])
 }

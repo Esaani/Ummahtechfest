@@ -12,7 +12,7 @@
 
 **Ummah Tech Fest** is a full-stack web platform for **Ummah Tech Fest Ghana 2026** — a large technology and innovation summit in Accra. The product combines:
 
-- A **public marketing website** (homepage, sponsor page, apply-to-speak, accommodation/visa info, coming-soon gates for schedule/tickets)
+- A **public marketing website** (homepage, sponsor page, apply-to-speak coming-soon gates for schedule/tickets)
 - **Event registration** via multiple pass types (delegate, startup, student, policy, investor, academic, media, volunteer)
 - A **volunteer program** with role pathways and application review
 - **Outreach forms** (sponsor inquiries, speaker applications, ticket waitlist)
@@ -273,8 +273,7 @@ Requirements below reflect **intended product behavior**; see Section 6 for buil
 | Sponsor | `/sponsor` | CMS hero, packages, inquiry form |
 | Apply to speak | `/apply-to-speak` | Multi-step form, validations |
 | Volunteer | `/volunteer`, `/volunteer/apply`, `/volunteer/status` | Program info + application |
-| Accommodation / Visa | `/accommodation`, `/visa-support` | Informational |
-| Ghana 2026 | `/ghana-2026` | Full experience page (currently gated) |
+| ~~Ghana 2026~~ | `/ghana-2026` | Removed; the URL now redirects to the homepage |
 | Schedule | `/schedule` | Full timetable (currently gated) |
 | Tickets | `/tickets` | Pricing + purchase CTA (currently gated) |
 | Auth pages | `/login`, `/create-account`, etc. | Minimal chrome (no site header/footer) |

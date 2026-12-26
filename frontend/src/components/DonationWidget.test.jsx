@@ -33,6 +33,6 @@ describe('DonationWidget', () => {
     const user = userEvent.setup()
     render(<DonationWidget />)
     await user.click(screen.getByRole('button', { name: /donate/i }))
-    expect(await screen.findByText(/enter your name/i)).toBeInTheDocument()
+    expect(await screen.findByText(/name must be at least 2 characters/i)).toBeInTheDocument()
   })
 })

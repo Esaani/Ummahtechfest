@@ -173,7 +173,7 @@ Standalone tables with no foreign keys: `SiteSection`, `ScheduleSession`,
 
 | Area | Routes (`frontend/src/App.jsx`) |
 |---|---|
-| Public | `/`, `/schedule`, `/ghana-2026`, `/tickets`, `/sponsor`, `/accommodation`, `/visa-support` |
+| Public | `/`, `/schedule`, `/tickets`, `/sponsor` |
 | Account | `/create-account`, `/login`, `/forgot-password`, `/reset-password`, `/accept-invite`, `/accept-participant-invite` |
 | Attend | `/signup`, `/special-access`, `/professional-details`, `/verification`, `/payment`, `/payment/verify`, `/registration/confirmation`, `/registration/status`, `/success` |
 | Speak | `/speaker/apply`, `/speaker/onboarding` |

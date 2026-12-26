@@ -115,6 +115,9 @@ export default function ScrollMotion() {
       if (!el) return
       const max = document.documentElement.scrollHeight - window.innerHeight
       el.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`
+      // Parallax: the hero background drifts slower than the page (clamped so its edge never shows)
+      const bg = document.querySelector('main > section:first-child img.absolute.inset-0, main > section:first-child video.absolute.inset-0')
+      if (bg) bg.style.transform = `translate3d(0, ${Math.min(window.scrollY * 0.12, 40)}px, 0) scale(1.1)`
     }
     const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update) }
     update()

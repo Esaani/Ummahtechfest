@@ -29,7 +29,7 @@
         </mxCell>
 
         <!-- Public Pages -->
-        <mxCell id="6" value="Public Pages&#xa;Home · Ghana2026 · Schedule&#xa;Sponsor · Accommodation&#xa;VisaSupport · Tickets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="5">
+        <mxCell id="6" value="Public Pages&#xa;Home · Schedule&#xa;Sponsor&#xa;Tickets" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="5">
           <mxGeometry x="20" y="50" width="280" height="70" as="geometry" />
         </mxCell>
 

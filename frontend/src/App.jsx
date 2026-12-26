@@ -3,13 +3,10 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 
 import Home from './pages/Home.jsx'
 import Schedule from './pages/Schedule.jsx'
-import Ghana2026 from './pages/Ghana2026.jsx'
 import Tickets from './pages/Tickets.jsx'
 import Sponsor from './pages/Sponsor.jsx'
 import Speakers from './pages/Speakers.jsx'
 import ApplyToSpeak from './pages/ApplyToSpeak.jsx'
-import Accommodation from './pages/Accommodation.jsx'
-import VisaSupport from './pages/VisaSupport.jsx'
 import SignUp from './pages/SignUp.jsx'
 import Login from './pages/Login.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
@@ -73,14 +70,12 @@ function AppContent() {
             <>
               <Route path="/" element={<Home />} />
               <Route path="/schedule" element={<GatedPage path={PAGES.schedule.path}><Schedule /></GatedPage>} />
-              <Route path="/ghana-2026" element={<GatedPage path={PAGES.ghana2026.path}><Ghana2026 /></GatedPage>} />
+              <Route path="/ghana-2026" element={<Navigate to="/" replace />} />
               <Route path="/tickets" element={<GatedPage path={PAGES.tickets.path}><Tickets /></GatedPage>} />
               <Route path="/sponsor" element={<Sponsor />} />
               <Route path="/speakers" element={<Speakers />} />
               <Route path="/apply-to-speak" element={<Navigate to="/speaker/apply" replace />} />
               <Route path="/speaker/apply" element={<ApplyToSpeak />} />
-              <Route path="/accommodation" element={<Accommodation />} />
-              <Route path="/visa-support" element={<VisaSupport />} />
               <Route path="/donate/verify" element={<DonateVerify />} />
               <Route path="/volunteer" element={<Volunteer />} />
               <Route path="/volunteer/apply" element={<VolunteerApply />} />

@@ -442,3 +442,8 @@ main > section[class*='bg-']:not(:first-child):nth-child(4n)::before {
 }
 /* The thin logo strip needs room so the next section's wave never covers it */
 main > section.border-y { padding-bottom: calc(var(--edge) + 1rem); }
+/* Leave room above every wave so it never covers the last lines of the section before it */
+main > section:has(+ section[class*='bg-']),
+main > section:last-child {
+  padding-bottom: calc(var(--edge) + 2rem);
+}

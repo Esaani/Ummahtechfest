@@ -4,7 +4,7 @@ import { ApiError, volunteerApi } from '../api/client'
 import HoneypotField from '../components/HoneypotField'
 import PageHeroBand from '../components/PageHeroBand'
 import { useTurnstile } from '../components/useTurnstile'
-import { isValidEmail } from '../utils/formValidation'
+import { addUnsafeTextErrors, isValidEmail, validateCvFile, validatePersonName, validatePhotoFile } from '../utils/formValidation'
 
 /**
  * Converts API error.details (field → [ErrorDetail, ...]) into a list of
@@ -131,19 +131,21 @@ export default function VolunteerApply() {
         }
         break
       case 2:
-        if (form.full_name.trim().length < 2) errs.full_name = 'Enter your full name.'
+        if (validatePersonName(form.full_name, 'Full name')) errs.full_name = validatePersonName(form.full_name, 'Full name')
         if (!isValidEmail(form.email)) errs.email = 'Enter a valid email address.'
         if (!form.city.trim()) errs.city = 'City is required.'
         if (!form.country.trim()) errs.country = 'Country is required.'
         if (!form.occupation.trim()) errs.occupation = 'Occupation is required.'
+        addUnsafeTextErrors(errs, form, ['city', 'country', 'occupation'])
         break
       case 3:
         if (!form.skills_summary.trim()) errs.skills_summary = 'Please describe your skills and experience.'
         if (!form.motivation.trim()) errs.motivation = 'Please share your motivation to volunteer.'
         if (!form.cv) errs.cv = 'Please upload your CV or Resume (PDF or Word).'
-        else if (form.cv.size > 10 * 1024 * 1024) errs.cv = 'CV must be 10 MB or smaller. Please choose a smaller file.'
+        else if (validateCvFile(form.cv)) errs.cv = validateCvFile(form.cv)
         if (!form.profile_photo) errs.profile_photo = 'Please upload a profile photo.'
-        else if (form.profile_photo.size > 5 * 1024 * 1024) errs.profile_photo = 'Profile photo must be 5 MB or smaller. Please choose a smaller image.'
+        else if (validatePhotoFile(form.profile_photo)) errs.profile_photo = validatePhotoFile(form.profile_photo)
+        addUnsafeTextErrors(errs, form, ['skills_summary', 'motivation'])
         break
       case 4:
         if (!(form.availability?.days?.length > 0)) {

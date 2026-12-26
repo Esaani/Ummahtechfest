@@ -3,6 +3,7 @@ import { ApiError, paymentsApi } from '../api/client'
 import HoneypotField from './HoneypotField'
 import { useTurnstile } from './useTurnstile.jsx'
 import { FormField, FormInput } from './forms/FormField'
+import { isValidEmail, unsafeTextError, validatePersonName } from '../utils/formValidation'
 
 const PRESET_AMOUNTS = [50, 100, 200, 500]
 
@@ -29,8 +30,9 @@ export default function DonationWidget({ isModal = false }) {
     const amount = resolveAmount()
     if (!amount || amount < 1) err.amount = 'Choose or enter an amount (min 1 GHS).'
     if (amount > 50000) err.amount = 'Maximum donation is 50,000 GHS.'
-    if (donorName.trim().length < 2) err.donorName = 'Enter your name.'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donorEmail.trim())) err.donorEmail = 'Enter a valid email.'
+    if (validatePersonName(donorName, 'Name')) err.donorName = validatePersonName(donorName, 'Name')
+    if (!isValidEmail(donorEmail)) err.donorEmail = 'Enter a valid email.'
+    if (unsafeTextError(message)) err.message = unsafeTextError(message)
     setFieldErrors(err)
     return Object.keys(err).length === 0
   }
@@ -194,7 +196,9 @@ export default function DonationWidget({ isModal = false }) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             maxLength={500}
+            aria-invalid={!!fieldErrors.message}
           />
+          {fieldErrors.message && <p className="text-xs text-error" role="alert">{fieldErrors.message}</p>}
         </div>
 
         {turnstile}

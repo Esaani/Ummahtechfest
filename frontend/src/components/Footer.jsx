@@ -4,6 +4,7 @@ import { outreachApi } from '../api/client.js'
 import logo from '../assets/logo.png'
 import SocialIcons from './SocialIcons.jsx'
 import { useTurnstile } from './useTurnstile.jsx'
+import { isValidEmail } from '../utils/formValidation'
 
 export default function Footer() {
   const [email, setEmail] = useState('')
@@ -15,6 +16,10 @@ export default function Footer() {
   async function handleSubscribe(e) {
     e.preventDefault()
     setError('')
+    if (!isValidEmail(email)) {
+      setError('Enter a valid email address.')
+      return
+    }
     setLoading(true)
     try {
       await outreachApi.subscribeNewsletter({ email }, { turnstileToken: getToken() })
