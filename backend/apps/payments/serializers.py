@@ -5,6 +5,7 @@ from rest_framework import serializers
 
 from apps.payments.models import Donation, Payment, PaymentPurpose, PaymentStatus, WithdrawalRequest, WithdrawalStatus
 from apps.payments.services import DONATION_MAX_GHS, DONATION_MIN_GHS
+from common.form_validators import validate_email_field, validate_person_name
 from common.security import HoneypotSerializerMixin
 
 
@@ -61,10 +62,19 @@ class DonationAdminSerializer(serializers.ModelSerializer):
 
 class DonationCreateSerializer(HoneypotSerializerMixin, serializers.Serializer):
     amount = serializers.DecimalField(max_digits=10, decimal_places=2, min_value=DONATION_MIN_GHS)
-    donor_name = serializers.CharField(max_length=200)
-    donor_email = serializers.EmailField()
+    donor_name = serializers.CharField(max_length=120)
+    donor_email = serializers.EmailField(max_length=254)
     message = serializers.CharField(required=False, allow_blank=True, max_length=2000)
     is_anonymous = serializers.BooleanField(required=False, default=False)
+
+    def validate_donor_name(self, value):
+        return validate_person_name(value, 'Name')
+
+    def validate_donor_email(self, value):
+        return validate_email_field(value)
+
+    def validate_message(self, value):
+        return (value or '').strip()
 
     def validate_amount(self, value):
         if value > DONATION_MAX_GHS:

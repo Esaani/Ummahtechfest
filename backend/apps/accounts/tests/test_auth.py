@@ -32,7 +32,7 @@ class AuthAPITest(TestCase):
         }, format='json')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertNotIn('tokens', response.data)
-        self.assertIn('staff only', str(response.data))
+        self.assertIn('Incorrect email or password', str(response.data))
 
     def test_superuser_can_sign_in(self):
         User.objects.create_superuser(email='root@example.com', password='SecurePass123!')
@@ -49,7 +49,7 @@ class AuthAPITest(TestCase):
             'website': '',
         }, format='json')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertIn('Incorrect password.', response.data['error']['details']['non_field_errors'])
+        self.assertIn('Incorrect email or password.', response.data['error']['details']['non_field_errors'])
 
     def test_login_unknown_email_same_error_shape(self):
         response = self.client.post(self.login_url, {
@@ -58,7 +58,7 @@ class AuthAPITest(TestCase):
             'website': '',
         }, format='json')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertIn('Email address not registered.', response.data['error']['details']['non_field_errors'])
+        self.assertIn('Incorrect email or password.', response.data['error']['details']['non_field_errors'])
 
     def test_login_honeypot_rejected(self):
         response = self.client.post(self.login_url, {

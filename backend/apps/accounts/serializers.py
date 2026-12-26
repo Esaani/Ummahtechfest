@@ -47,26 +47,23 @@ class LoginSerializer(HoneypotSerializerMixin, serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True)
 
+    GENERIC_ERROR = 'Incorrect email or password.'
+
     def validate(self, attrs):
         email = attrs.get('email', '').lower()
-        try:
-            user_obj = User.objects.get(email=email)
-            if not user_obj.is_active:
+        password = attrs.get('password')
+        user = authenticate(request=self.context.get('request'), username=email, password=password)
+        if user is None:
+            # Same answer for unknown email, wrong password and non-staff accounts: never reveal which emails exist.
+            # A correct password on a deactivated account is the only case that is told apart.
+            candidate = User.objects.filter(email=email).first()
+            if candidate and not candidate.is_active and candidate.check_password(password or ''):
                 raise serializers.ValidationError({'non_field_errors': ['This account is deactivated.']})
-            user = authenticate(
-                request=self.context.get('request'),
-                username=email,
-                password=attrs.get('password'),
-            )
-            if user is None:
-                raise serializers.ValidationError({'non_field_errors': ['Incorrect password.']})
-            # Sign-in is for staff only. Speakers, volunteers and attendees use email-based forms, and any
-            # future participant portal will have its own sign-in rather than the staff portal.
-            if not (user.is_superuser or user_can_access_admin_portal(user)):
-                raise serializers.ValidationError({'non_field_errors': ['Sign-in is for invited staff only.']})
-        except User.DoesNotExist:
-            raise serializers.ValidationError({'non_field_errors': ['Email address not registered.']})
-        
+            raise serializers.ValidationError({'non_field_errors': [self.GENERIC_ERROR]})
+        # Sign-in is for staff only. Speakers, volunteers and attendees use email-based forms, and any
+        # future participant portal will have its own sign-in rather than the staff portal.
+        if not (user.is_superuser or user_can_access_admin_portal(user)):
+            raise serializers.ValidationError({'non_field_errors': [self.GENERIC_ERROR]})
         attrs['user'] = user
         return attrs
 

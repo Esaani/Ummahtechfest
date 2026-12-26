@@ -64,8 +64,8 @@ class OutreachAPITest(TestCase):
         self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_speaker_application_guest_can_apply_with_email_only(self):
-        photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
-        cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
+        photo = SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg')
+        cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         payload = {**self.speaker_payload, 'profile_photo': photo, 'cv': cv}
         r = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         self.assertEqual(r.status_code, status.HTTP_201_CREATED, r.content)
@@ -75,8 +75,8 @@ class OutreachAPITest(TestCase):
         self.assertEqual(app.email, self.speaker_payload['email'].lower())
         again = {
             **self.speaker_payload,
-            'profile_photo': SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg'),
-            'cv': SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf'),
+            'profile_photo': SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg'),
+            'cv': SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf'),
         }
         r2 = self.client.post('/api/v1/outreach/speaker-applications/', again, format='multipart')
         self.assertEqual(r2.status_code, status.HTTP_400_BAD_REQUEST)
@@ -85,8 +85,8 @@ class OutreachAPITest(TestCase):
     def test_speaker_application_create_authenticated(self):
         applicant = User.objects.create_user(email='speaker@example.com', password='SecurePass123!')
         self.client.force_authenticate(user=User.objects.get(email='speaker@example.com'))
-        photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
-        cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
+        photo = SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg')
+        cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         payload = {**self.speaker_payload, 'profile_photo': photo, 'cv': cv}
         r = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         self.assertEqual(r.status_code, status.HTTP_201_CREATED)
@@ -98,16 +98,16 @@ class OutreachAPITest(TestCase):
 
     def test_speaker_short_abstract_rejected(self):
         self._login_speaker_applicant()
-        photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
-        cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
+        photo = SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg')
+        cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         payload = {**self.speaker_payload, 'abstract': 'Too short.', 'profile_photo': photo, 'cv': cv}
         r = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_speaker_application_honeypot_rejected(self):
         self._login_speaker_applicant('honeypot@example.com')
-        photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
-        cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
+        photo = SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg')
+        cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         payload = {**self.speaker_payload, 'email': 'honeypot@example.com', 'website': 'bot-filled', 'profile_photo': photo, 'cv': cv}
         r = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
@@ -116,8 +116,8 @@ class OutreachAPITest(TestCase):
 
     def test_speaker_invalid_linkedin_rejected(self):
         self._login_speaker_applicant('linkedin@example.com')
-        photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
-        cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
+        photo = SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg')
+        cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         payload = {
             **self.speaker_payload,
             'email': 'linkedin@example.com',
@@ -131,8 +131,8 @@ class OutreachAPITest(TestCase):
 
     def test_speaker_duplicate_application_blocked(self):
         self._login_speaker_applicant()
-        photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
-        cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
+        photo = SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg')
+        cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         payload = {**self.speaker_payload, 'profile_photo': photo, 'cv': cv}
         self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         r = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
@@ -245,3 +245,63 @@ class OutreachAPITest(TestCase):
                     'message': 'Test note',
                 },
             )
+
+
+class PublicInputHardeningTest(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+
+    """Public forms refuse markup, symbols in names and malformed emails."""
+
+    def post_sponsor(self, **over):
+        data = {
+            'full_name': 'Ada Lovelace', 'company_name': 'Analytical Engines', 'email': 'ada@example.com',
+            'tier_interest': 'financial', 'requirements': '',
+        }
+        data.update(over)
+        return self.client.post('/api/v1/outreach/sponsor-inquiries/', data, format='json')
+
+    def test_markup_is_rejected_in_text_fields(self):
+        for field, value in [('company_name', '<script>alert(1)</script>'), ('requirements', 'hi <img src=x onerror=a()>'),
+                             ('requirements', 'click javascript:alert(1)')]:
+            r = self.post_sponsor(**{field: value})
+            self.assertEqual(r.status_code, 400, (field, value))
+
+    def test_names_must_be_names(self):
+        for bad in ['12345', 'Ada <b>', 'Ada; DROP TABLE', 'A', '!!!']:
+            self.assertEqual(self.post_sponsor(full_name=bad).status_code, 400, bad)
+        for good in ["Ama Serwaa", "Ibn Al-Hassan", "Zoë O'Neil", "Ngũgĩ wa Thiong'o"]:
+            self.assertEqual(self.post_sponsor(full_name=good, email=f'{abs(hash(good))}@example.com').status_code, 201, good)
+
+    def test_malformed_emails_are_rejected(self):
+        for bad in ['a..b@example.com', 'x@y', 'no at.com', 'a@b.c' + 'o' * 260]:
+            self.assertEqual(self.post_sponsor(email=bad).status_code, 400, bad)
+
+
+class UploadSignatureTest(TestCase):
+    """Uploads must really be what their name and content type claim."""
+
+    def check(self, upload, validator):
+        from rest_framework import serializers
+        try:
+            validator(upload)
+        except serializers.ValidationError:
+            return False
+        return True
+
+    def test_documents_and_images(self):
+        from common.uploads import validate_cv_upload, validate_photo_upload
+        ok_pdf = SimpleUploadedFile('cv.pdf', b'%PDF-1.7 hello', content_type='application/pdf')
+        html_as_pdf = SimpleUploadedFile('cv.pdf', b'<html><script>alert(1)</script>', content_type='application/pdf')
+        exe = SimpleUploadedFile('cv.exe', b'MZ\x90', content_type='application/pdf')
+        svg = SimpleUploadedFile('me.svg', b'<svg onload=alert(1)>', content_type='image/png')
+        html_as_png = SimpleUploadedFile('me.png', b'<html>', content_type='image/png')
+        ok_png = SimpleUploadedFile('me.png', b'\x89PNG\r\n\x1a\n....', content_type='image/png')
+        ok_webp = SimpleUploadedFile('me.webp', b'RIFF\x00\x00\x00\x00WEBPVP8 ', content_type='image/webp')
+        self.assertTrue(self.check(ok_pdf, validate_cv_upload))
+        for bad in (html_as_pdf, exe):
+            self.assertFalse(self.check(bad, validate_cv_upload), bad.name)
+        for bad in (svg, html_as_png):
+            self.assertFalse(self.check(bad, validate_photo_upload), bad.name)
+        self.assertTrue(self.check(ok_png, validate_photo_upload))
+        self.assertTrue(self.check(ok_webp, validate_photo_upload))

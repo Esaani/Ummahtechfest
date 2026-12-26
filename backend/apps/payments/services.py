@@ -43,6 +43,19 @@ def get_pass_price_ghs(pass_type) -> Decimal:
     return Decimal(str(getattr(settings, 'PASS_DEFAULT_PRICE_GHS', '500')))
 
 
+def provider_result_matches(payment: Payment, amount, currency) -> bool:
+    """True when the amount/currency the provider reports equal what we asked it to charge (amount in minor units)."""
+    if amount is not None:
+        try:
+            if int(amount) != int((Decimal(payment.amount) * 100).to_integral_value()):
+                return False
+        except (TypeError, ValueError, ArithmeticError):
+            return False
+    if currency and str(currency).upper() != str(payment.currency).upper():
+        return False
+    return True
+
+
 def mark_payment_success(payment: Payment, provider_reference: str = '', *, notify: bool = True) -> Payment:
     """Idempotently mark payment successful and fulfill linked resources."""
     if payment.status == PaymentStatus.SUCCESS:

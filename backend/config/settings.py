@@ -246,8 +246,12 @@ REST_FRAMEWORK = {
         'public_form': '20/hour',
         'password_reset': '10/hour',
         'authenticated_form': '30/hour',
+        'payment_verify': '60/hour',
     },
     'EXCEPTION_HANDLER': 'common.exceptions.custom_exception_handler',
+    # Number of reverse proxies in front of Django (nginx = 1, Cloudflare + nginx = 2). When set, throttling
+    # trusts only the address the nearest proxies added, so clients cannot dodge limits with a fake X-Forwarded-For.
+    'NUM_PROXIES': env.int('NUM_PROXIES', default=0) or None,
 }
 
 SIMPLE_JWT = {
@@ -293,4 +297,27 @@ if 'test' in sys.argv:
         'public_form': None,
         'password_reset': None,
         'authenticated_form': None,
+        'payment_verify': None,
     }
+
+
+# --- Production guards: refuse to start with unsafe defaults -------------------------------------------------
+if APP_ENV == 'production' and 'test' not in sys.argv:
+    from django.core.exceptions import ImproperlyConfigured
+
+    _problems = []
+    if DEBUG:
+        _problems.append('DEBUG must be False')
+    if SECRET_KEY.startswith('dev-only') or len(SECRET_KEY) < 32:
+        _problems.append('DJANGO_SECRET_KEY must be set to a unique value of 32+ characters')
+    if ENABLE_API_DOCS:
+        _problems.append('ENABLE_API_DOCS must be False')
+    if not env('TURNSTILE_SECRET_KEY', default=''):
+        _problems.append('TURNSTILE_SECRET_KEY must be set so public forms are protected')
+    if _problems:
+        raise ImproperlyConfigured('Unsafe production configuration: ' + '; '.join(_problems))
+
+# Browsers: never sniff content types; HSTS only once HTTPS is confirmed working (set SECURE_HSTS_SECONDS, e.g. 31536000)
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_HSTS_SECONDS = env.int('SECURE_HSTS_SECONDS', default=0)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = SECURE_HSTS_SECONDS > 0

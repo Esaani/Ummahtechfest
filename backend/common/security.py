@@ -1,6 +1,7 @@
 """Honeypot and anti-abuse helpers for public forms."""
 
 import logging
+import re
 
 from rest_framework import serializers
 
@@ -9,6 +10,26 @@ security_logger = logging.getLogger('security')
 
 # Must stay empty; bots often fill hidden fields named like these.
 HONEYPOT_FIELD = 'website'
+
+
+# Public forms never need HTML or script in any field.
+MARKUP_RE = re.compile(r'<\s*/?\s*[a-zA-Z!?]|javascript\s*:|data\s*:\s*text/html', re.IGNORECASE)
+CONTROL_CHARS_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
+UNCHECKED_FIELD_HINTS = ('password', 'token', 'otp')  # secrets may legitimately contain any character
+
+
+def reject_unsafe_text(attrs):
+    """Raise a field-keyed ValidationError for markup/script or control characters in any text field."""
+    errors = {}
+    for key, value in attrs.items():
+        if not isinstance(value, str) or any(h in key.lower() for h in UNCHECKED_FIELD_HINTS):
+            continue
+        if MARKUP_RE.search(value):
+            errors[key] = ['Remove HTML or script from this field.']
+        elif CONTROL_CHARS_RE.search(value):
+            errors[key] = ['This field contains invalid characters.']
+    if errors:
+        raise serializers.ValidationError(errors)
 
 
 def _log_honeypot_trigger(request, value):
@@ -36,6 +57,7 @@ class HoneypotSerializerMixin:
             _log_honeypot_trigger(self.context.get('request'), raw)
             raise serializers.ValidationError({HONEYPOT_FIELD: ['Invalid submission.']})
         attrs.pop(HONEYPOT_FIELD, None)
+        reject_unsafe_text(attrs)
         return super().validate(attrs)
 
 

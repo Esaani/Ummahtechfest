@@ -32,6 +32,7 @@ from apps.payments.serializers import (
 )
 from apps.payments.services import (
     get_pass_price_ghs,
+    provider_result_matches,
     mark_payment_failed,
     mark_payment_success,
     PaymentCacheService,
@@ -127,8 +128,18 @@ class InitializePassPaymentView(APIView):
         )
 
 
+def _public_payment_data(payment):
+    """Payment fields for the verify page; donors' email addresses are never returned to an anonymous caller."""
+    data = PaymentSerializer(payment).data
+    if payment.purpose != PaymentPurpose.PASS_REGISTRATION:
+        data.pop('email', None)
+    return data
+
+
 class VerifyPaymentView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedAnonRateThrottle]
+    throttle_scope = 'payment_verify'
 
     def get(self, request, reference):
         with transaction.atomic():
@@ -157,7 +168,7 @@ class VerifyPaymentView(APIView):
                 )
 
         if payment.status == PaymentStatus.SUCCESS:
-            return Response({'data': PaymentSerializer(payment).data})
+            return Response({'data': _public_payment_data(payment)})
 
         try:
             provider = get_provider(payment.provider)
@@ -169,14 +180,16 @@ class VerifyPaymentView(APIView):
                 reference=reference,
             )
 
-        if result['status'] == 'success':
+        if result['status'] == 'success' and not provider_result_matches(payment, result.get('amount'), result.get('currency')):
+            logger.error('payment_verify_mismatch reference=%s', payment.reference)
+        elif result['status'] == 'success':
             mark_payment_success(payment, result.get('provider_reference', ''))
         elif result['status'] == 'failed':
             mark_payment_failed(payment)
         # 'pending': leave as-is; the user can re-check or the webhook will finish it.
 
         payment.refresh_from_db()
-        return Response({'data': PaymentSerializer(payment).data})
+        return Response({'data': _public_payment_data(payment)})
 
 
 class DonationCreateView(APIView):
@@ -282,6 +295,9 @@ class PaystackWebhookView(APIView):
                 logger.warning('paystack_webhook_unknown_ref reference=%s', reference)
                 return Response({'data': {'received': True}})
 
+            if not provider_result_matches(payment, data.get('amount'), data.get('currency')):
+                logger.error('paystack_webhook_mismatch reference=%s', reference)
+                return Response({'data': {'received': True}})
             provider_ref = str(data.get('id', ''))
             mark_payment_success(payment, provider_ref)
             return Response({'data': {'received': True}})

@@ -34,9 +34,11 @@ def turnstile_enabled():
 
 
 def _client_ip(request):
-    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
-    if forwarded:
-        return forwarded.split(',')[0].strip()
+    forwarded = [a.strip() for a in request.META.get('HTTP_X_FORWARDED_FOR', '').split(',') if a.strip()]
+    proxies = settings.REST_FRAMEWORK.get('NUM_PROXIES')
+    if forwarded and proxies:
+        # Trust only what our own proxies appended, never the client-supplied start of the header
+        return forwarded[-proxies] if len(forwarded) >= proxies else forwarded[0]
     return request.META.get('REMOTE_ADDR', '')
 
 

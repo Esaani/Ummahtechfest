@@ -11,8 +11,18 @@ class CmsPage(models.TextChoices):
     GLOBAL = 'global', 'Global (footer, announcements)'
 
 
+PRIVATE_UPLOAD_FOLDERS = ('speaker-applications', 'volunteer-applications')
+
+
 def cms_media_upload_path(instance, filename):
     folder = instance.folder.strip('/') if instance.folder else 'general'
+    if folder.startswith(PRIVATE_UPLOAD_FOLDERS):
+        # Applicant files get an unguessable server-made name; the client's filename is never used
+        import os
+        import uuid
+
+        ext = os.path.splitext(filename)[1].lower()[:8]
+        return f'cms/{folder}/{uuid.uuid4().hex}{ext}'
     return f'cms/{folder}/{filename}'
 
 

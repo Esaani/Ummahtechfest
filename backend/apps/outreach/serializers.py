@@ -3,6 +3,8 @@ import mimetypes
 
 from rest_framework import serializers
 
+from common.uploads import validate_cv_upload, validate_photo_upload
+
 from apps.cms.models import MediaAsset
 from apps.cms.sponsorship import inquiry_tier_slugs, tier_label_for_slug
 from apps.outreach.models import (
@@ -83,7 +85,10 @@ class SponsorInquiryCreateSerializer(HoneypotSerializerMixin, serializers.ModelS
         return value
 
     def validate_requirements(self, value):
-        return (value or '').strip()[:5000]
+        value = (value or '').strip()
+        if len(value) > 5000:
+            raise serializers.ValidationError('Message is too long (5000 characters maximum).')
+        return value
 
 
 class SponsorInquirySerializer(serializers.ModelSerializer):
@@ -134,36 +139,21 @@ class SpeakerApplicationCreateSerializer(HoneypotSerializerMixin, serializers.Mo
             'session_title', 'track', 'session_format', 'target_audience',
             'abstract', 'key_takeaways', 'tech_requirements', 'co_speakers',
         ]
+        extra_kwargs = {
+            'bio': {'max_length': 3000},
+            'abstract': {'max_length': 4000},
+            'key_takeaways': {'max_length': 2000},
+            'tech_requirements': {'max_length': 2000},
+            'co_speakers': {'max_length': 1000},
+            'twitter_handle': {'max_length': 60},
+            'instagram_handle': {'max_length': 60},
+        }
 
     def validate_profile_photo(self, value):
-        if value.size > 5 * 1024 * 1024:
-            raise serializers.ValidationError('Profile photo must be 5MB or smaller.')
-        content_type = getattr(value, 'content_type', '') or ''
-        name = (getattr(value, 'name', '') or '').lower()
-        if content_type and not content_type.startswith('image/'):
-            raise serializers.ValidationError('Profile photo must be an image file.')
-        if not content_type and not name.endswith(('.jpg', '.jpeg', '.png', '.webp', '.gif')):
-            raise serializers.ValidationError('Profile photo must be an image file.')
-        return value
+        return validate_photo_upload(value)
 
     def validate_cv(self, value):
-        if value.size > 10 * 1024 * 1024:
-            raise serializers.ValidationError('CV file must be 10MB or smaller.')
-        content_type = getattr(value, 'content_type', '') or ''
-        name = (getattr(value, 'name', '') or '').lower()
-        allowed_exts = ('.pdf', '.doc', '.docx', '.odt')
-        if content_type and content_type not in (
-            'application/pdf',
-            'application/msword',
-            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-            'application/vnd.oasis.opendocument.text',
-        ):
-            # Fallback to extension check if mime type is generic
-            if not name.endswith(allowed_exts):
-                raise serializers.ValidationError('CV must be a PDF or Word document.')
-        elif not name.endswith(allowed_exts):
-            raise serializers.ValidationError('CV must be a PDF or Word document.')
-        return value
+        return validate_cv_upload(value)
 
     def validate_full_name(self, value):
         return validate_person_name(value, 'Full name')

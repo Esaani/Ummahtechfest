@@ -1,8 +1,11 @@
+import re
+
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from common.form_validators import validate_email_field, validate_person_name
 from common.security import HoneypotSerializerMixin
+from common.uploads import validate_cv_upload, validate_photo_upload
 from common.media_urls import public_media_url
 from apps.cms.models import MediaAsset
 from apps.volunteers.constants import WITHDRAWABLE_STATUSES
@@ -46,8 +49,10 @@ class VolunteerApplicationSerializer(HoneypotSerializerMixin, serializers.ModelS
     can_withdraw = serializers.SerializerMethodField()
     cv = serializers.FileField(write_only=True, required=True)
     profile_photo = serializers.FileField(write_only=True, required=True)
-    full_name = serializers.CharField(max_length=200)
-    email = serializers.EmailField()
+    full_name = serializers.CharField(max_length=120)
+    email = serializers.EmailField(max_length=254)
+    skills_summary = serializers.CharField(max_length=3000)
+    motivation = serializers.CharField(max_length=3000)
 
     class Meta:
         model = VolunteerApplication
@@ -76,6 +81,12 @@ class VolunteerApplicationSerializer(HoneypotSerializerMixin, serializers.ModelS
             )
         return value
 
+    def validate_phone(self, value):
+        value = (value or '').strip()
+        if value and not re.fullmatch(r'\+?[\d\s\-().]{7,25}', value):
+            raise serializers.ValidationError('Enter a valid phone number.')
+        return value
+
     def validate_code_of_conduct_accepted(self, value):
         if not value:
             raise serializers.ValidationError('You must accept the code of conduct.')
@@ -90,14 +101,10 @@ class VolunteerApplicationSerializer(HoneypotSerializerMixin, serializers.ModelS
         return value
 
     def validate_cv(self, value):
-        if value.size > 10 * 1024 * 1024:
-            raise serializers.ValidationError('CV file must be 10MB or smaller.')
-        return value
+        return validate_cv_upload(value)
 
     def validate_profile_photo(self, value):
-        if value.size > 5 * 1024 * 1024:
-            raise serializers.ValidationError('Profile photo must be 5MB or smaller.')
-        return value
+        return validate_photo_upload(value)
 
     def create(self, validated_data):
         role_ids = validated_data.pop('preferred_role_ids', [])

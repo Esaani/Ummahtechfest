@@ -32,8 +32,8 @@ class VolunteerAPITest(TestCase):
         )
 
     def _application_payload(self, email='applicant@example.com'):
-        photo = SimpleUploadedFile('test.jpg', b'img', content_type='image/jpeg')
-        cv = SimpleUploadedFile('test.pdf', b'pdf', content_type='application/pdf')
+        photo = SimpleUploadedFile('test.jpg', b'\xff\xd8\xff\xe0 img', content_type='image/jpeg')
+        cv = SimpleUploadedFile('test.pdf', b'%PDF-1.4 pdf', content_type='application/pdf')
         return {
             'full_name': 'Ama Mensah',
             'email': email,

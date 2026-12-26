@@ -25,7 +25,7 @@ class SpeakerSyncTest(TestCase):
         self.asset = MediaAsset.objects.create(
             title='headshot.jpg',
             folder='speaker-applications',
-            file=SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg'),
+            file=SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg'),
             mime_type='image/jpeg',
         )
         self.application = SpeakerApplication.objects.create(
@@ -93,7 +93,7 @@ class SpeakerApplicationPhotoTest(TestCase):
         self.client = APIClient()
         self.applicant = User.objects.create_user(email='amina@example.com', password='SecurePass123!')
         self.client.force_authenticate(user=self.applicant)
-        self.photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
+        self.photo = SimpleUploadedFile('headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg')
         self.cv = SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')
         self.base_payload = {
             'full_name': 'Amina Asante',
@@ -124,7 +124,7 @@ class SpeakerApplicationPhotoTest(TestCase):
 
     def test_accepting_application_via_admin_publishes_homepage_speaker(self):
         payload = {**self.base_payload, 'profile_photo': SimpleUploadedFile(
-            'headshot.jpg', b'jpeg-bytes', content_type='image/jpeg',
+            'headshot.jpg', b'\xff\xd8\xff\xe0 jpeg', content_type='image/jpeg',
         ), 'cv': SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', content_type='application/pdf')}
         create = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
         app_id = create.data['data']['id']

@@ -9,6 +9,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from common.throttling import ScopedAnonRateThrottle
+
 from apps.accounts.serializers import (
     AdminUserSerializer,
     ParticipantInviteAcceptSerializer,
@@ -86,6 +88,8 @@ class AdminStaffInviteView(APIView):
 
 class StaffInviteAcceptView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedAnonRateThrottle]
+    throttle_scope = 'auth'
 
     def post(self, request):
         serializer = StaffInviteAcceptSerializer(data=request.data)
@@ -141,6 +145,8 @@ class AdminParticipantInviteView(APIView):
 
 class ParticipantInviteAcceptView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedAnonRateThrottle]
+    throttle_scope = 'auth'
 
     def post(self, request):
         serializer = ParticipantInviteAcceptSerializer(data=request.data)
