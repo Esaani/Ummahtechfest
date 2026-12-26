@@ -52,6 +52,24 @@ const DEFAULT_WHY_BUILD = {
   ],
 }
 
+/** Shown behind the hero when no photo, slides or video is set in the CMS. */
+const HERO_FALLBACK_IMAGE = '/assets/images/ghana-2026-event.jpg'
+
+/** Card photos used only when a card has no image set in the CMS (matched by title keyword). */
+const WHY_CARD_FALLBACKS = [
+  { match: /platform/i, src: '/assets/images/platform-shift.jpg' },
+  { match: /guardian/i, src: '/assets/images/guardians-of-tech.jpg' },
+  { match: /standard/i, src: '/assets/images/ummah-standard.jpg' },
+]
+
+const GALLERY_IMAGES = [
+  { src: '/assets/images/platform-shift.jpg', alt: 'Attendees at Ummah Tech Fest' },
+  { src: '/assets/images/ghana-2026-event.jpg', alt: 'Speaker on the Ummah Tech Fest main stage' },
+  { src: '/assets/images/tickets-event.jpg', alt: 'Attendees laughing before a session' },
+  { src: '/assets/images/guardians-of-tech.jpg', alt: 'Two attendees working through a problem together' },
+  { src: '/assets/images/ummah-standard.jpg', alt: 'Ummah Tech Fest community' },
+]
+
 const DEFAULT_STATS = {
   items: [
     { icon: 'diversity_3', value: '5,000+', label: 'Global Attendees' },
@@ -143,10 +161,15 @@ export default function Home() {
             >
               <source src={hero.video_url} type="video/mp4" />
             </video>
-          ) : hero.poster_url ? (
-            <img src={hero.poster_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
-          ) : null}
-          <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-forest/85 via-forest-deep/75 to-forest-deep/90" />
+          ) : (
+            <img
+              src={hero.poster_url || HERO_FALLBACK_IMAGE}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-60"
+              fetchPriority="high"
+            />
+          )}
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-forest/60 via-forest-deep/55 to-forest-deep/80" />
         </div>
 
         <div className="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
@@ -181,26 +204,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12 bg-white border-y border-outline-variant/20 overflow-hidden">
-        <p className="text-center section-eyebrow mb-8">
-          {partners.title}
-        </p>
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
-          {partnerNames.length === 0 ? (
-            <p className="text-center text-sm text-on-surface-variant/75 py-2">Partner announcements coming soon</p>
-          ) : (
-            <div className="flex gap-16 md:gap-24 w-max animate-marquee">
-              {[...partnerNames, ...partnerNames].map((name, i) => (
-                <div
-                  key={`${name}-${i}`}
-                  className="text-sm md:text-xl font-headline text-primary opacity-50 hover:opacity-100 hover:text-primary-ink transition-all duration-300 whitespace-nowrap shrink-0"
-                >
-                  {name}
-                </div>
+      <section className="py-8 md:py-10 bg-white border-y border-outline-variant/20 overflow-hidden">
+        {partnerNames.length === 0 ? (
+          <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-center gap-2 md:gap-10 text-center">
+            <p className="section-eyebrow">{partners.title}</p>
+            <p className="text-sm text-on-surface-variant/75">Partner announcements coming soon</p>
+          </div>
+        ) : partnerNames.length <= 5 ? (
+          <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-center gap-4 md:gap-12">
+            <p className="section-eyebrow">{partners.title}</p>
+            <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3">
+              {partnerNames.map((name) => (
+                <li key={name} className="text-base md:text-xl font-headline font-bold text-primary/60">{name}</li>
               ))}
+            </ul>
+          </div>
+        ) : (
+          <>
+            <p className="text-center section-eyebrow mb-6">{partners.title}</p>
+            <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+              <div className="flex gap-16 md:gap-24 w-max animate-marquee">
+                {[...partnerNames, ...partnerNames].map((name, i) => (
+                  <div key={`${name}-${i}`} className="text-sm md:text-xl font-headline text-primary opacity-60 whitespace-nowrap">
+                    {name}
+                  </div>
+                ))}
+              </div>
             </div>
-          )}
-        </div>
+          </>
+        )}
       </section>
 
       <section className="bg-surface-container-high py-16 md:py-24">
@@ -220,7 +252,7 @@ export default function Home() {
               data-aos-delay={i * 100}
             >
               {(() => {
-                const src = cmsMediaUrl(card.image_url, '')
+                const src = cmsMediaUrl(card.image_url, '') || WHY_CARD_FALLBACKS.find((f) => f.match.test(card.title || ''))?.src || ''
                 const imgSrc = src
                   ? src.startsWith('http') ? `${src}${src.includes('?') ? '&' : '?'}w=800` : src
                   : undefined
@@ -250,6 +282,7 @@ export default function Home() {
       <AgendaPreview />
       <Waitlist />
       <AttendeeVoices />
+      <Gallery />
       <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter">
           {statItems.map((stat, i) => (
@@ -274,55 +307,65 @@ export default function Home() {
 }
 
 function AttendeeVoices() {
-  const voices = [
-    {
-      name: 'Fatima Zahra',
-      role: 'Software Engineer, Lagos',
-      text: "Ummah Tech Fest wasn't just a conference; it was a homecoming. Seeing so many talented Muslim developers in one space changed my career trajectory.",
-      img: 'https://images.unsplash.com/photo-1563941402622-4e7a488bcc57?q=80&w=400&auto=format&fit=crop',
-      color: 'primary-fixed',
-    },
-    {
-      name: 'Omar Mansour',
-      role: 'CTO, Cairo',
-      text: 'The quality of technical workshops was world-class. Integrating ethical Islamic values with cutting-edge AI is exactly what the industry needs right now.',
-      img: 'https://images.unsplash.com/photo-1531384441138-2736e62e0919?q=80&w=400&auto=format&fit=crop',
-      color: 'secondary',
-    },
-    {
-      name: 'Kwame Bello',
-      role: 'Startup Founder, Nairobi',
-      text: 'Winning the hackathon was great, but the connections I made were better. I found my co-founder and secured seed funding within two months.',
-      img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop',
-      color: 'primary-fixed',
-    },
-  ]
+  const [voices, setVoices] = useState([])
+
+  useEffect(() => {
+    cmsApi
+      .publicVoices()
+      .then((res) => setVoices(res.data || []))
+      .catch(() => {})
+  }, [])
+
+  // Only real, published voices from Admin → Attendee voices; nothing is shown until there are some.
+  if (voices.length === 0) return null
+
   return (
     <section className="bg-primary-fixed py-16 md:py-24 overflow-hidden">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-10 md:mb-14 text-center" data-aos="fade-up">
           <p className="section-eyebrow mb-3">From our community</p>
           <h2 className="headline-lg text-on-primary-fixed">Attendee voices</h2>
-          <p className="text-on-primary-fixed/80 mt-3 text-sm md:text-base">Real impact from our global community of innovators.</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div className={`grid grid-cols-1 gap-6 md:gap-8 ${voices.length >= 3 ? 'md:grid-cols-3' : voices.length === 2 ? 'md:grid-cols-2' : 'max-w-xl mx-auto'}`}>
           {voices.map((v, i) => (
             <div
-              key={i}
+              key={v.id || i}
               className="card-cut bg-white p-6 md:p-8 relative flex flex-col"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
-              <p className="text-on-surface text-base md:text-lg mb-6 flex-grow">&ldquo;{v.text}&rdquo;</p>
+              <p className="text-on-surface text-base md:text-lg mb-6 flex-grow">&ldquo;{v.quote}&rdquo;</p>
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-surface-variant overflow-hidden shrink-0">
-                  <img alt={v.name} className="w-full h-full object-cover" src={`${v.img}&w=200`} loading="lazy" />
-                </div>
+                {v.image ? (
+                  <div className="w-10 h-10 md:w-12 md:h-12 bg-surface-variant overflow-hidden shrink-0">
+                    <img alt={v.name} className="w-full h-full object-cover" src={v.image} loading="lazy" />
+                  </div>
+                ) : null}
                 <div>
                   <h5 className="font-headline font-bold text-primary text-sm md:text-base">{v.name}</h5>
-                  <p className="text-xs md:text-sm text-on-surface-variant">{v.role}</p>
+                  {v.role && <p className="text-xs md:text-sm text-on-surface-variant">{v.role}</p>}
                 </div>
               </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Gallery() {
+  return (
+    <section className="bg-white py-16 md:py-24 overflow-hidden" aria-labelledby="gallery-heading">
+      <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div className="mb-10 md:mb-12 text-center" data-aos="fade-up">
+          <p className="section-eyebrow mb-3">Gallery</p>
+          <h2 id="gallery-heading" className="headline-lg text-primary">Moments from our community</h2>
+        </div>
+        <div className="flex gap-4 md:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2" data-aos="fade-up">
+          {GALLERY_IMAGES.map((img) => (
+            <div key={img.src} className="card-cut shrink-0 snap-start w-[78%] sm:w-[46%] lg:w-[31%] aspect-[4/3] bg-forest overflow-hidden">
+              <img src={img.src} alt={img.alt} loading="lazy" className="w-full h-full object-cover" />
             </div>
           ))}
         </div>
