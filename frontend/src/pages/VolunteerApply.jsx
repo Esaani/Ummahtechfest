@@ -663,13 +663,13 @@ export default function VolunteerApply() {
           <button
             type="button"
             onClick={goBack}
-            className={`btn-secondary flex items-center gap-2 ${step === 1 ? 'invisible' : ''}`}
+            className={`btn-secondary flex items-center gap-2 px-5 sm:px-8 ${step === 1 ? 'hidden' : ''}`}
           >
             <span className="material-symbols-outlined text-sm">arrow_back</span>
             Back
           </button>
           {step < 5 ? (
-            <button type="button" onClick={goNext} className="btn-primary flex items-center gap-2 px-8 py-3 rounded-sm">
+            <button type="button" onClick={goNext} className="btn-primary ml-auto flex items-center gap-2 px-6 sm:px-8 py-3 rounded-sm">
               {step === 4 ? 'Review application' : 'Continue'}
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
             </button>
