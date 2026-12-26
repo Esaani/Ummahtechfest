@@ -1,4 +1,3 @@
-/** Hidden field bots fill; leave empty for humans. */
 export default function HoneypotField({ value, onChange }) {
   return (
     <div

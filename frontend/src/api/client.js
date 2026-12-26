@@ -1,6 +1,5 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1'
 
-// Single in-flight refresh promise shared across all concurrent 401s
 let _refreshPromise = null
 
 async function _doRefresh() {
@@ -110,7 +109,6 @@ export async function apiRequest(path, options = {}) {
   return parseResponse(response)
 }
 
-// Cloudflare Turnstile token travels in a header so request bodies stay unchanged.
 const turnstileHeaders = (opts) => (opts?.turnstileToken ? { 'X-Turnstile-Token': opts.turnstileToken } : undefined)
 
 export const authApi = {
@@ -215,7 +213,6 @@ export const paymentsApi = {
   createWithdrawal: (data) => apiRequest('/payments/admin/withdrawals/', { method: 'POST', body: data }),
   approveWithdrawal: (id, data) => apiRequest(`/payments/admin/withdrawals/${id}/approve/`, { method: 'POST', body: data }),
   
-  // Finance Manager Endpoints
   financeOverview: () => apiRequest('/payments/admin/finance/overview/'),
   
   financeWallets: () => apiRequest('/payments/admin/finance/wallets/'),
@@ -240,20 +237,16 @@ export const paymentsApi = {
 }
 
 export const volunteerApi = {
-  /** Volunteer pathway options (event support, creative media, etc.) */
   listPathways: () => apiRequest('/volunteers/roles/'),
   submitApplication: (data, opts) => apiRequest('/volunteers/applications/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
-  /** Applicants have no account: the private token from their confirmation email identifies the application. */
   applicationStatus: (token) => apiRequest(`/volunteers/applications/status/?token=${encodeURIComponent(token)}`),
   withdraw: (token) => apiRequest('/volunteers/applications/status/', { method: 'PATCH', body: { token } }),
 
-  // Volunteer portal (accepted volunteers)
   portalSummary: () => apiRequest('/volunteers/portal/'),
   portalTasks: () => apiRequest('/volunteers/portal/tasks/'),
   updatePortalTask: (id, data) => apiRequest(`/volunteers/portal/tasks/${id}/`, { method: 'PATCH', body: data }),
   portalAnnouncements: () => apiRequest('/volunteers/portal/announcements/'),
 
-  // Admin
   adminApplications: (status) =>
     apiRequest(`/volunteers/admin/applications/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
   getAdminApplication: (id) => apiRequest(`/volunteers/admin/applications/${id}/`),

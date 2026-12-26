@@ -22,14 +22,6 @@ function loadTurnstileScript() {
   return scriptPromise
 }
 
-/**
- * Cloudflare Turnstile for a form.
- *   const { widget, getToken, reset } = useTurnstile()
- *   ...render {widget} inside the form...
- *   api.call(data, { turnstileToken: getToken() })   // then reset() after the request
- * With no VITE_TURNSTILE_SITE_KEY the widget is null and the token is '' (dev/test).
- * Tokens are single-use, so call reset() after every submit attempt.
- */
 export function useTurnstile() {
   const tokenRef = useRef('')
   const widgetIdRef = useRef(null)
@@ -52,14 +44,13 @@ export function useTurnstile() {
         widgetIdRef.current = turnstile.render(node, {
           sitekey: SITE_KEY,
           theme: 'light',
-          // Stay invisible unless Cloudflare needs the visitor to do something
           appearance: 'interaction-only',
           callback: (token) => { tokenRef.current = token },
           'expired-callback': () => { tokenRef.current = '' },
           'error-callback': () => { tokenRef.current = '' },
         })
       })
-      .catch(() => { /* server will reject the submit with a clear message */ })
+      .catch(() => {})
   }, [])
 
   const getToken = useCallback(() => tokenRef.current, [])

@@ -126,9 +126,6 @@ export default function Home() {
   const statItems = stats.items?.length ? stats.items : DEFAULT_STATS.items
   const [partnerNames, setPartnerNames] = useState([])
 
-  // Homepage marquee uses global_partner tier only (Admin → Sponsors → Homepage logos → Global partners).
-  // Do not merge sponsor tier here — that caused seeded names (Flutterwave, Paystack, etc.) to appear
-  // when only global_partner was configured.
   useEffect(() => {
     cmsApi
       .publicSponsors('global_partner')
@@ -202,12 +199,7 @@ export default function Home() {
       </section>
 
       <section className="py-8 md:py-10 bg-white border-y border-outline-variant/20 overflow-hidden">
-        {partnerNames.length === 0 ? (
-          <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-center gap-2 md:gap-10 text-center">
-            <p className="section-eyebrow">{partners.title}</p>
-            <p className="text-sm text-on-surface-variant/75">Partner announcements coming soon</p>
-          </div>
-        ) : partnerNames.length <= 5 ? (
+        {partnerNames.length === 0 ? null : partnerNames.length <= 5 ? (
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-center gap-4 md:gap-12">
             <p className="section-eyebrow">{partners.title}</p>
             <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3">
@@ -274,7 +266,6 @@ export default function Home() {
       </div>
       </section>
 
-      {/* Remaining sections stay static until wired in CMS */}
       <Speakers />
       <AgendaPreview />
       <Waitlist />
@@ -313,7 +304,6 @@ function AttendeeVoices() {
       .catch(() => {})
   }, [])
 
-  // Only real, published voices from Admin → Attendee voices; nothing is shown until there are some.
   if (voices.length === 0) return null
 
   return (

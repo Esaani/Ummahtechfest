@@ -1,4 +1,3 @@
-/* Pre-React boot screen — must work without Tailwind/JS */
 .boot-loader {
   position: fixed;
   inset: 0;

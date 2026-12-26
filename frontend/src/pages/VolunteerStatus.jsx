@@ -12,10 +12,6 @@ const STATUS_LABELS = {
   withdrawn: 'Withdrawn',
 }
 
-/**
- * Applicants have no account: the private link in their confirmation email
- * (/volunteer/status?token=…) is how they see or withdraw their application.
- */
 export default function VolunteerStatus() {
   const [params] = useSearchParams()
   const token = params.get('token') || ''

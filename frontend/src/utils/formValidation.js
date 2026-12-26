@@ -1,5 +1,4 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-// Same rule as the server: no HTML tags, script URLs or control characters in any text field
 const MARKUP_RE = /<\s*\/?\s*[a-zA-Z!?]|javascript\s*:|data\s*:\s*text\/html/i
 // eslint-disable-next-line no-control-regex
 const CONTROL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/

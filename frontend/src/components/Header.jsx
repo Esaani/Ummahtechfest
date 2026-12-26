@@ -89,7 +89,7 @@ function ProfileMenu({ onNavigate }) {
                 className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
               >
                 <span className="material-symbols-outlined text-lg text-secondary-ink">space_dashboard</span>
-                CMS
+                Admin
               </Link>
             )}
           </div>
@@ -178,7 +178,7 @@ export default function Header() {
     if (location.hash) {
       // Let the target render, then jump to it (e.g. /#speakers)
       const id = location.hash.slice(1)
-      // Content above the target (images, CMS data) can still be loading and shift the layout,
+      // Content above the target (images, fonts) can still be loading and shift the layout,
       // so re-align a few times instead of scrolling once.
       const timers = [150, 600, 1500].map((ms) =>
         setTimeout(() => document.getElementById(id)?.scrollIntoView(), ms)
@@ -285,7 +285,7 @@ export default function Header() {
             <>
               {isAdminUser && (
                 <Link to="/admin" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-primary-fixed">
-                  CMS Admin
+                  Admin
                 </Link>
               )}
               <button

@@ -30,7 +30,7 @@ describe('Header (authenticated menu)', () => {
 
     expect(screen.getByRole('menu', { name: /account/i })).toBeInTheDocument()
     const menu = screen.getByRole('menu', { name: /account/i })
-    expect(menu).toHaveTextContent(/cms/i)
+    expect(menu).toHaveTextContent(/admin/i)
     expect(within(menu).getByRole('menuitem', { name: /log out/i })).toBeInTheDocument()
   })
 })

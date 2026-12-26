@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 
 import Home from './pages/Home.jsx'
@@ -7,22 +7,25 @@ import Tickets from './pages/Tickets.jsx'
 import Sponsor from './pages/Sponsor.jsx'
 import Speakers from './pages/Speakers.jsx'
 import ApplyToSpeak from './pages/ApplyToSpeak.jsx'
-import Login from './pages/Login.jsx'
-import ForgotPassword from './pages/ForgotPassword.jsx'
-import ResetPassword from './pages/ResetPassword.jsx'
-import AcceptInvite from './pages/AcceptInvite.jsx'
 import NotFound from './pages/NotFound.jsx'
 import DonateVerify from './pages/DonateVerify.jsx'
 import Volunteer from './pages/Volunteer.jsx'
 import VolunteerApply from './pages/VolunteerApply.jsx'
 import VolunteerStatus from './pages/VolunteerStatus.jsx'
-import AdminPortal from './pages/admin/AdminPortal.jsx'
 import GatedPage from './components/GatedPage.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollMotion from './components/ScrollMotion.jsx'
 import { PAGES } from './config/pages'
 import { STAFF_URL, isPublicMode, isStaffMode } from './config/appMode'
+
+// Staff pages are loaded on demand, and left out of the public build entirely
+const STAFF_BUILD = import.meta.env.VITE_APP_MODE !== 'public'
+const Login = STAFF_BUILD ? lazy(() => import('./pages/Login.jsx')) : null
+const ForgotPassword = STAFF_BUILD ? lazy(() => import('./pages/ForgotPassword.jsx')) : null
+const ResetPassword = STAFF_BUILD ? lazy(() => import('./pages/ResetPassword.jsx')) : null
+const AcceptInvite = STAFF_BUILD ? lazy(() => import('./pages/AcceptInvite.jsx')) : null
+const AdminPortal = STAFF_BUILD ? lazy(() => import('./pages/admin/AdminPortal.jsx')) : null
 
 import { useLocation } from 'react-router-dom'
 
@@ -33,7 +36,6 @@ const LEGACY_ACCOUNT_PATHS = [
   '/speaker/onboarding', '/accept-participant-invite',
 ]
 const LEGACY_TO_TICKETS = ['/signup', '/create-account', '/register']
-// Staff pages: old bookmarks and already-sent invite/reset emails land on the public host first
 const STAFF_PATHS = ['/login', '/forgot-password', '/reset-password', '/accept-invite', '/admin/*']
 
 /** Sends the browser to the staff site, keeping the path and query (e.g. an emailed invite token). */
@@ -57,6 +59,7 @@ function AppContent() {
       <div className="relative z-[1]">
         {!hideNav && <Header />}
         {!hideNav && <ScrollMotion />}
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
         <Routes>
           {!isStaffMode && (
             <>
@@ -75,12 +78,10 @@ function AppContent() {
             </>
           )}
 
-          {/* Old account and paid-pass pages are gone: their links go to the free registration page or home */}
           {!isStaffMode && LEGACY_ACCOUNT_PATHS.map((p) => (
             <Route key={p} path={p} element={<Navigate to={LEGACY_TO_TICKETS.includes(p) ? '/tickets' : '/'} replace />} />
           ))}
 
-          {/* Staff: lives on its own URL; the public build forwards old links there */}
           {!isPublicMode && (
             <>
               <Route path="/login" element={<Login />} />
@@ -96,6 +97,7 @@ function AppContent() {
           ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
         {!hideNav && <Footer />}
       </div>
     </div>

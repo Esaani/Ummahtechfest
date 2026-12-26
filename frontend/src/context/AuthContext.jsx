@@ -29,8 +29,6 @@ export function AuthProvider({ children }) {
       const res = await authApi.me()
       setUser(res.data)
     } catch (err) {
-      // ApiError means the server definitively rejected the request — clear the session.
-      // A plain Error means a network failure — keep tokens so the next load can retry.
       if (err instanceof ApiError) clearTokens()
       setUser(null)
     } finally {

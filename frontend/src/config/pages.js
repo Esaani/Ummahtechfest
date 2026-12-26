@@ -1,7 +1,3 @@
-/**
- * Page availability during phased development.
- * Set live: false to show the branded Coming Soon page at that route.
- */
 export const PAGES = {
   home: {
     path: '/',
@@ -41,9 +37,8 @@ export const PAGES = {
     title: 'Tickets',
     live: true,
     icon: 'confirmation_number',
-    headline: 'Tickets & passes',
-    message:
-      'Pass sales and pricing tiers are almost ready. Register now to secure your interest — full ticketing opens soon.',
+    headline: 'Tickets',
+    message: 'Entry is free. Reserve your seat and we will email your joining details.',
     relatedLinks: [
       { to: '/volunteer', label: 'Volunteer program' },
       { to: '/sponsor', label: 'Become a sponsor' },
