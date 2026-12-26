@@ -23,7 +23,7 @@ from apps.volunteers.serializers import (
 from apps.volunteers.services import VolunteerRoleCacheService
 from common.tasks import send_email_task
 from common.telegram_monitor import monitor_event
-from common.throttling import ScopedUserRateThrottle
+from common.throttling import ScopedAnonRateThrottle, ScopedUserRateThrottle
 
 logger = logging.getLogger('ummah_tech_fest')
 
@@ -36,84 +36,78 @@ class VolunteerRoleListView(APIView):
         return Response({'data': roles})
 
 
-class VolunteerApplicationEligibilityView(APIView):
-    """Whether the authenticated user may start a new application."""
-
-    permission_classes = [IsAuthenticated]
-
-    def get(self, request):
-        has_application = VolunteerApplication.objects.filter(user=request.user).exists()
-        return Response({
-            'data': {
-                'can_apply': not has_application,
-                'has_application': has_application,
-            },
-        })
-
-
 class VolunteerApplicationCreateView(APIView):
-    permission_classes = [IsAuthenticated, RequireTurnstile]
-    throttle_classes = [ScopedUserRateThrottle]
-    throttle_scope = 'authenticated_form'
+    """Public: anyone can apply; their email is their identity (no account needed)."""
+
+    permission_classes = [AllowAny, RequireTurnstile]
+    throttle_classes = [ScopedAnonRateThrottle]
+    throttle_scope = 'public_form'
 
     def post(self, request):
-        if VolunteerApplication.objects.filter(user=request.user).exists():
-            return Response(
-                {
-                    'error': {
-                        'code': 'APPLICATION_EXISTS',
-                        'message': 'You have already submitted a volunteer application. Each person may apply only once.',
-                    },
-                },
-                status=status.HTTP_400_BAD_REQUEST,
-            )
         serializer = VolunteerApplicationSerializer(data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
         application = serializer.save()
-        logger.info('volunteer_application_submitted user_id=%s application_id=%s', request.user.id, application.id)
+        logger.info('volunteer_application_submitted application_id=%s email=%s', application.id, application.email)
         pathway = application.preferred_roles.first()
         monitor_event(
             'volunteer_application_submitted',
-            email=request.user.email,
-            user_id=str(request.user.id),
+            email=application.email,
             pathway=pathway.name if pathway else '',
         )
         send_email_task.delay(
             'volunteer_application_received',
-            request.user.email,
+            application.email,
             {
-                'first_name': request.user.first_name or request.user.email.split('@')[0],
+                'first_name': application.applicant_first_name,
                 'pathway_name': pathway.name if pathway else '',
+                'status_token': application.status_token,
             },
         )
+        # The token is never returned here: it only travels by email, so email stays the proof of identity
         return Response({'data': VolunteerApplicationSerializer(application).data}, status=status.HTTP_201_CREATED)
 
 
-class VolunteerApplicationMeView(APIView):
-    permission_classes = [IsAuthenticated]
+def _application_for_token(token):
+    token = (token or '').strip()
+    if not token:
+        return None
+    return (
+        VolunteerApplication.objects.filter(status_token=token)
+        .select_related('assigned_role')
+        .prefetch_related('preferred_roles')
+        .first()
+    )
+
+
+class VolunteerApplicationStatusView(APIView):
+    """Applicant checks or withdraws their application using the private link emailed to them."""
+
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedAnonRateThrottle]
+    throttle_scope = 'public_form'
+
+    @staticmethod
+    def _not_found():
+        return Response(
+            {'error': {'code': 'NOT_FOUND', 'message': 'We could not find that application. Use the link from your confirmation email.'}},
+            status=status.HTTP_404_NOT_FOUND,
+        )
 
     def get(self, request):
-        application = (
-            VolunteerApplication.objects.filter(user=request.user)
-            .select_related('assigned_role')
-            .prefetch_related('preferred_roles')
-            .first()
-        )
-        has_application = application is not None
+        application = _application_for_token(request.query_params.get('token'))
+        if not application:
+            return self._not_found()
         return Response({
-            'data': VolunteerApplicationSerializer(application).data if application else None,
-            'meta': {
-                'can_apply': not has_application,
-                'has_application': has_application,
-                'can_withdraw': application.can_withdraw if application else False,
-            },
+            'data': VolunteerApplicationSerializer(application).data,
+            'meta': {'can_withdraw': application.can_withdraw},
         })
 
     def patch(self, request):
-        application = get_object_or_404(VolunteerApplication, user=request.user)
+        application = _application_for_token(request.data.get('token'))
+        if not application:
+            return self._not_found()
         withdraw_serializer = VolunteerApplicationWithdrawSerializer(
-            data=request.data,
-            context={'application': application},
+            data=request.data, context={'application': application},
         )
         withdraw_serializer.is_valid(raise_exception=True)
         old_status = application.status
@@ -124,22 +118,14 @@ class VolunteerApplicationMeView(APIView):
             application=application,
             from_status=old_status,
             to_status=application.status,
-            changed_by=request.user,
+            changed_by=None,
             note='Withdrawn by applicant before review',
         )
-        logger.info('volunteer_application_withdrawn user_id=%s application_id=%s', request.user.id, application.id)
-        monitor_event(
-            'volunteer_application_withdrawn',
-            email=request.user.email,
-            user_id=str(request.user.id),
-        )
+        logger.info('volunteer_application_withdrawn application_id=%s', application.id)
+        monitor_event('volunteer_application_withdrawn', email=application.applicant_email)
         return Response({
             'data': VolunteerApplicationSerializer(application).data,
-            'meta': {
-                'can_apply': False,
-                'has_application': True,
-                'can_withdraw': False,
-            },
+            'meta': {'can_withdraw': False},
         })
 
 

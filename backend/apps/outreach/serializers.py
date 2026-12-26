@@ -175,7 +175,6 @@ class SpeakerApplicationCreateSerializer(HoneypotSerializerMixin, serializers.Mo
             return value.lower()
         if self.instance is None and SpeakerApplication.objects.filter(
             email__iexact=value,
-            user__isnull=True,
         ).exists():
             raise serializers.ValidationError('An application with this email already exists.')
         return value

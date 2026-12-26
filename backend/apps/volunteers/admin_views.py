@@ -90,10 +90,10 @@ class AdminVolunteerApplicationDetailView(APIView):
             _accepted = application.status == 'accepted'
             send_templated_email(
                 'submission_status_updated',
-                application.user.email,
+                application.applicant_email,
                 {
-                    'name': application.user.full_name or application.user.email,
-                    'first_name': application.user.first_name or application.user.full_name or application.user.email.split('@')[0],
+                    'name': application.applicant_name,
+                    'first_name': application.applicant_first_name,
                     'submission_type': 'Volunteer Application',
                     'status_label': application.get_status_display(),
                     'message': request.data.get('status_note'),
@@ -141,13 +141,13 @@ class AdminAcceptedVolunteerListView(APIView):
         apps = (
             VolunteerApplication.objects.filter(status=VolunteerApplicationStatus.ACCEPTED)
             .select_related('user', 'assigned_role')
-            .order_by('user__first_name', 'user__last_name')
+            .order_by('full_name', 'email')
         )
         data = [
             {
                 'id': str(a.id),
-                'name': a.user.full_name or a.user.email,
-                'email': a.user.email,
+                'name': a.applicant_name,
+                'email': a.applicant_email,
                 'assigned_role': a.assigned_role.name if a.assigned_role else None,
             }
             for a in apps

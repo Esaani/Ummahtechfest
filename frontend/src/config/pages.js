@@ -32,7 +32,7 @@ export const PAGES = {
     message:
       'Delegate, startup, and special-access passes are not open yet. You can apply to speak or volunteer while we finish the full registration portal.',
     relatedLinks: [
-      { to: '/create-account', label: 'Register' },
+      { to: '/tickets', label: 'Register free' },
       { to: '/volunteer', label: 'Volunteer program' },
     ],
   },
@@ -45,7 +45,7 @@ export const PAGES = {
     message:
       'We are crafting the full Accra experience — venue guides, travel tips, and heritage highlights. Check back soon.',
     relatedLinks: [
-      { to: '/create-account', label: 'Register' },
+      { to: '/tickets', label: 'Register free' },
       { to: '/volunteer', label: 'Volunteer program' },
     ],
   },
@@ -59,7 +59,7 @@ export const PAGES = {
       'The full three-day agenda, sessions, and workshops are being finalized. We will publish the timetable shortly.',
     relatedLinks: [
       { to: '/volunteer', label: 'Volunteer program' },
-      { to: '/create-account', label: 'Register' },
+      { to: '/tickets', label: 'Register free' },
     ],
   },
   tickets: {

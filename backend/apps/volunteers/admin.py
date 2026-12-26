@@ -31,7 +31,7 @@ class StatusHistoryInline(admin.TabularInline):
 class VolunteerApplicationAdmin(admin.ModelAdmin):
     list_display = ('user', 'status', 'city', 'country', 'created_at')
     list_filter = ('status', 'country')
-    search_fields = ('user__email', 'skills_summary', 'city')
+    search_fields = ('email', 'full_name', 'user__email', 'skills_summary', 'city')
     inlines = [StatusHistoryInline]
     readonly_fields = ('created_at', 'updated_at')
 

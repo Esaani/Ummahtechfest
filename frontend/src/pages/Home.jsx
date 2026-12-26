@@ -186,7 +186,7 @@ export default function Home() {
                 <span className="hidden md:inline">{hero.subtitle}</span>
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link to="/create-account" className="btn-primary btn-cutout-corner w-full sm:w-auto px-10 py-4 font-bold uppercase tracking-widest text-sm text-center">
+                <Link to="/tickets" className="btn-primary btn-cutout-corner w-full sm:w-auto px-10 py-4 font-bold uppercase tracking-widest text-sm text-center">
                   Register Free
                 </Link>
                 <Link to="/volunteer/apply" className="w-full sm:w-auto border border-white/80 text-white hover:bg-white hover:text-forest-deep transition-colors px-8 py-4 font-technical font-bold uppercase tracking-widest flex items-center justify-center gap-2 text-sm">

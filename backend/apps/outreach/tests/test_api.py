@@ -63,12 +63,24 @@ class OutreachAPITest(TestCase):
         }, format='json')
         self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
 
-    def test_speaker_application_create_requires_auth(self):
+    def test_speaker_application_guest_can_apply_with_email_only(self):
         photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
         cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
         payload = {**self.speaker_payload, 'profile_photo': photo, 'cv': cv}
         r = self.client.post('/api/v1/outreach/speaker-applications/', payload, format='multipart')
-        self.assertEqual(r.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(r.status_code, status.HTTP_201_CREATED, r.content)
+        from apps.outreach.models import SpeakerApplication
+        app = SpeakerApplication.objects.get()
+        self.assertIsNone(app.user)
+        self.assertEqual(app.email, self.speaker_payload['email'].lower())
+        again = {
+            **self.speaker_payload,
+            'profile_photo': SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg'),
+            'cv': SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf'),
+        }
+        r2 = self.client.post('/api/v1/outreach/speaker-applications/', again, format='multipart')
+        self.assertEqual(r2.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(SpeakerApplication.objects.count(), 1)
 
     def test_speaker_application_create_authenticated(self):
         applicant = User.objects.create_user(email='speaker@example.com', password='SecurePass123!')

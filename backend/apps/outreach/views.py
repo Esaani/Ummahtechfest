@@ -106,13 +106,15 @@ class SpeakerApplicationMeView(APIView):
 
 
 class SpeakerApplicationCreateView(APIView):
-    permission_classes = [IsAuthenticated, RequireTurnstile]
+    """Open to everyone: the applicant's email is their identity (no account needed)."""
+
+    permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'public_form'
     parser_classes = [MultiPartParser, FormParser]
 
     def post(self, request):
-        if SpeakerApplication.objects.filter(user=request.user).exists():
+        if request.user.is_authenticated and SpeakerApplication.objects.filter(user=request.user).exists():
             return Response(
                 {
                     'error': {

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { ApiError, volunteerApi } from '../api/client'
-import { useAuth } from '../context/AuthContext'
 import PageHeroBand from '../components/PageHeroBand'
 
 const STATUS_LABELS = {
@@ -13,44 +12,46 @@ const STATUS_LABELS = {
   withdrawn: 'Withdrawn',
 }
 
+/**
+ * Applicants have no account: the private link in their confirmation email
+ * (/volunteer/status?token=…) is how they see or withdraw their application.
+ */
 export default function VolunteerStatus() {
-  const { isAuthenticated, loading: authLoading } = useAuth()
-  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const token = params.get('token') || ''
   const location = useLocation()
+  const submittedEmail = location.state?.submittedEmail
   const [app, setApp] = useState(null)
-  const [meta, setMeta] = useState({ can_apply: true, can_withdraw: false, has_application: false })
-  const [loading, setLoading] = useState(true)
+  const [canWithdraw, setCanWithdraw] = useState(false)
+  const [loading, setLoading] = useState(!!token)
+  const [notFound, setNotFound] = useState(false)
   const [error, setError] = useState('')
+  const [confirming, setConfirming] = useState(false)
   const [withdrawing, setWithdrawing] = useState(false)
 
-  const load = () => {
-    setLoading(true)
+  useEffect(() => {
+    if (!token) return
     volunteerApi
-      .myApplication()
+      .applicationStatus(token)
       .then((res) => {
         setApp(res.data)
-        setMeta(res.meta || {})
+        setCanWithdraw(!!res.meta?.can_withdraw)
       })
-      .catch(() => setError('Unable to load your application.'))
+      .catch((err) => {
+        if (err instanceof ApiError && err.code === 'NOT_FOUND') setNotFound(true)
+        else setError('Unable to load your application. Please try again.')
+      })
       .finally(() => setLoading(false))
-  }
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) navigate('/login', { state: { from: '/volunteer/status' } })
-  }, [authLoading, isAuthenticated, navigate])
-
-  useEffect(() => {
-    if (isAuthenticated) load()
-  }, [isAuthenticated])
+  }, [token])
 
   const handleWithdraw = async () => {
-    if (!window.confirm('Withdraw your application? You will not be able to submit again.')) return
     setWithdrawing(true)
     setError('')
     try {
-      const res = await volunteerApi.withdraw()
+      const res = await volunteerApi.withdraw(token)
       setApp(res.data)
-      setMeta(res.meta || {})
+      setCanWithdraw(false)
+      setConfirming(false)
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not withdraw application.')
     } finally {
@@ -58,10 +59,7 @@ export default function VolunteerStatus() {
     }
   }
 
-  const canWithdraw = meta.can_withdraw ?? app?.can_withdraw ?? false
-  const infoMessage = location.state?.message
-
-  if (authLoading || loading) {
+  if (loading) {
     return (
       <main className="pt-32 pb-20 text-center">
         <p className="text-on-surface-variant">Loading...</p>
@@ -69,17 +67,27 @@ export default function VolunteerStatus() {
     )
   }
 
-  if (!app) {
+  if (!token || notFound || !app) {
+    const justApplied = !token && submittedEmail
     return (
       <>
         <PageHeroBand
           eyebrow="Volunteer"
-          title={<>No application <span className="text-primary-fixed">yet</span></>}
-          subtitle="You have not submitted a volunteer application."
+          title={justApplied ? <>Application <span className="text-primary-fixed">received</span></> : <>Application <span className="text-primary-fixed">status</span></>}
+          subtitle={
+            justApplied
+              ? `Thank you. We sent a confirmation to ${submittedEmail} with a private link to check your status.`
+              : notFound
+                ? 'We could not find that application. Please use the link from your confirmation email.'
+                : 'Use the private link in your confirmation email to see your application status.'
+          }
         >
-          <Link to="/volunteer/apply" className="btn-primary inline-flex mt-8 px-8 py-3">
-            Apply to volunteer
-          </Link>
+          {error && <p className="mt-4 text-error" role="alert">{error}</p>}
+          {!justApplied && (
+            <Link to="/volunteer/apply" className="btn-primary inline-flex mt-8 px-8 py-3">
+              Apply to volunteer
+            </Link>
+          )}
         </PageHeroBand>
         <div className="pb-20" />
       </>
@@ -88,68 +96,59 @@ export default function VolunteerStatus() {
 
   return (
     <>
-    <PageHeroBand eyebrow="Volunteer" title={<>Application <span className="text-primary-fixed">status</span></>} />
-    <main className="pt-10 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto">
+      <PageHeroBand eyebrow="Volunteer" title={<>Application <span className="text-primary-fixed">status</span></>} />
+      <main className="pt-10 pb-20 px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto">
+        {error && <p className="mb-4 text-error" role="alert">{error}</p>}
 
-      {infoMessage && (
-        <p className="mb-4 p-4 rounded-xl bg-primary-fixed/10 border border-primary-ink/30 body-md text-on-surface">
-          {infoMessage}
-        </p>
-      )}
+        <div className="card-cut bg-white border border-outline-variant/40 p-8 space-y-4">
+          <p className="headline-sm text-primary-ink">{STATUS_LABELS[app.status] || app.status}</p>
+          <p className="body-md text-on-surface-variant">Submitted {new Date(app.created_at).toLocaleDateString()}</p>
+          {app.preferred_roles?.length > 0 && (
+            <p className="body-md">Pathways: {app.preferred_roles.map((p) => p.name).join(', ')}</p>
+          )}
 
-      {error && <p className="mb-4 text-error" role="alert">{error}</p>}
+          {app.status === 'accepted' && (
+            <p className="body-md text-on-surface-variant text-sm">
+              Congratulations. Our team will email you the next steps and your assignment.
+            </p>
+          )}
 
-      <div className="glass-card p-8 rounded-sm border border-outline-variant/30 space-y-4">
-        <p className="headline-sm text-primary-ink">{STATUS_LABELS[app.status] || app.status}</p>
-        <p className="body-md text-on-surface-variant">
-          Submitted {new Date(app.created_at).toLocaleDateString()}
-        </p>
-        {app.preferred_roles?.length > 0 && (
-          <p className="body-md">
-            Pathways: {app.preferred_roles.map((p) => p.name).join(', ')}
-          </p>
-        )}
+          {app.status === 'submitted' && (
+            <p className="body-md text-on-surface-variant text-sm">
+              You may withdraw while your application is awaiting review. Once our team begins review, withdrawal is no longer available.
+            </p>
+          )}
 
-        {app.status === 'accepted' && (
-          <div className="mt-2">
-            <Link
-              to="/volunteer/portal"
-              className="inline-flex items-center gap-2 btn-primary px-6 py-3 rounded-sm label-md font-bold"
-            >
-              <span className="material-symbols-outlined text-lg">open_in_new</span>
-              Go to volunteer portal
-            </Link>
-          </div>
-        )}
+          {app.status === 'withdrawn' && (
+            <p className="body-md text-on-surface-variant text-sm">
+              This application was withdrawn. Each email address may apply only once, so a new application cannot be submitted.
+            </p>
+          )}
 
-        {app.status === 'submitted' && (
-          <p className="body-md text-on-surface-variant text-sm">
-            You may withdraw while your application is awaiting review. Once our team begins review, withdrawal is no longer available.
-          </p>
-        )}
+          {canWithdraw && !confirming && (
+            <button type="button" onClick={() => setConfirming(true)} className="mt-4 px-6 py-2 border border-outline-variant/50 label-md">
+              Withdraw application
+            </button>
+          )}
+          {canWithdraw && confirming && (
+            <div className="mt-4 p-4 bg-error/5 border border-error/30" role="alertdialog" aria-label="Confirm withdrawal">
+              <p className="body-md mb-3">Withdraw your application? You will not be able to apply again with this email.</p>
+              <div className="flex gap-3">
+                <button type="button" onClick={handleWithdraw} disabled={withdrawing} className="px-6 py-2 bg-error text-white label-md disabled:opacity-50">
+                  {withdrawing ? 'Withdrawing...' : 'Yes, withdraw'}
+                </button>
+                <button type="button" onClick={() => setConfirming(false)} className="px-6 py-2 border border-outline-variant/50 label-md">
+                  Keep it
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
 
-        {app.status === 'withdrawn' && (
-          <p className="body-md text-on-surface-variant text-sm">
-            This application was withdrawn. Each person may apply only once, so a new application cannot be submitted.
-          </p>
-        )}
-
-        {canWithdraw && (
-          <button
-            type="button"
-            onClick={handleWithdraw}
-            disabled={withdrawing}
-            className="mt-4 px-6 py-2 border border-outline-variant/50 rounded-lg label-md disabled:opacity-50"
-          >
-            {withdrawing ? 'Withdrawing...' : 'Withdraw application'}
-          </button>
-        )}
-      </div>
-
-      <Link to="/volunteer" className="inline-block mt-8 text-primary-ink label-md">
-        ← Back to program
-      </Link>
-    </main>
+        <Link to="/volunteer" className="inline-block mt-8 text-primary-ink label-md">
+          ← Back to program
+        </Link>
+      </main>
     </>
   )
 }

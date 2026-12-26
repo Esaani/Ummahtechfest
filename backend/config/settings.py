@@ -164,6 +164,9 @@ APP_NAME = env('APP_NAME', default=SITE_NAME)
 APP_ENV = env('APP_ENV', default='development')
 SITE_URL = env('SITE_URL', default='')
 FRONTEND_URL = env('FRONTEND_URL', default='http://localhost:5173')
+# Where staff sign in (invites, password reset). Defaults to FRONTEND_URL until the staff site has its own host,
+# e.g. https://staff.ummahtechfest.com
+STAFF_FRONTEND_URL = env('STAFF_FRONTEND_URL', default='') or FRONTEND_URL
 EMAIL_LOGO_URL = env(
     'EMAIL_LOGO_URL',
     default='https://ummahtechfest.com/assets/logo-DvdjQMZa.png',

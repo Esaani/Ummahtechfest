@@ -29,7 +29,7 @@ def _invite_ttl():
 
 
 def _frontend_invite_url(invite_id, token):
-    base = getattr(settings, 'FRONTEND_URL', settings.SITE_URL).rstrip('/')
+    base = getattr(settings, 'STAFF_FRONTEND_URL', '') or getattr(settings, 'FRONTEND_URL', settings.SITE_URL).rstrip('/')
     return f'{base}/accept-invite?id={invite_id}&token={token}'
 
 

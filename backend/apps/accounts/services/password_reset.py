@@ -28,7 +28,7 @@ def _reset_ttl():
 
 
 def _frontend_reset_url(reset_id, token):
-    base = getattr(settings, 'FRONTEND_URL', settings.SITE_URL).rstrip('/')
+    base = getattr(settings, 'STAFF_FRONTEND_URL', '') or getattr(settings, 'FRONTEND_URL', settings.SITE_URL).rstrip('/')
     return f'{base}/reset-password?id={reset_id}&token={token}'
 
 

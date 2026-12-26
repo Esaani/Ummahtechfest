@@ -4,8 +4,7 @@ import { ApiError, volunteerApi } from '../api/client'
 import HoneypotField from '../components/HoneypotField'
 import PageHeroBand from '../components/PageHeroBand'
 import { useTurnstile } from '../components/useTurnstile'
-import VolunteerApplyGate from '../components/VolunteerApplyGate.jsx'
-import { useAuth } from '../context/AuthContext'
+import { isValidEmail } from '../utils/formValidation'
 
 /**
  * Converts API error.details (field → [ErrorDetail, ...]) into a list of
@@ -57,6 +56,8 @@ const CATEGORY_LABELS = {
 }
 
 const INITIAL_FORM = {
+  full_name: '',
+  email: '',
   phone: '',
   city: '',
   country: 'Ghana',
@@ -76,7 +77,6 @@ const INITIAL_FORM = {
 }
 
 export default function VolunteerApply() {
-  const { isAuthenticated, loading: authLoading } = useAuth()
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [pathways, setPathways] = useState([])
@@ -90,19 +90,11 @@ export default function VolunteerApply() {
   const [honeypot, setHoneypot] = useState('')
 
   useEffect(() => {
-    if (authLoading || !isAuthenticated) return
-
-    Promise.all([volunteerApi.listPathways(), volunteerApi.myApplication()])
-      .then(([pathwaysRes, meRes]) => {
-        if (meRes.meta?.has_application || meRes.data) {
-          navigate('/volunteer/status', { replace: true, state: { message: 'You have already submitted an application.' } })
-          return
-        }
-        setPathways(pathwaysRes.data || [])
-      })
+    volunteerApi.listPathways()
+      .then((res) => setPathways(res.data || []))
       .catch(() => setError('Unable to load volunteer pathways. Please try again.'))
       .finally(() => setLoading(false))
-  }, [authLoading, isAuthenticated, navigate])
+  }, [])
 
   const updateForm = (patch) => setForm((f) => ({ ...f, ...patch }))
   const clearFieldError = (field) => setFieldErrors((prev) => ({ ...prev, [field]: '' }))
@@ -139,6 +131,8 @@ export default function VolunteerApply() {
         }
         break
       case 2:
+        if (form.full_name.trim().length < 2) errs.full_name = 'Enter your full name.'
+        if (!isValidEmail(form.email)) errs.email = 'Enter a valid email address.'
         if (!form.city.trim()) errs.city = 'City is required.'
         if (!form.country.trim()) errs.country = 'Country is required.'
         if (!form.occupation.trim()) errs.occupation = 'Occupation is required.'
@@ -200,6 +194,8 @@ export default function VolunteerApply() {
     setSubmitting(true)
     try {
       const body = new FormData()
+      body.append('full_name', form.full_name.trim())
+      body.append('email', form.email.trim())
       body.append('phone', form.phone)
       body.append('city', form.city)
       body.append('country', form.country)
@@ -217,10 +213,12 @@ export default function VolunteerApply() {
       if (honeypot) body.append('website', honeypot)
 
       await volunteerApi.submitApplication(body, { turnstileToken: getToken() })
-      navigate('/volunteer/status')
+      navigate('/volunteer/status', { state: { submittedEmail: form.email.trim() } })
     } catch (err) {
       if (err instanceof ApiError && err.details) {
         const FIELD_MAP = {
+          full_name: 'full_name',
+          email: 'email',
           phone: 'phone',
           city: 'city',
           country: 'country',
@@ -256,18 +254,6 @@ export default function VolunteerApply() {
       resetTurnstile()
       setSubmitting(false)
     }
-  }
-
-  if (authLoading) {
-    return (
-      <main className="pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
-        <p className="body-lg text-on-surface-variant">Loading...</p>
-      </main>
-    )
-  }
-
-  if (!isAuthenticated) {
-    return <VolunteerApplyGate />
   }
 
   if (loading) {
@@ -388,6 +374,25 @@ export default function VolunteerApply() {
           <div className="space-y-6" data-aos="fade-up">
             <h2 className="headline-sm text-primary-ink mb-2">Contact details</h2>
             <div className="space-y-4">
+              {[
+                { key: 'full_name', label: 'Full name', type: 'text', auto: 'name' },
+                { key: 'email', label: 'Email', type: 'email', auto: 'email' },
+              ].map((f) => (
+                <div key={f.key}>
+                  <label htmlFor={`vol-${f.key}`} className="label-md uppercase tracking-widest text-secondary-ink block mb-2">{f.label}</label>
+                  <input
+                    id={`vol-${f.key}`}
+                    className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors[f.key] ? 'border-error/50' : 'border-outline-variant/30'}`}
+                    value={form[f.key]}
+                    onChange={(e) => { updateForm({ [f.key]: e.target.value }); clearFieldError(f.key) }}
+                    type={f.type}
+                    autoComplete={f.auto}
+                    required
+                  />
+                  {fieldErrors[f.key] && <p className="text-xs text-error mt-1" role="alert">{fieldErrors[f.key]}</p>}
+                  {f.key === 'email' && <p className="text-xs text-on-surface-variant mt-1">We email your private status link here. No account is needed.</p>}
+                </div>
+              ))}
               <div>
                 <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Phone</label>
                 <input

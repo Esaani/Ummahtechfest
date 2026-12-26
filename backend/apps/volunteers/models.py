@@ -1,3 +1,4 @@
+import secrets
 from django.conf import settings
 from django.db import models
 
@@ -47,7 +48,14 @@ class VolunteerApplication(BaseModel):
         on_delete=models.CASCADE,
         related_name='volunteer_applications',
         db_column='user_id',
+        null=True,
+        blank=True,
     )
+    # Applicants no longer need an account: their email is their identity, and the
+    # private status_token (sent only to that email) lets them view/withdraw the application.
+    email = models.EmailField(blank=True, db_index=True)
+    full_name = models.CharField(max_length=200, blank=True)
+    status_token = models.CharField(max_length=64, unique=True, null=True, blank=True, editable=False)
     status = models.CharField(
         max_length=32,
         choices=VolunteerApplicationStatus.choices,
@@ -102,10 +110,42 @@ class VolunteerApplication(BaseModel):
                 condition=models.Q(deleted_at__isnull=True),
                 name='unique_volunteer_application_per_user',
             ),
+            models.UniqueConstraint(
+                fields=['email'],
+                condition=models.Q(deleted_at__isnull=True) & ~models.Q(email=''),
+                name='unique_volunteer_application_per_email',
+            ),
         ]
 
+    def save(self, *args, **kwargs):
+        if not self.status_token:
+            self.status_token = secrets.token_urlsafe(32)
+        if self.email:
+            self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
+
+    @property
+    def applicant_email(self):
+        return self.email or (self.user.email if self.user_id else '')
+
+    @property
+    def applicant_name(self):
+        if self.full_name:
+            return self.full_name
+        if self.user_id:
+            return self.user.full_name or self.user.email
+        return self.email
+
+    @property
+    def applicant_first_name(self):
+        if self.full_name:
+            return self.full_name.split()[0]
+        if self.user_id and (self.user.first_name or self.user.full_name):
+            return self.user.first_name or self.user.full_name.split()[0]
+        return (self.applicant_email or '').split('@')[0]
+
     def __str__(self):
-        return f'{self.user.email} - {self.status}'
+        return f'{self.applicant_email} - {self.status}'
 
     @property
     def can_withdraw(self):

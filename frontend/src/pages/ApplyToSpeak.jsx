@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError, outreachApi } from '../api/client'
-import { useAuth } from '../context/AuthContext'
 import HoneypotField from '../components/HoneypotField'
 import PageHeroBand from '../components/PageHeroBand'
 import { useTurnstile } from '../components/useTurnstile'
-import SpeakerApplyGate from '../components/SpeakerApplyGate.jsx'
 import ChoiceCards from '../components/forms/ChoiceCards'
 import { FormField, FormInput, FormTextarea } from '../components/forms/FormField'
 import RoleSelect, { roleToProfessionalTitle } from '../components/forms/RoleSelect'
@@ -37,8 +35,6 @@ const STEPS = [
 ]
 
 export default function ApplyToSpeak({ variant = 'apply' }) {
-  const { isAuthenticated, loading: authLoading, user } = useAuth()
-  const [eligibilityLoading, setEligibilityLoading] = useState(true)
   const [step, setStep] = useState(1)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [tracks, setTracks] = useState(DEFAULT_TRACKS)
@@ -89,31 +85,6 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
       })
       .catch(() => {})
   }, [])
-
-  useEffect(() => {
-    if (!user) return
-    setFormData((prev) => ({
-      ...prev,
-      fullName: prev.fullName || user.full_name || '',
-      email: user.email || prev.email,
-    }))
-  }, [user])
-
-  useEffect(() => {
-    if (authLoading || !isAuthenticated) {
-      setEligibilityLoading(false)
-      return
-    }
-    outreachApi
-      .speakerApplicationMe()
-      .then((res) => {
-        if (res.meta?.has_application) {
-          setIsSubmitted(true)
-        }
-      })
-      .catch(() => {})
-      .finally(() => setEligibilityLoading(false))
-  }, [authLoading, isAuthenticated])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -199,18 +170,6 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
       resetTurnstile()
       setSubmitting(false)
     }
-  }
-
-  if (authLoading || eligibilityLoading) {
-    return (
-      <main className="pt-32 pb-20 text-center">
-        <p className="body-lg text-on-surface-variant">Loading…</p>
-      </main>
-    )
-  }
-
-  if (!isAuthenticated) {
-    return <SpeakerApplyGate onboarding={variant === 'onboarding'} />
   }
 
   if (isSubmitted) {
@@ -320,7 +279,6 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                       autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
-                      readOnly={!!user?.email}
                       hasError={!!fieldErrors.email}
                     />
                   </FormField>

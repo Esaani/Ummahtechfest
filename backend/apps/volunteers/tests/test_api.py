@@ -18,28 +18,25 @@ User = get_user_model()
 @override_settings(
     CACHES={'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}},
 )
+@override_settings(
+    CACHES={'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}},
+)
 class VolunteerAPITest(TestCase):
     def setUp(self):
-        self.client = APIClient()
-        self.user = User.objects.create_user(email='applicant@example.com', password='SecurePass123!')
+        self.client = APIClient()  # guests: no login
         self.role = VolunteerRole.objects.create(
             slug='photo',
             name='Photography Volunteer',
             category=VolunteerRoleCategory.CREATIVE_MEDIA,
             description='Photo coverage',
         )
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': 'applicant@example.com',
-            'password': 'SecurePass123!',
-            'website': '',
-        }, format='json')
-        self.token = login.data['tokens']['access']
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {self.token}')
 
-    def _application_payload(self):
+    def _application_payload(self, email='applicant@example.com'):
         photo = SimpleUploadedFile('test.jpg', b'img', content_type='image/jpeg')
         cv = SimpleUploadedFile('test.pdf', b'pdf', content_type='application/pdf')
         return {
+            'full_name': 'Ama Mensah',
+            'email': email,
             'phone': '+233200000000',
             'city': 'Accra',
             'country': 'Ghana',
@@ -54,65 +51,77 @@ class VolunteerAPITest(TestCase):
             'cv': cv,
         }
 
+    def _apply(self, **kw):
+        return self.client.post('/api/v1/volunteers/applications/', self._application_payload(**kw), format='multipart')
+
     def test_roles_list_query_count(self):
         VolunteerRole.objects.create(
             slug='video', name='Video', category=VolunteerRoleCategory.CREATIVE_MEDIA,
         )
-        with self.assertNumQueries(2):
+        with self.assertNumQueries(1):
             response = self.client.get('/api/v1/volunteers/roles/')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertGreaterEqual(len(response.data['data']), 2)
 
-    def test_submit_and_get_application(self):
-        create = self.client.post('/api/v1/volunteers/applications/', self._application_payload(), format='multipart')
-        self.assertEqual(create.status_code, status.HTTP_201_CREATED)
-        me = self.client.get('/api/v1/volunteers/applications/me/')
-        self.assertEqual(me.status_code, status.HTTP_200_OK)
-        self.assertEqual(me.data['data']['status'], 'submitted')
-        self.assertTrue(me.data['data']['can_withdraw'])
-        self.assertFalse(me.data['meta']['can_apply'])
-        self.assertTrue(me.data['meta']['has_application'])
+    def test_guest_can_apply_without_an_account(self):
+        response = self._apply(email='Applicant@Example.com')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.content)
+        app = VolunteerApplication.objects.get()
+        self.assertIsNone(app.user)
+        self.assertEqual(app.email, 'applicant@example.com')
+        self.assertEqual(app.applicant_name, 'Ama Mensah')
+        self.assertTrue(app.status_token)
+        # the private token must not be handed back to whoever submitted the form
+        self.assertNotIn(app.status_token, response.content.decode())
 
-    def test_duplicate_application_blocked(self):
-        VolunteerApplication.objects.create(
-            user=self.user,
-            occupation='Student',
-            skills_summary='x', motivation='y', code_of_conduct_accepted=True,
-        )
-        response = self.client.post('/api/v1/volunteers/applications/', self._application_payload(), format='multipart')
+    def test_duplicate_email_blocked(self):
+        self._apply()
+        response = self._apply(email='APPLICANT@example.com')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertEqual(response.data['error']['code'], 'APPLICATION_EXISTS')
+        self.assertEqual(VolunteerApplication.objects.count(), 1)
 
-    def test_eligibility_endpoint(self):
-        eligible = self.client.get('/api/v1/volunteers/applications/eligibility/')
-        self.assertTrue(eligible.data['data']['can_apply'])
-        VolunteerApplication.objects.create(
-            user=self.user,
-            occupation='Student',
-            skills_summary='x', motivation='y', code_of_conduct_accepted=True,
-        )
-        ineligible = self.client.get('/api/v1/volunteers/applications/eligibility/')
-        self.assertFalse(ineligible.data['data']['can_apply'])
+    def test_status_requires_the_private_token(self):
+        self._apply()
+        app = VolunteerApplication.objects.get()
+        ok = self.client.get('/api/v1/volunteers/applications/status/', {'token': app.status_token})
+        self.assertEqual(ok.status_code, status.HTTP_200_OK)
+        self.assertEqual(ok.data['data']['status'], 'submitted')
+        self.assertTrue(ok.data['meta']['can_withdraw'])
+        for bad in ({}, {'token': 'nope'}, {'token': app.email}):
+            r = self.client.get('/api/v1/volunteers/applications/status/', bad)
+            self.assertEqual(r.status_code, status.HTTP_404_NOT_FOUND, bad)
 
-    def test_withdraw_only_when_submitted(self):
-        self.client.post('/api/v1/volunteers/applications/', self._application_payload(), format='multipart')
-        withdraw = self.client.patch('/api/v1/volunteers/applications/me/', {}, format='json')
+    def test_withdraw_only_when_submitted_and_with_token(self):
+        self._apply()
+        app = VolunteerApplication.objects.get()
+        denied = self.client.patch('/api/v1/volunteers/applications/status/', {'token': 'wrong'}, format='json')
+        self.assertEqual(denied.status_code, status.HTTP_404_NOT_FOUND)
+        withdraw = self.client.patch('/api/v1/volunteers/applications/status/', {'token': app.status_token}, format='json')
         self.assertEqual(withdraw.status_code, status.HTTP_200_OK)
         self.assertEqual(withdraw.data['data']['status'], 'withdrawn')
         self.assertFalse(withdraw.data['meta']['can_withdraw'])
 
     def test_cannot_withdraw_after_review_starts(self):
-        app = VolunteerApplication.objects.create(
-            user=self.user,
-            status=VolunteerApplicationStatus.UNDER_REVIEW,
-            occupation='Student',
-            skills_summary='x', motivation='y', code_of_conduct_accepted=True,
-        )
-        response = self.client.patch('/api/v1/volunteers/applications/me/', {}, format='json')
+        self._apply()
+        app = VolunteerApplication.objects.get()
+        app.status = VolunteerApplicationStatus.UNDER_REVIEW
+        app.save()
+        response = self.client.patch('/api/v1/volunteers/applications/status/', {'token': app.status_token}, format='json')
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_cannot_apply_again_after_withdraw(self):
-        self.client.post('/api/v1/volunteers/applications/', self._application_payload(), format='multipart')
-        self.client.patch('/api/v1/volunteers/applications/me/', {}, format='json')
-        retry = self.client.post('/api/v1/volunteers/applications/', self._application_payload(), format='multipart')
-        self.assertEqual(retry.status_code, status.HTTP_400_BAD_REQUEST)
+        self._apply()
+        app = VolunteerApplication.objects.get()
+        self.client.patch('/api/v1/volunteers/applications/status/', {'token': app.status_token}, format='json')
+        self.assertEqual(self._apply().status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_requires_name_and_valid_email(self):
+        for bad in ({'email': 'nope'}, {'full_name': ''}):
+            payload = self._application_payload()
+            payload.update(bad)
+            r = self.client.post('/api/v1/volunteers/applications/', payload, format='multipart')
+            self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST, bad)
+
+    def test_old_account_endpoints_are_gone(self):
+        self.assertEqual(self.client.get('/api/v1/volunteers/applications/me/').status_code, 404)
+        self.assertEqual(self.client.get('/api/v1/volunteers/applications/eligibility/').status_code, 404)

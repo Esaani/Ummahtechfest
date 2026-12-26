@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
+from common.form_validators import validate_email_field, validate_person_name
 from common.security import HoneypotSerializerMixin
 from common.media_urls import public_media_url
 from apps.cms.models import MediaAsset
@@ -45,11 +46,13 @@ class VolunteerApplicationSerializer(HoneypotSerializerMixin, serializers.ModelS
     can_withdraw = serializers.SerializerMethodField()
     cv = serializers.FileField(write_only=True, required=True)
     profile_photo = serializers.FileField(write_only=True, required=True)
+    full_name = serializers.CharField(max_length=200)
+    email = serializers.EmailField()
 
     class Meta:
         model = VolunteerApplication
         fields = [
-            'id', 'status', 'phone', 'city', 'country', 'occupation', 'skills_summary', 'motivation',
+            'id', 'status', 'full_name', 'email', 'phone', 'city', 'country', 'occupation', 'skills_summary', 'motivation',
             'availability', 'experience_years', 'portfolio_url', 'linkedin_url',
             'code_of_conduct_accepted', 'preferred_role_ids', 'preferred_roles',
             'assigned_role', 'can_withdraw', 'cv', 'profile_photo', 'created_at', 'updated_at',
@@ -61,6 +64,17 @@ class VolunteerApplicationSerializer(HoneypotSerializerMixin, serializers.ModelS
 
     def get_can_withdraw(self, obj):
         return obj.can_withdraw
+
+    def validate_full_name(self, value):
+        return validate_person_name(value, 'Full name')
+
+    def validate_email(self, value):
+        value = validate_email_field(value)
+        if VolunteerApplication.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(
+                'An application with this email already exists. Check your inbox for the status link.'
+            )
+        return value
 
     def validate_code_of_conduct_accepted(self, value):
         if not value:
@@ -89,18 +103,12 @@ class VolunteerApplicationSerializer(HoneypotSerializerMixin, serializers.ModelS
         role_ids = validated_data.pop('preferred_role_ids', [])
         cv = validated_data.pop('cv', None)
         photo = validated_data.pop('profile_photo', None)
-        user = self.context['request'].user
-        if VolunteerApplication.objects.filter(user=user).exists():
-            raise serializers.ValidationError(
-                'You have already submitted a volunteer application. Each person may apply only once.'
-            )
-
         if cv:
             validated_data['cv_asset'] = _create_volunteer_asset(cv, 'volunteer-applications/cvs')
         if photo:
             validated_data['profile_image_asset'] = _create_volunteer_asset(photo, 'volunteer-applications/photos')
 
-        application = VolunteerApplication.objects.create(user=user, **validated_data)
+        application = VolunteerApplication.objects.create(**validated_data)
         if role_ids:
             roles = VolunteerRole.objects.filter(id__in=role_ids)
             application.preferred_roles.set(roles)
@@ -109,7 +117,7 @@ class VolunteerApplicationSerializer(HoneypotSerializerMixin, serializers.ModelS
             application=application,
             from_status='',
             to_status=application.status,
-            changed_by=user,
+            changed_by=None,
             note='Application submitted',
         )
         return application
@@ -126,7 +134,7 @@ class VolunteerApplicationAdminSerializer(serializers.ModelSerializer):
     preferred_roles = VolunteerRoleSerializer(many=True, read_only=True)
     assigned_role = VolunteerRoleSerializer(read_only=True)
     assigned_role_id = serializers.UUIDField(write_only=True, required=False, allow_null=True)
-    user = VolunteerApplicationUserSerializer(read_only=True)
+    user = serializers.SerializerMethodField()
     profile_image_url = serializers.SerializerMethodField()
     cv_url = serializers.SerializerMethodField()
 
@@ -140,6 +148,18 @@ class VolunteerApplicationAdminSerializer(serializers.ModelSerializer):
             'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'user', 'preferred_roles', 'created_at', 'updated_at']
+
+    def get_user(self, obj):
+        # Same shape the admin UI already reads, now built from the applicant's own details
+        name = obj.applicant_name
+        parts = name.split(' ', 1)
+        return {
+            'id': str(obj.user_id) if obj.user_id else None,
+            'email': obj.applicant_email,
+            'first_name': obj.user.first_name if obj.user_id else parts[0],
+            'last_name': obj.user.last_name if obj.user_id else (parts[1] if len(parts) > 1 else ''),
+            'full_name': name,
+        }
 
     def get_profile_image_url(self, obj):
         if not obj.profile_image_asset_id or not obj.profile_image_asset:
@@ -224,8 +244,7 @@ class VolunteerTaskAdminSerializer(serializers.ModelSerializer):
 
     def get_volunteer_name(self, obj):
         if obj.application_id and obj.application:
-            user = obj.application.user
-            return user.full_name or user.email
+            return obj.application.applicant_name
         return None
 
     def validate(self, attrs):

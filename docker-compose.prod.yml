@@ -35,9 +35,27 @@ services:
       args:
         VITE_API_BASE_URL: /api/v1
         VITE_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+        # all = today's single site. Set FRONTEND_APP_MODE=public (+ STAFF_URL) once staff.ummahtechfest.com is live.
+        VITE_APP_MODE: ${FRONTEND_APP_MODE:-all}
+        VITE_STAFF_URL: ${STAFF_URL:-}
     container_name: utf_frontend
     ports:
       - "127.0.0.1:${FRONTEND_STATIC_PORT:-8081}:80"
+    restart: unless-stopped
+
+  # Staff site (login, admin portal, invites). Only built/started with: docker compose --profile staff ...
+  staff-frontend:
+    profiles: ["staff"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+        VITE_APP_MODE: staff
+    container_name: utf_staff_frontend
+    ports:
+      - "127.0.0.1:${STAFF_STATIC_PORT:-8083}:80"
     restart: unless-stopped
 
   redis:

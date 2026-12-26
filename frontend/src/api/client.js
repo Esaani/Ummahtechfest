@@ -253,10 +253,10 @@ export const paymentsApi = {
 export const volunteerApi = {
   /** Volunteer pathway options (event support, creative media, etc.) */
   listPathways: () => apiRequest('/volunteers/roles/'),
-  eligibility: () => apiRequest('/volunteers/applications/eligibility/'),
   submitApplication: (data, opts) => apiRequest('/volunteers/applications/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
-  myApplication: () => apiRequest('/volunteers/applications/me/'),
-  withdraw: () => apiRequest('/volunteers/applications/me/', { method: 'PATCH', body: {} }),
+  /** Applicants have no account: the private token from their confirmation email identifies the application. */
+  applicationStatus: (token) => apiRequest(`/volunteers/applications/status/?token=${encodeURIComponent(token)}`),
+  withdraw: (token) => apiRequest('/volunteers/applications/status/', { method: 'PATCH', body: { token } }),
 
   // Volunteer portal (accepted volunteers)
   portalSummary: () => apiRequest('/volunteers/portal/'),

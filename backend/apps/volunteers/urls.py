@@ -12,8 +12,7 @@ from apps.volunteers.admin_views import (
 )
 from apps.volunteers.views import (
     VolunteerApplicationCreateView,
-    VolunteerApplicationEligibilityView,
-    VolunteerApplicationMeView,
+    VolunteerApplicationStatusView,
     VolunteerPortalAnnouncementListView,
     VolunteerPortalSummaryView,
     VolunteerPortalTaskListView,
@@ -23,9 +22,8 @@ from apps.volunteers.views import (
 
 urlpatterns = [
     path('roles/', VolunteerRoleListView.as_view(), name='volunteer-roles'),
-    path('applications/eligibility/', VolunteerApplicationEligibilityView.as_view(), name='volunteer-eligibility'),
     path('applications/', VolunteerApplicationCreateView.as_view(), name='volunteer-application-create'),
-    path('applications/me/', VolunteerApplicationMeView.as_view(), name='volunteer-application-me'),
+    path('applications/status/', VolunteerApplicationStatusView.as_view(), name='volunteer-application-status'),
 
     # Volunteer portal (accepted volunteers only)
     path('portal/', VolunteerPortalSummaryView.as_view(), name='volunteer-portal-summary'),

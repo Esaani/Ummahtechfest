@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { registrationsApi, volunteerApi } from '../api/client'
+import { registrationsApi } from '../api/client'
+import { isPublicMode } from '../config/appMode'
 import NavPageLink from './NavPageLink.jsx'
 import SocialIcons from './SocialIcons.jsx'
 import logo from '../assets/logo.png'
@@ -17,7 +18,7 @@ function initialsForUser(user) {
   return 'U'
 }
 
-function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
+function ProfileMenu({ onNavigate, hasRegistration }) {
   const { isAuthenticated, user, logout, isAdminUser } = useAuth()
   const [open, setOpen] = useState(false)
   const btnRef = useRef(null)
@@ -92,27 +93,6 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
                 Registration status
               </Link>
             )}
-            {hasVolunteerPortal ? (
-              <Link
-                role="menuitem"
-                to="/volunteer/portal"
-                onClick={() => { setOpen(false); onNavigate?.() }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
-              >
-                <span className="material-symbols-outlined text-lg text-primary-ink">volunteer_activism</span>
-                Volunteer portal
-              </Link>
-            ) : (
-              <Link
-                role="menuitem"
-                to="/volunteer/status"
-                onClick={() => { setOpen(false); onNavigate?.() }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
-              >
-                <span className="material-symbols-outlined text-lg text-primary-ink">volunteer_activism</span>
-                Volunteer status
-              </Link>
-            )}
             {isAdminUser && (
               <Link
                 role="menuitem"
@@ -142,13 +122,13 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
   )
 }
 
-function DesktopAuthActions({ onNavigate, hasRegistration, hasVolunteerPortal }) {
+function DesktopAuthActions({ onNavigate, hasRegistration }) {
   const { isAuthenticated, user, logout, isAdminUser } = useAuth()
 
   if (isAuthenticated) {
     return (
       <div className="flex items-center gap-2 2xl:gap-3 shrink-0">
-        <ProfileMenu onNavigate={onNavigate} hasRegistration={hasRegistration} hasVolunteerPortal={hasVolunteerPortal} />
+        <ProfileMenu onNavigate={onNavigate} hasRegistration={hasRegistration} />
         {/* Keep a compact logout on smaller desktops if needed */}
         <button
           type="button"
@@ -196,20 +176,15 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isFooterInView, setIsFooterInView] = useState(false)
   const [hasRegistration, setHasRegistration] = useState(false)
-  const [hasVolunteerPortal, setHasVolunteerPortal] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
     if (!isAuthenticated) {
       setHasRegistration(false)
-      setHasVolunteerPortal(false)
       return
     }
     registrationsApi.me()
       .then((res) => setHasRegistration(res.meta?.has_registration ?? false))
-      .catch(() => {})
-    volunteerApi.myApplication()
-      .then((res) => setHasVolunteerPortal(res.data?.status === 'accepted'))
       .catch(() => {})
   }, [isAuthenticated])
 
@@ -288,7 +263,7 @@ export default function Header() {
             <div className="hidden min-[1500px]:flex items-center gap-1 mr-2">
               <SocialIcons linkClassName="w-8 h-8 flex items-center justify-center text-white/85 hover:text-primary-fixed transition-colors" />
             </div>
-            <DesktopAuthActions onNavigate={closeMenu} hasRegistration={hasRegistration} hasVolunteerPortal={hasVolunteerPortal} />
+            {!isPublicMode && <DesktopAuthActions onNavigate={closeMenu} hasRegistration={hasRegistration} />}
             <button
               type="button"
               onClick={toggleMenu}
@@ -330,7 +305,7 @@ export default function Header() {
           <Link to="/volunteer/apply" onClick={closeMenu} className="w-full btn-primary py-5 flex items-center justify-center text-sm uppercase tracking-widest font-black">
             Apply to volunteer
           </Link>
-          {!isAuthenticated ? (
+          {isPublicMode ? null : !isAuthenticated ? (
             <>
               <Link to="/create-account" onClick={closeMenu} className="w-full py-4 border-2 border-primary-fixed text-primary-fixed rounded-sm flex items-center justify-center text-sm font-bold uppercase tracking-widest">
                 Register
@@ -349,15 +324,6 @@ export default function Header() {
               {hasRegistration && (
                 <Link to="/registration/status" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
                   Registration status
-                </Link>
-              )}
-              {hasVolunteerPortal ? (
-                <Link to="/volunteer/portal" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
-                  Volunteer portal
-                </Link>
-              ) : (
-                <Link to="/volunteer/status" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
-                  Volunteer status
                 </Link>
               )}
               <button

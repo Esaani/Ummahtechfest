@@ -56,8 +56,8 @@ export default function PageComingSoon({ page }) {
               </Link>
             </li>
             <li>
-              <Link to="/create-account" className="body-md text-on-surface-variant hover:text-primary-ink transition-colors">
-                Register
+              <Link to="/tickets" className="body-md text-on-surface-variant hover:text-primary-ink transition-colors">
+                Register free
               </Link>
             </li>
           </ul>
