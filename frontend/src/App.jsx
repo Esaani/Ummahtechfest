@@ -7,21 +7,12 @@ import Tickets from './pages/Tickets.jsx'
 import Sponsor from './pages/Sponsor.jsx'
 import Speakers from './pages/Speakers.jsx'
 import ApplyToSpeak from './pages/ApplyToSpeak.jsx'
-import SignUp from './pages/SignUp.jsx'
 import Login from './pages/Login.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import AcceptInvite from './pages/AcceptInvite.jsx'
 import NotFound from './pages/NotFound.jsx'
-import SpecialAccess from './pages/SpecialAccess.jsx'
-import ProfessionalDetails from './pages/ProfessionalDetails.jsx'
-import Verification from './pages/Verification.jsx'
-import Payment from './pages/Payment.jsx'
-import PaymentVerify from './pages/PaymentVerify.jsx'
 import DonateVerify from './pages/DonateVerify.jsx'
-import Success from './pages/Success.jsx'
-import RegistrationConfirmation from './pages/RegistrationConfirmation.jsx'
-import RegistrationStatus from './pages/RegistrationStatus.jsx'
 import Volunteer from './pages/Volunteer.jsx'
 import VolunteerApply from './pages/VolunteerApply.jsx'
 import VolunteerStatus from './pages/VolunteerStatus.jsx'
@@ -31,7 +22,7 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollMotion from './components/ScrollMotion.jsx'
 import { PAGES } from './config/pages'
-import { APP_MODE, STAFF_URL, isPublicMode, isStaffMode } from './config/appMode'
+import { STAFF_URL, isPublicMode, isStaffMode } from './config/appMode'
 
 import { useLocation } from 'react-router-dom'
 
@@ -41,6 +32,7 @@ const LEGACY_ACCOUNT_PATHS = [
   '/payment', '/payment/verify', '/success', '/registration/confirmation', '/registration/status',
   '/speaker/onboarding', '/accept-participant-invite',
 ]
+const LEGACY_TO_TICKETS = ['/signup', '/create-account', '/register']
 // Staff pages: old bookmarks and already-sent invite/reset emails land on the public host first
 const STAFF_PATHS = ['/login', '/forgot-password', '/reset-password', '/accept-invite', '/admin/*']
 
@@ -83,27 +75,10 @@ function AppContent() {
             </>
           )}
 
-          {/* Legacy account + paid-pass flow: only in the single-site ("all") build. Public visitors register by email instead. */}
-          {isPublicMode && LEGACY_ACCOUNT_PATHS.map((p) => (
-            <Route key={p} path={p} element={<Navigate to="/" replace />} />
+          {/* Old account and paid-pass pages are gone: their links go to the free registration page or home */}
+          {!isStaffMode && LEGACY_ACCOUNT_PATHS.map((p) => (
+            <Route key={p} path={p} element={<Navigate to={LEGACY_TO_TICKETS.includes(p) ? '/tickets' : '/'} replace />} />
           ))}
-          {APP_MODE === 'all' && (
-            <>
-              <Route path="/register" element={<Navigate to="/tickets" replace />} />
-              <Route path="/speaker/onboarding" element={<Navigate to="/speaker/apply" replace />} />
-              <Route path="/accept-participant-invite" element={<Navigate to="/" replace />} />
-              <Route path="/signup" element={<GatedPage path={PAGES.signup.path}><SignUp /></GatedPage>} />
-              <Route path="/create-account" element={<Navigate to="/tickets" replace />} />
-              <Route path="/special-access" element={<SpecialAccess />} />
-              <Route path="/professional-details" element={<ProfessionalDetails />} />
-              <Route path="/verification" element={<Verification />} />
-              <Route path="/payment" element={<Payment />} />
-              <Route path="/payment/verify" element={<PaymentVerify />} />
-              <Route path="/success" element={<Success />} />
-              <Route path="/registration/confirmation" element={<RegistrationConfirmation />} />
-              <Route path="/registration/status" element={<RegistrationStatus />} />
-            </>
-          )}
 
           {/* Staff: lives on its own URL; the public build forwards old links there */}
           {!isPublicMode && (

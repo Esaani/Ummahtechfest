@@ -53,7 +53,7 @@ invitee sets a password at `/accept-invite` on the staff site (`/auth/staff-invi
 ## The staff portal is staff-only
 
 - `POST /auth/login/` only succeeds for superusers and users with an admin role. Any other account (an old attendee,
-  speaker or volunteer account) is refused with "Sign-in is for invited staff only" and gets no tokens.
+  speaker or volunteer account) is refused with the generic "Incorrect email or password" and gets no tokens.
 - Speaker/volunteer invites were removed (`/auth/admin/participants/invite/`, `/auth/participant-invite/accept/`,
   the admin "Invite speaker or volunteer" form and the accept page). Old invite links redirect to the home page.
 - The staff site no longer routes `/volunteer/portal`. The page (`VolunteerPortal.jsx`) and its API

@@ -16,54 +16,8 @@ class RegistrationAPITest(TestCase):
         PassType.objects.create(slug='policy', name='Policy', flow=PassFlow.APPROVAL)
         self.client.force_authenticate(user=User.objects.get(email='delegate@example.com'))
 
-    def test_open_registration(self):
-        PassType.objects.filter(slug='delegate').update(is_open_for_registration=True)
-        r = self.client.post('/api/v1/registrations/open/', {
-            'pass_type': 'delegate',
-            'job_title': 'developer',
-            'experience_years': 3,
-            'organization': 'Acme',
-            'website': '',
-        }, format='json')
-        self.assertEqual(r.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(r.data['data']['status'], 'pending_payment')
-
-    def test_duplicate_blocked(self):
-        PassType.objects.filter(slug='delegate').update(is_open_for_registration=True)
-        self.client.post('/api/v1/registrations/open/', {
-            'pass_type': 'delegate', 'job_title': 'dev', 'experience_years': 1, 'organization': 'X',
-            'website': '',
-        }, format='json')
-        r = self.client.post('/api/v1/registrations/open/', {
-            'pass_type': 'delegate', 'job_title': 'dev', 'experience_years': 1, 'organization': 'Y',
-            'website': '',
-        }, format='json')
-        self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
-
-    def test_special_access_registration(self):
-        r = self.client.post('/api/v1/registrations/special-access/', {
-            'pass_type': 'policy',
-            'organization_name': 'Ministry',
-            'job_title': 'Analyst',
-            'contribution_statement': 'Policy insights for fintech.',
-            'website': '',
-        }, format='json')
-        self.assertEqual(r.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(r.data['data']['status'], 'submitted')
-
-    def test_open_pass_closed_when_flag_off(self):
-        PassType.objects.filter(slug='delegate').update(is_open_for_registration=False)
-        r = self.client.post('/api/v1/registrations/open/', {
-            'pass_type': 'delegate',
-            'job_title': 'developer',
-            'experience_years': 3,
-            'organization': 'Acme',
-            'website': '',
-        }, format='json')
-        self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
 
 
-class PassTypeAdminAPITest(TestCase):
     def setUp(self):
         self.client = APIClient()
         self.admin = User.objects.create_superuser(
@@ -89,3 +43,19 @@ class PassTypeAdminAPITest(TestCase):
         }, format='json')
         self.assertEqual(r.status_code, status.HTTP_201_CREATED)
         self.assertEqual(r.data['data']['slug'], 'vip-executive-pass-1')
+
+
+class RemovedLegacyEndpointsTest(TestCase):
+    """The paid-pass and public account flow is gone; its URLs must not exist."""
+
+    def test_legacy_pass_endpoints_are_gone(self):
+        client = APIClient()
+        for method, path in [
+            ('get', '/api/v1/registrations/pass-types/'),
+            ('get', '/api/v1/registrations/me/'),
+            ('post', '/api/v1/registrations/open/'),
+            ('post', '/api/v1/registrations/special-access/'),
+            ('post', '/api/v1/payments/initialize/'),
+        ]:
+            response = getattr(client, method)(path)
+            self.assertEqual(response.status_code, 404, path)

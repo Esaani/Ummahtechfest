@@ -23,19 +23,6 @@ export const PAGES = {
     title: 'Register',
     live: true,
   },
-  signup: {
-    path: '/signup',
-    title: 'Passes & registration',
-    live: false,
-    icon: 'confirmation_number',
-    headline: 'Event passes',
-    message:
-      'Delegate, startup, and special-access passes are not open yet. You can apply to speak or volunteer while we finish the full registration portal.',
-    relatedLinks: [
-      { to: '/tickets', label: 'Register free' },
-      { to: '/volunteer', label: 'Volunteer program' },
-    ],
-  },
   schedule: {
     path: '/schedule',
     title: 'Schedule',

@@ -40,26 +40,8 @@ class PaymentAPITest(TestCase):
         )
 
     @patch('apps.payments.providers.paystack.PaystackBackend.initialize')
-    def test_initialize_pass_payment(self, mock_init):
-        mock_init.return_value = {
-            'authorization_url': 'https://checkout.paystack.com/x',
-            'reference': 'utf_ref',
-            'access_code': 'c',
-            'raw': {},
-        }
-        r = self.client.post('/api/v1/payments/initialize/', {}, format='json')
-        self.assertEqual(r.status_code, status.HTTP_200_OK)
-        self.assertIn('authorization_url', r.data['data'])
-        self.assertTrue(Payment.objects.filter(purpose=PaymentPurpose.PASS_REGISTRATION).exists())
 
-    def test_initialize_requires_pending_payment(self):
-        reg = PassRegistration.objects.get(user=self.user)
-        reg.status = PassRegistrationStatus.PAID
-        reg.save()
-        r = self.client.post('/api/v1/payments/initialize/', {}, format='json')
-        self.assertEqual(r.status_code, status.HTTP_400_BAD_REQUEST)
 
-    @patch('apps.payments.providers.paystack.PaystackBackend.initialize')
     def test_donation_create(self, mock_init):
         mock_init.return_value = {
             'authorization_url': 'https://checkout.paystack.com/donate',

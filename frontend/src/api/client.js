@@ -127,14 +127,10 @@ export const authApi = {
 }
 
 export const registrationsApi = {
-  passTypes: () => apiRequest('/registrations/pass-types/'),
   adminPassTypes: () => apiRequest('/registrations/admin/pass-types/'),
   createPassType: (data) => apiRequest('/registrations/admin/pass-types/', { method: 'POST', body: data }),
   updatePassType: (id, data) => apiRequest(`/registrations/admin/pass-types/${id}/`, { method: 'PATCH', body: data }),
   deletePassType: (id) => apiRequest(`/registrations/admin/pass-types/${id}/`, { method: 'DELETE' }),
-  me: () => apiRequest('/registrations/me/'),
-  submitOpen: (data) => apiRequest('/registrations/open/', { method: 'POST', body: data }),
-  submitSpecialAccess: (data) => apiRequest('/registrations/special-access/', { method: 'POST', body: data }),
   adminDashboardStats: () => apiRequest('/registrations/admin/dashboard/stats/'),
 }
 
@@ -211,7 +207,6 @@ export const cmsApi = {
 }
 
 export const paymentsApi = {
-  initializePassPayment: () => apiRequest('/payments/initialize/', { method: 'POST', body: {} }),
   verify: (reference) => apiRequest(`/payments/verify/${encodeURIComponent(reference)}/`),
   donate: (data, opts) => apiRequest('/payments/donations/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   adminDonations: (status) =>

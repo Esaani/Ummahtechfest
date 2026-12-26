@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { registrationsApi } from '../api/client'
 import { isPublicMode } from '../config/appMode'
 import NavPageLink from './NavPageLink.jsx'
 import SocialIcons from './SocialIcons.jsx'
@@ -18,7 +17,7 @@ function initialsForUser(user) {
   return 'U'
 }
 
-function ProfileMenu({ onNavigate, hasRegistration }) {
+function ProfileMenu({ onNavigate }) {
   const { isAuthenticated, user, logout, isAdminUser } = useAuth()
   const [open, setOpen] = useState(false)
   const btnRef = useRef(null)
@@ -82,17 +81,6 @@ function ProfileMenu({ onNavigate, hasRegistration }) {
             {user?.email && <p className="text-xs text-on-surface-variant truncate mt-1">{user.email}</p>}
           </div>
           <div className="p-2">
-            {hasRegistration && (
-              <Link
-                role="menuitem"
-                to="/registration/status"
-                onClick={() => { setOpen(false); onNavigate?.() }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
-              >
-                <span className="material-symbols-outlined text-lg text-primary-ink">confirmation_number</span>
-                Registration status
-              </Link>
-            )}
             {isAdminUser && (
               <Link
                 role="menuitem"
@@ -122,13 +110,13 @@ function ProfileMenu({ onNavigate, hasRegistration }) {
   )
 }
 
-function DesktopAuthActions({ onNavigate, hasRegistration }) {
+function DesktopAuthActions({ onNavigate }) {
   const { isAuthenticated, user, logout, isAdminUser } = useAuth()
 
   if (isAuthenticated) {
     return (
       <div className="flex items-center gap-2 2xl:gap-3 shrink-0">
-        <ProfileMenu onNavigate={onNavigate} hasRegistration={hasRegistration} />
+        <ProfileMenu onNavigate={onNavigate} />
         {/* Keep a compact logout on smaller desktops if needed */}
         <button
           type="button"
@@ -168,18 +156,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isFooterInView, setIsFooterInView] = useState(false)
-  const [hasRegistration, setHasRegistration] = useState(false)
   const location = useLocation()
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      setHasRegistration(false)
-      return
-    }
-    registrationsApi.me()
-      .then((res) => setHasRegistration(res.meta?.has_registration ?? false))
-      .catch(() => {})
-  }, [isAuthenticated])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -256,7 +233,7 @@ export default function Header() {
             <div className="hidden min-[1500px]:flex items-center gap-1 mr-2">
               <SocialIcons linkClassName="w-8 h-8 flex items-center justify-center text-white/85 hover:text-primary-fixed transition-colors" />
             </div>
-            {!isPublicMode && <DesktopAuthActions onNavigate={closeMenu} hasRegistration={hasRegistration} />}
+            {!isPublicMode && <DesktopAuthActions onNavigate={closeMenu} />}
             <button
               type="button"
               onClick={toggleMenu}
@@ -309,11 +286,6 @@ export default function Header() {
               {isAdminUser && (
                 <Link to="/admin" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-primary-fixed">
                   CMS Admin
-                </Link>
-              )}
-              {hasRegistration && (
-                <Link to="/registration/status" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
-                  Registration status
                 </Link>
               )}
               <button
