@@ -203,7 +203,7 @@ export default function AdminDashboard() {
           icon="how_to_reg"
           label="Total Registrations"
           value={loading ? '…' : fmt(reg.total)}
-          sub={`${fmt(reg.pending)} pending review`}
+          sub={`${fmt(reg.free_seat || 0)} free seats · ${fmt(reg.pending)} new`}
           accent
           to="submissions"
         />

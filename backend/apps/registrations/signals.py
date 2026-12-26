@@ -32,3 +32,7 @@ def invalidate_dashboard_on_donation_change(sender, instance, **kwargs):
 @receiver([post_save, post_delete], sender='cms.ScheduleSession')
 def invalidate_dashboard_on_schedule_change(sender, instance, **kwargs):
     DashboardCacheService.invalidate()
+
+@receiver([post_save, post_delete], sender='outreach.TicketWaitlist')
+def invalidate_dashboard_on_free_registration_change(sender, instance, **kwargs):
+    DashboardCacheService.invalidate()

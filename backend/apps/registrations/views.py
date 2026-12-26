@@ -152,7 +152,9 @@ class AdminDashboardStatsView(APIView):
         if cached_data:
             return Response({'data': cached_data, 'meta': {'cached': True}})
 
-        from apps.outreach.models import SpeakerApplication, SpeakerApplicationStatus, SponsorInquiry
+        from apps.outreach.models import (
+            SpeakerApplication, SpeakerApplicationStatus, SponsorInquiry, TicketWaitlist, TicketWaitlistStatus,
+        )
         from apps.volunteers.models import VolunteerApplication, VolunteerApplicationStatus
         from apps.payments.models import Donation, Payment, PaymentStatus, PaymentPurpose
 
@@ -161,12 +163,16 @@ class AdminDashboardStatsView(APIView):
 
         # ── Registrations ──────────────────────────────────────────────
         reg_qs = PassRegistration.objects.filter(deleted_at__isnull=True)
-        reg_total = reg_qs.count()
+        # Free General Attendee Pass registrations (public form) count as registrations too
+        free_qs = TicketWaitlist.objects.filter(deleted_at__isnull=True)
+        free_total = free_qs.count()
+        free_new = free_qs.filter(status=TicketWaitlistStatus.NEW).count()
+        reg_total = reg_qs.count() + free_total
         reg_approved = reg_qs.filter(status=PassRegistrationStatus.APPROVED).count()
         reg_paid = reg_qs.filter(status=PassRegistrationStatus.PAID).count()
         reg_pending = reg_qs.filter(
             status__in=[PassRegistrationStatus.SUBMITTED, PassRegistrationStatus.UNDER_REVIEW]
-        ).count()
+        ).count() + free_new
 
         # 30-day trend: count registrations grouped by date
         trend_qs = (
@@ -176,10 +182,17 @@ class AdminDashboardStatsView(APIView):
             .annotate(count=Count('id'))
             .order_by('date')
         )
-        registration_trend = [
-            {'date': str(row['date']), 'count': row['count']}
-            for row in trend_qs
-        ]
+        free_trend_qs = (
+            free_qs.filter(created_at__gte=thirty_days_ago)
+            .annotate(date=TruncDate('created_at'))
+            .values('date')
+            .annotate(count=Count('id'))
+        )
+        trend_by_date = {}
+        for row in list(trend_qs) + list(free_trend_qs):
+            key = str(row['date'])
+            trend_by_date[key] = trend_by_date.get(key, 0) + row['count']
+        registration_trend = [{'date': d, 'count': trend_by_date[d]} for d in sorted(trend_by_date)]
 
         # ── Speakers ───────────────────────────────────────────────────
         speaker_qs = SpeakerApplication.objects.filter(deleted_at__isnull=True)
@@ -215,6 +228,7 @@ class AdminDashboardStatsView(APIView):
         data = {
             'registrations': {
                 'total': reg_total,
+                'free_seat': free_total,
                 'approved': reg_approved,
                 'paid': reg_paid,
                 'pending': reg_pending,

@@ -3,7 +3,7 @@ from django.core.cache import cache
 
 logger = logging.getLogger('ummah_tech_fest')
 
-DASHBOARD_STATS_KEY = 'admin:dashboard:stats:v1'
+DASHBOARD_STATS_KEY = 'admin:dashboard:stats:v2'
 DASHBOARD_TTL = 3600  # 1 hour
 
 class DashboardCacheService:
