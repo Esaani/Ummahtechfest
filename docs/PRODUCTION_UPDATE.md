@@ -62,6 +62,17 @@ Migrations in this update (all additive, safe to re-run):
 
 `make prod-seed` is optional (all seeders are idempotent). Run it if the homepage or sponsor content looks empty.
 
+Seeders never overwrite content already in the database, so two one-off commands update the stored homepage copy.
+Each prints what it would change; add `--apply` to write it (safe to re-run):
+
+```bash
+docker compose -f docker-compose.prod.yml exec backend python manage.py update_event_year             # Ghana 2027 / January dates (if not already run)
+docker compose -f docker-compose.prod.yml exec backend python manage.py update_event_figures           # real homepage figures: 70-80 in the room, 100+ online, 6+ speakers, 1 workshop
+docker compose -f docker-compose.prod.yml exec backend python manage.py update_event_figures --apply
+```
+
+Also delete the "Test" partner in Admin → Sponsors (it appears in the homepage logo strip).
+
 If the nginx config changed, reload it (`sudo nginx -t && sudo systemctl reload nginx`) after adding the staff server block.
 
 ## 3. Verify (do these in order)

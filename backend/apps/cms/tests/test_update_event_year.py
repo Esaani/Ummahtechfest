@@ -51,3 +51,25 @@ class UpdateEventYearCommandTest(TestCase):
         out = StringIO()
         call_command('update_event_year', '--apply', stdout=out)
         self.assertIn('0 record(s)', out.getvalue())
+
+
+class UpdateEventFiguresTest(TestCase):
+    def test_replaces_placeholder_figures_and_is_idempotent(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+
+        SiteSection.objects.create(slug='home-stats', page='home', label='Stats', content={'items': [
+            {'icon': 'diversity_3', 'value': '5,000+', 'label': 'Global Attendees'}]})
+        SiteSection.objects.create(slug='home-hero', page='home', label='Hero', content={
+            'subtitle': 'Join 5,000+ developers', 'subtitle_mobile': 'Join 5,000+ innovators', 'badge': 'X'})
+        call_command('update_event_figures', stdout=StringIO())  # dry run changes nothing
+        self.assertEqual(SiteSection.objects.get(slug='home-stats').content['items'][0]['value'], '5,000+')
+        call_command('update_event_figures', '--apply', stdout=StringIO())
+        self.assertEqual(SiteSection.objects.get(slug='home-stats').content['items'][0]['value'], '70–80')
+        hero = SiteSection.objects.get(slug='home-hero').content
+        self.assertNotIn('5,000', hero['subtitle'] + hero['subtitle_mobile'])
+        self.assertEqual(hero['badge'], 'X')
+        out = StringIO()
+        call_command('update_event_figures', '--apply', stdout=out)
+        self.assertIn('0 section', out.getvalue())

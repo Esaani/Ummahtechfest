@@ -14,11 +14,10 @@ DEFAULT_SECTIONS = [
             'headline_highlight': 'Muslim Tech',
             'headline_suffix': 'Excellence',
             'subtitle': (
-                "Join 5,000+ developers, innovators, and visionaries for Africa's largest "
-                'gathering of Muslim tech talent. Bridging tradition and transformation in the heart of West Africa.'
+                "Join developers, innovators, and visionaries for a gathering of Muslim tech talent. Bridging tradition and transformation in the heart of West Africa."
             ),
             'subtitle_mobile': (
-                "Join 5,000+ innovators for Africa's largest gathering of Muslim tech talent."
+                "Join innovators for a gathering of Muslim tech talent in Accra."
             ),
             'video_url': '',
             'poster_url': '',
@@ -63,10 +62,10 @@ DEFAULT_SECTIONS = [
         'sort_order': 20,
         'content': {
             'items': [
-                {'icon': 'diversity_3', 'value': '5,000+', 'label': 'Global Attendees'},
-                {'icon': 'rocket_launch', 'value': '40+', 'label': 'Workshops'},
-                {'icon': 'trophy', 'value': '$50k', 'label': 'Hackathon Prize'},
-                {'icon': 'record_voice_over', 'value': '20', 'label': 'Legendary speakers'},
+                {'icon': 'diversity_3', 'value': '70–80', 'label': 'Attendees in the room'},
+                {'icon': 'public', 'value': '100+', 'label': 'Joining online'},
+                {'icon': 'record_voice_over', 'value': '6+', 'label': 'Speakers and facilitators'},
+                {'icon': 'rocket_launch', 'value': '1', 'label': 'Hands-on AI workshop'},
             ],
         },
     },
