@@ -4,7 +4,18 @@ from django.db import models
 from common.models import BaseModel
 
 
+class SponsorInterest(models.TextChoices):
+    """What a partner wants to talk about (replaces the old Silver/Gold/Diamond tiers on the public form)."""
+
+    COMMUNITY_PARTNER = 'community_partner', 'Community Partner'
+    FINANCIAL = 'financial', 'Financial sponsorship'
+    IN_KIND = 'in_kind', 'In-kind support (venue, food, equipment)'
+    MEDIA = 'media', 'Media partner'
+    OTHER = 'other', 'Something else'
+
+
 class SponsorTierInterest(models.TextChoices):
+    """Legacy tier values: only kept so older inquiries still show a readable label."""
     DIAMOND = 'diamond', 'Diamond Partner'
     GOLD = 'gold', 'Gold Partner'
     SILVER = 'silver', 'Silver Partner'
@@ -21,7 +32,8 @@ class SponsorInquiry(BaseModel):
     full_name = models.CharField(max_length=200)
     company_name = models.CharField(max_length=255)
     email = models.EmailField(db_index=True)
-    tier_interest = models.CharField(max_length=32, choices=SponsorTierInterest.choices)
+    tier_interest = models.CharField(max_length=32, choices=SponsorInterest.choices)
+    phone = models.CharField(max_length=30, blank=True)
     requirements = models.TextField(blank=True)
     status = models.CharField(
         max_length=32,

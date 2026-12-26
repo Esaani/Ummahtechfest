@@ -2,7 +2,7 @@
 
 from apps.cms.models import SiteSection, SponsorshipBenefitRow, SponsorshipPackage
 from apps.cms.section_media import publish_section_content
-from apps.outreach.models import SponsorTierInterest
+from apps.outreach.models import SponsorInterest, SponsorTierInterest
 
 
 def published_packages(*, inquiry_form=False, comparison_table=False):
@@ -15,21 +15,19 @@ def published_packages(*, inquiry_form=False, comparison_table=False):
 
 
 def inquiry_tier_slugs():
-    slugs = list(published_packages(inquiry_form=True).values_list('slug', flat=True))
-    return slugs if slugs else list(SponsorTierInterest.values)
+    """Values the public enquiry form accepts (what the partner is interested in; no tiers)."""
+    return list(SponsorInterest.values)
 
 
 def inquiry_tier_options():
-    packages = published_packages(inquiry_form=True)
-    if packages.exists():
-        return [
-            {'value': p.slug, 'label': p.name, 'description': p.tagline or ''}
-            for p in packages
-        ]
-    return [{'value': v, 'label': label, 'description': ''} for v, label in SponsorTierInterest.choices]
+    return [{'value': v, 'label': label, 'description': ''} for v, label in SponsorInterest.choices]
 
 
 def tier_label_for_slug(slug):
+    try:
+        return SponsorInterest(slug).label
+    except ValueError:
+        pass
     pkg = SponsorshipPackage.objects.filter(slug=slug).first()
     if pkg:
         return pkg.name
@@ -59,7 +57,6 @@ def sponsor_page_hero(request=None):
 def build_public_sponsorship_payload(request=None):
     all_packages = list(published_packages())
     columns = [p for p in all_packages if p.show_in_comparison_table]
-    inquiry_packages = [p for p in all_packages if p.show_on_inquiry_form]
     benefit_rows = list(SponsorshipBenefitRow.objects.all().order_by('sort_order', 'label'))
     table_rows = []
     for row in benefit_rows:
@@ -68,11 +65,7 @@ def build_public_sponsorship_payload(request=None):
             values[col.slug] = (col.benefit_values or {}).get(row.key, '—')
         table_rows.append({'key': row.key, 'label': row.label, 'values': values})
 
-    inquiry_tiers = (
-        [{'value': p.slug, 'label': p.name, 'description': p.tagline or ''} for p in inquiry_packages]
-        if inquiry_packages
-        else [{'value': v, 'label': label, 'description': ''} for v, label in SponsorTierInterest.choices]
-    )
+    inquiry_tiers = inquiry_tier_options()
 
     return {
         'packages': [

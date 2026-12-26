@@ -4,7 +4,7 @@ from django.core.cache import cache
 
 logger = logging.getLogger('ummah_tech_fest')
 
-CACHE_VERSION = 'v1'
+CACHE_VERSION = 'v2'  # bumped when the sponsor inquiry options changed from tiers to interests
 SECTIONS_CACHE_TIMEOUT = 300
 
 

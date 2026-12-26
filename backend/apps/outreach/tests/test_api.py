@@ -47,7 +47,7 @@ class OutreachAPITest(TestCase):
             'full_name': 'Kwame Bello',
             'company_name': 'Accra Ventures',
             'email': 'kwame@acme.com',
-            'tier_interest': 'gold',
+            'tier_interest': 'financial',
             'requirements': 'Booth near main stage.',
         }, format='json')
         self.assertEqual(r.status_code, status.HTTP_201_CREATED)
@@ -202,19 +202,27 @@ class OutreachAPITest(TestCase):
             'full_name': 'Test',
             'company_name': 'Co',
             'email': 'test@co.com',
-            'tier_interest': 'silver',
+            'tier_interest': 'media',
         }, format='json')
         self.client.force_authenticate(user=self.admin)
         r = self.client.get('/api/v1/outreach/admin/sponsor-inquiries/')
         self.assertEqual(r.status_code, status.HTTP_200_OK)
         self.assertEqual(len(r.data['data']), 1)
 
+    def test_old_tier_inquiries_still_listed_with_a_label(self):
+        from apps.outreach.models import SponsorInquiry
+        SponsorInquiry.objects.create(full_name='Old', company_name='Legacy Co', email='old@co.com', tier_interest='gold')
+        self.client.force_authenticate(user=self.admin)
+        r = self.client.get('/api/v1/outreach/admin/sponsor-inquiries/')
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        self.assertTrue(r.data['data'][0]['tier_interest_label'])
+
     def test_admin_update_sponsor_status(self):
         create = self.client.post('/api/v1/outreach/sponsor-inquiries/', {
             'full_name': 'Test',
             'company_name': 'Co',
             'email': 'status@co.com',
-            'tier_interest': 'silver',
+            'tier_interest': 'media',
         }, format='json')
         inquiry_id = create.data['data']['id']
         self.client.force_authenticate(user=self.admin)

@@ -57,7 +57,7 @@ def _create_speaker_cv_asset(uploaded):
 class SponsorInquiryCreateSerializer(HoneypotSerializerMixin, serializers.ModelSerializer):
     class Meta:
         model = SponsorInquiry
-        fields = ['full_name', 'company_name', 'email', 'tier_interest', 'requirements']
+        fields = ['full_name', 'company_name', 'email', 'phone', 'tier_interest', 'requirements']
 
     def validate_full_name(self, value):
         return validate_person_name(value, 'Full name')
@@ -71,9 +71,15 @@ class SponsorInquiryCreateSerializer(HoneypotSerializerMixin, serializers.ModelS
     def validate_email(self, value):
         return validate_email_field(value)
 
+    def validate_phone(self, value):
+        value = (value or '').strip()
+        if value and not re.fullmatch(r'\+?[\d\s\-().]{7,25}', value):
+            raise serializers.ValidationError('Enter a valid phone number.')
+        return value
+
     def validate_tier_interest(self, value):
         if value not in inquiry_tier_slugs():
-            raise serializers.ValidationError('Invalid sponsorship tier.')
+            raise serializers.ValidationError('Choose what you are interested in.')
         return value
 
     def validate_requirements(self, value):
@@ -86,7 +92,7 @@ class SponsorInquirySerializer(serializers.ModelSerializer):
     class Meta:
         model = SponsorInquiry
         fields = [
-            'id', 'full_name', 'company_name', 'email', 'tier_interest',
+            'id', 'full_name', 'company_name', 'email', 'phone', 'tier_interest',
             'tier_interest_label', 'requirements', 'status', 'created_at',
         ]
         read_only_fields = fields
@@ -101,10 +107,10 @@ class SponsorInquiryAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model = SponsorInquiry
         fields = [
-            'id', 'full_name', 'company_name', 'email', 'tier_interest',
+            'id', 'full_name', 'company_name', 'email', 'phone', 'tier_interest',
             'tier_interest_label', 'requirements', 'status', 'created_at', 'updated_at',
         ]
-        read_only_fields = ['id', 'full_name', 'company_name', 'email', 'tier_interest', 'requirements', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'full_name', 'company_name', 'email', 'phone', 'tier_interest', 'requirements', 'created_at', 'updated_at']
 
     def get_tier_interest_label(self, obj):
         return tier_label_for_slug(obj.tier_interest)

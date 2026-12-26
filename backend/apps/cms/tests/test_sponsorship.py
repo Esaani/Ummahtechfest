@@ -38,7 +38,8 @@ class SponsorshipAPITest(TestCase):
         self.assertEqual(data['comparison_columns'][0]['slug'], 'gold')
         self.assertEqual(len(data['comparison_rows']), 1)
         self.assertEqual(data['comparison_rows'][0]['values']['gold'], '5')
-        self.assertTrue(any(t['value'] == 'gold' for t in data['inquiry_tiers']))
+        self.assertTrue(any(t['value'] == 'community_partner' for t in data['inquiry_tiers']))
+        self.assertFalse(any(t['value'] == 'gold' for t in data['inquiry_tiers']))
         self.assertIn('hero', data)
         self.assertEqual(data['hero']['stat_value'], '5,000+')
 
@@ -73,13 +74,20 @@ class SponsorshipAPITest(TestCase):
         self.assertEqual(r.status_code, status.HTTP_201_CREATED)
         self.assertEqual(r.data['data']['slug'], 'silver')
 
-    def test_sponsor_inquiry_uses_cms_tier_slug(self):
+    def test_sponsor_inquiry_uses_interest_options_not_tiers(self):
         r = self.client.post('/api/v1/outreach/sponsor-inquiries/', {
             'full_name': 'Ada Lovelace',
             'company_name': 'Analytical Engines',
             'email': 'ada@example.com',
-            'tier_interest': 'gold',
+            'tier_interest': 'community_partner',
+            'phone': '+233 24 086 3405',
             'requirements': '',
         }, format='json')
-        self.assertEqual(r.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(r.data['data']['tier_interest_label'], 'Gold Sponsor')
+        self.assertEqual(r.status_code, status.HTTP_201_CREATED, r.content)
+        self.assertEqual(r.data['data']['tier_interest_label'], 'Community Partner')
+        self.assertEqual(r.data['data']['phone'], '+233 24 086 3405')
+        old = self.client.post('/api/v1/outreach/sponsor-inquiries/', {
+            'full_name': 'Ada Lovelace', 'company_name': 'Analytical Engines', 'email': 'ada2@example.com',
+            'tier_interest': 'gold',
+        }, format='json')
+        self.assertEqual(old.status_code, status.HTTP_400_BAD_REQUEST)
