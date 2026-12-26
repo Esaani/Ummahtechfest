@@ -1,13 +1,15 @@
 import SkeletonImage from './SkeletonImage'
+import SpeakerSocials from './SpeakerSocials'
 
 /** Lime-framed speaker photo with name and role below (design prototype). */
-export default function SpeakerCard({ speaker, onClick, className = '' }) {
+export default function SpeakerCard({ speaker, onClick, className = '', showSocials = false }) {
   const image = speaker.image || speaker.img || ''
   return (
+    <div className={`self-start ${className}`}>
     <button
       type="button"
       onClick={onClick}
-      className={`group relative self-start text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink ${className}`}
+      className="group relative block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink"
       aria-label={`View bio for ${speaker.name}`}
     >
       <div className="relative border-[3px] border-primary-fixed bg-white">
@@ -30,5 +32,7 @@ export default function SpeakerCard({ speaker, onClick, className = '' }) {
         <p className="text-sm text-on-surface-variant">{speaker.role}</p>
       </div>
     </button>
+    {showSocials && <SpeakerSocials speaker={speaker} />}
+    </div>
   )
 }

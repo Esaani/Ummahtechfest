@@ -34,6 +34,10 @@ def sync_featured_speaker_from_application(application):
         featured.bio = application.bio
         featured.image_asset = application.profile_image_asset
         featured.image_url = ''
+        # Seed the LinkedIn link from the application, but never overwrite one an admin has set.
+        applicant_linkedin = (application.linkedin_url or '').strip()
+        if not featured.linkedin_url and applicant_linkedin.lower().startswith(('http://', 'https://')):
+            featured.linkedin_url = applicant_linkedin[:500]
         featured.is_published = True
         featured.save()
         logger.info(

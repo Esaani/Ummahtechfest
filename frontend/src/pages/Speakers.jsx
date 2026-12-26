@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { cmsApi } from '../api/client'
 import SpeakerBioModal from '../components/SpeakerBioModal'
 import SpeakerCard from '../components/SpeakerCard'
+import { groupSpeakers } from '../config/speakerGroups'
 
 export default function Speakers() {
   const [speakers, setSpeakers] = useState([])
@@ -43,13 +44,19 @@ export default function Speakers() {
           {!loading && !loadError && speakers.length === 0 && (
             <p className="text-center text-on-surface-variant">Speakers will be announced soon.</p>
           )}
-          {speakers.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-12">
-              {speakers.map((s) => (
-                <SpeakerCard key={s.id} speaker={s} onClick={() => setSelected(s)} className="w-[44vw] max-w-[240px] sm:w-[230px]" />
-              ))}
+          {groupSpeakers(speakers).map((g, i) => (
+            <div key={g.value} className={i > 0 ? 'mt-20 md:mt-28' : ''}>
+              <div className="text-center mb-10 md:mb-12">
+                <p className="section-eyebrow mb-3">{g.eyebrow}</p>
+                <h2 className="headline-lg text-primary">{g.heading}</h2>
+              </div>
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-12">
+                {g.speakers.map((s) => (
+                  <SpeakerCard key={s.id} speaker={s} showSocials onClick={() => setSelected(s)} className="w-[44vw] max-w-[240px] sm:w-[230px]" />
+                ))}
+              </div>
             </div>
-          )}
+          ))}
           <div className="text-center mt-16">
             <Link to="/speaker/apply" className="inline-flex items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-colors px-8 py-3 uppercase tracking-widest font-technical font-bold text-xs md:text-sm">
               Apply to speak

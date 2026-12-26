@@ -129,7 +129,10 @@ class FeaturedSpeakerPublicSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = FeaturedSpeaker
-        fields = ['id', 'name', 'role', 'bio', 'image', 'sort_order']
+        fields = [
+            'id', 'name', 'role', 'bio', 'image', 'group',
+            'linkedin_url', 'x_url', 'instagram_url', 'sort_order',
+        ]
 
     def get_image(self, obj):
         return _speaker_image(obj, self.context.get('request'))
@@ -146,7 +149,8 @@ class FeaturedSpeakerAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model = FeaturedSpeaker
         fields = [
-            'id', 'name', 'role', 'bio', 'image_url', 'image_asset', 'image',
+            'id', 'name', 'role', 'bio', 'image_url', 'image_asset', 'image', 'group',
+            'linkedin_url', 'x_url', 'instagram_url',
             'sort_order', 'is_published', 'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'image', 'created_at', 'updated_at']

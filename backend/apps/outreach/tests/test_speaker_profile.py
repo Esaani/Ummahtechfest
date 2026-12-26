@@ -53,6 +53,28 @@ class SpeakerSyncTest(TestCase):
         self.assertEqual(featured.image_asset_id, self.asset.id)
         self.assertIn('EthioChain', featured.role)
 
+    def test_linkedin_is_copied_once_and_never_overwrites_admin_value(self):
+        self.application.status = SpeakerApplicationStatus.ACCEPTED
+        self.application.linkedin_url = 'https://linkedin.com/in/amina'
+        self.application.save()
+        sync_featured_speaker_from_application(self.application)
+        featured = FeaturedSpeaker.objects.get(speaker_application=self.application)
+        self.assertEqual(featured.linkedin_url, 'https://linkedin.com/in/amina')
+
+        featured.linkedin_url = 'https://linkedin.com/in/amina-official'
+        featured.save()
+        sync_featured_speaker_from_application(self.application)
+        featured.refresh_from_db()
+        self.assertEqual(featured.linkedin_url, 'https://linkedin.com/in/amina-official')
+
+    def test_non_web_applicant_link_is_not_copied(self):
+        self.application.status = SpeakerApplicationStatus.ACCEPTED
+        self.application.linkedin_url = 'javascript:alert(1)'
+        self.application.save()
+        sync_featured_speaker_from_application(self.application)
+        featured = FeaturedSpeaker.objects.get(speaker_application=self.application)
+        self.assertEqual(featured.linkedin_url, '')
+
     def test_rejected_application_unpublishes_featured_speaker(self):
         self.application.status = SpeakerApplicationStatus.ACCEPTED
         self.application.save()

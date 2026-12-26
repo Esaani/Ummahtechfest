@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ApiError, cmsApi } from '../../api/client'
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
+import { SPEAKER_GROUPS } from '../../config/speakerGroups'
 
 const emptyForm = {
   name: '',
   role: '',
+  group: 'speaker',
+  linkedin_url: '',
+  x_url: '',
+  instagram_url: '',
   image_url: '',
   image_asset: null,
   image_preview: '',
@@ -17,6 +22,10 @@ function payloadFromForm(form) {
   return {
     name: form.name,
     role: form.role,
+    group: form.group,
+    linkedin_url: form.linkedin_url.trim(),
+    x_url: form.x_url.trim(),
+    instagram_url: form.instagram_url.trim(),
     bio: form.bio,
     sort_order: form.sort_order,
     is_published: form.is_published,
@@ -57,6 +66,10 @@ export default function AdminSpeakers() {
     setForm({
       name: s.name,
       role: s.role,
+      group: s.group || 'speaker',
+      linkedin_url: s.linkedin_url || '',
+      x_url: s.x_url || '',
+      instagram_url: s.instagram_url || '',
       image_url: s.image_url || '',
       image_asset: s.image_asset || null,
       image_preview: s.image || '',
@@ -117,6 +130,27 @@ export default function AdminSpeakers() {
             <span className="label-md text-on-surface-variant mb-1 block">Role / title</span>
             <input className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} required />
           </label>
+          <label className="block">
+            <span className="label-md text-on-surface-variant mb-1 block">Group on the Speakers page</span>
+            <select className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.group} onChange={(e) => setForm({ ...form, group: e.target.value })}>
+              {SPEAKER_GROUPS.map((g) => (
+                <option key={g.value} value={g.value}>{g.option}</option>
+              ))}
+            </select>
+          </label>
+          {[['linkedin_url', 'LinkedIn link'], ['x_url', 'X (Twitter) link'], ['instagram_url', 'Instagram link']].map(([key, label]) => (
+            <label key={key} className="block">
+              <span className="label-md text-on-surface-variant mb-1 block">{label} <span className="font-normal">(optional)</span></span>
+              <input
+                type="url"
+                inputMode="url"
+                placeholder="https://"
+                className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
+                value={form[key]}
+                onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+              />
+            </label>
+          ))}
           <ImageUploadField
             label="Speaker photo"
             folder="speakers"
@@ -175,6 +209,7 @@ export default function AdminSpeakers() {
                 <th>Photo</th>
                 <th>Name</th>
                 <th>Role</th>
+                <th>Group</th>
                 <th>Order</th>
                 <th>Status</th>
                 <th className="text-right">Actions</th>
@@ -197,6 +232,7 @@ export default function AdminSpeakers() {
                     {!s.bio && <span className="block text-xs font-normal text-on-surface-variant">No bio yet</span>}
                   </td>
                   <td className="text-on-surface-variant">{s.role}</td>
+                  <td className="text-on-surface-variant">{SPEAKER_GROUPS.find((g) => g.value === s.group)?.option || 'Speaker'}</td>
                   <td className="text-on-surface-variant">{s.sort_order}</td>
                   <td>
                     <span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span>
@@ -211,7 +247,7 @@ export default function AdminSpeakers() {
               ))}
               {!items.length && (
                 <tr>
-                  <td colSpan={6} className="text-center text-on-surface-variant py-8">No speakers yet. Add your first speaker above.</td>
+                  <td colSpan={7} className="text-center text-on-surface-variant py-8">No speakers yet. Add your first speaker above.</td>
                 </tr>
               )}
             </tbody>

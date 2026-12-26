@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from common.models import BaseModel
@@ -77,6 +78,19 @@ class SponsorTier(models.TextChoices):
     SPONSOR = 'sponsor', 'Sponsor'
 
 
+class SpeakerGroup(models.TextChoices):
+    SPEAKER = 'speaker', 'Speaker'
+    PANELIST = 'panelist', 'Panelist'
+    WORKSHOP = 'workshop', 'Workshop facilitator'
+    MODERATOR = 'moderator', 'MC & moderator'
+
+
+def validate_web_url(value):
+    """Only plain http(s) links may be stored (no javascript:, ftp:, data:, etc.)."""
+    if value and not value.lower().startswith(('http://', 'https://')):
+        raise ValidationError('Enter a link starting with http:// or https://.')
+
+
 class FeaturedSpeaker(BaseModel):
     """Speaker card shown on the public homepage (not the apply-to-speak pipeline)."""
 
@@ -98,6 +112,15 @@ class FeaturedSpeaker(BaseModel):
         blank=True,
         related_name='featured_speaker',
     )
+    group = models.CharField(
+        max_length=20,
+        choices=SpeakerGroup.choices,
+        default=SpeakerGroup.SPEAKER,
+        help_text='Which heading the speaker appears under on the Speakers page',
+    )
+    linkedin_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
+    x_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
+    instagram_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
     sort_order = models.PositiveIntegerField(default=0)
     is_published = models.BooleanField(default=True, db_index=True)
 
