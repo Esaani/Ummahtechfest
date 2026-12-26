@@ -43,9 +43,7 @@ function AppContent() {
   const location = useLocation()
   const hideNav = [
     '/login', '/forgot-password', '/reset-password', '/accept-invite', '/accept-participant-invite',
-    '/create-account', '/special-access',
-    '/professional-details', '/verification', '/payment', '/payment/verify', '/donate/verify', '/success',
-    '/registration/confirmation', '/registration/status',
+    '/create-account',
   ].includes(location.pathname) || location.pathname.startsWith('/admin') || location.pathname.startsWith('/volunteer/portal')
 
   return (

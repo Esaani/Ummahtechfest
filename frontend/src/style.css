@@ -321,3 +321,6 @@
 .btn-primary {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
 }
+
+/* Keep the footer at the bottom of the viewport on short pages (empty states, status pages) */
+.app-shell > div > main { min-height: calc(100vh - 340px); }

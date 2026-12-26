@@ -1,19 +1,10 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/logo.png'
 
 export default function Success() {
   return (
-    <div className="min-h-screen bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed font-body kente-pattern flex items-center justify-center p-6">
-      <main className="max-w-3xl w-full" data-aos="zoom-in">
-        <div className="glass-card p-8 md:p-12 rounded-sm kente-border text-center relative overflow-hidden">
-          {/* Animated Background Element */}
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary-fixed/10 rounded-sm blur-3xl"></div>
-          <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary-gold/10 rounded-sm blur-3xl"></div>
-
-          {/* Logo */}
-          <div className="mb-8 flex justify-center">
-            <img src={logo} alt="Ummah Tech Fest" className="h-16 w-auto object-contain" />
-          </div>
+    <div className="bg-background text-on-background font-body px-6 pt-28 pb-16">
+      <main className="max-w-3xl mx-auto">
+        <div className="card-cut bg-white border border-outline-variant/40 p-8 md:p-12 text-center">
 
           {/* Success Icon */}
           <div className="mb-10 inline-flex items-center justify-center w-24 h-24 rounded-sm bg-primary-fixed/20 border-2 border-primary-ink relative">
@@ -46,13 +37,13 @@ export default function Success() {
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <Link 
               to="/" 
-              className="w-full md:w-auto bg-primary-fixed text-on-primary-fixed px-10 py-4 rounded-lg label-md font-bold hover:shadow-[0_0_30px_rgba(168,224,31,0.4)] transition-all uppercase tracking-widest"
+              className="w-full md:w-auto bg-primary-fixed text-on-primary-fixed btn-cutout-corner px-10 py-4 label-md font-bold hover:bg-primary-fixed-dim transition-colors uppercase tracking-widest"
             >
               Back to Home
             </Link>
             <Link 
               to="/schedule" 
-              className="w-full md:w-auto border-2 border-outline-variant/50 text-on-surface px-10 py-4 rounded-lg label-md font-bold hover:bg-surface-bright/10 transition-all uppercase tracking-widest"
+              className="w-full md:w-auto border-2 border-primary text-primary px-10 py-4 label-md font-bold hover:bg-primary hover:text-white transition-colors uppercase tracking-widest"
             >
               View Schedule
             </Link>
