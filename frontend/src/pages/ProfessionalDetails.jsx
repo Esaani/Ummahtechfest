@@ -183,7 +183,7 @@ function ProfessionalDetailsForm({ pass }) {
                 </div>
               </div>
               <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-outline-variant/30">
-                <Link to={`/create-account?pass=${pass.id}`} className="flex items-center gap-2 label-md text-on-surface-variant hover:text-primary-ink">
+                <Link to="/tickets" className="flex items-center gap-2 label-md text-on-surface-variant hover:text-primary-ink">
                   <span className="material-symbols-outlined">arrow_back</span>
                   Back
                 </Link>

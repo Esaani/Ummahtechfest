@@ -58,13 +58,6 @@ export function AuthProvider({ children }) {
     return res.data
   }
 
-  const register = async (payload, opts) => {
-    const res = await authApi.register({ website: '', ...payload }, opts)
-    setTokens(res.tokens)
-    setUser(res.data)
-    return res.data
-  }
-
   const logout = async () => {
     const refresh = localStorage.getItem('refresh_token')
     try {
@@ -86,7 +79,6 @@ export function AuthProvider({ children }) {
       user,
       loading,
       login,
-      register,
       logout,
       isAuthenticated: !!user,
       isSuperAdmin: !!user?.is_superuser,

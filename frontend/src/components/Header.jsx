@@ -150,13 +150,6 @@ function DesktopAuthActions({ onNavigate, hasRegistration }) {
       >
         Login
       </Link>
-      <Link
-        to="/create-account"
-        onClick={onNavigate}
-        className="hidden xl:inline-flex items-center bg-primary-fixed text-on-primary-fixed hover:bg-primary-fixed-dim px-5 py-2.5 text-xs font-bold uppercase tracking-widest active:scale-95 transition-all whitespace-nowrap btn-cutout-corner"
-      >
-        Register
-      </Link>
     </div>
   )
 }
@@ -307,9 +300,6 @@ export default function Header() {
           </Link>
           {isPublicMode ? null : !isAuthenticated ? (
             <>
-              <Link to="/create-account" onClick={closeMenu} className="w-full py-4 border-2 border-primary-fixed text-primary-fixed rounded-sm flex items-center justify-center text-sm font-bold uppercase tracking-widest">
-                Register
-              </Link>
               <Link to="/login" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
                 Login
               </Link>

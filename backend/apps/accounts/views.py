@@ -9,126 +9,16 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from apps.accounts.serializers import (
-    ConfirmSignupOtpSerializer,
     LoginSerializer,
     PasswordResetConfirmSerializer,
     PasswordResetRequestSerializer,
-    RegisterSerializer,
-    ResendSignupOtpSerializer,
-    SendSignupOtpSerializer,
     UserSerializer,
 )
 from apps.accounts.services.password_reset import PasswordResetError, confirm_password_reset, request_password_reset
-from apps.accounts.services.email_verification import (
-    EmailVerificationError,
-    confirm_signup_otp,
-    resend_signup_otp,
-    send_signup_otp,
-)
-from common.tasks import send_email_task
 from common.telegram_monitor import monitor_event
 from common.throttling import ScopedAnonRateThrottle
 
 logger = logging.getLogger('ummah_tech_fest')
-
-
-def _verification_error_response(exc):
-    return Response(
-        {'error': {'code': exc.code, 'message': exc.message}},
-        status=status.HTTP_400_BAD_REQUEST,
-    )
-
-
-class SendSignupOtpView(APIView):
-    permission_classes = [AllowAny, RequireTurnstile]
-    throttle_classes = [ScopedAnonRateThrottle]
-    throttle_scope = 'otp_send'
-
-    def post(self, request):
-        serializer = SendSignupOtpSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        try:
-            verification = send_signup_otp(serializer.validated_data['email'])
-        except EmailVerificationError as exc:
-            return _verification_error_response(exc)
-        return Response({
-            'data': {
-                'verification_id': str(verification.id),
-                'email': verification.email,
-                'expires_at': verification.expires_at.isoformat(),
-            },
-        })
-
-
-class ConfirmSignupOtpView(APIView):
-    permission_classes = [AllowAny]
-    throttle_classes = [ScopedAnonRateThrottle]
-    throttle_scope = 'otp_confirm'
-
-    def post(self, request):
-        serializer = ConfirmSignupOtpSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        try:
-            verification, signup_token = confirm_signup_otp(
-                serializer.validated_data['verification_id'],
-                serializer.validated_data['code'],
-            )
-        except EmailVerificationError as exc:
-            return _verification_error_response(exc)
-        return Response({
-            'data': {
-                'verification_id': str(verification.id),
-                'email': verification.email,
-                'signup_token': signup_token,
-            },
-        })
-
-
-class ResendSignupOtpView(APIView):
-    permission_classes = [AllowAny, RequireTurnstile]
-    throttle_classes = [ScopedAnonRateThrottle]
-    throttle_scope = 'otp_resend'
-
-    def post(self, request):
-        serializer = ResendSignupOtpSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        try:
-            verification = resend_signup_otp(serializer.validated_data['verification_id'])
-        except EmailVerificationError as exc:
-            return _verification_error_response(exc)
-        return Response({
-            'data': {
-                'verification_id': str(verification.id),
-                'email': verification.email,
-                'expires_at': verification.expires_at.isoformat(),
-            },
-        })
-
-
-class RegisterView(APIView):
-    permission_classes = [AllowAny, RequireTurnstile]
-    throttle_classes = [ScopedAnonRateThrottle]
-    throttle_scope = 'auth'
-
-    def post(self, request):
-        serializer = RegisterSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        user = serializer.save()
-        logger.info('user_registered user_id=%s', user.id)
-        monitor_event('user_registered', email=user.email, user_id=str(user.id))
-        send_email_task.delay(
-            'welcome',
-            user.email,
-            {'first_name': user.first_name or user.email.split('@')[0]},
-        )
-        refresh = RefreshToken.for_user(user)
-        return Response({
-            'data': UserSerializer(user).data,
-            'tokens': {
-                'access': str(refresh.access_token),
-                'refresh': str(refresh),
-            },
-        }, status=status.HTTP_201_CREATED)
 
 
 class LoginView(APIView):

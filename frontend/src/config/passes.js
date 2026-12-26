@@ -153,6 +153,6 @@ export function getPassRegistrationPath(pass) {
   if (pass.flow === 'volunteer') return '/volunteer/apply'
   if (!PASS_REGISTRATION_PUBLICLY_OPEN) return null
   if (pass.flow === 'open' && pass.is_open_for_registration === false) return null
-  if (pass.flow === 'open' || pass.flow === 'approval') return `/create-account?pass=${pass.id}`
+  if (pass.flow === 'open' || pass.flow === 'approval') return '/tickets'
   return null
 }

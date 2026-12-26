@@ -12,7 +12,6 @@ import AcceptParticipantInvite from './pages/AcceptParticipantInvite.jsx'
 import Accommodation from './pages/Accommodation.jsx'
 import VisaSupport from './pages/VisaSupport.jsx'
 import SignUp from './pages/SignUp.jsx'
-import CreateAccount from './pages/CreateAccount.jsx'
 import Login from './pages/Login.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
@@ -95,11 +94,11 @@ function AppContent() {
           ))}
           {APP_MODE === 'all' && (
             <>
-              <Route path="/register" element={<Navigate to="/create-account" replace />} />
+              <Route path="/register" element={<Navigate to="/tickets" replace />} />
               <Route path="/speaker/onboarding" element={<Navigate to="/speaker/apply" replace />} />
               <Route path="/accept-participant-invite" element={<AcceptParticipantInvite />} />
               <Route path="/signup" element={<GatedPage path={PAGES.signup.path}><SignUp /></GatedPage>} />
-              <Route path="/create-account" element={<CreateAccount />} />
+              <Route path="/create-account" element={<Navigate to="/tickets" replace />} />
               <Route path="/special-access" element={<SpecialAccess />} />
               <Route path="/professional-details" element={<ProfessionalDetails />} />
               <Route path="/verification" element={<Verification />} />

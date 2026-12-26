@@ -9,23 +9,15 @@ from apps.accounts.admin_views import (
     StaffInviteAcceptView,
 )
 from apps.accounts.views import (
-    ConfirmSignupOtpView,
     LoginView,
     LogoutView,
     MeView,
     PasswordResetConfirmView,
     PasswordResetRequestView,
     RefreshTokenView,
-    RegisterView,
-    ResendSignupOtpView,
-    SendSignupOtpView,
 )
 
 urlpatterns = [
-    path('signup/verify-email/send/', SendSignupOtpView.as_view(), name='auth-signup-send-otp'),
-    path('signup/verify-email/confirm/', ConfirmSignupOtpView.as_view(), name='auth-signup-confirm-otp'),
-    path('signup/verify-email/resend/', ResendSignupOtpView.as_view(), name='auth-signup-resend-otp'),
-    path('register/', RegisterView.as_view(), name='auth-register'),
     path('login/', LoginView.as_view(), name='auth-login'),
     path('refresh/', RefreshTokenView.as_view(), name='auth-refresh'),
     path('logout/', LogoutView.as_view(), name='auth-logout'),

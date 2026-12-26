@@ -114,10 +114,6 @@ export async function apiRequest(path, options = {}) {
 const turnstileHeaders = (opts) => (opts?.turnstileToken ? { 'X-Turnstile-Token': opts.turnstileToken } : undefined)
 
 export const authApi = {
-  sendSignupOtp: (data, opts) => apiRequest('/auth/signup/verify-email/send/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
-  confirmSignupOtp: (data) => apiRequest('/auth/signup/verify-email/confirm/', { method: 'POST', body: data }),
-  resendSignupOtp: (data, opts) => apiRequest('/auth/signup/verify-email/resend/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
-  register: (data, opts) => apiRequest('/auth/register/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   login: (data, opts) => apiRequest('/auth/login/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   me: () => apiRequest('/auth/me/'),
   logout: (refresh) => apiRequest('/auth/logout/', { method: 'POST', body: { refresh } }),

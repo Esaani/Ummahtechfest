@@ -38,9 +38,14 @@ One codebase, three build modes, chosen with `VITE_APP_MODE` (`frontend/src/conf
 Rollback: set `FRONTEND_APP_MODE=all` and rebuild `frontend`; the staff site can stay up.
 Staff sessions are per host (localStorage), so staff sign in again on the staff host.
 
+## Accounts are invite-only
+
+There is no public sign-up. `POST /auth/register/` and `/auth/signup/verify-email/*` were removed (they return 404).
+Accounts are created only when a staff member is invited from the admin portal (`/auth/admin/users/invite/`) and the
+invitee sets a password at `/accept-invite` on the staff site (`/auth/staff-invite/accept/`).
+
 ## Not done yet
 
-- Account endpoints in `apps/accounts` (sign-up OTP, register) are still enabled on the API; close them once the
-  cutover is verified.
-- `STAFF_FRONTEND_URL` is used for invite and password-reset emails. Pass-payment and participant-invite links
-  still use `FRONTEND_URL` (no passes are held, so nothing is in flight).
+- `STAFF_FRONTEND_URL` is used for invite and password-reset emails. Participant-invite links
+  (`/admin/participants/invite/`, speaker/volunteer accounts) still use `FRONTEND_URL`; that flow is now unnecessary
+  because speakers and volunteers apply by email, and can be removed.
