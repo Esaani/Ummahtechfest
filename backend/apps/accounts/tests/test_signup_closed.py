@@ -18,6 +18,11 @@ class SignupClosedTest(TestCase):
             r = self.client.post(path, {'email': 'new@example.com', 'password': 'SecurePass123!'}, format='json')
             self.assertEqual(r.status_code, 404, path)
 
+    def test_participant_invites_are_gone(self):
+        # Speakers and volunteers never get accounts on the staff portal
+        for path in ('/api/v1/auth/participant-invite/accept/', '/api/v1/auth/admin/participants/invite/'):
+            self.assertEqual(self.client.post(path, {}, format='json').status_code, 404, path)
+
     def test_invite_accept_and_login_still_routed(self):
         # Reachable (a bad payload is a 400, not a 404)
         self.assertEqual(self.client.post('/api/v1/auth/staff-invite/accept/', {}, format='json').status_code, 400)

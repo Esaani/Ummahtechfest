@@ -45,11 +45,7 @@ class CmsAPITest(TestCase):
         )
 
     def _auth(self, user):
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': user.email,
-            'password': 'SecurePass123!',
-        }, format='json')
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email=user.email))
 
     def test_public_sections_only_published(self):
         r = self.client.get('/api/v1/cms/sections/?page=home')

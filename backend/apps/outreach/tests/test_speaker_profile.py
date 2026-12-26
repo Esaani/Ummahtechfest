@@ -131,11 +131,7 @@ class SpeakerApplicationPhotoTest(TestCase):
         self.client.force_authenticate(user=None)
 
         admin = User.objects.create_superuser(email='admin@example.com', password='SecurePass123!')
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': admin.email,
-            'password': 'SecurePass123!',
-        }, format='json')
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email=admin.email))
 
         r = self.client.patch(
             f'/api/v1/outreach/admin/speaker-applications/{app_id}/',

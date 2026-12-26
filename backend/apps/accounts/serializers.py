@@ -2,6 +2,8 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 
+from common.admin_roles import user_can_access_admin_portal
+
 from apps.accounts.models import AdminRole, ParticipantInviteType, User
 from apps.accounts.services import email_verification
 from common.admin_roles import get_admin_permissions
@@ -58,6 +60,10 @@ class LoginSerializer(HoneypotSerializerMixin, serializers.Serializer):
             )
             if user is None:
                 raise serializers.ValidationError({'non_field_errors': ['Incorrect password.']})
+            # Sign-in is for staff only. Speakers, volunteers and attendees use email-based forms, and any
+            # future participant portal will have its own sign-in rather than the staff portal.
+            if not (user.is_superuser or user_can_access_admin_portal(user)):
+                raise serializers.ValidationError({'non_field_errors': ['Sign-in is for invited staff only.']})
         except User.DoesNotExist:
             raise serializers.ValidationError({'non_field_errors': ['Email address not registered.']})
         

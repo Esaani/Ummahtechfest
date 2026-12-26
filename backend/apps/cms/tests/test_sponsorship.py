@@ -28,11 +28,7 @@ class SponsorshipAPITest(TestCase):
         )
 
     def _auth(self):
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': self.admin.email,
-            'password': 'SecurePass123!',
-        }, format='json')
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email=self.admin.email))
 
     def test_public_sponsorship_payload(self):
         r = self.client.get('/api/v1/cms/sponsorship/')

@@ -14,10 +14,7 @@ class RegistrationAPITest(TestCase):
         self.user = User.objects.create_user(email='delegate@example.com', password='SecurePass123!')
         PassType.objects.create(slug='delegate', name='Delegate', flow=PassFlow.OPEN)
         PassType.objects.create(slug='policy', name='Policy', flow=PassFlow.APPROVAL)
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': 'delegate@example.com', 'password': 'SecurePass123!',
-        }, format='json')
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email='delegate@example.com'))
 
     def test_open_registration(self):
         PassType.objects.filter(slug='delegate').update(is_open_for_registration=True)
@@ -73,12 +70,7 @@ class PassTypeAdminAPITest(TestCase):
             email='admin@example.com',
             password='SecurePass123!',
         )
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': 'admin@example.com',
-            'password': 'SecurePass123!',
-            'website': '',
-        }, format='json')
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email='admin@example.com'))
 
     def test_create_pass_generates_slug_from_name(self):
         r = self.client.post('/api/v1/registrations/admin/pass-types/', {

@@ -84,12 +84,7 @@ class OutreachAPITest(TestCase):
 
     def test_speaker_application_create_authenticated(self):
         applicant = User.objects.create_user(email='speaker@example.com', password='SecurePass123!')
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': 'speaker@example.com',
-            'password': 'SecurePass123!',
-            'website': '',
-        }, format='json')
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email='speaker@example.com'))
         photo = SimpleUploadedFile('headshot.jpg', b'jpeg-bytes', content_type='image/jpeg')
         cv = SimpleUploadedFile('cv.pdf', b'pdf-bytes', content_type='application/pdf')
         payload = {**self.speaker_payload, 'profile_photo': photo, 'cv': cv}
@@ -99,12 +94,7 @@ class OutreachAPITest(TestCase):
 
     def _login_speaker_applicant(self, email='amina@example.com'):
         User.objects.create_user(email=email, password='SecurePass123!')
-        login = self.client.post('/api/v1/auth/login/', {
-            'email': email,
-            'password': 'SecurePass123!',
-            'website': '',
-        }, format='json')
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email=email))
 
     def test_speaker_short_abstract_rejected(self):
         self._login_speaker_applicant()

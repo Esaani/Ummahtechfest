@@ -8,7 +8,6 @@ import Tickets from './pages/Tickets.jsx'
 import Sponsor from './pages/Sponsor.jsx'
 import Speakers from './pages/Speakers.jsx'
 import ApplyToSpeak from './pages/ApplyToSpeak.jsx'
-import AcceptParticipantInvite from './pages/AcceptParticipantInvite.jsx'
 import Accommodation from './pages/Accommodation.jsx'
 import VisaSupport from './pages/VisaSupport.jsx'
 import SignUp from './pages/SignUp.jsx'
@@ -28,7 +27,6 @@ import RegistrationConfirmation from './pages/RegistrationConfirmation.jsx'
 import RegistrationStatus from './pages/RegistrationStatus.jsx'
 import Volunteer from './pages/Volunteer.jsx'
 import VolunteerApply from './pages/VolunteerApply.jsx'
-import VolunteerPortal from './pages/VolunteerPortal.jsx'
 import VolunteerStatus from './pages/VolunteerStatus.jsx'
 import AdminPortal from './pages/admin/AdminPortal.jsx'
 import GatedPage from './components/GatedPage.jsx'
@@ -46,7 +44,7 @@ const LEGACY_ACCOUNT_PATHS = [
   '/speaker/onboarding', '/accept-participant-invite',
 ]
 // Staff pages: old bookmarks and already-sent invite/reset emails land on the public host first
-const STAFF_PATHS = ['/login', '/forgot-password', '/reset-password', '/accept-invite', '/volunteer/portal', '/admin/*']
+const STAFF_PATHS = ['/login', '/forgot-password', '/reset-password', '/accept-invite', '/admin/*']
 
 /** Sends the browser to the staff site, keeping the path and query (e.g. an emailed invite token). */
 function ExternalRedirect({ to }) {
@@ -62,7 +60,7 @@ function AppContent() {
   const hideNav = isStaffMode || [
     '/login', '/forgot-password', '/reset-password', '/accept-invite', '/accept-participant-invite',
     '/create-account',
-  ].includes(location.pathname) || location.pathname.startsWith('/admin') || location.pathname.startsWith('/volunteer/portal')
+  ].includes(location.pathname) || location.pathname.startsWith('/admin')
 
   return (
     <div className="app-shell relative min-h-screen">
@@ -96,7 +94,7 @@ function AppContent() {
             <>
               <Route path="/register" element={<Navigate to="/tickets" replace />} />
               <Route path="/speaker/onboarding" element={<Navigate to="/speaker/apply" replace />} />
-              <Route path="/accept-participant-invite" element={<AcceptParticipantInvite />} />
+              <Route path="/accept-participant-invite" element={<Navigate to="/" replace />} />
               <Route path="/signup" element={<GatedPage path={PAGES.signup.path}><SignUp /></GatedPage>} />
               <Route path="/create-account" element={<Navigate to="/tickets" replace />} />
               <Route path="/special-access" element={<SpecialAccess />} />
@@ -117,7 +115,6 @@ function AppContent() {
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/accept-invite" element={<AcceptInvite />} />
-              <Route path="/volunteer/portal" element={<VolunteerPortal />} />
               <Route path="/admin/*" element={<AdminPortal />} />
             </>
           )}

@@ -14,7 +14,7 @@ class AuthAPITest(TestCase):
         self.me_url = '/api/v1/auth/me/'
 
     def test_login_and_me(self):
-        User.objects.create_user(email='staff@example.com', password='SecurePass123!', first_name='Amina')
+        User.objects.create_user(email='staff@example.com', password='SecurePass123!', first_name='Amina', admin_role='content_manager')
         response = self.client.post(self.login_url, {
             'email': 'staff@example.com', 'password': 'SecurePass123!', 'website': '',
         }, format='json')
@@ -23,6 +23,23 @@ class AuthAPITest(TestCase):
         me = self.client.get(self.me_url)
         self.assertEqual(me.status_code, status.HTTP_200_OK)
         self.assertEqual(me.data['data']['email'], 'staff@example.com')
+
+    def test_non_staff_accounts_cannot_sign_in(self):
+        # Speakers/volunteers/attendees must not get tokens for the staff portal
+        User.objects.create_user(email='volunteer@example.com', password='SecurePass123!')
+        response = self.client.post(self.login_url, {
+            'email': 'volunteer@example.com', 'password': 'SecurePass123!', 'website': '',
+        }, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertNotIn('tokens', response.data)
+        self.assertIn('staff only', str(response.data))
+
+    def test_superuser_can_sign_in(self):
+        User.objects.create_superuser(email='root@example.com', password='SecurePass123!')
+        response = self.client.post(self.login_url, {
+            'email': 'root@example.com', 'password': 'SecurePass123!', 'website': '',
+        }, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_login_invalid_credentials_generic(self):
         User.objects.create_user(email='user@example.com', password='SecurePass123!')

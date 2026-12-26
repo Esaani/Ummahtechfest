@@ -44,8 +44,19 @@ There is no public sign-up. `POST /auth/register/` and `/auth/signup/verify-emai
 Accounts are created only when a staff member is invited from the admin portal (`/auth/admin/users/invite/`) and the
 invitee sets a password at `/accept-invite` on the staff site (`/auth/staff-invite/accept/`).
 
+## The staff portal is staff-only
+
+- `POST /auth/login/` only succeeds for superusers and users with an admin role. Any other account (an old attendee,
+  speaker or volunteer account) is refused with "Sign-in is for invited staff only" and gets no tokens.
+- Speaker/volunteer invites were removed (`/auth/admin/participants/invite/`, `/auth/participant-invite/accept/`,
+  the admin "Invite speaker or volunteer" form and the accept page). Old invite links redirect to the home page.
+- The staff site no longer routes `/volunteer/portal`. The page (`VolunteerPortal.jsx`) and its API
+  (`/volunteers/portal/*`) are kept, unrouted, as the starting point for a future speaker/volunteer portal, which should
+  have its own sign-in and host rather than reuse the staff one.
+
 ## Not done yet
 
-- `STAFF_FRONTEND_URL` is used for invite and password-reset emails. Participant-invite links
-  (`/admin/participants/invite/`, speaker/volunteer accounts) still use `FRONTEND_URL`; that flow is now unnecessary
-  because speakers and volunteers apply by email, and can be removed.
+- `STAFF_FRONTEND_URL` is used for invite and password-reset emails. Pass-payment links still use `FRONTEND_URL`.
+- Access tokens already issued to non-staff accounts keep working until they expire; admin APIs still reject them
+  because they check the admin role.
+

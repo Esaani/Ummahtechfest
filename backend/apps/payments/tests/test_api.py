@@ -18,8 +18,7 @@ User = get_user_model()
 def _auth_client(email='pay@example.com', password='SecurePass123!'):
     client = APIClient()
     User.objects.create_user(email=email, password=password)
-    login = client.post('/api/v1/auth/login/', {'email': email, 'password': password, 'website': ''}, format='json')
-    client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+    client.force_authenticate(user=User.objects.get(email=email))
     return client
 
 
@@ -33,12 +32,7 @@ class PaymentAPITest(TestCase):
         self.user = User.objects.create_user(email='delegate@example.com', password='SecurePass123!')
         PassType.objects.create(slug='delegate', name='Delegate', flow=PassFlow.OPEN, price_ghs=750)
         self.client = APIClient()
-        login = self.client.post(
-            '/api/v1/auth/login/',
-            {'email': 'delegate@example.com', 'password': 'SecurePass123!', 'website': ''},
-            format='json',
-        )
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        self.client.force_authenticate(user=User.objects.get(email='delegate@example.com'))
         PassRegistration.objects.create(
             user=self.user,
             pass_type=PassType.objects.get(slug='delegate'),
@@ -128,12 +122,7 @@ class PaymentAPITest(TestCase):
     def test_admin_donations_list(self):
         admin = User.objects.create_superuser(email='admin@example.com', password='SecurePass123!')
         client = APIClient()
-        login = client.post(
-            '/api/v1/auth/login/',
-            {'email': admin.email, 'password': 'SecurePass123!', 'website': ''},
-            format='json',
-        )
-        client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.data["tokens"]["access"]}')
+        client.force_authenticate(user=User.objects.get(email=admin.email))
         payment = Payment.objects.create(
             provider='paystack',
             purpose=PaymentPurpose.DONATION,

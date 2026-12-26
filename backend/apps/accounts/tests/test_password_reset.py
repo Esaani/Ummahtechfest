@@ -17,7 +17,7 @@ User = get_user_model()
 class PasswordResetAPITest(TestCase):
     def setUp(self):
         self.client = APIClient()
-        self.user = User.objects.create_user(email='reset@example.com', password='OldPass123!')
+        self.user = User.objects.create_user(email='reset@example.com', password='OldPass123!', admin_role='content_manager')
         self.request_url = '/api/v1/auth/password-reset/request/'
         self.confirm_url = '/api/v1/auth/password-reset/confirm/'
 

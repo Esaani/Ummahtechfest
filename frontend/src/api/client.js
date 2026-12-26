@@ -123,8 +123,6 @@ export const authApi = {
   adminUsers: (staffOnly) =>
     apiRequest(`/auth/admin/users/${staffOnly ? '?staff=1' : ''}`),
   inviteAdminUser: (data) => apiRequest('/auth/admin/users/invite/', { method: 'POST', body: data }),
-  inviteParticipant: (data) => apiRequest('/auth/admin/participants/invite/', { method: 'POST', body: data }),
-  acceptParticipantInvite: (data) => apiRequest('/auth/participant-invite/accept/', { method: 'POST', body: data }),
   updateAdminUser: (id, data) => apiRequest(`/auth/admin/users/${id}/`, { method: 'PATCH', body: data }),
 }
 
