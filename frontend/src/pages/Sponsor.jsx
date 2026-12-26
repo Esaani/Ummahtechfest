@@ -200,7 +200,7 @@ export default function Sponsor() {
                 onClick={() => setDonateOpen(true)}
                 className="mt-3 btn-primary btn-cutout-corner px-8 py-3.5 text-xs font-bold uppercase tracking-widest"
               >
-                Support via Paystack
+                Donate
               </button>
             </aside>
           </div>
