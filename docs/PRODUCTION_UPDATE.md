@@ -67,7 +67,7 @@ Each prints what it would change; add `--apply` to write it (safe to re-run):
 
 ```bash
 docker compose -f docker-compose.prod.yml exec backend python manage.py update_event_year             # Ghana 2027 / January dates (if not already run)
-docker compose -f docker-compose.prod.yml exec backend python manage.py update_event_figures           # real homepage figures: 70-80 in the room, 100+ online, 6+ speakers, 1 workshop
+docker compose -f docker-compose.prod.yml exec backend python manage.py update_event_figures           # removes the "5,000+" attendee claim from the stored homepage hero text
 docker compose -f docker-compose.prod.yml exec backend python manage.py update_event_figures --apply
 ```
 

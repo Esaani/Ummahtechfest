@@ -67,15 +67,6 @@ const GALLERY_IMAGES = [
   { src: '/assets/images/ummah-standard.jpg', alt: 'Ummah Tech Fest community' },
 ]
 
-const DEFAULT_STATS = {
-  items: [
-    { icon: 'diversity_3', value: '70–80', label: 'Attendees in the room' },
-    { icon: 'public', value: '100+', label: 'Joining online' },
-    { icon: 'record_voice_over', value: '6+', label: 'Speakers and facilitators' },
-    { icon: 'rocket_launch', value: '1', label: 'Hands-on AI workshop' },
-  ],
-}
-
 const DEFAULT_PARTNERS = {
   title: 'Global Partners & Sponsors',
   names: [],
@@ -119,11 +110,9 @@ export default function Home() {
   const [isDonationModalOpen, setIsDonationModalOpen] = useState(false)
   const hero = { ...DEFAULT_HERO, ...get('home-hero') }
   const whyBuild = { ...DEFAULT_WHY_BUILD, ...get('home-why-build') }
-  const stats = { ...DEFAULT_STATS, ...get('home-stats') }
   const partners = { ...DEFAULT_PARTNERS, ...get('home-partners') }
   const finalCta = { ...DEFAULT_CTA, ...get('home-final-cta') }
   const whyCards = whyBuild.cards?.length ? whyBuild.cards : DEFAULT_WHY_BUILD.cards
-  const statItems = stats.items?.length ? stats.items : DEFAULT_STATS.items
   const [partnerNames, setPartnerNames] = useState([])
 
   useEffect(() => {
@@ -271,23 +260,6 @@ export default function Home() {
       <Waitlist />
       <AttendeeVoices />
       <Gallery />
-      <section className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter">
-          {statItems.map((stat, i) => (
-            <div
-              key={i}
-              className="card-cut bg-white p-6 md:p-10 flex flex-col items-center text-center transition-colors duration-300"
-              data-aos="zoom-in"
-              data-aos-delay={i * 100}
-            >
-              <span className="material-symbols-outlined text-primary-ink text-3xl md:text-4xl mb-4 md:mb-6">{stat.icon}</span>
-              <h3 className="text-2xl md:text-4xl lg:text-5xl font-headline text-primary-ink mb-1 md:mb-2 font-black">{stat.value}</h3>
-              <p className="text-[8px] md:text-xs lg:label-md text-primary font-bold uppercase tracking-widest leading-tight">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <FinalCta cta={finalCta} onDonateClick={() => setIsDonationModalOpen(true)} />
       <DonationModal isOpen={isDonationModalOpen} onClose={() => setIsDonationModalOpen(false)} />
     </main>

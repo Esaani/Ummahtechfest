@@ -59,14 +59,11 @@ class UpdateEventFiguresTest(TestCase):
 
         from django.core.management import call_command
 
-        SiteSection.objects.create(slug='home-stats', page='home', label='Stats', content={'items': [
-            {'icon': 'diversity_3', 'value': '5,000+', 'label': 'Global Attendees'}]})
         SiteSection.objects.create(slug='home-hero', page='home', label='Hero', content={
             'subtitle': 'Join 5,000+ developers', 'subtitle_mobile': 'Join 5,000+ innovators', 'badge': 'X'})
         call_command('update_event_figures', stdout=StringIO())  # dry run changes nothing
-        self.assertEqual(SiteSection.objects.get(slug='home-stats').content['items'][0]['value'], '5,000+')
+        self.assertIn('5,000', SiteSection.objects.get(slug='home-hero').content['subtitle'])
         call_command('update_event_figures', '--apply', stdout=StringIO())
-        self.assertEqual(SiteSection.objects.get(slug='home-stats').content['items'][0]['value'], '70–80')
         hero = SiteSection.objects.get(slug='home-hero').content
         self.assertNotIn('5,000', hero['subtitle'] + hero['subtitle_mobile'])
         self.assertEqual(hero['badge'], 'X')
