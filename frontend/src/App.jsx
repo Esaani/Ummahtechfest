@@ -32,6 +32,7 @@ import AdminPortal from './pages/admin/AdminPortal.jsx'
 import GatedPage from './components/GatedPage.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import ScrollMotion from './components/ScrollMotion.jsx'
 import { PAGES } from './config/pages'
 import { APP_MODE, STAFF_URL, isPublicMode, isStaffMode } from './config/appMode'
 
@@ -66,6 +67,7 @@ function AppContent() {
     <div className="app-shell relative min-h-screen">
       <div className="relative z-[1]">
         {!hideNav && <Header />}
+        {!hideNav && <ScrollMotion />}
         <Routes>
           {!isStaffMode && (
             <>
