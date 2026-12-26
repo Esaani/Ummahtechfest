@@ -1,3 +1,4 @@
+import { PUBLIC_URL, isStaffMode } from '../../config/appMode'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
@@ -84,7 +85,11 @@ export default function AdminLayout() {
             {user?.admin_role_label || user?.email}
           </p>
           <div className="mt-3 flex items-center gap-5">
-            <Link to="/" className="text-white hover:text-primary-fixed transition-colors">View site</Link>
+            {isStaffMode ? (
+              PUBLIC_URL && <a href={PUBLIC_URL} className="text-white hover:text-primary-fixed transition-colors">View site</a>
+            ) : (
+              <Link to="/" className="text-white hover:text-primary-fixed transition-colors">View site</Link>
+            )}
             <button type="button" onClick={logout} className="text-primary-fixed hover:underline">
               Log out
             </button>

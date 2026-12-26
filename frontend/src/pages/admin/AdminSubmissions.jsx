@@ -210,7 +210,9 @@ export default function AdminSubmissions() {
                   <>
                     <th className="py-3 pr-4">Name</th>
                     <th className="py-3 pr-4">Email</th>
-                    <th className="py-3 pr-4">Interest</th>
+                    <th className="py-3 pr-4">Phone</th>
+                    <th className="py-3 pr-4">Attendee</th>
+                    <th className="py-3 pr-4">Organisation</th>
                   </>
                 )}
                 {tab === 'volunteers' && (
@@ -268,7 +270,12 @@ export default function AdminSubmissions() {
                         <td className="py-4 pr-4">
                           <a href={`mailto:${row.email}`} className="text-secondary-ink">{row.email}</a>
                         </td>
-                        <td className="py-4 pr-4">{row.tier_interest_label || row.tier_interest}</td>
+                        <td className="py-4 pr-4 whitespace-nowrap">{row.phone || '—'}</td>
+                        <td className="py-4 pr-4">
+                          <div className="capitalize">{(row.attendee_type || '').replace('_', ' ') || '—'}</div>
+                          <div className="text-xs text-on-surface-variant">{row.attendance_mode === 'online' ? 'Online' : 'In person'}</div>
+                        </td>
+                        <td className="py-4 pr-4">{row.organisation || '—'}</td>
                       </>
                     )}
                     {tab === 'volunteers' && (
