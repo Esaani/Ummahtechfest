@@ -55,12 +55,12 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
         ref={btnRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="hidden xl:inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 px-2 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed"
+        className="hidden xl:inline-flex items-center gap-3 rounded-sm border border-white/25 bg-white/10 hover:bg-white/20 px-2 py-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed"
         aria-haspopup="menu"
         aria-expanded={open ? 'true' : 'false'}
         aria-label="Account menu"
       >
-        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed font-black text-xs">
+        <span className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-primary-fixed text-on-primary-fixed font-black text-xs">
           {initialsForUser(user)}
         </span>
         <span className="hidden 2xl:block text-[10px] font-black uppercase tracking-widest text-white max-w-[160px] truncate">
@@ -74,7 +74,7 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
           ref={panelRef}
           role="menu"
           aria-label="Account"
-          className="hidden xl:block absolute right-0 mt-3 w-[280px] rounded-2xl border border-outline-variant/30 bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden"
+          className="hidden xl:block absolute right-0 mt-3 w-[280px] rounded-sm border border-outline-variant/30 bg-background/95 backdrop-blur-xl shadow-2xl overflow-hidden"
         >
           <div className="p-4 border-b border-outline-variant/20">
             <p className="label-md text-primary font-bold truncate">{displayName}</p>
@@ -86,7 +86,7 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
                 role="menuitem"
                 to="/registration/status"
                 onClick={() => { setOpen(false); onNavigate?.() }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-surface-container-low text-sm text-on-surface"
+                className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
               >
                 <span className="material-symbols-outlined text-lg text-primary-ink">confirmation_number</span>
                 Registration status
@@ -97,7 +97,7 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
                 role="menuitem"
                 to="/volunteer/portal"
                 onClick={() => { setOpen(false); onNavigate?.() }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-surface-container-low text-sm text-on-surface"
+                className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
               >
                 <span className="material-symbols-outlined text-lg text-primary-ink">volunteer_activism</span>
                 Volunteer portal
@@ -107,7 +107,7 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
                 role="menuitem"
                 to="/volunteer/status"
                 onClick={() => { setOpen(false); onNavigate?.() }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-surface-container-low text-sm text-on-surface"
+                className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
               >
                 <span className="material-symbols-outlined text-lg text-primary-ink">volunteer_activism</span>
                 Volunteer status
@@ -118,7 +118,7 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
                 role="menuitem"
                 to="/admin"
                 onClick={() => { setOpen(false); onNavigate?.() }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-surface-container-low text-sm text-on-surface"
+                className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-surface-container-low text-sm text-on-surface"
               >
                 <span className="material-symbols-outlined text-lg text-secondary-ink">space_dashboard</span>
                 CMS
@@ -130,7 +130,7 @@ function ProfileMenu({ onNavigate, hasRegistration, hasVolunteerPortal }) {
               role="menuitem"
               type="button"
               onClick={() => { setOpen(false); logout(); onNavigate?.() }}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-error/10 text-sm text-error"
+              className="w-full flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-error/10 text-sm text-error"
             >
               <span className="material-symbols-outlined text-lg">logout</span>
               Log out
@@ -293,7 +293,7 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleMenu}
-              className="xl:hidden w-10 h-10 flex items-center justify-center text-white bg-white/10 rounded-xl border border-white/25"
+              className="xl:hidden w-10 h-10 flex items-center justify-center text-white bg-white/10 rounded-sm border border-white/25"
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             >
               <span className="material-symbols-outlined text-2xl">{isMenuOpen ? 'close' : 'menu'}</span>
@@ -302,17 +302,17 @@ export default function Header() {
         </nav>
       </header>
 
-      <div className={`fixed inset-0 bg-background/98 backdrop-blur-3xl z-[110] flex flex-col items-center justify-start pt-24 pb-10 gap-5 overflow-y-auto transition-all duration-200 ease-in-out ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
-        <div className="absolute top-0 left-0 w-full px-margin-mobile py-4 flex justify-between items-center border-b border-outline-variant/10">
+      <div className={`fixed inset-0 bg-forest-deep z-[110] flex flex-col items-center justify-start pt-24 pb-10 gap-5 overflow-y-auto transition-all duration-200 ease-in-out ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
+        <div className="absolute top-0 left-0 w-full px-margin-mobile py-4 flex justify-between items-center border-b border-white/15">
           <img src={logo} alt="Ummah Tech Fest" className="h-10 w-auto object-contain" />
-          <button type="button" onClick={toggleMenu} className="w-10 h-10 flex items-center justify-center text-primary-ink bg-surface-container/50 rounded-xl border border-outline-variant/30">
+          <button type="button" onClick={toggleMenu} className="w-10 h-10 flex items-center justify-center text-white bg-white/10 rounded-sm border border-white/25">
             <span className="material-symbols-outlined text-2xl">close</span>
           </button>
         </div>
 
         {NAV_LINKS.map((item) => {
           const active = item.match(location.pathname)
-          const className = `text-xl font-black uppercase tracking-tighter transition-all duration-300 ${active ? 'text-primary-ink scale-110' : 'text-primary hover:text-primary-ink'}`
+          const className = `text-xl font-black uppercase tracking-tighter transition-all duration-300 ${active ? 'text-primary-fixed' : 'text-white hover:text-primary-fixed'}`
           if (item.gated) {
             return (
               <NavPageLink key={item.to} to={item.to} onClick={closeMenu} className={className}>
@@ -328,43 +328,43 @@ export default function Header() {
         })}
 
         <div className="mt-4 w-full px-margin-mobile flex flex-col gap-3 max-w-sm">
-          <Link to="/volunteer/apply" onClick={closeMenu} className="w-full btn-primary py-5 rounded-2xl flex items-center justify-center text-sm uppercase tracking-widest font-black">
+          <Link to="/volunteer/apply" onClick={closeMenu} className="w-full btn-primary py-5 flex items-center justify-center text-sm uppercase tracking-widest font-black">
             Apply to volunteer
           </Link>
           {!isAuthenticated ? (
             <>
-              <Link to="/create-account" onClick={closeMenu} className="w-full py-4 border-2 border-primary-ink text-primary-ink rounded-2xl flex items-center justify-center text-sm font-bold uppercase tracking-widest">
+              <Link to="/create-account" onClick={closeMenu} className="w-full py-4 border-2 border-primary-fixed text-primary-fixed rounded-sm flex items-center justify-center text-sm font-bold uppercase tracking-widest">
                 Register
               </Link>
-              <Link to="/login" onClick={closeMenu} className="w-full py-4 border border-outline-variant/30 rounded-2xl flex items-center justify-center text-sm font-bold text-on-surface">
+              <Link to="/login" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
                 Login
               </Link>
             </>
           ) : (
             <>
               {isAdminUser && (
-                <Link to="/admin" onClick={closeMenu} className="w-full py-4 border border-outline-variant/30 rounded-2xl flex items-center justify-center text-sm font-bold text-secondary-ink">
+                <Link to="/admin" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-primary-fixed">
                   CMS Admin
                 </Link>
               )}
               {hasRegistration && (
-                <Link to="/registration/status" onClick={closeMenu} className="w-full py-4 border border-outline-variant/30 rounded-2xl flex items-center justify-center text-sm font-bold text-on-surface">
+                <Link to="/registration/status" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
                   Registration status
                 </Link>
               )}
               {hasVolunteerPortal ? (
-                <Link to="/volunteer/portal" onClick={closeMenu} className="w-full py-4 border border-outline-variant/30 rounded-2xl flex items-center justify-center text-sm font-bold text-on-surface">
+                <Link to="/volunteer/portal" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
                   Volunteer portal
                 </Link>
               ) : (
-                <Link to="/volunteer/status" onClick={closeMenu} className="w-full py-4 border border-outline-variant/30 rounded-2xl flex items-center justify-center text-sm font-bold text-on-surface">
+                <Link to="/volunteer/status" onClick={closeMenu} className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white">
                   Volunteer status
                 </Link>
               )}
               <button
                 type="button"
                 onClick={() => { logout(); closeMenu() }}
-                className="w-full py-4 border border-outline-variant/30 rounded-2xl flex items-center justify-center text-sm font-bold text-on-surface"
+                className="w-full py-4 border border-white/30 rounded-sm flex items-center justify-center text-sm font-bold text-white"
               >
                 Log out
               </button>

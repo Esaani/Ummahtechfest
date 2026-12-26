@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
-import NavPageLink from './NavPageLink.jsx'
 import { outreachApi } from '../api/client.js'
 import logo from '../assets/logo.png'
 import SocialIcons from './SocialIcons.jsx'
@@ -34,7 +33,7 @@ export default function Footer() {
     <footer className="bg-forest-deep text-white">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 py-14 md:py-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         {/* Brand & socials */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-6">
           <Link to="/" className="inline-block mb-5">
             <img src={logo} alt="Ummah Tech Fest" className="h-12 w-auto object-contain" />
           </Link>
@@ -47,31 +46,8 @@ export default function Footer() {
           <p className="text-sm text-white/75">@ummahtechfest</p>
         </div>
 
-        {/* Links */}
-        <div className="lg:col-span-2">
-          <h5 className="text-xs font-technical font-bold uppercase tracking-widest text-primary-fixed mb-5">Conference</h5>
-          <ul className="space-y-3">
-            <li><NavPageLink className={linkCls} to="/ghana-2026">Ghana 2027</NavPageLink></li>
-            <li><NavPageLink className={linkCls} to="/schedule">Schedule</NavPageLink></li>
-            <li><NavPageLink className={linkCls} to="/tickets">Tickets</NavPageLink></li>
-            <li><Link className={linkCls} to="/sponsor">Sponsor</Link></li>
-            <li><Link className={linkCls} to="/volunteer">Volunteer Program</Link></li>
-            <li><Link className={linkCls} to="/volunteer/apply">Apply to Volunteer</Link></li>
-          </ul>
-        </div>
-
-        <div className="lg:col-span-2">
-          <h5 className="text-xs font-technical font-bold uppercase tracking-widest text-primary-fixed mb-5">Information</h5>
-          <ul className="space-y-3">
-            <li><a className={linkCls} href="#">Privacy Policy</a></li>
-            <li><a className={linkCls} href="#">Code of Conduct</a></li>
-            <li><a className={linkCls} href="#">Contact Us</a></li>
-            <li><a className={linkCls} href="#">Press Kit</a></li>
-          </ul>
-        </div>
-
         {/* Newsletter */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-6">
           <h5 className="text-sm font-bold text-white mb-4">Get updates on future Ummah Tech Fest events</h5>
           {success ? (
             <div className="border border-primary-fixed/40 bg-white/5 px-4 py-3 text-sm text-primary-fixed flex items-center gap-2">
@@ -107,8 +83,12 @@ export default function Footer() {
 
       <div className="border-t border-white/15">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
-          <p className="text-xs text-white/65">© 2026 Ummah Tech Fest Ghana. Crafted with Iman and Innovation.</p>
-          <p className="text-xs text-primary-fixed font-bold uppercase tracking-widest">Shared with the Ummah</p>
+          <p className="text-xs text-white/65">© {new Date().getFullYear()} Ummah Tech Fest Ghana. Crafted with Iman and Innovation.</p>
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs">
+            <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/sponsor">Sponsor</Link></li>
+            <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/volunteer">Volunteer</Link></li>
+            <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/speaker/apply">Apply to speak</Link></li>
+          </ul>
         </div>
       </div>
     </footer>
