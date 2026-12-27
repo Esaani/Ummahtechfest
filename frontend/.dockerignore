@@ -1,6 +1,3 @@
-# Large homepage media is served from CMS / R2 — not bundled in the production image
+# Large homepage video is served from CMS / R2 — not bundled in the production image.
+# The small images in public/assets/images are needed by the home gallery and section cards, so they ship.
 public/assets/videos
-public/assets/images
-
-# Allow specific bundled images used in auth/register screens
-!public/assets/images/umma-volunteer.webp
