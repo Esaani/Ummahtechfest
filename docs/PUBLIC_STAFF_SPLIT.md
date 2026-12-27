@@ -30,7 +30,9 @@ default when running `npm run dev` without a mode; the compose files never use i
 
 ## Cutover checklist (production)
 
-1. DNS for `staff.ummahtechfest.com`; TLS certificate; add the server block from `nginx/host-production.conf`.
+1. DNS for `staff.ummahtechfest.com`; TLS certificate (`sudo certbot certonly --nginx -d staff.ummahtechfest.com`); the staff server
+   blocks are already in `nginx/host-production.live.conf` (and `host-production.conf` for default ports). Copy the file to
+   `/etc/nginx/sites-available/ummah-tech-fest`, then `sudo nginx -t && sudo systemctl reload nginx`.
 2. `.env`: `STAFF_FRONTEND_URL=https://staff.ummahtechfest.com`, add it to `CORS_ALLOWED_ORIGINS`, allow the hostname
    in the Cloudflare Turnstile widget.
 3. `make prod-migrate` (volunteers.0006, outreach.0008, cms.0011).
