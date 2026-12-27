@@ -42,15 +42,15 @@ CORS_ALLOWED_ORIGINS=https://ummahtechfest.com,https://staff.ummahtechfest.com
 ```
 
 The backend **will not start** with `APP_ENV=production` unless `DEBUG=False`, the secret key is unique and 32+ characters,
-`ENABLE_API_DOCS=False` and `TURNSTILE_SECRET_KEY` is set. If it exits right after deploy, read `make prod-logs`: the
+`ENABLE_API_DOCS=False` and `TURNSTILE_SECRET_KEY` is set. If it exits right after deploy, read `docker compose -f docker-compose.prod.yml logs -f backend celery`: the
 message starts with "Unsafe production configuration" and lists what to fix.
 
 ## 2. Deploy
 
 ```bash
 git fetch && git checkout mylar && git pull     # confirm you are on the branch the live server uses
-make prod-up                                    # rebuilds backend, public frontend and staff frontend
-make prod-migrate                               # applies the migrations below
+docker compose -f docker-compose.prod.yml up -d --build   # rebuilds backend, celery, public frontend and staff frontend
+docker compose -f docker-compose.prod.yml exec backend python manage.py migrate   # applies the migrations below
 ```
 
 Migrations in this update (all additive, safe to re-run):
@@ -60,7 +60,7 @@ Migrations in this update (all additive, safe to re-run):
 - `outreach.0009` sponsor enquiry "interested in" and phone
 - `volunteers.0006` guest volunteer applications (email identifies the person; existing applications are backfilled from their account)
 
-`make prod-seed` is optional (all seeders are idempotent). Run it if the homepage or sponsor content looks empty.
+`docker compose -f docker-compose.prod.yml exec backend python manage.py seed` is optional (all seeders are idempotent). Run it if the homepage or sponsor content looks empty.
 
 Seeders never overwrite content already in the database, so two one-off commands update the stored homepage copy.
 Each prints what it would change; add `--apply` to write it (safe to re-run):
@@ -82,7 +82,7 @@ If the nginx config changed, reload it (`sudo nginx -t && sudo systemctl reload 
 3. Public pages: home, schedule, speakers, tickets, sponsor, volunteer. Check scrolling, the wave edges and the footer.
 4. Submit each form once with real details and confirm the email arrives: free-seat registration, sponsor enquiry, speaker application, volunteer application, newsletter.
 5. Try one bad input (for example `<b>test</b>` as a name): the form must refuse it.
-6. Make a small donation. After Paystack returns, the thank-you page must show "JazakAllah khair". If it shows "We could not confirm yet", check `make prod-logs` and the Paystack webhook (below).
+6. Make a small donation. After Paystack returns, the thank-you page must show "JazakAllah khair". If it shows "We could not confirm yet", check `docker compose -f docker-compose.prod.yml logs -f backend celery` and the Paystack webhook (below).
 7. In Admin: Dashboard counts, Submissions (free seats show phone, attendee type and organisation), Speakers, Sponsors, Donations.
 8. Confirm applicant files are private: open an old applicant CV URL of the form `https://ummahtechfest.com/media/cms/volunteer-applications/...`. It must return 404.
 
@@ -100,7 +100,7 @@ If the nginx config changed, reload it (`sudo nginx -t && sudo systemctl reload 
 
 - **Staff site unreachable**: in `docker-compose.prod.yml` set `VITE_APP_MODE: all` for the `frontend` service and rebuild it (`docker compose -f docker-compose.prod.yml up -d --build frontend`). The public host then serves the admin again.
 - **Backend will not start**: fix the `.env` item named in the log. As a last resort set `APP_ENV=development` temporarily to bypass the startup checks, then fix and restore it. Do not leave it that way.
-- **Code**: `git checkout <previous commit>` and `make prod-up`. The migrations are additive, so the database does not need to be rolled back. Restore the backup only if data was damaged.
+- **Code**: `git checkout <previous commit>` and `docker compose -f docker-compose.prod.yml up -d --build`. The migrations are additive, so the database does not need to be rolled back. Restore the backup only if data was damaged.
 
 ## Not done on purpose (decide later)
 

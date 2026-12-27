@@ -35,7 +35,7 @@ default when running `npm run dev` without a mode; the compose files never use i
    `/etc/nginx/sites-available/ummah-tech-fest`, then `sudo nginx -t && sudo systemctl reload nginx`.
 2. `.env`: `STAFF_FRONTEND_URL=https://staff.ummahtechfest.com`, add it to `CORS_ALLOWED_ORIGINS`, allow the hostname
    in the Cloudflare Turnstile widget.
-3. `make prod-migrate` (volunteers.0006, outreach.0008, cms.0011).
+3. `docker compose -f docker-compose.prod.yml exec backend python manage.py migrate` (volunteers.0006, outreach.0008, cms.0011).
 4. Set `STAFF_URL=https://staff.ummahtechfest.com` and `PUBLIC_URL=https://ummahtechfest.com` in `.env`, then
    `docker compose -f docker-compose.prod.yml up -d --build frontend staff-frontend` (both start together).
    Verify staff login on the staff host first: until it works, nobody can reach the admin, because the public
