@@ -1,40 +1,17 @@
-Assalamu Alaikum {{ first_name|default:"there" }},
+Assalamu Alaikum {{ first_name }},
 
-{% if is_accepted %}
-Your application came through — you're on the volunteer team for {{ site_name }} Ghana 2026. JazakAllah khair for putting your hand up.
+{% if outcome == "accepted" %}{% if submission_type == "Volunteer Application" %}Your application came through — you're on the volunteer team for {{ site_name }} Ghana 2027{% if role_name %} as {{ role_name }}{% endif %}. JazakAllah khair for putting your hand up.{% elif submission_type == "Speaker Application" %}We're delighted to tell you that your speaker application for {{ site_name }} Ghana 2027 has been accepted. JazakAllah khair for sharing your expertise with the community.{% else %}Good news — your {{ submission_type|lower }} for {{ site_name }} is now {{ status_label|lower }}. JazakAllah khair.{% endif %}
+{% elif outcome == "interview" %}We've gone through your {{ submission_type|lower }} and we'd like to take it a step further. Before we finalise things we want to learn a bit more about you. Details are in the note below, and if you have any questions just reply to this email.
+{% elif outcome == "in_progress" %}Your {{ submission_type|lower }} is now marked {{ status_label }}. We're working through it and will reach out as soon as there is more to share. Nothing you need to do right now.
+{% elif outcome == "declined" %}We've reviewed your {{ submission_type|lower }} and unfortunately we aren't able to move forward with it this time. We had many applications and couldn't take everyone forward.
 
-Status: {{ status_label }}
-
-Your volunteer portal is now open. Log in to see your assigned role, tasks, and team announcements. We'll keep you posted as we get closer to the event.
-
-{% elif status_label == 'Interview' %}
-We've gone through your application and we'd like to take it a step further. Before we finalise things, we want to learn a bit more about you.
-
-Status: {{ status_label }}
-
-Details are in the note below. If you have any questions before then, just reply to this email.
-
-{% elif status_label == 'Under Review' %}
-Your application is with us and we're working through it. We'll reach out as soon as a decision is made.
-
-Status: {{ status_label }}
-
-Nothing you need to do right now — JazakAllah khair for your patience.
-
-{% else %}
-We've reviewed your application and wanted to let you know where things stand.
-
-Status: {{ status_label }}
-
-We had a high number of applications this year and couldn't take everyone forward. JazakAllah khair for putting your hand up — we appreciate it.
-
+JazakAllah khair for putting yourself forward — we genuinely appreciate it and hope to see you at the event.
+{% else %}There's an update on your {{ submission_type|lower }} for {{ site_name }}. Its status is now {{ status_label }}.
+{% endif %}{% if message %}
+A note from our team: {{ message }}
+{% endif %}{% if action_url %}
+{{ action_label|default:"View your application" }}: {{ action_url }}
 {% endif %}
-{% if message %}
----
-From our team: {{ message }}
----
-{% endif %}
-{{ action_label|default:"View your application" }}: {{ action_url|default:site_url }}
 
 Baarakallahu feekum,
 The {{ site_name }} Team

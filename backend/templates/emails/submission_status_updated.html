@@ -1,51 +1,42 @@
 {% extends "emails/base.html" %}
 
-{% block title %}Your application — {{ site_name }}{% endblock %}
+{% block title %}An update on your {{ submission_type|lower }} — {{ site_name }}{% endblock %}
 
-{% block preheader %}{% if is_accepted %}You're on the team — log in to access your volunteer portal.{% elif status_label == 'Interview' %}We'd like to take your application a step further.{% elif status_label == 'Under Review' %}Your application is with us — we'll be in touch soon.{% else %}An update on your {{ site_name }} application.{% endif %}{% endblock %}
+{% block preheader %}{{ first_name }}, there is an update on your {{ submission_type|lower }}.{% endblock %}
 
 {% block content %}
-<h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name|default:"there" }},</h1>
-
-{% if is_accepted %}
+<h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name }},</h1>
+{% if outcome == "accepted" %}
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  Your application came through — you're on the volunteer team for <strong>{{ site_name }} Ghana 2027</strong>. JazakAllah khair for putting your hand up.
+  {% if submission_type == "Volunteer Application" %}Your application came through — you're on the volunteer team for <strong>{{ site_name }} Ghana 2027</strong>{% if role_name %} as <strong>{{ role_name }}</strong>{% endif %}. JazakAllah khair for putting your hand up.{% elif submission_type == "Speaker Application" %}We're delighted to tell you that your speaker application for <strong>{{ site_name }} Ghana 2027</strong> has been accepted. JazakAllah khair for sharing your expertise with the community.{% else %}Good news — your {{ submission_type|lower }} for <strong>{{ site_name }}</strong> is now <strong>{{ status_label|lower }}</strong>. JazakAllah khair.{% endif %}
+</p>
+{% elif outcome == "interview" %}
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
+  We've gone through your {{ submission_type|lower }} and we'd like to take it a step further. Before we finalise things we want to learn a bit more about you. Details are in the note below, and if you have any questions just reply to this email.
+</p>
+{% elif outcome == "in_progress" %}
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
+  Your {{ submission_type|lower }} is now marked <strong>{{ status_label }}</strong>. We're working through it and will reach out as soon as there is more to share. Nothing you need to do right now.
+</p>
+{% elif outcome == "declined" %}
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
+  We've reviewed your {{ submission_type|lower }} and unfortunately we aren't able to move forward with it this time. We had many applications and couldn't take everyone forward.
 </p>
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  Your volunteer portal is now open. Log in to see your assigned role, tasks, and team announcements. We'll keep you posted as we get closer to the event.
+  JazakAllah khair for putting yourself forward — we genuinely appreciate it and hope to see you at the event.
 </p>
-
-{% elif status_label == 'Interview' %}
-<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  We've gone through your application and we'd like to take it a step further. Before we finalise things, we want to learn a bit more about you.
-</p>
-<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  Details are in the note below. If you have any questions before then, just reply to this email.
-</p>
-
-{% elif status_label == 'Under Review' %}
-<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  Your application is with us and we're working through it. We'll reach out as soon as a decision is made — nothing you need to do right now.
-</p>
-
 {% else %}
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  We've reviewed your application and unfortunately we aren't able to move forward with it at this time. We had a high number of applications this year and couldn't take everyone forward.
-</p>
-<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  JazakAllah khair for putting your hand up — we genuinely appreciate it and hope to see you at the event.
+  There's an update on your {{ submission_type|lower }} for <strong>{{ site_name }}</strong>. Its status is now <strong>{{ status_label }}</strong>.
 </p>
 {% endif %}
-
 {% if message %}
 <p style="margin: 0 0 8px; font-size: 16px; line-height: 1.6; color: #334155;">A note from our team:</p>
 <p style="margin: 0 0 28px; font-size: 15px; line-height: 1.65; color: #334155;">{{ message }}</p>
 {% endif %}
-
-<div style="margin: 32px 0; text-align: center;">
-  <a href="{{ action_url|default:site_url }}" class="button">{{ action_label|default:"View Application" }}</a>
-</div>
-
+{% if action_url %}<div style="margin: 32px 0; text-align: center;">
+  <a href="{{ action_url }}" class="button">{{ action_label|default:"View your application" }}</a>
+</div>{% endif %}
 <p style="margin: 32px 0 0; font-size: 16px; line-height: 1.6; color: #334155;">
   Baarakallahu feekum,<br>
   <strong>The {{ site_name }} Team</strong>

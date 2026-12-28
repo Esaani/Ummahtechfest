@@ -70,7 +70,11 @@ class SponsorInquiryCreateView(APIView):
         send_email_task.delay(
             'sponsor_inquiry_received',
             inquiry.email,
-            {'full_name': inquiry.full_name, 'company_name': inquiry.company_name},
+            {
+                'full_name': inquiry.full_name,
+                'company_name': inquiry.company_name,
+                'interest': inquiry.get_tier_interest_display() if inquiry.tier_interest else '',
+            },
         )
         return Response(
             {'data': SponsorInquirySerializer(inquiry).data},
@@ -140,7 +144,12 @@ class SpeakerApplicationCreateView(APIView):
         send_email_task.delay(
             'speaker_application_received',
             application.email,
-            {'full_name': application.full_name, 'session_title': application.session_title},
+            {
+                'full_name': application.full_name,
+                'session_title': application.session_title,
+                'track': application.get_track_display(),
+                'session_format': application.get_session_format_display(),
+            },
         )
         return Response(
             {'data': SpeakerApplicationSerializer(application).data},
@@ -166,7 +175,10 @@ class TicketWaitlistCreateView(APIView):
         send_email_task.delay(
             'ticket_waitlist_received',
             entry.email,
-            {'full_name': entry.full_name},
+            {
+                'full_name': entry.full_name,
+                'attendance_mode': entry.get_attendance_mode_display() if entry.attendance_mode else '',
+            },
         )
         return Response(
             {'data': TicketWaitlistSerializer(entry).data},

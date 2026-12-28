@@ -1,8 +1,8 @@
-Assalamu Alaikum {{ full_name }},
+Assalamu Alaikum {{ first_name }},
 
-Thank you for your interest in sponsoring {{ site_name }}. We have received your inquiry for {{ company_name }}.
+We received your partnership enquiry{% if company_name %} for {{ company_name }}{% endif %}{% if interest %} ({{ interest }}){% endif %} — JazakAllah khair for reaching out.
 
-Our partnerships team will review your message and follow up shortly.
+Someone from our partnerships team will be in touch with you shortly.
 
-JazakAllah khair,
-The {{ site_name }} Partnerships Team
+Baarakallahu feekum,
+The {{ site_name }} Team

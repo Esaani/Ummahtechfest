@@ -80,6 +80,8 @@ def create_staff_invite(email, admin_role, invited_by):
         {
             'invite_url': invite_url,
             'admin_role_label': AdminRole(admin_role).label,
+            'invited_by_name': invited_by.full_name if invited_by else '',
+            'recipient_name': user.first_name or '',
             'expiry_hours': int(_invite_ttl().total_seconds() // 3600),
         },
     )

@@ -98,8 +98,9 @@ class AdminVolunteerApplicationDetailView(APIView):
                     'status_label': application.get_status_display(),
                     'message': request.data.get('status_note'),
                     'is_accepted': _accepted,
-                    'action_url': f'{_site}/volunteer/portal' if _accepted else f'{_site}/volunteer/status',
-                    'action_label': 'Access Volunteer Portal' if _accepted else 'View Application Status',
+                    'role_name': application.assigned_role.name if application.assigned_role_id else '',
+                    'action_url': f'{_site}/volunteer/status?token={application.status_token}',
+                    'action_label': 'View Your Application',
                 },
             )
         application = (

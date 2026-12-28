@@ -1,4 +1,4 @@
-Assalamu Alaikum {{ recipient_name }},
+Assalamu Alaikum {{ first_name }},
 
 We would like to invite you to join our team of volunteers for {{ site_name }}.
 

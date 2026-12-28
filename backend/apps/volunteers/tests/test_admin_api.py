@@ -61,4 +61,4 @@ class VolunteerAdminApiTest(APITestCase):
             self.assertEqual(context['status_label'], 'Under Review')
             self.assertEqual(context['message'], 'Reviewing now')
             self.assertFalse(context['is_accepted'])
-            self.assertTrue(context['action_url'].endswith('/volunteer/status'))
+            self.assertIn('/volunteer/status?token=', context['action_url'])

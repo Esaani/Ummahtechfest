@@ -1,24 +1,20 @@
 {% extends "emails/base.html" %}
 
-{% block title %}Speaker application received — {{ site_name }}{% endblock %}
+{% block title %}We received your speaker application — {{ site_name }}{% endblock %}
 
-{% block preheader %}We received your speaker application. Our selection committee will be in touch.{% endblock %}
+{% block preheader %}{{ first_name }}, your speaker application is with our programme team.{% endblock %}
 
 {% block content %}
-<h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name|default:"there" }},</h1>
-
+<h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name }},</h1>
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  JazakAllah khair for applying to speak at <strong>{{ site_name }} Ghana 2027</strong>. We got your application and we'll go through it carefully.
+  JazakAllah khair for applying to speak at <strong>{{ site_name }} Ghana 2027</strong>. We received your application{% if session_title %} for <strong>&ldquo;{{ session_title }}&rdquo;</strong>{% endif %}{% if track %} in the <strong>{{ track }}</strong> track{% endif %}, and we'll go through it carefully.
 </p>
-
-<p style="margin: 0 0 28px; font-size: 16px; line-height: 1.6; color: #334155;">
-  We'll be in touch once a decision is made — no need to follow up in the meantime.
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
+  We'll email you once a decision is made, so there's no need to follow up in the meantime.
 </p>
-
 <div style="margin: 32px 0; text-align: center;">
   <a href="{{ site_url }}" class="button">Visit Ummah Tech Fest</a>
 </div>
-
 <p style="margin: 32px 0 0; font-size: 16px; line-height: 1.6; color: #334155;">
   Baarakallahu feekum,<br>
   <strong>The {{ site_name }} Team</strong>

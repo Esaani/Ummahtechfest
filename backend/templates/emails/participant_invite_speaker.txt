@@ -1,4 +1,4 @@
-Assalamu Alaikum {{ recipient_name }},
+Assalamu Alaikum {{ first_name }},
 
 It is our honor to invite you to join us as a speaker at {{ site_name }}.
 

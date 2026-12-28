@@ -1,4 +1,4 @@
-Assalamu Alaikum {{ donor_name }},
+Assalamu Alaikum {{ first_name }},
 
 Thank you for your donation of {{ amount }} {{ currency }} to {{ site_name }}.
 

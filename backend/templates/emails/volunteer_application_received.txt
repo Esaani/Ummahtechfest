@@ -1,8 +1,9 @@
-Assalamu Alaikum {{ first_name|default:"there" }},
+Assalamu Alaikum {{ first_name }},
 
-Thank you for your interest in volunteering for {{ site_name }}. We have received your application.
+We got your application — JazakAllah khair for putting your hand up. Volunteering at {{ site_name }} Ghana 2027 is a real contribution to something the Ummah needs{% if pathway_name %}, and we've noted your interest in {{ pathway_name }}{% endif %}.
 
-Our team will review your application and get back to you soon. You can check your application status on the dashboard: {{ site_url }}/dashboard
+We go through every application ourselves, so it may take a few days. We'll email you as soon as a decision is made. In the meantime you can check your status here:
+{{ site_url }}/volunteer/status?token={{ status_token }}
 
-JazakAllah khair,
+Baarakallahu feekum,
 The {{ site_name }} Team

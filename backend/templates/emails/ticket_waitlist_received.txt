@@ -1,8 +1,10 @@
-Assalamu Alaikum {{ first_name|default:"there" }},
+Assalamu Alaikum {{ first_name }},
 
-You have successfully joined the ticket waitlist for {{ site_name }}.
+JazakAllah khair for registering for {{ site_name }} Ghana 2027. Your free seat is reserved{% if attendance_mode %} — you're joining {{ attendance_mode|lower }}{% endif %}.
 
-We will notify you as soon as more tickets become available.
+Entry is free. We'll email your joining details to this address, so there's nothing else you need to do.
 
-JazakAllah khair,
+{{ site_url }}
+
+Baarakallahu feekum,
 The {{ site_name }} Team

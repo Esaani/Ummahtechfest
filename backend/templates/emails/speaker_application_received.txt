@@ -1,8 +1,10 @@
-Assalamu Alaikum {{ first_name|default:"there" }},
+Assalamu Alaikum {{ first_name }},
 
-Thank you for applying to speak at {{ site_name }}. We have received your application.
+JazakAllah khair for applying to speak at {{ site_name }} Ghana 2027. We received your application{% if session_title %} for "{{ session_title }}"{% endif %}{% if track %} in the {{ track }} track{% endif %}, and we'll go through it carefully.
 
-Our team will review your proposal and get back to you soon. You can check your application status on the dashboard: {{ site_url }}/dashboard
+We'll email you once a decision is made, so there's no need to follow up in the meantime.
 
-JazakAllah khair,
+{{ site_url }}
+
+Baarakallahu feekum,
 The {{ site_name }} Team
