@@ -36,7 +36,7 @@ class AdminPreview extends Component {
           ['Community leaders', 'Bringing digital skills to the people they serve.', 'A network of partners to work with.']
         ].map(([title, text, leave]) => S({ title, text, leave })),
         quotes: [
-          S({ name: 'Saani Eliasu', title: 'Co-founder & Chief Developer Engineer', quote: "We're building Ummah Tech Fest 2027 so that every participant leaves with at least one AI skill they can use the very next day.", status: 'Published' }),
+          S({ name: 'Saani Eliasu', title: 'Co-founder', quote: "We're building Ummah Tech Fest 2027 so that every participant leaves with at least one AI skill they can use the very next day.", status: 'Published' }),
           S({ name: 'Salma', title: 'Event Lead', quote: 'On 15 January we want every guest to feel welcome, learn something hands-on and leave with a new connection.', status: 'Published' })
         ],
         passes: [S({ name: 'General Attendee Pass', price: '0', badge: 'Free', status: 'Open' })],
