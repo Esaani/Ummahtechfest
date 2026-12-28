@@ -37,6 +37,7 @@ class AdminPreview extends Component {
         ].map(([title, text, leave]) => S({ title, text, leave })),
         quotes: [
           S({ name: 'Saani Eliasu', title: 'Co-founder', quote: "We're building Ummah Tech Fest 2027 so that every participant leaves with at least one AI skill they can use the very next day.", status: 'Published' }),
+          S({ name: 'Mylar', title: 'Chief Developer Engineer', quote: 'We built this site so you can find the agenda, register and join online in a few taps, on any phone.', status: 'Published' }),
           S({ name: 'Salma', title: 'Event Lead', quote: 'On 15 January we want every guest to feel welcome, learn something hands-on and leave with a new connection.', status: 'Published' })
         ],
         passes: [S({ name: 'General Attendee Pass', price: '0', badge: 'Free', status: 'Open' })],
@@ -49,7 +50,7 @@ class AdminPreview extends Component {
         regs: [], gallery: [], partners: [], enquiries: [], apps: [], income: [], expenses: [],
         vroles: ['Registration desk', 'Ushering & hospitality', 'Media & photography', 'Tech support', 'Social media', 'Logistics'].map((role) => S({ role, status: 'Shown' })),
         budget: [['Pull-up banners (2)', 1200], ['Souvenirs (stickers, pens, T-shirts, bottles)', 3000], ['Food', 10000], ['Media', 500], ['Photo backdrop', 600]].map(([line, planned]) => S({ line, planned: String(planned) })),
-        staff: [S({ name: 'Saani Eliasu', title: 'Co-founder', email: '', role: 'Super admin', status: 'Active' }), S({ name: 'Salma', title: 'Event Lead', email: '', role: 'Event lead', status: 'Invited' })],
+        staff: [S({ name: 'Saani Eliasu', title: 'Co-founder', email: '', role: 'Super admin', status: 'Active' }), S({ name: 'Mylar', title: 'Chief Developer Engineer', email: '', role: 'Super admin', status: 'Invited' }), S({ name: 'Salma', title: 'Event Lead', email: '', role: 'Event lead', status: 'Invited' })],
         roles: [['Super admin', 'All sections, including Staff and Finance'], ['Event lead', 'Event details, Homepage, Speakers, Schedule, Passes, FAQ, Gallery, Volunteers'], ['Content editor', 'Homepage, Speakers, Schedule, FAQ, Team quotes, Gallery, Pages'], ['Finance officer', 'Finance; view Sponsors and Enquiries'], ['Volunteer coordinator', 'Volunteer Portal; view Registrations']].map(([role, can]) => S({ role, can })),
         pages: [['Schedule', 'On'], ['Speakers', 'On'], ['Tickets', 'On'], ['Sponsor', 'On'], ['Volunteer', 'On'], ['Gallery', 'Off'], ['Archive', 'Off'], ['Code of Conduct', 'On'], ['Privacy Policy', 'On']].map(([page, menu]) => S({ page, menu, text: '' }))
       }
