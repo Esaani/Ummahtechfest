@@ -109,6 +109,45 @@ export async function apiRequest(path, options = {}) {
   return parseResponse(response)
 }
 
+// Saves a CSV the API sends as a file. Fetched with the sign-in token, so a plain link would not work.
+export async function downloadCsv(path) {
+  const attempt = (token) => fetch(`${API_BASE}${path}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  })
+  let response = await attempt(localStorage.getItem('access_token'))
+  if (response.status === 401) {
+    try {
+      response = await attempt(await _refreshOnce())
+    } catch {
+      window.dispatchEvent(new Event('auth:session-expired'))
+    }
+  }
+  if (!response.ok) return parseResponse(response) // throws an ApiError with the server's message
+  const name = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') || '')?.[1] || 'export.csv'
+  const url = URL.createObjectURL(await response.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
+  return name
+}
+
+// ?status=&q=&page=&page_size= for the staff lists; empty values are left out.
+function listQuery({ status, excludeStatus, event, q, page, pageSize } = {}) {
+  const params = new URLSearchParams()
+  if (status) params.set('status', status)
+  if (excludeStatus) params.set('exclude_status', excludeStatus)
+  if (event) params.set('event', event)
+  if (q) params.set('q', q)
+  if (page) params.set('page', String(page))
+  if (pageSize) params.set('page_size', String(pageSize))
+  const text = params.toString()
+  return text ? `?${text}` : ''
+}
+
 const turnstileHeaders = (opts) => (opts?.turnstileToken ? { 'X-Turnstile-Token': opts.turnstileToken } : undefined)
 
 export const authApi = {
@@ -129,7 +168,16 @@ export const registrationsApi = {
   createPassType: (data) => apiRequest('/registrations/admin/pass-types/', { method: 'POST', body: data }),
   updatePassType: (id, data) => apiRequest(`/registrations/admin/pass-types/${id}/`, { method: 'PATCH', body: data }),
   deletePassType: (id) => apiRequest(`/registrations/admin/pass-types/${id}/`, { method: 'DELETE' }),
-  adminDashboardStats: () => apiRequest('/registrations/admin/dashboard/stats/'),
+  adminDashboardStats: (event) =>
+    apiRequest(`/registrations/admin/dashboard/stats/${event ? `?event=${encodeURIComponent(event)}` : ''}`),
+}
+
+export const eventApi = {
+  get: (slug) => apiRequest(`/events/${encodeURIComponent(slug)}/`),
+  current: () => apiRequest('/events/current/'),
+  adminList: () => apiRequest('/events/admin/events/'),
+  adminCreate: (data) => apiRequest('/events/admin/events/', { method: 'POST', body: data }),
+  adminUpdate: (id, data) => apiRequest(`/events/admin/events/${id}/`, { method: 'PATCH', body: data }),
 }
 
 export const outreachApi = {
@@ -138,17 +186,14 @@ export const outreachApi = {
   speakerApplicationMe: () => apiRequest('/outreach/speaker-applications/me/'),
   submitSpeakerApplication: (data, opts) => apiRequest('/outreach/speaker-applications/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
   submitTicketWaitlist: (data, opts) => apiRequest('/outreach/ticket-waitlist/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
-  adminSponsorInquiries: (status) =>
-    apiRequest(`/outreach/admin/sponsor-inquiries/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  adminSponsorInquiries: (params) => apiRequest(`/outreach/admin/sponsor-inquiries/${listQuery(params)}`),
   updateSponsorInquiry: (id, data) =>
     apiRequest(`/outreach/admin/sponsor-inquiries/${id}/`, { method: 'PATCH', body: data }),
-  adminSpeakerApplications: (status) =>
-    apiRequest(`/outreach/admin/speaker-applications/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  adminSpeakerApplications: (params) => apiRequest(`/outreach/admin/speaker-applications/${listQuery(params)}`),
   getSpeakerApplication: (id) => apiRequest(`/outreach/admin/speaker-applications/${id}/`),
   updateSpeakerApplication: (id, data) =>
     apiRequest(`/outreach/admin/speaker-applications/${id}/`, { method: 'PATCH', body: data }),
-  adminTicketWaitlist: (status) =>
-    apiRequest(`/outreach/admin/ticket-waitlist/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  adminTicketWaitlist: (params) => apiRequest(`/outreach/admin/ticket-waitlist/${listQuery(params)}`),
   updateTicketWaitlist: (id, data) =>
     apiRequest(`/outreach/admin/ticket-waitlist/${id}/`, { method: 'PATCH', body: data }),
   subscribeNewsletter: (data, opts) => apiRequest('/outreach/subscribe/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
@@ -247,8 +292,7 @@ export const volunteerApi = {
   updatePortalTask: (id, data) => apiRequest(`/volunteers/portal/tasks/${id}/`, { method: 'PATCH', body: data }),
   portalAnnouncements: () => apiRequest('/volunteers/portal/announcements/'),
 
-  adminApplications: (status) =>
-    apiRequest(`/volunteers/admin/applications/${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  adminApplications: (params) => apiRequest(`/volunteers/admin/applications/${listQuery(params)}`),
   getAdminApplication: (id) => apiRequest(`/volunteers/admin/applications/${id}/`),
   updateAdminApplication: (id, data) =>
     apiRequest(`/volunteers/admin/applications/${id}/`, { method: 'PATCH', body: data }),

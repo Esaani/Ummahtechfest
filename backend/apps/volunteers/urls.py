@@ -5,6 +5,7 @@ from apps.volunteers.admin_views import (
     AdminVolunteerAnnouncementDetailView,
     AdminVolunteerAnnouncementListView,
     AdminVolunteerApplicationDetailView,
+    AdminVolunteerApplicationExportView,
     AdminVolunteerApplicationListView,
     AdminVolunteerRoleListView,
     AdminVolunteerTaskDetailView,
@@ -33,6 +34,7 @@ urlpatterns = [
 
     # Admin
     path('admin/applications/', AdminVolunteerApplicationListView.as_view(), name='volunteer-admin-applications'),
+    path('admin/applications/export/', AdminVolunteerApplicationExportView.as_view(), name='volunteer-admin-applications-export'),
     path(
         'admin/applications/<uuid:application_id>/',
         AdminVolunteerApplicationDetailView.as_view(),

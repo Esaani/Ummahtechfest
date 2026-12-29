@@ -175,10 +175,17 @@ class TicketWaitlistStatus(models.TextChoices):
     NEW = 'new', 'New'
     CONTACTED = 'contacted', 'Contacted'
     CONVERTED = 'converted', 'Converted'
+    CONFIRMED = 'confirmed', 'Confirmed'
     CLOSED = 'closed', 'Closed'
 
 
 class TicketWaitlist(BaseModel):
+    event = models.ForeignKey(
+        'events.Event',
+        on_delete=models.PROTECT,
+        related_name='waitlist_entries',
+        db_column='event_id',
+    )
     full_name = models.CharField(max_length=200)
     email = models.EmailField(db_index=True)
     tier_interest = models.CharField(
@@ -200,15 +207,25 @@ class TicketWaitlist(BaseModel):
         default=TicketWaitlistStatus.NEW,
         db_index=True,
     )
+    # Set when staff move the entry to Confirmed; cleared if they move it back.
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    confirmed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='+',
+        db_column='confirmed_by_id',
+    )
 
     class Meta:
         db_table = 'ticket_waitlist'
         ordering = ['-created_at']
         constraints = [
             models.UniqueConstraint(
-                fields=['email'],
+                fields=['event', 'email'],
                 condition=models.Q(deleted_at__isnull=True),
-                name='unique_ticket_waitlist_email_alive',
+                name='unique_ticket_waitlist_event_email_alive',
             ),
         ]
 

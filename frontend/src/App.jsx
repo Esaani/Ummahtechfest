@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Home from './pages/Home.jsx'
 import Schedule from './pages/Schedule.jsx'
 import Tickets from './pages/Tickets.jsx'
+import EventSignup from './pages/EventSignup.jsx'
 import Sponsor from './pages/Sponsor.jsx'
 import Speakers from './pages/Speakers.jsx'
 import ApplyToSpeak from './pages/ApplyToSpeak.jsx'
@@ -67,6 +68,7 @@ function AppContent() {
               <Route path="/schedule" element={<GatedPage path={PAGES.schedule.path}><Schedule /></GatedPage>} />
               <Route path="/ghana-2026" element={<Navigate to="/" replace />} />
               <Route path="/tickets" element={<GatedPage path={PAGES.tickets.path}><Tickets /></GatedPage>} />
+              <Route path="/tickets/:slug" element={<GatedPage path={PAGES.tickets.path}><EventSignup /></GatedPage>} />
               <Route path="/sponsor" element={<Sponsor />} />
               <Route path="/speakers" element={<Speakers />} />
               <Route path="/apply-to-speak" element={<Navigate to="/speaker/apply" replace />} />

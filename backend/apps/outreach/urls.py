@@ -16,6 +16,7 @@ urlpatterns = [
         name='admin-sponsor-inquiry-detail',
     ),
     path('admin/speaker-applications/', admin_views.AdminSpeakerApplicationListView.as_view(), name='admin-speaker-applications'),
+    path('admin/speaker-applications/export/', admin_views.AdminSpeakerApplicationExportView.as_view(), name='admin-speaker-applications-export'),
     path(
         'admin/speaker-applications/<uuid:application_id>/',
         admin_views.AdminSpeakerApplicationDetailView.as_view(),

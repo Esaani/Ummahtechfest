@@ -2,12 +2,14 @@ import logging
 
 from common.turnstile import RequireTurnstile
 from rest_framework import status
+from rest_framework.exceptions import ValidationError
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.cms.sponsorship import inquiry_tier_options
+from apps.events.models import Event
 from apps.outreach.models import (
     SpeakerSessionFormat,
     SpeakerTrack,
@@ -157,15 +159,32 @@ class SpeakerApplicationCreateView(APIView):
         )
 
 
+def event_for_signup(slug):
+    """The event a sign-up is for, resolved on the server from its web address.
+
+    No address means the first event, so the sign-up form that was live before events existed keeps
+    working. A closed or unknown event is refused."""
+    if slug is not None and not isinstance(slug, str):
+        raise ValidationError({'event': ['Invalid event.']})
+    slug = (slug or '').strip()
+    event = Event.objects.filter(slug=slug).first() if slug else Event.objects.order_by('created_at', 'id').first()
+    if event is None:
+        raise ValidationError({'event': ['This event was not found.']})
+    if not event.is_open_for_signup:
+        raise ValidationError({'event': ['Sign-ups for this event are closed.']})
+    return event
+
+
 class TicketWaitlistCreateView(APIView):
     permission_classes = [AllowAny, RequireTurnstile]
     throttle_classes = [ScopedAnonRateThrottle]
     throttle_scope = 'public_form'
 
     def post(self, request):
-        serializer = TicketWaitlistCreateSerializer(data=request.data)
+        event = event_for_signup(request.data.get('event'))
+        serializer = TicketWaitlistCreateSerializer(data=request.data, context={'event': event})
         serializer.is_valid(raise_exception=True)
-        entry = serializer.save()
+        entry = serializer.save(event=event)
         logger.info('ticket_waitlist_created id=%s email=%s', entry.id, entry.email)
         monitor_event(
             'ticket_waitlist_joined',

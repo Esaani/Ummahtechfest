@@ -106,7 +106,7 @@ def _first_name(value):
 
 
 STATUS_OUTCOMES = {
-    'accepted': 'accepted', 'converted': 'accepted',
+    'accepted': 'accepted', 'converted': 'accepted', 'confirmed': 'accepted',
     'rejected': 'declined',
     'interview': 'interview',
     'under review': 'in_progress', 'submitted': 'in_progress', 'new': 'in_progress', 'contacted': 'in_progress',

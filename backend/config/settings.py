@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'apps.volunteers',
     'apps.registrations',
     'apps.cms',
+    'apps.events',
     'apps.outreach',
     'apps.payments',
 ]

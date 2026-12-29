@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { registrationsApi } from '../../api/client'
+import { eventApi, registrationsApi } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
@@ -153,14 +153,25 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [events, setEvents] = useState([])
+  const [eventSlug, setEventSlug] = useState('')
+
+  // Only people who handle submissions may list events; for anyone else the picker is simply left out.
+  useEffect(() => {
+    eventApi.adminList().then((res) => setEvents(res.data || [])).catch(() => {})
+  }, [])
 
   useEffect(() => {
+    setLoading(true)
     registrationsApi
-      .adminDashboardStats()
-      .then((res) => setStats(res.data))
+      .adminDashboardStats(eventSlug)
+      .then((res) => {
+        setStats(res.data)
+        setError(null)
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
-  }, [])
+  }, [eventSlug])
 
   const reg = stats?.registrations || {}
   const spk = stats?.speakers || {}
@@ -189,6 +200,25 @@ export default function AdminDashboard() {
 
       <EventCountdown />
 
+      {events.length > 0 && (
+        <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs w-fit">
+          Registrations for
+          <select
+            value={eventSlug}
+            onChange={(e) => setEventSlug(e.target.value)}
+            className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md"
+          >
+            <option value="">All events</option>
+            {events.map((ev) => (
+              <option key={ev.id} value={ev.slug}>{ev.name}</option>
+            ))}
+          </select>
+          <span className="text-[11px] normal-case">
+            Speakers, volunteers, donations and sponsors always show everything.
+          </span>
+        </label>
+      )}
+
       {/* ── Error banner ───────────────────────────────────── */}
       {error && (
         <div className="glass-panel rounded-xl p-4 border border-red-500/30 text-red-400 text-sm font-technical flex items-center gap-2">
@@ -203,7 +233,7 @@ export default function AdminDashboard() {
           icon="how_to_reg"
           label="Total Registrations"
           value={loading ? '…' : fmt(reg.total)}
-          sub={`${fmt(reg.free_seat || 0)} free seats · ${fmt(reg.pending)} new`}
+          sub={`${fmt(reg.confirmed || 0)} confirmed${stats?.event?.capacity ? ` of ${fmt(stats.event.capacity)} places` : ''} · ${fmt(reg.pending)} new`}
           accent
           to="submissions"
         />

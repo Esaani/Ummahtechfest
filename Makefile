@@ -10,10 +10,10 @@ build:
 	docker compose build
 
 test:
-	cd backend && .venv/bin/python manage.py test common apps.accounts apps.volunteers
+	cd backend && .venv/bin/python manage.py test common apps.accounts apps.volunteers apps.events
 
 test-backend-docker:
-	docker compose exec backend python manage.py test common apps.accounts apps.volunteers apps.registrations apps.cms apps.outreach
+	docker compose exec backend python manage.py test common apps.accounts apps.volunteers apps.registrations apps.cms apps.outreach apps.events
 
 migrate:
 	docker compose exec backend python manage.py migrate

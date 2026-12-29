@@ -16,6 +16,7 @@ from apps.registrations.serializers import (
     PassTypeAdminSerializer,
 )
 from common.admin_roles import PERM_CMS_MANAGE, PERM_SUBMISSIONS_MANAGE
+from common.csv_export import csv_response, requested_status
 from common.permissions import HasAnyAdminPermission
 from common.permissions import HasAdminPermission
 from common.telegram_monitor import monitor_event
@@ -58,13 +59,88 @@ class AdminPassTypeDetailView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+class AdminAttendeeExportView(APIView):
+    """Confirmed attendees of one event, for sharing with a venue or host.
+
+    Default: confirmed waitlist entries for the event, plus paid and approved passes. Passes are not
+    linked to events yet, so they are listed under the first event only. Email addresses are left out
+    unless ?include_email=1, so a sheet shared outside the team holds only what the other side needs.
+    ?event= is the event's web address (default: the first event); ?status= limits it to one pass
+    status and leaves the waitlist out."""
+
+    permission_classes = [HasAdminPermission]
+    admin_permission = PERM_SUBMISSIONS_MANAGE
+    CONFIRMED = (PassRegistrationStatus.PAID, PassRegistrationStatus.APPROVED)
+
+    def get(self, request):
+        from rest_framework.exceptions import ValidationError
+
+        from apps.events.models import Event
+        from apps.outreach.models import TicketWaitlist, TicketWaitlistStatus
+
+        events = Event.objects.order_by('created_at', 'id')
+        slug = request.query_params.get('event')
+        event = events.filter(slug=slug).first() if slug else events.first()
+        if event is None:
+            raise ValidationError({'event': ['This event was not found.']})
+        has_passes = event == events.first()
+
+        if 'status' in request.query_params:
+            statuses = [requested_status(request, PassRegistrationStatus.choices, None)]
+            label, with_waitlist = statuses[0], False
+        else:
+            statuses, label, with_waitlist = list(self.CONFIRMED), 'confirmed', True
+        with_email = request.query_params.get('include_email') == '1'
+
+        passes = PassRegistration.objects.none()
+        if has_passes:
+            passes = PassRegistration.objects.filter(status__in=statuses).select_related('user', 'pass_type')
+        waitlist = TicketWaitlist.objects.none()
+        if with_waitlist:
+            waitlist = TicketWaitlist.objects.filter(event=event, status=TicketWaitlistStatus.CONFIRMED)
+
+        people = [
+            (r.user.full_name, r.user.email, r.organization, r.job_title, r.pass_type.name, r.get_status_display())
+            for r in passes
+        ] + [
+            (w.full_name, w.email, w.organisation, '', f'{w.get_tier_interest_display()} (waitlist)', 'Confirmed')
+            for w in waitlist
+        ]
+        people.sort(key=lambda p: (p[0].lower(), p[1].lower()))
+        logger.info(
+            'export kind=attendees event=%s status=%s email=%s rows=%s user_id=%s',
+            event.slug, label, with_email, len(people), request.user.id,
+        )
+        header = ['Name', *(['Email'] if with_email else []), 'Organisation', 'Job title', 'Pass', 'Status']
+        return csv_response(
+            f'attendees-{event.slug}-{label}-{timezone.localdate()}.csv',
+            header,
+            (
+                [name, *([email] if with_email else []), organisation, job_title, pass_name, status_label]
+                for name, email, organisation, job_title, pass_name, status_label in people
+            ),
+        )
+
+
 class AdminDashboardStatsView(APIView):
     """Aggregate stats for the admin dashboard — one request, all panels."""
 
     permission_classes = [HasAnyAdminPermission]
 
     def get(self, request):
-        cached_data = DashboardCacheService.get_stats()
+        from rest_framework.exceptions import ValidationError
+
+        from apps.events.models import Event
+
+        # ?event= limits the registration figures to one event. Speakers, volunteers, donations and
+        # sponsors are not tied to an event, so they always show the whole platform.
+        event_slug = request.query_params.get('event') or None
+        event = None
+        if event_slug:
+            event = Event.objects.filter(slug=event_slug).first()
+            if event is None:
+                raise ValidationError({'event': ['This event was not found.']})
+        cached_data = DashboardCacheService.get_stats(event_slug)
         if cached_data:
             return Response({'data': cached_data, 'meta': {'cached': True}})
 
@@ -81,7 +157,16 @@ class AdminDashboardStatsView(APIView):
         reg_qs = PassRegistration.objects.filter(deleted_at__isnull=True)
         # Free General Attendee Pass registrations (public form) count as registrations too
         free_qs = TicketWaitlist.objects.filter(deleted_at__isnull=True)
+        if event:
+            free_qs = free_qs.filter(event=event)
+            # Passes are not linked to events yet, so they belong to the first event only.
+            if event != Event.objects.order_by('created_at', 'id').first():
+                reg_qs = reg_qs.none()
         free_total = free_qs.count()
+        confirmed_total = (
+            free_qs.filter(status=TicketWaitlistStatus.CONFIRMED).count()
+            + reg_qs.filter(status__in=[PassRegistrationStatus.PAID, PassRegistrationStatus.APPROVED]).count()
+        )
         free_new = free_qs.filter(status=TicketWaitlistStatus.NEW).count()
         reg_total = reg_qs.count() + free_total
         reg_approved = reg_qs.filter(status=PassRegistrationStatus.APPROVED).count()
@@ -148,8 +233,10 @@ class AdminDashboardStatsView(APIView):
                 'approved': reg_approved,
                 'paid': reg_paid,
                 'pending': reg_pending,
+                'confirmed': confirmed_total,
                 'trend': registration_trend,
             },
+            'event': {'slug': event.slug, 'name': event.name, 'capacity': event.capacity} if event else None,
             'speakers': {
                 'total': speaker_total,
                 'pending': speaker_pending,
@@ -173,5 +260,5 @@ class AdminDashboardStatsView(APIView):
                 'session_count': schedule_count,
             },
         }
-        DashboardCacheService.set_stats(data)
+        DashboardCacheService.set_stats(data, event_slug)
         return Response({'data': data, 'meta': {'cached': False}})

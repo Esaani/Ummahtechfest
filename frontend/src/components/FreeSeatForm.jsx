@@ -21,7 +21,7 @@ const ATTENDANCE_MODES = [
 const EMPTY = { full_name: '', email: '', phone: '', attendee_type: 'student', attendance_mode: 'in_person', organisation: '' }
 
 /** "Register now" form for the free General Attendee Pass. Success is shown only after the server confirms. */
-export default function FreeSeatForm() {
+export default function FreeSeatForm({ eventSlug = '' }) {
   const [form, setForm] = useState(EMPTY)
   const [honeypot, setHoneypot] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
@@ -44,7 +44,13 @@ export default function FreeSeatForm() {
     setSubmitting(true)
     try {
       await outreachApi.submitTicketWaitlist(
-        { ...form, full_name: form.full_name.trim(), email: form.email.trim(), website: honeypot },
+        {
+          ...form,
+          full_name: form.full_name.trim(),
+          email: form.email.trim(),
+          website: honeypot,
+          ...(eventSlug ? { event: eventSlug } : {}),
+        },
         { turnstileToken: getToken() },
       )
       setSubmittedEmail(form.email.trim())

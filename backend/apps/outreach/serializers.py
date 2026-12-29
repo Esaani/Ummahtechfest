@@ -343,7 +343,9 @@ class TicketWaitlistCreateSerializer(HoneypotSerializerMixin, serializers.ModelS
 
     def validate_email(self, value):
         value = validate_email_field(value)
-        if TicketWaitlist.objects.filter(email__iexact=value).exists():
+        # Once per event: the same person may join the waitlist of another event.
+        event = self.context['event']
+        if TicketWaitlist.objects.filter(event=event, email__iexact=value).exists():
             raise serializers.ValidationError('This email is already registered.')
         return value
 
@@ -364,17 +366,20 @@ class TicketWaitlistSerializer(serializers.ModelSerializer):
 
 class TicketWaitlistAdminSerializer(serializers.ModelSerializer):
     tier_interest_label = serializers.CharField(source='get_tier_interest_display', read_only=True)
+    event_slug = serializers.CharField(source='event.slug', read_only=True)
+    event_name = serializers.CharField(source='event.name', read_only=True)
 
     class Meta:
         model = TicketWaitlist
         fields = [
             'id', 'full_name', 'email', 'tier_interest', 'tier_interest_label',
             'phone', 'attendee_type', 'attendance_mode', 'organisation',
-            'status', 'created_at', 'updated_at',
+            'status', 'event_slug', 'event_name', 'confirmed_at', 'created_at', 'updated_at',
         ]
         read_only_fields = [
             'id', 'full_name', 'email', 'tier_interest', 'phone', 'attendee_type',
-            'attendance_mode', 'organisation', 'created_at', 'updated_at',
+            'attendance_mode', 'organisation', 'event_slug', 'event_name', 'confirmed_at',
+            'created_at', 'updated_at',
         ]
 
     def validate_status(self, value):

@@ -1,5 +1,5 @@
-import { Fragment, useCallback, useEffect, useState } from 'react'
-import { ApiError, outreachApi, volunteerApi } from '../../api/client'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { ApiError, downloadCsv, eventApi, outreachApi, volunteerApi } from '../../api/client'
 import {
   SUBMISSION_PARTNER_STATUS,
   SUBMISSION_SPEAKER_STATUS,
@@ -11,8 +11,37 @@ const TABS = [
   { id: 'partners', label: 'Sponsor inquiries', icon: 'handshake' },
   { id: 'speakers', label: 'Speaker applications', icon: 'mic' },
   { id: 'waitlist', label: 'Ticket waitlist', icon: 'confirmation_number' },
+  { id: 'confirmed', label: 'Confirmed attendees', icon: 'how_to_reg' },
   { id: 'volunteers', label: 'Volunteer applications', icon: 'volunteer_activism' },
 ]
+
+const EXPORTS = [
+  { id: 'speakers', label: 'Accepted speakers', path: '/outreach/admin/speaker-applications/export/' },
+  { id: 'volunteers', label: 'Accepted volunteers', path: '/volunteers/admin/applications/export/' },
+  {
+    id: 'attendees',
+    label: 'Confirmed attendees (names only)',
+    path: (slug) => `/registrations/admin/attendees/export/?event=${encodeURIComponent(slug)}`,
+    note: 'Confirmed people for the selected event. No email addresses, so it is safe to share with a venue.',
+  },
+  {
+    id: 'attendees-email',
+    label: 'Confirmed attendees (with email)',
+    path: (slug) => `/registrations/admin/attendees/export/?event=${encodeURIComponent(slug)}&include_email=1`,
+    note: 'Includes email addresses. Share only with people who need to contact attendees.',
+  },
+]
+
+const STATUS_BY_TAB = {
+  partners: SUBMISSION_PARTNER_STATUS,
+  speakers: SUBMISSION_SPEAKER_STATUS,
+  // Confirmed people have their own tab, so the waitlist filter does not offer "Confirmed".
+  waitlist: SUBMISSION_WAITLIST_STATUS.filter((o) => o.value !== 'confirmed'),
+  confirmed: [],
+  volunteers: VOLUNTEER_APPLICATION_STATUS,
+}
+const EVENT_TABS = ['waitlist', 'confirmed']
+const PAGE_SIZE = 25
 
 const PARTNER_STATUS = SUBMISSION_PARTNER_STATUS
 const SPEAKER_STATUS = SUBMISSION_SPEAKER_STATUS
@@ -54,6 +83,18 @@ export default function AdminSubmissions() {
   const [volunteerRoles, setVolunteerRoles] = useState([])
   const [stagedStatus, setStagedStatus] = useState({})
   const [stagedNotes, setStagedNotes] = useState({})
+  const [exporting, setExporting] = useState('')
+  const [statusFilter, setStatusFilter] = useState('')
+  const [search, setSearch] = useState('')
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+  const [meta, setMeta] = useState(null)
+  const latestRequest = useRef(0)
+  const [events, setEvents] = useState([])
+  const [eventSlug, setEventSlug] = useState('')
+  const [notice, setNotice] = useState('')
+  const [newEvent, setNewEvent] = useState(null)
+  const [savingEvent, setSavingEvent] = useState(false)
 
   useEffect(() => {
     if (tab === 'volunteers') {
@@ -64,19 +105,72 @@ export default function AdminSubmissions() {
   const load = useCallback(() => {
     setLoading(true)
     setError('')
+    const params = { status: statusFilter, q: query, page, pageSize: PAGE_SIZE }
+    const forEvent = { ...params, event: eventSlug }
     const req =
       tab === 'partners'
-        ? outreachApi.adminSponsorInquiries()
+        ? outreachApi.adminSponsorInquiries(params)
         : tab === 'speakers'
-          ? outreachApi.adminSpeakerApplications()
+          ? outreachApi.adminSpeakerApplications(params)
           : tab === 'volunteers'
-            ? volunteerApi.adminApplications()
-            : outreachApi.adminTicketWaitlist()
+            ? volunteerApi.adminApplications(params)
+            : tab === 'confirmed'
+              ? outreachApi.adminTicketWaitlist({ ...forEvent, status: 'confirmed' })
+              : outreachApi.adminTicketWaitlist({ ...forEvent, excludeStatus: 'confirmed' })
+    const mine = ++latestRequest.current
     req
-      .then((res) => setItems(res.data || []))
-      .catch((err) => setError(err instanceof ApiError ? err.message : 'Failed to load submissions'))
-      .finally(() => setLoading(false))
-  }, [tab])
+      .then((res) => {
+        if (mine !== latestRequest.current) return // a newer search or page has been asked for
+        setItems(res.data || [])
+        setMeta(res.meta || null)
+        if (res.meta && res.meta.page !== page) setPage(res.meta.page)
+      })
+      .catch((err) => {
+        if (mine === latestRequest.current) {
+          setError(err instanceof ApiError ? err.message : 'Failed to load submissions')
+        }
+      })
+      .finally(() => {
+        if (mine === latestRequest.current) setLoading(false)
+      })
+  }, [tab, statusFilter, query, page, eventSlug])
+
+  const loadEvents = useCallback(async () => {
+    try {
+      const res = await eventApi.adminList()
+      setEvents(res.data || [])
+      setEventSlug((current) => current || res.data?.[0]?.slug || '')
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Could not load events')
+    }
+  }, [])
+
+  useEffect(() => {
+    loadEvents()
+  }, [loadEvents])
+
+  // Search waits for a pause in typing, and starts again from the first page.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setQuery(search.trim())
+      setPage(1)
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [search])
+
+  const selectTab = (id) => {
+    setTab(id)
+    setStatusFilter('')
+    setSearch('')
+    setQuery('')
+    setPage(1)
+    setMeta(null)
+    setNotice('')
+  }
+
+  const filtersActive = Boolean(statusFilter || query)
+  const isWaitlist = tab === 'waitlist' || tab === 'confirmed'
+  const currentEvent = events.find((e) => e.slug === eventSlug) || null
 
   useEffect(() => {
     load()
@@ -88,8 +182,31 @@ export default function AdminSubmissions() {
     setUpdatingId(id)
     try {
       const res = await updater(id, { status, status_note: stagedNotes[id] || '' })
-      setItems((prev) => prev.map((row) => (row.id === id ? res.data : row)))
-      if (detail?.id === id) setDetail(res.data)
+      const movedTab =
+        (tab === 'waitlist' && res.data.status === 'confirmed') ||
+        (tab === 'confirmed' && res.data.status !== 'confirmed')
+      if (movedTab) {
+        // The person now belongs on the other tab, so they leave this one.
+        setItems((prev) => prev.filter((row) => row.id !== id))
+        setMeta((prev) => (prev ? { ...prev, total: Math.max(0, prev.total - 1) } : prev))
+        setExpandedId(null)
+        setDetail(null)
+        const name = res.data.full_name
+        setNotice(
+          res.data.status === 'confirmed'
+            ? `${name} is confirmed and moved to Confirmed attendees. They were sent an email.`
+            : `${name} moved back to the waitlist.`,
+        )
+        if (res.meta?.over_capacity) {
+          setNotice(
+            `${name} is confirmed, but this event now has ${res.meta.confirmed} confirmed for ${res.meta.capacity} places.`,
+          )
+        }
+        loadEvents()
+      } else {
+        setItems((prev) => prev.map((row) => (row.id === id ? res.data : row)))
+        if (detail?.id === id) setDetail(res.data)
+      }
       setStagedStatus((prev) => {
         const next = { ...prev }
         delete next[id]
@@ -154,19 +271,56 @@ export default function AdminSubmissions() {
     }
   }
 
+  const runExport = async (item) => {
+    setExporting(item.id)
+    setError('')
+    try {
+      await downloadCsv(typeof item.path === 'function' ? item.path(eventSlug) : item.path)
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'The export did not download. Please try again.')
+    } finally {
+      setExporting('')
+    }
+  }
+
   return (
     <div>
       <h1 className="headline-lg text-primary mb-2">Submissions</h1>
       <p className="body-md text-on-surface-variant mb-8 max-w-2xl">
-        Sponsor inquiries, speaker applications, ticket waitlist, and volunteer applications from the public site.
+        Sponsor inquiries, speaker applications, the ticket waitlist and confirmed attendees for each event, and volunteer applications.
       </p>
+
+      <section className="mb-8" aria-labelledby="export-heading">
+        <h2 id="export-heading" className="label-md text-on-surface-variant uppercase text-[10px] mb-2">
+          Download as CSV
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {EXPORTS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              title={item.note}
+              disabled={exporting !== '' || (typeof item.path === 'function' && !eventSlug)}
+              onClick={() => runExport(item)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-60"
+            >
+              <span className="material-symbols-outlined text-lg">download</span>
+              {exporting === item.id ? 'Preparing…' : item.label}
+            </button>
+          ))}
+        </div>
+        <p className="body-md text-on-surface-variant mt-2 max-w-2xl text-sm">
+          Contact sheets only: no biographies, abstracts or CVs. Each file holds personal data, so share it only with
+          people who need it.
+        </p>
+      </section>
 
       <div className="flex flex-wrap gap-2 mb-8">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
-            onClick={() => setTab(t.id)}
+            onClick={() => selectTab(t.id)}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg label-md transition-colors ${
               tab === t.id
                 ? 'bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold'
@@ -179,13 +333,164 @@ export default function AdminSubmissions() {
         ))}
       </div>
 
+      {EVENT_TABS.includes(tab) && (
+        <div className="mb-6">
+          <div className="flex flex-wrap items-end gap-4">
+            <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
+              Event
+              <select
+                value={eventSlug}
+                onChange={(e) => {
+                  setEventSlug(e.target.value)
+                  setPage(1)
+                  setNotice('')
+                }}
+                className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md"
+              >
+                {events.map((ev) => (
+                  <option key={ev.id} value={ev.slug}>{ev.name}</option>
+                ))}
+              </select>
+            </label>
+            {currentEvent && (
+              <p className="body-md text-on-surface-variant text-sm pb-2">
+                {currentEvent.confirmed_count} confirmed
+                {currentEvent.capacity ? ` of ${currentEvent.capacity} places` : ''} · {currentEvent.waitlist_count} on the waitlist
+                {!currentEvent.is_open_for_signup && ' · sign-ups closed'}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => setNewEvent(newEvent ? null : { name: '', capacity: '' })}
+              className="px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20"
+            >
+              {newEvent ? 'Cancel' : 'Add event'}
+            </button>
+          </div>
+          {currentEvent && (
+            <p className="body-md text-on-surface-variant text-xs mt-2">
+              Sign-up page for this event: <code>/tickets/{currentEvent.slug}</code>
+            </p>
+          )}
+          {newEvent && (
+            <form
+              className="flex flex-wrap items-end gap-4 mt-4 p-4 border border-outline-variant/30 rounded-xl"
+              onSubmit={async (e) => {
+                e.preventDefault()
+                setSavingEvent(true)
+                setError('')
+                try {
+                  const res = await eventApi.adminCreate({
+                    name: newEvent.name,
+                    ...(newEvent.capacity ? { capacity: Number(newEvent.capacity) } : {}),
+                  })
+                  await loadEvents()
+                  setEventSlug(res.data.slug)
+                  setPage(1)
+                  setNewEvent(null)
+                  setNotice(`${res.data.name} was added. Its sign-up page is /tickets/${res.data.slug}.`)
+                } catch (err) {
+                  const detail = err instanceof ApiError ? Object.values(err.details || {}).flat()[0] : null
+                  setError(detail || (err instanceof ApiError ? err.message : 'The event was not added.'))
+                } finally {
+                  setSavingEvent(false)
+                }
+              }}
+            >
+              <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
+                Event name
+                <input
+                  required
+                  minLength={3}
+                  maxLength={200}
+                  value={newEvent.name}
+                  onChange={(e) => setNewEvent({ ...newEvent, name: e.target.value })}
+                  className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md w-72 max-w-full"
+                />
+              </label>
+              <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
+                Places (optional)
+                <input
+                  type="number"
+                  min={1}
+                  value={newEvent.capacity}
+                  onChange={(e) => setNewEvent({ ...newEvent, capacity: e.target.value })}
+                  className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md w-32"
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={savingEvent}
+                className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-60"
+              >
+                {savingEvent ? 'Adding…' : 'Add event'}
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-end gap-4 mb-6">
+        <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
+          Search
+          <input
+            type="search"
+            value={search}
+            maxLength={100}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Name, email, organisation"
+            className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md w-64 max-w-full"
+          />
+        </label>
+        {tab !== 'confirmed' && (
+        <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
+          Status
+          <select
+            value={statusFilter}
+            onChange={(e) => {
+              setStatusFilter(e.target.value)
+              setPage(1)
+            }}
+            className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md"
+          >
+            <option value="">All statuses</option>
+            {STATUS_BY_TAB[tab].map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
+        </label>
+        )}
+        {filtersActive && (
+          <button
+            type="button"
+            onClick={() => {
+              setStatusFilter('')
+              setSearch('')
+              setQuery('')
+              setPage(1)
+            }}
+            className="px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20"
+          >
+            Clear filters
+          </button>
+        )}
+        {meta && meta.total > 0 && (
+          <p className="body-md text-on-surface-variant text-sm ml-auto" aria-live="polite">
+            Showing {(meta.page - 1) * meta.page_size + 1}–{Math.min(meta.page * meta.page_size, meta.total)} of {meta.total}
+          </p>
+        )}
+      </div>
+
+      {notice && <p className="mb-4 p-3 rounded-lg bg-primary-fixed/15 body-md" role="status">{notice}</p>}
       {error && <p className="mb-4 p-3 rounded-lg bg-error/10 body-md" role="alert">{error}</p>}
 
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : items.length === 0 ? (
         <div className="glass-panel p-10 rounded-2xl text-center">
-          <p className="body-md text-on-surface-variant">No submissions yet.</p>
+          <p className="body-md text-on-surface-variant">
+            {filtersActive ? 'Nothing matches these filters.' : 'No submissions yet.'}
+          </p>
         </div>
       ) : (
         <div className="overflow-x-auto">
@@ -206,7 +511,7 @@ export default function AdminSubmissions() {
                     <th className="py-3 pr-4">Track</th>
                   </>
                 )}
-                {tab === 'waitlist' && (
+                {isWaitlist && (
                   <>
                     <th className="py-3 pr-4">Name</th>
                     <th className="py-3 pr-4">Email</th>
@@ -264,7 +569,7 @@ export default function AdminSubmissions() {
                         <td className="py-4 pr-4">{row.track_label || row.track}</td>
                       </>
                     )}
-                    {tab === 'waitlist' && (
+                    {isWaitlist && (
                       <>
                         <td className="py-4 pr-4 font-medium text-primary">{row.full_name}</td>
                         <td className="py-4 pr-4">
@@ -506,7 +811,7 @@ export default function AdminSubmissions() {
                                 </div>
                               )}
 
-                              {tab === 'waitlist' && (
+                              {isWaitlist && (
                                 <div className="space-y-6">
                                   <div className="space-y-1">
                                     <label className="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Waitlist Interest</label>
@@ -730,6 +1035,30 @@ export default function AdminSubmissions() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {meta && meta.total_pages > 1 && (
+        <nav className="flex items-center justify-between gap-4 mt-6" aria-label="Pages">
+          <button
+            type="button"
+            disabled={loading || meta.page <= 1}
+            onClick={() => setPage(meta.page - 1)}
+            className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-50"
+          >
+            Previous
+          </button>
+          <span className="body-md text-on-surface-variant text-sm">
+            Page {meta.page} of {meta.total_pages}
+          </span>
+          <button
+            type="button"
+            disabled={loading || meta.page >= meta.total_pages}
+            onClick={() => setPage(meta.page + 1)}
+            className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-50"
+          >
+            Next
+          </button>
+        </nav>
       )}
 
     </div>

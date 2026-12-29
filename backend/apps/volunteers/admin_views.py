@@ -1,5 +1,8 @@
+import logging
+
 from django.conf import settings
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -18,8 +21,12 @@ from apps.volunteers.serializers import (
     VolunteerTaskAdminSerializer,
 )
 from common.admin_roles import PERM_SUBMISSIONS_MANAGE
+from common.admin_lists import paginated, status_filter
+from common.csv_export import csv_response, requested_status
 from common.email_service import send_templated_email
 from common.permissions import HasAdminPermission
+
+logger = logging.getLogger('ummah_tech_fest')
 
 
 class AdminVolunteerApplicationListView(APIView):
@@ -32,16 +39,41 @@ class AdminVolunteerApplicationListView(APIView):
                 'user', 'assigned_role', 'profile_image_asset', 'cv_asset'
             )
             .prefetch_related('preferred_roles')
-            .order_by('-created_at')
+            .order_by('-created_at', 'id')
         )
-        status_filter = request.query_params.get('status')
-        if status_filter:
-            qs = qs.filter(status=status_filter)
-        return Response({
-            'data': VolunteerApplicationAdminSerializer(
-                qs, many=True, context={'request': request}
-            ).data,
-        })
+        chosen = status_filter(request, VolunteerApplicationStatus.choices)
+        if chosen:
+            qs = qs.filter(status=chosen)
+        return paginated(
+            request, qs,
+            lambda rows: VolunteerApplicationAdminSerializer(rows, many=True, context={'request': request}).data,
+            ('full_name', 'email', 'user__email', 'user__first_name', 'user__last_name'),
+        )
+
+
+class AdminVolunteerApplicationExportView(APIView):
+    """A contact sheet for organisers: no CV, photo, motivation or availability. Accepted by default."""
+
+    permission_classes = [HasAdminPermission]
+    admin_permission = PERM_SUBMISSIONS_MANAGE
+
+    def get(self, request):
+        chosen = requested_status(request, VolunteerApplicationStatus.choices, VolunteerApplicationStatus.ACCEPTED)
+        qs = (
+            VolunteerApplication.objects.filter(status=chosen)
+            .select_related('user', 'assigned_role')
+            .order_by('created_at')
+        )
+        logger.info('export kind=volunteers status=%s rows=%s user_id=%s', chosen, qs.count(), request.user.id)
+        return csv_response(
+            f'volunteers-{chosen}-{timezone.localdate()}.csv',
+            ['Name', 'Email', 'Phone', 'City', 'Country', 'Assigned role', 'Status'],
+            (
+                [a.applicant_name, a.applicant_email, a.phone, a.city, a.country,
+                 a.assigned_role.name if a.assigned_role_id else '', a.get_status_display()]
+                for a in qs
+            ),
+        )
 
 
 class AdminVolunteerApplicationDetailView(APIView):
