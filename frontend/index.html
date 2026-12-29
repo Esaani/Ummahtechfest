@@ -2,13 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZRYTC2KEN"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-JZRYTC2KEN');
+      // Analytics must never see private links (status, reset, invite, payment) or the staff site.
+      (function () {
+        var id = 'G-JZRYTC2KEN';
+        function isPrivate() {
+          return location.hostname.indexOf('staff.') === 0 ||
+            /^\/(admin|login|reset-password|accept-invite|volunteer\/status|donate\/verify)/.test(location.pathname) ||
+            /[?&](token|reference|trxref|email)=/i.test(location.search);
+        }
+        // Checked again on every hit, for navigation inside the app
+        Object.defineProperty(window, 'ga-disable-' + id, { get: isPrivate });
+        if (isPrivate()) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', id, { page_referrer: document.referrer.split('?')[0] });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(s);
+      })();
     </script>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta name="google-site-verification" content="AmahhAs5pa-bLkJhMSaClOXGcmSwI9rURpXRlVqsyyY" />

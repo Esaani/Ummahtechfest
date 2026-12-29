@@ -4,6 +4,7 @@ import logging
 
 from apps.cms.models import FeaturedSpeaker
 from apps.cms.services import CmsCacheService
+from apps.cms.services import publish_speaker_photo
 from apps.outreach.models import SpeakerApplication, SpeakerApplicationStatus
 
 logger = logging.getLogger('ummah_tech_fest')
@@ -32,7 +33,7 @@ def sync_featured_speaker_from_application(application):
         featured.name = application.full_name
         featured.role = _speaker_role_line(application)
         featured.bio = application.bio
-        featured.image_asset = application.profile_image_asset
+        featured.image_asset = publish_speaker_photo(application.profile_image_asset)
         featured.image_url = ''
         # Seed the LinkedIn link from the application, but never overwrite one an admin has set.
         applicant_linkedin = (application.linkedin_url or '').strip()

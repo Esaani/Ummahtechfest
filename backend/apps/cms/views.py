@@ -1,5 +1,12 @@
 import logging
 
+import mimetypes
+
+from django.core import signing
+from django.http import Http404
+from django.views import View
+from common.media_views import SAFE_INLINE_TYPES
+from common.private_storage import LINK_MAX_AGE_SECONDS, SIGNING_SALT, get_media_storage, is_private_name
 from django.core.cache import cache
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
@@ -210,6 +217,30 @@ class PrivateMediaServeView(APIView):
                 {'error': {'code': 'SERVER_ERROR', 'message': 'Could not serve file.'}},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
+
+
+class SignedMediaServeView(View):
+    """Serves an applicant file to whoever holds a fresh signed link (only staff APIs hand them out)."""
+
+    def get(self, request, token):
+        try:
+            name = signing.loads(token, salt=SIGNING_SALT, max_age=LINK_MAX_AGE_SECONDS)
+        except signing.BadSignature:
+            raise Http404() from None
+        storage = get_media_storage()
+        if not is_private_name(name) or not storage.exists(name):
+            raise Http404()
+        content_type = mimetypes.guess_type(name)[0] or 'application/octet-stream'
+        inline = content_type in SAFE_INLINE_TYPES
+        response = FileResponse(
+            storage.open(name, 'rb'),
+            content_type=content_type if inline else 'application/octet-stream',
+            as_attachment=not inline,
+            filename=name.rsplit('/', 1)[-1],
+        )
+        response['X-Content-Type-Options'] = 'nosniff'
+        response['Cache-Control'] = 'private, no-store'
+        return response
 
 
 def _published_speakers():

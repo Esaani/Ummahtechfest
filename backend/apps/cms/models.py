@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 from common.models import BaseModel
+from common.private_storage import get_media_storage
 
 
 class CmsPage(models.TextChoices):
@@ -60,7 +61,7 @@ class MediaAsset(BaseModel):
     title = models.CharField(max_length=200, blank=True)
     alt_text = models.CharField(max_length=255, blank=True)
     folder = models.CharField(max_length=64, default='general', db_index=True)
-    file = models.FileField(upload_to=cms_media_upload_path)
+    file = models.FileField(upload_to=cms_media_upload_path, storage=get_media_storage)
     mime_type = models.CharField(max_length=120, blank=True)
     file_size = models.PositiveIntegerField(default=0)
     uploaded_by = models.ForeignKey(

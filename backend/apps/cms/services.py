@@ -1,6 +1,11 @@
 import logging
+import os
+import uuid
 
 from django.core.cache import cache
+from django.core.files.base import ContentFile
+
+from apps.cms.models import MediaAsset
 
 logger = logging.getLogger('ummah_tech_fest')
 
@@ -69,3 +74,19 @@ class CmsCacheService:
     def invalidate_sponsorship(cls):
         cache.delete(cls.sponsorship_key())
         logger.info('cms_cache_invalidated resource=sponsorship')
+
+
+def publish_speaker_photo(source):
+    """Public copy of an applicant's photo, so a published speaker card never uses the private file."""
+    if not source or not source.is_private:
+        return source
+    marker = f'speaker-photo:{source.pk}'
+    existing = MediaAsset.objects.filter(title=marker, is_private=False).first()
+    if existing:
+        return existing
+    ext = os.path.splitext(source.file.name)[1].lower()
+    copy = MediaAsset(title=marker, folder='speakers', mime_type=source.mime_type, file_size=source.file_size)
+    with source.file.open('rb') as handle:
+        copy.file.save(f'{uuid.uuid4().hex}{ext}', ContentFile(handle.read()), save=False)
+    copy.save()
+    return copy
