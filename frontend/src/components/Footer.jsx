@@ -48,7 +48,12 @@ export default function Footer() {
           <div className="flex gap-3 mb-4">
             <SocialIcons linkClassName="w-10 h-10 flex items-center justify-center border border-white/25 text-white hover:bg-primary-fixed hover:border-primary-fixed hover:text-on-primary-fixed transition-colors" />
           </div>
-          <p className="text-sm text-white/75">@ummahtechfest</p>
+          <p className="text-sm text-white/75 mb-1">@ummahtechfest</p>
+          <p className="text-sm text-white/75">
+            <a className="hover:text-primary-fixed underline underline-offset-2" href="mailto:marketing@ummahtechfest.com">marketing@ummahtechfest.com</a>
+            {' · '}
+            <a className="hover:text-primary-fixed" href="tel:+233240863405">+233 24 086 3405</a>
+          </p>
         </div>
 
         {/* Newsletter */}
@@ -88,7 +93,7 @@ export default function Footer() {
 
       <div className="border-t border-white/15">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
-          <p className="text-xs text-white/65">© {new Date().getFullYear()} Ummah Tech Fest Ghana. Crafted with Iman and Innovation.</p>
+          <p className="text-xs text-white/65">© 2027 Ummah Tech Fest Ghana. Crafted with Iman and Innovation.</p>
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs">
             <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/sponsor">Sponsor</Link></li>
             <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/volunteer">Volunteer</Link></li>

@@ -15,6 +15,13 @@ const PATHWAYS = [
   },
 ]
 
+const PERKS = [
+  { title: 'Certificate', text: 'A volunteer certificate from Ummah Tech Fest.' },
+  { title: 'Network', text: 'Meet speakers, partners and the organising team.' },
+  { title: 'Experience', text: 'Real event experience for your CV.' },
+  { title: 'Souvenirs', text: 'Ummah Tech Fest T-shirt and stickers.' },
+]
+
 export default function Volunteer() {
   return (
     <main>
@@ -43,6 +50,23 @@ export default function Volunteer() {
         ))}
       </section>
       </div>
+
+      <section className="bg-white py-16 md:py-20 px-margin-mobile md:px-margin-desktop" aria-labelledby="volunteer-perks">
+        <div className="max-w-container-max mx-auto">
+          <div className="text-center mb-10">
+            <p className="section-eyebrow mb-3">What you get</p>
+            <h2 id="volunteer-perks" className="headline-lg text-primary">More than a day out</h2>
+          </div>
+          <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PERKS.map((p) => (
+              <div key={p.title} className="card-cut bg-surface-container-high p-6">
+                <dt className="headline-sm text-primary-ink mb-2">{p.title}</dt>
+                <dd className="body-md text-on-surface-variant">{p.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <div className="bg-primary-fixed py-16 md:py-20 px-margin-mobile md:px-margin-desktop">
       <section className="card-cut bg-white p-10 text-center max-w-3xl mx-auto" data-aos="zoom-in">

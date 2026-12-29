@@ -13,39 +13,24 @@ import { cmsMediaUrl } from '../utils/mediaUrl'
 const DEFAULT_HERO = {
   badge: 'ACCRA, GHANA • JAN 15, 2027',
   headline: 'The Future of',
-  headline_highlight: 'Muslim Tech',
-  headline_suffix: 'Excellence',
+  headline_highlight: 'Work with AI',
+  headline_suffix: '',
   subtitle:
-    "Join developers, innovators, and visionaries for a gathering of Muslim tech talent. Bridging tradition and transformation in the heart of West Africa.",
-  subtitle_mobile: "Join innovators for a gathering of Muslim tech talent in Accra.",
+    "An afternoon of expert talks, a panel discussion and a hands-on AI workshop for students, professionals and founders across Africa.",
+  subtitle_mobile: "Expert talks, a panel and a hands-on AI workshop in Accra.",
   video_url: '',
   poster_url: '',
 }
 
 const DEFAULT_WHY_BUILD = {
-  title: 'Why we',
-  title_highlight: 'build',
+  eyebrow: "Who's in the room",
+  title: 'Built for everyone shaping',
+  title_highlight: "Africa's AI future.",
   cards: [
-    {
-      title: "We've always been pioneers",
-      text: "Algebra. Medicine. Optics. Two-thirds of the stars bear names we gave them. From the stars to the algorithm — we've always led.",
-      image_url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop',
-    },
-    {
-      title: 'Owning the platform shift',
-      text: 'Bricks to bytes. Factories to platforms. The greatest opportunity of our lifetime is here, and we intend to own it.',
-      image_url: '',
-    },
-    {
-      title: 'We are the guardians of tech',
-      text: "We are guardians of mankind. It's our responsibility to ensure technology serves humanity the right way.",
-      image_url: '',
-    },
-    {
-      title: 'Ummah is the standard',
-      text: "Pioneers. Category-defining founders. Legendary engineers. Excellence isn't the goal — it's the entry requirement.",
-      image_url: '',
-    },
+    { title: 'Students', text: 'Getting ready for a job market reshaped by AI.', leave_with: 'a practical AI skill you can use tomorrow.' },
+    { title: 'Young professionals', text: 'Using AI to work smarter in the roles they have today.', leave_with: 'tools to save hours every week.' },
+    { title: 'Founders', text: 'Building products and businesses with AI at the core.', leave_with: 'ideas and contacts to grow faster.' },
+    { title: 'Community leaders', text: 'Bringing digital skills to the people they serve.', leave_with: 'a network of partners to work with.' },
   ],
 }
 
@@ -59,6 +44,9 @@ const WHY_CARD_FALLBACKS = [
   { match: /standard/i, src: '/assets/images/ummah-standard.jpg' },
 ]
 
+/** Gallery stays off until real event photos are ready (owner's PDF, 2026-12-28). */
+const SHOW_GALLERY = false
+
 const GALLERY_IMAGES = [
   { src: '/assets/images/platform-shift.jpg', alt: 'Attendees at Ummah Tech Fest' },
   { src: '/assets/images/ghana-2026-event.jpg', alt: 'Speaker on the Ummah Tech Fest main stage' },
@@ -68,15 +56,15 @@ const GALLERY_IMAGES = [
 ]
 
 const DEFAULT_PARTNERS = {
-  title: 'Global Partners & Sponsors',
+  title: 'Partners & Supporters',
   names: [],
 }
 
 const DEFAULT_CTA = {
-  badge: 'Open applications',
-  headline: 'Ready to build the future?',
-  body: 'Register for a free account, then apply to speak or volunteer for Ummah Tech Fest Ghana 2027.',
-  button_text: 'APPLY TO VOLUNTEER',
+  badge: '',
+  headline: 'Build it with us',
+  body: '',
+  button_text: '',
   button_url: '/volunteer/apply',
 }
 
@@ -234,7 +222,7 @@ export default function Home() {
                 const imgSrc = src
                   ? src.startsWith('http') ? `${src}${src.includes('?') ? '&' : '?'}w=800` : src
                   : undefined
-                if (!imgSrc) return <div className="aspect-video bg-forest" aria-hidden="true" />
+                if (!imgSrc) return null
                 return (
                   <SkeletonImage
                     src={imgSrc}
@@ -248,6 +236,12 @@ export default function Home() {
               <div className="p-6 md:p-8 text-center">
                 <h4 className="headline-sm text-primary mb-3 text-lg md:text-xl">{card.title}</h4>
                 <p className="body-md text-on-surface-variant text-sm md:text-base">{card.text}</p>
+                {card.leave_with && (
+                  <p className="mt-4 text-sm text-primary">
+                    <span className="font-technical font-bold uppercase tracking-widest text-[11px] block mb-1">You&apos;ll leave with</span>
+                    {card.leave_with}
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -259,7 +253,7 @@ export default function Home() {
       <AgendaPreview />
       <Waitlist />
       <AttendeeVoices />
-      <Gallery />
+      {SHOW_GALLERY && <Gallery />}
       <FinalCta cta={finalCta} onDonateClick={() => setIsDonationModalOpen(true)} />
       <DonationModal isOpen={isDonationModalOpen} onClose={() => setIsDonationModalOpen(false)} />
     </main>
@@ -282,8 +276,8 @@ function AttendeeVoices() {
     <section className="bg-primary-fixed py-16 md:py-24 overflow-hidden">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="mb-10 md:mb-14 text-center" data-aos="fade-up">
-          <p className="section-eyebrow mb-3">From our community</p>
-          <h2 className="headline-lg text-on-primary-fixed">Attendee voices</h2>
+          <p className="section-eyebrow mb-3">What we&apos;re building for you</p>
+          <h2 className="headline-lg text-on-primary-fixed">From our team</h2>
         </div>
         <div className={`grid grid-cols-1 gap-6 md:gap-8 ${voices.length >= 3 ? 'md:grid-cols-3' : voices.length === 2 ? 'md:grid-cols-2' : 'max-w-xl mx-auto'}`}>
           {voices.map((v, i) => (
@@ -449,11 +443,7 @@ function Speakers() {
   )
 }
 
-const FALLBACK_AGENDA = [
-  { day: '01', title: 'Genesis: Opening Keynote', desc: 'Building Ethical Tech for the Ummah', time: '09:00 AM' },
-  { day: '02', title: 'The Hackathon Begins', desc: '24 Hours of Intensive Building', time: 'LIVE NOW', live: true },
-  { day: '03', title: 'Future Horizons', desc: 'Awards & Closing Iftar', time: '06:00 PM' },
-]
+const FALLBACK_AGENDA = []
 
 function AgendaPreview() {
   const [items, setItems] = useState(FALLBACK_AGENDA)
@@ -482,11 +472,15 @@ function AgendaPreview() {
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div className="text-center mb-10 md:mb-14" data-aos="fade-up">
           <p className="section-eyebrow mb-3">Programme</p>
-          <h2 className="headline-lg text-primary mb-4">The Blueprint</h2>
+          <h2 className="headline-lg text-primary mb-4">One afternoon. Real skills.</h2>
           <p className="body-md text-on-surface-variant text-sm md:text-base max-w-2xl mx-auto">
-            Three days of intensive learning, networking, and spiritual growth in the heart of Accra.
+            Talks, a panel discussion and a hands-on AI workshop. Here is how the afternoon runs.
           </p>
         </div>
+        {items.length === 0 && (
+          <p className="text-center text-on-surface-variant">The agenda will be published soon.</p>
+        )}
+        {items.length > 0 && (
         <div className="max-w-3xl mx-auto border-t border-outline-variant" data-aos="fade-up">
           {items.map((a, i) => (
             <div key={i} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-8 py-5 border-b border-outline-variant">
@@ -502,6 +496,7 @@ function AgendaPreview() {
             </div>
           ))}
         </div>
+        )}
         <div className="text-center mt-10">
           <Link to="/schedule" className="inline-flex items-center gap-3 border border-primary text-primary hover:bg-primary hover:text-white transition-colors px-8 py-3 uppercase tracking-widest font-technical font-bold text-xs md:text-sm">
             Full schedule
@@ -559,7 +554,7 @@ function FinalCta({ cta, onDonateClick }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <Link to="/sponsor" className={cardClass}>
             <h3 className="headline-sm text-primary mb-2">Sponsor &rarr;</h3>
-            <p className="text-sm text-on-surface-variant">Put your brand in front of Africa&apos;s next generation of tech talent.</p>
+            <p className="text-sm text-on-surface-variant">Put your brand in front of Africa&apos;s next AI talent.</p>
           </Link>
           <Link to="/speaker/apply" className={cardClass}>
             <h3 className="headline-sm text-primary mb-2">Speak &rarr;</h3>
@@ -567,7 +562,7 @@ function FinalCta({ cta, onDonateClick }) {
           </Link>
           <Link to="/volunteer/apply" className={cardClass}>
             <h3 className="headline-sm text-primary mb-2">Volunteer &rarr;</h3>
-            <p className="text-sm text-on-surface-variant">Help run the event and meet the community.</p>
+            <p className="text-sm text-on-surface-variant">Help run the day and meet the community.</p>
           </Link>
           <button type="button" onClick={onDonateClick} className={`${cardClass} cursor-pointer`}>
             <h3 className="headline-sm text-primary mb-2">Donate &rarr;</h3>

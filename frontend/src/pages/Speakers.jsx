@@ -30,7 +30,7 @@ export default function Speakers() {
             Inspiring voices, <span className="text-primary-fixed">real impact</span>
           </h1>
           <p className="text-white/80 text-base md:text-lg">
-            Meet the people leading our conversations, panels and hands-on sessions.
+            Meet the people leading our panel discussion and hands-on AI workshop.
           </p>
         </div>
       </section>
