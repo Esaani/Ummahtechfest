@@ -13,6 +13,8 @@ import DonateVerify from './pages/DonateVerify.jsx'
 import Volunteer from './pages/Volunteer.jsx'
 import VolunteerApply from './pages/VolunteerApply.jsx'
 import VolunteerStatus from './pages/VolunteerStatus.jsx'
+import Archive from './pages/Archive.jsx'
+import { CodeOfConduct, Privacy, Terms } from './pages/Legal.jsx'
 import GatedPage from './components/GatedPage.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -70,6 +72,10 @@ function AppContent() {
               <Route path="/tickets" element={<GatedPage path={PAGES.tickets.path}><Tickets /></GatedPage>} />
               <Route path="/tickets/:slug" element={<GatedPage path={PAGES.tickets.path}><EventSignup /></GatedPage>} />
               <Route path="/sponsor" element={<Sponsor />} />
+              <Route path="/archive" element={<GatedPage path={PAGES.archive.path}><Archive /></GatedPage>} />
+              <Route path="/code-of-conduct" element={<GatedPage path={PAGES.codeOfConduct.path}><CodeOfConduct /></GatedPage>} />
+              <Route path="/privacy" element={<GatedPage path={PAGES.privacy.path}><Privacy /></GatedPage>} />
+              <Route path="/terms" element={<GatedPage path={PAGES.terms.path}><Terms /></GatedPage>} />
               <Route path="/speakers" element={<Speakers />} />
               <Route path="/apply-to-speak" element={<Navigate to="/speaker/apply" replace />} />
               <Route path="/speaker/apply" element={<ApplyToSpeak />} />

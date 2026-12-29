@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { outreachApi } from '../api/client.js'
 import logo from '../assets/logo.png'
+import { PAGES } from '../config/pages'
 import SocialIcons from './SocialIcons.jsx'
 import { useTurnstile } from './useTurnstile.jsx'
 import { isValidEmail } from '../utils/formValidation'
@@ -12,6 +13,9 @@ export default function Footer() {
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
   const { widget: turnstile, getToken, reset: resetTurnstile } = useTurnstile()
+
+  // Policy links appear once their pages are switched on in config/pages.js
+  const policyLinks = [PAGES.codeOfConduct, PAGES.privacy, PAGES.terms].filter((p) => p.live)
 
   async function handleSubscribe(e) {
     e.preventDefault()
@@ -98,6 +102,9 @@ export default function Footer() {
             <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/sponsor">Sponsor</Link></li>
             <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/volunteer">Volunteer</Link></li>
             <li><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to="/speaker/apply">Apply to speak</Link></li>
+            {policyLinks.map((p) => (
+              <li key={p.path}><Link className="text-white/75 hover:text-primary-fixed underline underline-offset-2" to={p.path}>{p.title}</Link></li>
+            ))}
           </ul>
         </div>
       </div>

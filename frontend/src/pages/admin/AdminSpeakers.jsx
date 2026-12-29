@@ -10,6 +10,9 @@ const emptyForm = {
   linkedin_url: '',
   x_url: '',
   instagram_url: '',
+  facebook_url: '',
+  tiktok_url: '',
+  whatsapp_url: '',
   image_url: '',
   image_asset: null,
   image_preview: '',
@@ -26,6 +29,9 @@ function payloadFromForm(form) {
     linkedin_url: form.linkedin_url.trim(),
     x_url: form.x_url.trim(),
     instagram_url: form.instagram_url.trim(),
+    facebook_url: form.facebook_url.trim(),
+    tiktok_url: form.tiktok_url.trim(),
+    whatsapp_url: form.whatsapp_url.trim(),
     bio: form.bio,
     sort_order: form.sort_order,
     is_published: form.is_published,
@@ -70,6 +76,9 @@ export default function AdminSpeakers() {
       linkedin_url: s.linkedin_url || '',
       x_url: s.x_url || '',
       instagram_url: s.instagram_url || '',
+      facebook_url: s.facebook_url || '',
+      tiktok_url: s.tiktok_url || '',
+      whatsapp_url: s.whatsapp_url || '',
       image_url: s.image_url || '',
       image_asset: s.image_asset || null,
       image_preview: s.image || '',
@@ -138,7 +147,7 @@ export default function AdminSpeakers() {
               ))}
             </select>
           </label>
-          {[['linkedin_url', 'LinkedIn link'], ['x_url', 'X (Twitter) link'], ['instagram_url', 'Instagram link']].map(([key, label]) => (
+          {[['linkedin_url', 'LinkedIn link'], ['x_url', 'X (Twitter) link'], ['instagram_url', 'Instagram link'], ['facebook_url', 'Facebook link'], ['tiktok_url', 'TikTok link'], ['whatsapp_url', 'WhatsApp link']].map(([key, label]) => (
             <label key={key} className="block">
               <span className="label-md text-on-surface-variant mb-1 block">{label} <span className="font-normal">(optional)</span></span>
               <input

@@ -57,6 +57,20 @@ export default function Speakers() {
               </div>
             </div>
           ))}
+          {!loading && !loadError && speakers.length > 0 && !speakers.some((s) => s.group === 'moderator') && (
+            <div className="mt-20 md:mt-28 text-center">
+              <p className="section-eyebrow mb-3">Hosting the day</p>
+              <h2 className="headline-lg text-primary mb-10 md:mb-12">MC &amp; moderator</h2>
+              <ul className="flex flex-wrap justify-center gap-6">
+                {['Master of Ceremonies', 'Panel moderator'].map((role) => (
+                  <li key={role} className="card-cut w-[44vw] max-w-[240px] sm:w-[230px] bg-surface-container-high px-4 py-8">
+                    <p className="font-headline font-bold text-primary">{role}</p>
+                    <p className="mt-2 text-sm text-on-surface-variant">To be announced</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="text-center mt-16">
             <Link to="/speaker/apply" className="inline-flex items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-colors px-8 py-3 uppercase tracking-widest font-technical font-bold text-xs md:text-sm">
               Apply to speak

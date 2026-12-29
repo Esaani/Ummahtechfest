@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SPEAKER_GROUPS, groupSpeakers } from './speakerGroups'
+import { SPEAKER_GROUPS, groupSpeakers, keynoteFirst, speakerTag } from './speakerGroups'
 
 describe('groupSpeakers', () => {
   const s = (name, group) => ({ id: name, name, group })
@@ -22,6 +22,15 @@ describe('groupSpeakers', () => {
   })
 
   it('exposes the same values the backend accepts', () => {
-    expect(SPEAKER_GROUPS.map((g) => g.value).sort()).toEqual(['moderator', 'panelist', 'speaker', 'workshop'])
+    expect(SPEAKER_GROUPS.map((g) => g.value).sort()).toEqual(['keynote', 'moderator', 'panelist', 'speaker', 'workshop'])
+  })
+})
+
+describe('speaker role tags', () => {
+  it('tags keynote speakers and puts them first', () => {
+    const out = keynoteFirst([{ name: 'a', group: 'panelist' }, { name: 'b', group: 'keynote' }])
+    expect(out.map((x) => x.name)).toEqual(['b', 'a'])
+    expect(speakerTag(out[0])).toBe('Keynote speaker')
+    expect(speakerTag({ group: 'speaker' })).toBe('')
   })
 })

@@ -1,9 +1,11 @@
 import SkeletonImage from './SkeletonImage'
 import SpeakerSocials from './SpeakerSocials'
+import { speakerTag } from '../config/speakerGroups'
 
 /** Lime-framed speaker photo with name and role below (design prototype). */
 export default function SpeakerCard({ speaker, onClick, className = '', showSocials = false }) {
   const image = speaker.image || speaker.img || ''
+  const tag = speakerTag(speaker)
   return (
     <div className={`self-start ${className}`}>
     <button
@@ -30,6 +32,9 @@ export default function SpeakerCard({ speaker, onClick, className = '', showSoci
       <div className="pt-4 text-center">
         <h4 className="font-headline text-base md:text-lg font-bold text-primary mb-1 group-hover:text-primary-ink transition-colors duration-300">{speaker.name}</h4>
         <p className="text-sm text-on-surface-variant">{speaker.role}</p>
+        {tag && (
+          <span className="inline-block mt-2 bg-forest text-primary-fixed px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest">{tag}</span>
+        )}
       </div>
     </button>
     {showSocials && <SpeakerSocials speaker={speaker} />}

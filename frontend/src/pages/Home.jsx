@@ -8,6 +8,7 @@ import SpeakerBioModal from '../components/SpeakerBioModal'
 import SpeakerCard from '../components/SpeakerCard'
 import GeneralPassCard, { GENERAL_PASS } from '../components/GeneralPassCard'
 import { useCmsSections } from '../hooks/useCmsSections'
+import { keynoteFirst } from '../config/speakerGroups'
 import { cmsMediaUrl } from '../utils/mediaUrl'
 
 const DEFAULT_HERO = {
@@ -355,7 +356,7 @@ function Speakers() {
       .finally(() => setLoading(false))
   }, [])
 
-  const displaySpeakers = speakers.length > 0 ? speakers : DEFAULT_SPEAKERS
+  const displaySpeakers = speakers.length > 0 ? keynoteFirst(speakers) : DEFAULT_SPEAKERS
 
   const scrollBy = (direction) => {
     const el = scrollRef.current

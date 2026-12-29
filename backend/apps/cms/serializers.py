@@ -131,7 +131,7 @@ class FeaturedSpeakerPublicSerializer(serializers.ModelSerializer):
         model = FeaturedSpeaker
         fields = [
             'id', 'name', 'role', 'bio', 'image', 'group',
-            'linkedin_url', 'x_url', 'instagram_url', 'sort_order',
+            'linkedin_url', 'x_url', 'instagram_url', 'facebook_url', 'tiktok_url', 'whatsapp_url', 'sort_order',
         ]
 
     def get_image(self, obj):
@@ -150,7 +150,7 @@ class FeaturedSpeakerAdminSerializer(serializers.ModelSerializer):
         model = FeaturedSpeaker
         fields = [
             'id', 'name', 'role', 'bio', 'image_url', 'image_asset', 'image', 'group',
-            'linkedin_url', 'x_url', 'instagram_url',
+            'linkedin_url', 'x_url', 'instagram_url', 'facebook_url', 'tiktok_url', 'whatsapp_url',
             'sort_order', 'is_published', 'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'image', 'created_at', 'updated_at']

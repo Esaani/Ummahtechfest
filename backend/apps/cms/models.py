@@ -90,6 +90,7 @@ class SponsorTier(models.TextChoices):
 
 class SpeakerGroup(models.TextChoices):
     SPEAKER = 'speaker', 'Speaker'
+    KEYNOTE = 'keynote', 'Keynote speaker'
     PANELIST = 'panelist', 'Panelist'
     WORKSHOP = 'workshop', 'Workshop facilitator'
     MODERATOR = 'moderator', 'MC & moderator'
@@ -131,6 +132,9 @@ class FeaturedSpeaker(BaseModel):
     linkedin_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
     x_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
     instagram_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
+    facebook_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
+    tiktok_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
+    whatsapp_url = models.URLField(blank=True, max_length=500, validators=[validate_web_url])
     sort_order = models.PositiveIntegerField(default=0)
     is_published = models.BooleanField(default=True, db_index=True)
 

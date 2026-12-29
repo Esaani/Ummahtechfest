@@ -44,6 +44,38 @@ export const PAGES = {
       { to: '/sponsor', label: 'Become a sponsor' },
     ],
   },
+  archive: {
+    path: '/archive',
+    title: 'Past events',
+    live: false,
+    icon: 'photo_library',
+    headline: 'Past events',
+    message: 'Photos and highlights from earlier editions will appear here.',
+  },
+  codeOfConduct: {
+    path: '/code-of-conduct',
+    title: 'Code of Conduct',
+    live: false,
+    icon: 'handshake',
+    headline: 'Code of Conduct',
+    message: 'Our Code of Conduct is being finalised.',
+  },
+  privacy: {
+    path: '/privacy',
+    title: 'Privacy Policy',
+    live: false,
+    icon: 'lock',
+    headline: 'Privacy Policy',
+    message: 'Our Privacy Policy is being finalised.',
+  },
+  terms: {
+    path: '/terms',
+    title: 'Terms',
+    live: false,
+    icon: 'description',
+    headline: 'Terms',
+    message: 'Our Terms are being finalised.',
+  },
 }
 
 /** Lookup by route path */
