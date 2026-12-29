@@ -73,7 +73,7 @@ class VerifyPaymentView(APIView):
 
     def get(self, request, reference):
         with transaction.atomic():
-            payment = Payment.objects.select_for_update().filter(reference=reference).select_related(
+            payment = Payment.objects.select_for_update(of=('self',)).filter(reference=reference).select_related(
                 'pass_registration',
                 'pass_registration__pass_type',
                 'donation',

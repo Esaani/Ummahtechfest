@@ -55,7 +55,9 @@ docker compose -f docker-compose.prod.yml exec backend python manage.py migrate 
 
 Migrations in this update (all additive, safe to re-run):
 
-- `cms.0011` speaker groups and social links
+- `cms.0011` to `cms.0013` speaker groups (including keynote), social links, private file storage
+- `events.0001` to `events.0003` events; creates the first event with **no date, venue or time**
+- `outreach.0010` to `outreach.0012` existing free-seat sign-ups are attached to that first event
 - `outreach.0008` free-seat registration details (phone, attendee type, mode, organisation)
 - `outreach.0009` sponsor enquiry "interested in" and phone
 - `volunteers.0006` guest volunteer applications (email identifies the person; existing applications are backfilled from their account)
@@ -74,6 +76,24 @@ docker compose -f docker-compose.prod.yml exec backend python manage.py update_e
 Also delete the "Test" partner in Admin → Sponsors (it appears in the homepage logo strip).
 
 If the nginx config changed, reload it (`sudo nginx -t && sudo systemctl reload nginx`) after adding the staff server block.
+
+### After the containers are up
+
+1. **Event details:** Staff site → Submissions → select the event → **Edit details**. Fill date, venue, time and format.
+   The Schedule page hides its facts strip and "Getting there" until these are set.
+2. **Move applicant files out of public storage.** The first command only lists them. The second copies each file to the
+   server and then **permanently deletes the public copy**, so take the media backup below first and read the list.
+   ```bash
+   docker compose -f docker-compose.prod.yml exec backend python manage.py secure_applicant_files
+   docker compose -f docker-compose.prod.yml exec backend python manage.py secure_applicant_files --apply
+   ```
+   Then purge the Cloudflare cache for `media.ummahtechfest.com`.
+3. **Back up the media volume, now and on a schedule.** Applicant files live only there, not in the database or R2.
+   ```bash
+   docker volume ls | grep utf_media     # confirm the volume name
+   docker run --rm -v ummahtechfest_utf_media:/m:ro -v "$PWD/..":/b alpine tar czf /b/utf-media-$(date +%F).tgz -C /m .
+   ```
+   Store the archive somewhere private and off this server.
 
 ## 3. Verify (do these in order)
 
