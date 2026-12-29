@@ -222,3 +222,14 @@ class CurrentEventTest(APITestCase):
     def test_none_when_there_are_no_events(self):
         Event.all_objects.all().delete()
         self.assertIsNone(self.client.get(self.URL).json()['data'])
+
+    def test_time_and_format_are_public_and_staff_can_set_them(self):
+        user = staff(AdminRole.CONTENT_MANAGER, 'cms@example.com')
+        self.client.force_authenticate(user)
+        event = Event.objects.get(slug=FIRST_EVENT_SLUG)
+        res = self.client.patch(f'{EVENTS}{event.id}/', {'time_label': '1:30 - 4:00 PM GMT', 'format_label': 'In person + online'}, format='json')
+        self.assertEqual(res.status_code, 200, res.content)
+        self.client.force_authenticate(None)
+        data = self.client.get(self.URL).json()['data']
+        self.assertEqual(data['time_label'], '1:30 - 4:00 PM GMT')
+        self.assertEqual(data['format_label'], 'In person + online')

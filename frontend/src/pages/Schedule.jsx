@@ -41,7 +41,9 @@ export default function Schedule() {
   }, [])
   const facts = [
     event?.starts_on && { label: 'Date', value: formatDay(event.starts_on) },
+    event?.time_label && { label: 'Time', value: event.time_label },
     event?.venue && { label: 'Venue', value: event.venue },
+    event?.format_label && { label: 'Format', value: event.format_label },
   ].filter(Boolean)
 
   // One afternoon: every published session in time order (no day tabs or track filters).
@@ -92,7 +94,7 @@ export default function Schedule() {
 
       {facts.length > 0 && (
         <section className="bg-primary-fixed py-10 md:py-14" aria-label="Event facts">
-          <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+          <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {facts.map((g) => (
               <div key={g.label} className="card-cut bg-white px-5 py-5 text-center">
                 <p className="font-technical text-[11px] font-bold uppercase tracking-[0.18em] text-on-surface-variant">{g.label}</p>

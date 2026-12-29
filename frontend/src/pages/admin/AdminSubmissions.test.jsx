@@ -5,6 +5,7 @@ import AdminSubmissions from './AdminSubmissions'
 
 const waitlist = vi.fn()
 const updateEntry = vi.fn()
+const adminUpdate = vi.fn()
 
 const EVENTS = [
   { id: 'e1', name: 'First Fest', slug: 'first-fest', capacity: 100, is_open_for_signup: true, confirmed_count: 4, waitlist_count: 9 },
@@ -16,7 +17,7 @@ vi.mock('../../api/client', () => {
   return {
     ApiError,
     downloadCsv: vi.fn(),
-    eventApi: { adminList: () => Promise.resolve({ data: EVENTS }), adminCreate: vi.fn() },
+    eventApi: { adminList: () => Promise.resolve({ data: EVENTS }), adminCreate: vi.fn(), adminUpdate: (...a) => adminUpdate(...a) },
     outreachApi: {
       adminSponsorInquiries: vi.fn().mockResolvedValue({ data: [], meta: null }),
       adminSpeakerApplications: vi.fn().mockResolvedValue({ data: [], meta: null }),
@@ -126,5 +127,21 @@ describe('Events on the waitlist and confirmed tabs', () => {
     await user.click(await screen.findByRole('button', { name: /apply|save|update/i }))
     expect(await screen.findByText(/is confirmed and moved to Confirmed attendees/)).toBeInTheDocument()
     expect(screen.queryByText('Person 1')).not.toBeInTheDocument()
+  })
+
+  it('lets staff set the date, venue, time and format of an event', async () => {
+    adminUpdate.mockResolvedValue({ data: EVENTS[0] })
+    const user = userEvent.setup()
+    render(<AdminSubmissions />)
+    await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
+    await user.click(await screen.findByRole('button', { name: 'Edit details' }))
+    await user.type(screen.getByLabelText('Venue'), 'Accra AI Community Centre')
+    await user.type(screen.getByLabelText(/^Time, as the public/), '1:30 - 4:00 PM GMT')
+    await user.click(screen.getByRole('button', { name: 'Save details' }))
+    await waitFor(() => expect(adminUpdate).toHaveBeenCalled())
+    const [id, body] = adminUpdate.mock.calls[0]
+    expect(id).toBe('e1')
+    expect(body).toMatchObject({ venue: 'Accra AI Community Centre', time_label: '1:30 - 4:00 PM GMT', starts_on: null, capacity: 100 })
+    expect(await screen.findByText(/First Fest was updated/)).toBeInTheDocument()
   })
 })

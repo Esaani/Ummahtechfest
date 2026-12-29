@@ -16,6 +16,8 @@ class Event(BaseModel):
     starts_on = models.DateField(null=True, blank=True)
     ends_on = models.DateField(null=True, blank=True)
     venue = models.CharField(max_length=255, blank=True)
+    time_label = models.CharField(max_length=80, blank=True, help_text='As shown to the public, e.g. 1:30 - 4:00 PM GMT')
+    format_label = models.CharField(max_length=80, blank=True, help_text='As shown to the public, e.g. In person + online')
     capacity = models.PositiveIntegerField(null=True, blank=True)
     is_open_for_signup = models.BooleanField(default=True)
 
