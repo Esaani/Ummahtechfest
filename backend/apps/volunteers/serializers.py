@@ -303,13 +303,15 @@ class VolunteerTaskAdminSerializer(serializers.ModelSerializer):
 class VolunteerAnnouncementAdminSerializer(serializers.ModelSerializer):
     target_role_id = serializers.UUIDField(write_only=True, required=False, allow_null=True)
     target_role_name = serializers.CharField(source='target_role.name', read_only=True, default=None)
+    # So the edit form can keep the audience it already has.
+    role_id = serializers.UUIDField(source='target_role_id', read_only=True)
     posted_by_name = serializers.SerializerMethodField()
 
     class Meta:
         model = VolunteerAnnouncement
         fields = [
             'id', 'title', 'body', 'is_published',
-            'target_role_id', 'target_role_name',
+            'target_role_id', 'role_id', 'target_role_name',
             'posted_by_name', 'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'target_role_name', 'posted_by_name', 'created_at', 'updated_at']

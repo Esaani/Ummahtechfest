@@ -39,6 +39,10 @@ EMAIL_TEMPLATES = {
         'subject': '{first_name}, will you be joining us?',
         'template': 'emails/waitlist_confirm_request.html',
     },
+    'volunteer_announcement': {
+        'subject': '{first_name}, {announcement_title}',
+        'template': 'emails/volunteer_announcement.html',
+    },
     'password_reset': {
         'subject': '{first_name}, reset your Ummah Tech Fest password',
         'template': 'emails/password_reset.html',
@@ -150,6 +154,7 @@ def send_templated_email(template_key, to_email, context=None):
 
     subject = meta['subject'].format_map(_SafeDict({
         'first_name': ctx.get('first_name', ''),
+        'announcement_title': ctx.get('announcement_title', ''),
         'submission_type_lower': str(ctx.get('submission_type') or 'application').lower(),
     })).replace(' ,', ',').strip()
     msg = EmailMultiAlternatives(

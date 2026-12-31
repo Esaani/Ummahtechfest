@@ -11,7 +11,6 @@ import {
 import AdminDashboard from './AdminDashboard.jsx'
 import AdminDonations from './AdminDonations.jsx'
 import AdminEvents from './AdminEvents.jsx'
-import AdminPasses from './AdminPasses.jsx'
 import AdminSchedule from './AdminSchedule.jsx'
 import AdminSubmissions from './AdminSubmissions.jsx'
 import AdminSpeakers from './AdminSpeakers.jsx'
@@ -58,14 +57,6 @@ export default function AdminPortal() {
               element={
                 <AdminRoute permission={PERM_CMS_MANAGE}>
                   <AdminAttendeeVoices />
-                </AdminRoute>
-              }
-            />
-            <Route
-              path="passes"
-              element={
-                <AdminRoute permission={PERM_CMS_MANAGE}>
-                  <AdminPasses />
                 </AdminRoute>
               }
             />

@@ -1,0 +1,18 @@
+{% extends "emails/base.html" %}
+
+{% block title %}{{ announcement_title }} — {{ site_name }}{% endblock %}
+
+{% block preheader %}{{ first_name }}, a message for the volunteer team.{% endblock %}
+
+{% block content %}
+<h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name }},</h1>
+<p style="margin: 0 0 12px; font-size: 18px; font-weight: 700; color: #0f172a;">{{ announcement_title }}</p>
+<div style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">{{ announcement_body|linebreaks }}</div>
+<p style="margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #64748b;">
+  You're getting this because you're on the volunteer team. If you have a question, just reply to this email.
+</p>
+<p style="margin: 32px 0 0; font-size: 16px; line-height: 1.6; color: #334155;">
+  Baarakallahu feekum,<br>
+  <strong>The {{ site_name }} Team</strong>
+</p>
+{% endblock %}

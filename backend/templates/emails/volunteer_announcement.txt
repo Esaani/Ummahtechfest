@@ -1,0 +1,10 @@
+{% autoescape off %}Assalamu Alaikum {{ first_name }},
+
+{{ announcement_title }}
+
+{{ announcement_body }}
+
+You're getting this because you're on the volunteer team. If you have a question, just reply to this email.
+
+Baarakallahu feekum,
+The {{ site_name }} Team{% endautoescape %}

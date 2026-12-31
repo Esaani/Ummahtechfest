@@ -129,19 +129,31 @@ const QUICK_ACTIONS = [
 
 // ─── event countdown ───────────────────────────────────────────────────────────
 
-const EVENT_START = new Date('2027-01-15T00:00:00Z')
-
-function EventCountdown() {
-  const days = Math.ceil((EVENT_START.getTime() - Date.now()) / 86400000)
-  const headline =
-    days > 1 ? `${days} days to go` : days === 1 ? '1 day to go' : days === 0 ? 'Event starts today' : 'Event has started'
+// Dates are plain days; Ghana is on UTC.
+function EventCountdown({ event }) {
+  if (!event) return null
+  const day = (iso) => new Date(`${iso}T00:00:00Z`)
+  const long = (iso) => day(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  const today = new Date()
+  today.setUTCHours(0, 0, 0, 0)
+  let headline = 'No date set yet'
+  if (event.starts_on) {
+    const days = Math.round((day(event.starts_on) - today) / 86400000)
+    if (days > 1) headline = `${days} days to go`
+    else if (days === 1) headline = '1 day to go'
+    else if (days === 0) headline = 'Event starts today'
+    else headline = day(event.ends_on || event.starts_on) < today ? 'Event has ended' : 'Happening now'
+  }
+  const dates = [event.starts_on && long(event.starts_on), event.ends_on && event.ends_on !== event.starts_on && long(event.ends_on)]
+    .filter(Boolean)
+    .join(' to ')
   return (
     <div className="card-cut bg-forest-deep text-white px-6 md:px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div>
         <p className="font-technical text-[11px] font-bold uppercase tracking-[0.18em] text-primary-fixed">Countdown</p>
         <p className="mt-1 font-headline text-3xl md:text-4xl font-bold">{headline}</p>
       </div>
-      <p className="text-sm text-white/75 md:text-right">Ummah Tech Fest Ghana 2027 · 15–17 January 2027</p>
+      <p className="text-sm text-white/75 md:text-right">{[event.name, dates].filter(Boolean).join(' · ')}</p>
     </div>
   )
 }
@@ -155,6 +167,11 @@ export default function AdminDashboard() {
   const [error, setError] = useState(null)
   const [events, setEvents] = useState([])
   const [eventSlug, setEventSlug] = useState('')
+  const [currentEvent, setCurrentEvent] = useState(null)
+
+  useEffect(() => {
+    eventApi.current().then((res) => setCurrentEvent(res.data)).catch(() => {})
+  }, [])
 
   // Only people who handle submissions may list events; for anyone else the picker is simply left out.
   useEffect(() => {
@@ -198,7 +215,7 @@ export default function AdminDashboard() {
         </p>
       </div>
 
-      <EventCountdown />
+      <EventCountdown event={events.find((ev) => ev.slug === eventSlug) || currentEvent} />
 
       {events.length > 0 && (
         <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs w-fit">
@@ -464,10 +481,10 @@ export default function AdminDashboard() {
         <SectionTitle icon="donut_large" title="Registration Status Breakdown" to="submissions" />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
-            { label: 'Total', value: reg.total, color: 'text-on-surface' },
-            { label: 'Pending / Under Review', value: reg.pending, color: 'text-[var(--secondary-ink)]' },
-            { label: 'Approved', value: reg.approved, color: 'text-[var(--primary-ink)]' },
-            { label: 'Paid', value: reg.paid, color: 'text-blue-400' },
+            { label: 'Not asked yet', value: reg.not_asked, color: 'text-on-surface' },
+            { label: 'Asked, not confirmed', value: reg.asked, color: 'text-[var(--secondary-ink)]' },
+            { label: 'Confirmed', value: reg.confirmed, color: 'text-[var(--primary-ink)]' },
+            { label: 'Declined', value: reg.declined, color: 'text-on-surface-variant' },
           ].map((item) => (
             <div
               key={item.label}

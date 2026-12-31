@@ -85,3 +85,13 @@ class DashboardPerEventTest(TestCase):
         self.assertEqual(self.stats(event=self.first.slug)['registrations']['paid'], 1)
         self.assertEqual(self.stats(event='second-summit')['registrations']['paid'], 0)
         self.assertEqual(self.stats(event=self.first.slug)['registrations']['confirmed'], 2)  # waitlist 1 + paid pass 1
+
+    def test_waitlist_is_broken_down_by_where_people_have_got_to(self):
+        from django.utils import timezone
+        TicketWaitlist.objects.filter(email='f0@example.com').update(invited_at=timezone.now())
+        TicketWaitlist.objects.filter(email='f1@example.com').update(status=TicketWaitlistStatus.DECLINED)
+        cache.clear()
+        figures = self.stats(event=self.first.slug)['registrations']
+        self.assertEqual(
+            (figures['not_asked'], figures['asked'], figures['confirmed'], figures['declined']), (1, 1, 1, 1),
+        )

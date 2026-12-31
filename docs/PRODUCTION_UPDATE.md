@@ -60,6 +60,7 @@ Migrations in this update (all additive, safe to re-run):
 - `outreach.0010` to `outreach.0012` existing free-seat sign-ups are attached to that first event
 - `outreach.0013` adds the waitlist "Will you be joining us?" fields (new columns only)
 - `outreach.0014` adds where a waitlist entry came from (new columns only)
+- `volunteers.0007` records who has been emailed each volunteer announcement (new table only)
 - `outreach.0008` free-seat registration details (phone, attendee type, mode, organisation)
 - `outreach.0009` sponsor enquiry "interested in" and phone
 - `volunteers.0006` guest volunteer applications (email identifies the person; existing applications are backfilled from their account)
@@ -128,7 +129,7 @@ If the nginx config changed, reload it (`sudo nginx -t && sudo systemctl reload 
 
 - Duplicate-email messages ("already registered") still reveal that an email is in the system.
 - The volunteer status link carries its token in the URL.
-- The paid-pass database tables and admin Passes page still exist (the public side is gone). Dropping the tables is a separate, destructive change.
+- The paid-pass database tables and API still exist (the public side and the staff Passes page are gone). Dropping the tables is a separate, destructive change.
 - Moving applicant files into a separate private storage prefix, and per-account login lockout.
 
 ## Asking the waitlist to confirm
@@ -151,3 +152,10 @@ Phone numbers are tidied to `+233...` form. A number Excel has rounded (`2.33241
 left empty and listed in the preview; format the phone column as Text before saving to avoid that.
 It previews first. `approved`, `pending`, `pending_approval`, `waitlist` or blank come in as **New**; other statuses are
 left out. People already on that event's list are not changed, and no email is sent.
+
+## Emailing volunteers
+
+Staff site > Announcements. **Email volunteers** shows how many accepted volunteers would get it and sends nothing
+until you press **Send emails**. Each person gets an announcement once. These emails share the `RSVP_HOURLY_LIMIT`
+cap with the waitlist emails, and need the `celery` container running. Volunteer tasks are hidden (the volunteer
+portal has no sign-in); their data is kept.

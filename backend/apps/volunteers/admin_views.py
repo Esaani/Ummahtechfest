@@ -4,9 +4,11 @@ from django.conf import settings
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.volunteers import announcement_email
 from apps.volunteers.models import (
     VolunteerAnnouncement,
     VolunteerApplication,
@@ -269,6 +271,25 @@ class AdminVolunteerAnnouncementListView(APIView):
             {'data': VolunteerAnnouncementAdminSerializer(announcement).data},
             status=status.HTTP_201_CREATED,
         )
+
+
+class AdminVolunteerAnnouncementEmailView(APIView):
+    """Emails one announcement to the accepted volunteers it is meant for. A dry run (the default) sends nothing."""
+
+    permission_classes = [HasAdminPermission]
+    admin_permission = PERM_SUBMISSIONS_MANAGE
+
+    def post(self, request, announcement_id):
+        announcement = get_object_or_404(VolunteerAnnouncement.objects, id=announcement_id)
+        if not announcement.is_published:
+            raise ValidationError({'announcement': ['Publish this announcement before emailing it.']})
+        result = announcement_email.plan(announcement)
+        # Anything but a clear "false" is a preview: emails go out only when asked for outright.
+        if request.data.get('dry_run', True) is not False:
+            return Response({'data': {**result, 'sent': 0}})
+        sent = announcement_email.send(announcement)
+        logger.info('announcement_emailed id=%s count=%s user_id=%s', announcement.id, sent, request.user.id)
+        return Response({'data': {**result, 'sent': sent}})
 
 
 class AdminVolunteerAnnouncementDetailView(APIView):

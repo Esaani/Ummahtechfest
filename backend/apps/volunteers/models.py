@@ -279,3 +279,25 @@ class VolunteerAnnouncement(BaseModel):
 
     def __str__(self):
         return self.title
+
+
+class VolunteerAnnouncementDelivery(BaseModel):
+    """One announcement emailed to one volunteer. It is what stops anyone getting the same email twice."""
+
+    announcement = models.ForeignKey(
+        VolunteerAnnouncement, on_delete=models.CASCADE, related_name='deliveries', db_column='announcement_id',
+    )
+    application = models.ForeignKey(
+        VolunteerApplication, on_delete=models.CASCADE, related_name='announcement_deliveries',
+        db_column='application_id',
+    )
+
+    class Meta:
+        db_table = 'volunteer_announcement_deliveries'
+        indexes = [models.Index(fields=['created_at'], name='vol_ann_delivery_created_idx')]
+        constraints = [
+            models.UniqueConstraint(
+                fields=['announcement', 'application'], condition=models.Q(deleted_at__isnull=True),
+                name='unique_announcement_delivery',
+            ),
+        ]

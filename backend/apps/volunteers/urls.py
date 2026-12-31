@@ -3,6 +3,7 @@ from django.urls import path
 from apps.volunteers.admin_views import (
     AdminAcceptedVolunteerListView,
     AdminVolunteerAnnouncementDetailView,
+    AdminVolunteerAnnouncementEmailView,
     AdminVolunteerAnnouncementListView,
     AdminVolunteerApplicationDetailView,
     AdminVolunteerApplicationExportView,
@@ -49,5 +50,10 @@ urlpatterns = [
         'admin/announcements/<uuid:announcement_id>/',
         AdminVolunteerAnnouncementDetailView.as_view(),
         name='volunteer-admin-announcement-detail',
+    ),
+    path(
+        'admin/announcements/<uuid:announcement_id>/email/',
+        AdminVolunteerAnnouncementEmailView.as_view(),
+        name='volunteer-admin-announcement-email',
     ),
 ]

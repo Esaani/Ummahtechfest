@@ -14,6 +14,7 @@ from django.utils import timezone
 
 from apps.events.models import Event
 from apps.outreach.models import TicketWaitlist, TicketWaitlistStatus, WaitlistReply
+from common.bulk_email import MAX_BATCH, SECONDS_BETWEEN_EMAILS, hourly_room
 from common.tasks import send_email_task
 
 logger = logging.getLogger('ummah_tech_fest')
@@ -21,8 +22,6 @@ logger = logging.getLogger('ummah_tech_fest')
 INVITE = 'invite'
 REMINDER = 'reminder'
 REMIND_AFTER = timedelta(days=3)
-MAX_BATCH = 100
-SECONDS_BETWEEN_EMAILS = 20  # keeps a full batch inside Celery's one-hour redelivery window
 ASKABLE = (TicketWaitlistStatus.NEW, TicketWaitlistStatus.CONTACTED)
 
 
@@ -38,14 +37,6 @@ def eligible(event, kind):
     else:
         qs = qs.filter(invited_at__isnull=True)
     return qs.order_by('created_at', 'id')
-
-
-def hourly_room():
-    since = timezone.now() - timedelta(hours=1)
-    # all_objects: an email already sent still counts if its entry was deleted afterwards
-    used = TicketWaitlist.all_objects.filter(invited_at__gte=since).count()
-    used += TicketWaitlist.all_objects.filter(reminded_at__gte=since).count()
-    return max(0, settings.RSVP_HOURLY_LIMIT - used)
 
 
 def plan(event, kind):

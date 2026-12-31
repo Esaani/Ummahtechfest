@@ -174,6 +174,10 @@ class AdminDashboardStatsView(APIView):
         reg_total = reg_qs.count() + free_total
         reg_approved = reg_qs.filter(status=PassRegistrationStatus.APPROVED).count()
         reg_paid = reg_qs.filter(status=PassRegistrationStatus.PAID).count()
+        unconfirmed = free_qs.filter(status__in=[TicketWaitlistStatus.NEW, TicketWaitlistStatus.CONTACTED])
+        reg_not_asked = unconfirmed.filter(invited_at__isnull=True).count()
+        reg_asked = unconfirmed.filter(invited_at__isnull=False).count()
+        reg_declined = free_qs.filter(status=TicketWaitlistStatus.DECLINED).count()
         reg_pending = reg_qs.filter(
             status__in=[PassRegistrationStatus.SUBMITTED, PassRegistrationStatus.UNDER_REVIEW]
         ).count() + free_new
@@ -235,6 +239,9 @@ class AdminDashboardStatsView(APIView):
                 'free_seat': free_total,
                 'approved': reg_approved,
                 'paid': reg_paid,
+                'not_asked': reg_not_asked,
+                'asked': reg_asked,
+                'declined': reg_declined,
                 'pending': reg_pending,
                 'confirmed': confirmed_total,
                 'trend': registration_trend,

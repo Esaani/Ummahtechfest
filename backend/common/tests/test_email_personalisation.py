@@ -8,6 +8,7 @@ SAMPLE = {
     'speaker_application_received': {'full_name': 'Amina Yusuf', 'session_title': 'Ethical AI in Practice', 'track': 'Ethical AI'},
     'volunteer_application_received': {'first_name': 'Amina', 'pathway_name': 'Ushers', 'status_token': 'tok123'},
     'ticket_waitlist_received': {'full_name': 'Amina Yusuf', 'attendance_mode': 'In person'},
+    'volunteer_announcement': {'first_name': 'Amina', 'announcement_title': 'Briefing', 'announcement_body': 'Meet at 8.'},
     'password_reset': {'first_name': 'Amina', 'reset_url': 'https://x/reset', 'expiry_hours': 1},
     'submission_status_updated': {'name': 'Amina Yusuf', 'submission_type': 'Speaker Application', 'status_label': 'Accepted'},
     'donation_received': {'donor_name': 'Amina Yusuf', 'amount': '50.00', 'currency': 'GHS'},

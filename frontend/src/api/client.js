@@ -310,6 +310,7 @@ export const volunteerApi = {
   updateAdminTask: (id, data) => apiRequest(`/volunteers/admin/tasks/${id}/`, { method: 'PATCH', body: data }),
   deleteAdminTask: (id) => apiRequest(`/volunteers/admin/tasks/${id}/`, { method: 'DELETE' }),
   adminAnnouncements: () => apiRequest('/volunteers/admin/announcements/'),
+  emailAdminAnnouncement: (id, data) => apiRequest(`/volunteers/admin/announcements/${id}/email/`, { method: 'POST', body: data }),
   createAdminAnnouncement: (data) => apiRequest('/volunteers/admin/announcements/', { method: 'POST', body: data }),
   updateAdminAnnouncement: (id, data) =>
     apiRequest(`/volunteers/admin/announcements/${id}/`, { method: 'PATCH', body: data }),
