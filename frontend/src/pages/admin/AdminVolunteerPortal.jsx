@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ApiError, volunteerApi } from '../../api/client'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 function formatDate(iso) {
   if (!iso) return '—'
@@ -103,6 +105,7 @@ export default function AdminVolunteerPortal() {
   const [notice, setNotice] = useState('')
   const [ask, setAsk] = useState(null) // a previewed send, waiting for staff to approve it
   const [asking, setAsking] = useState(false)
+  const pages = usePagination(announcements)
 
   useEffect(() => {
     volunteerApi.adminRoles().then((r) => setRoles(r.data || [])).catch(() => {})
@@ -155,6 +158,7 @@ export default function AdminVolunteerPortal() {
         setAnnouncements((prev) => prev.map((a) => (a.id === editingAnn.id ? res.data : a)))
       } else {
         const res = await volunteerApi.createAdminAnnouncement(payload)
+        pages.reveal(res.data?.id)
         setAnnouncements((prev) => [res.data, ...prev])
       }
       setShowAnnForm(false)
@@ -225,94 +229,97 @@ export default function AdminVolunteerPortal() {
               <p className="body-md text-on-surface-variant">No announcements yet.</p>
             </div>
           ) : (
-            <div className="space-y-4">
-              {announcements.map((ann) => (
-                <div key={ann.id} className="glass-card p-6 rounded-2xl border border-outline-variant/30">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-3 flex-wrap mb-1">
-                        <h3 className="font-semibold body-md text-on-surface">{ann.title}</h3>
-                        {ann.target_role_name ? (
-                          <span className="text-xs border border-primary/30 text-primary px-2 py-0.5 rounded-full">
-                            {ann.target_role_name}
-                          </span>
-                        ) : (
-                          <span className="text-xs border border-outline-variant/40 text-on-surface-variant px-2 py-0.5 rounded-full">
-                            All volunteers
-                          </span>
+            <>
+              <div className="space-y-4">
+                {pages.items.map((ann) => (
+                  <div key={ann.id} className="glass-card p-6 rounded-2xl border border-outline-variant/30">
+                    <div className="flex items-start gap-4">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-3 flex-wrap mb-1">
+                          <h3 className="font-semibold body-md text-on-surface">{ann.title}</h3>
+                          {ann.target_role_name ? (
+                            <span className="text-xs border border-primary/30 text-primary px-2 py-0.5 rounded-full">
+                              {ann.target_role_name}
+                            </span>
+                          ) : (
+                            <span className="text-xs border border-outline-variant/40 text-on-surface-variant px-2 py-0.5 rounded-full">
+                              All volunteers
+                            </span>
+                          )}
+                          {!ann.is_published && (
+                            <span className="text-xs border border-error/40 text-error px-2 py-0.5 rounded-full">
+                              Draft
+                            </span>
+                          )}
+                        </div>
+                        <p className="body-md text-on-surface-variant text-sm whitespace-pre-wrap">{ann.body}</p>
+                        <p className="mt-2 text-xs text-on-surface-variant">{formatDate(ann.created_at)}</p>
+                        {ann.is_published && ask?.id !== ann.id && (
+                          <button
+                            type="button"
+                            disabled={asking}
+                            onClick={() => emailAnnouncement(ann, true)}
+                            className="admin-btn mt-3 flex items-center gap-2"
+                          >
+                            <span className="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
+                            Email volunteers
+                          </button>
                         )}
-                        {!ann.is_published && (
-                          <span className="text-xs border border-error/40 text-error px-2 py-0.5 rounded-full">
-                            Draft
-                          </span>
+                        {ask?.id === ann.id && (
+                          <div className="mt-3 p-4 admin-panel rounded-xl" role="region" aria-label="Confirm sending">
+                            <p className="body-md">
+                              {ask.will_send > 0
+                                ? `Email ${ask.will_send} ${ask.will_send === 1 ? 'volunteer' : 'volunteers'}?`
+                                : ask.eligible > 0
+                                  ? `The hourly limit of ${ask.hourly_limit} emails is used up. Try again later.`
+                                  : ask.audience > 0
+                                    ? 'Everyone it is meant for has already been sent this.'
+                                    : 'There are no accepted volunteers for this yet.'}
+                              {ask.will_send > 0 && ask.eligible > ask.will_send && ` ${ask.eligible - ask.will_send} more will be left for later (limit ${ask.hourly_limit} an hour).`}
+                            </p>
+                            <div className="flex gap-3 mt-3">
+                              {ask.will_send > 0 && (
+                                <button
+                                  type="button"
+                                  disabled={asking}
+                                  onClick={() => emailAnnouncement(ann, false)}
+                                  className="admin-btn admin-btn-primary"
+                                >
+                                  {asking ? 'Sending…' : 'Send emails'}
+                                </button>
+                              )}
+                              <button type="button" onClick={() => setAsk(null)} className="admin-btn">
+                                {ask.will_send > 0 ? 'Cancel' : 'Close'}
+                              </button>
+                            </div>
+                          </div>
                         )}
                       </div>
-                      <p className="body-md text-on-surface-variant text-sm whitespace-pre-wrap">{ann.body}</p>
-                      <p className="mt-2 text-xs text-on-surface-variant">{formatDate(ann.created_at)}</p>
-                      {ann.is_published && ask?.id !== ann.id && (
+                      <div className="flex gap-2 flex-shrink-0">
                         <button
                           type="button"
-                          disabled={asking}
-                          onClick={() => emailAnnouncement(ann, true)}
-                          className="admin-btn mt-3 flex items-center gap-2"
+                          onClick={() => openEditAnn(ann)}
+                          className="admin-btn p-1.5"
+                          aria-label="Edit announcement"
                         >
-                          <span className="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
-                          Email volunteers
+                          <span className="material-symbols-outlined text-[18px]">edit</span>
                         </button>
-                      )}
-                      {ask?.id === ann.id && (
-                        <div className="mt-3 p-4 admin-panel rounded-xl" role="region" aria-label="Confirm sending">
-                          <p className="body-md">
-                            {ask.will_send > 0
-                              ? `Email ${ask.will_send} ${ask.will_send === 1 ? 'volunteer' : 'volunteers'}?`
-                              : ask.eligible > 0
-                                ? `The hourly limit of ${ask.hourly_limit} emails is used up. Try again later.`
-                                : ask.audience > 0
-                                  ? 'Everyone it is meant for has already been sent this.'
-                                  : 'There are no accepted volunteers for this yet.'}
-                            {ask.will_send > 0 && ask.eligible > ask.will_send && ` ${ask.eligible - ask.will_send} more will be left for later (limit ${ask.hourly_limit} an hour).`}
-                          </p>
-                          <div className="flex gap-3 mt-3">
-                            {ask.will_send > 0 && (
-                              <button
-                                type="button"
-                                disabled={asking}
-                                onClick={() => emailAnnouncement(ann, false)}
-                                className="admin-btn admin-btn-primary"
-                              >
-                                {asking ? 'Sending…' : 'Send emails'}
-                              </button>
-                            )}
-                            <button type="button" onClick={() => setAsk(null)} className="admin-btn">
-                              {ask.will_send > 0 ? 'Cancel' : 'Close'}
-                            </button>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex gap-2 flex-shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => openEditAnn(ann)}
-                        className="admin-btn p-1.5"
-                        aria-label="Edit announcement"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">edit</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteAnn(ann.id)}
-                        disabled={deletingId === ann.id}
-                        className="admin-btn admin-btn-danger p-1.5"
-                        aria-label="Delete announcement"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">delete</span>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteAnn(ann.id)}
+                          disabled={deletingId === ann.id}
+                          className="admin-btn admin-btn-danger p-1.5"
+                          aria-label="Delete announcement"
+                        >
+                          <span className="material-symbols-outlined text-[18px]">delete</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+              <Pager meta={pages.meta} onPage={pages.setPage} />
+            </>
           )}
         </div>
     </div>

@@ -3,6 +3,8 @@ import { ApiError, authApi } from '../../api/client'
 import AdminFormSelect from '../../components/admin/AdminFormSelect.jsx'
 import { ADMIN_ROLES } from '../../config/adminPermissions'
 import { useAuth } from '../../context/AuthContext'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 function formatDate(iso) {
   if (!iso) return '—'
@@ -19,6 +21,7 @@ export default function AdminUsers() {
   const [inviteRole, setInviteRole] = useState('submissions_reviewer')
   const [inviting, setInviting] = useState(false)
   const [inviteSuccess, setInviteSuccess] = useState('')
+  const pages = usePagination(users)
 
   const load = useCallback(() => {
     setLoading(true)
@@ -41,6 +44,7 @@ export default function AdminUsers() {
     setInviting(true)
     try {
       await authApi.inviteAdminUser({ email: inviteEmail.trim(), admin_role: inviteRole })
+      pages.setPage(1) // newest accounts are listed first
       setInviteEmail('')
       setInviteSuccess(`Invitation sent to ${inviteEmail.trim()}.`)
       load()
@@ -112,60 +116,63 @@ export default function AdminUsers() {
           <p className="body-md text-on-surface-variant">No staff accounts yet. Send an invite above.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="admin-table-fit w-full text-left border-collapse min-w-[720px]">
-            <thead>
-              <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
-                <th className="py-3 pr-4">Email</th>
-                <th className="py-3 pr-4">Role</th>
-                <th className="py-3 pr-4">Active</th>
-                <th className="py-3 pr-4">Joined</th>
-                <th className="py-3">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {users.map((row) => (
-                <tr key={row.id} className="border-b border-outline-variant/20 body-md">
-                  <td className="py-4 pr-4 [overflow-wrap:anywhere]">
-                    <div className="min-w-40 font-medium">{row.email}</div>
-                    {row.full_name && row.full_name !== row.email && (
-                      <div className="text-sm text-on-surface-variant">{row.full_name}</div>
-                    )}
-                  </td>
-                  <td className="py-4 pr-4">
-                    {row.is_superuser ? (
-                      <span className="label-md text-primary-ink">Superadmin</span>
-                    ) : (
-                      <select
-                        className="bg-surface-container border border-outline-variant/40 rounded-lg px-2 py-1 text-xs max-w-[200px]"
-                        value={row.admin_role || ''}
-                        disabled={updatingId === row.id || row.is_superuser}
-                        onChange={(e) => updateUser(row.id, { admin_role: e.target.value || null })}
-                      >
-                        <option value="">— No role —</option>
-                        {ADMIN_ROLES.map((r) => (
-                          <option key={r.value} value={r.value}>{r.label}</option>
-                        ))}
-                      </select>
-                    )}
-                  </td>
-                  <td className="py-4 pr-4">
-                    <input
-                      type="checkbox"
-                      checked={row.is_active}
-                      disabled={updatingId === row.id || row.is_superuser}
-                      onChange={(e) => updateUser(row.id, { is_active: e.target.checked })}
-                    />
-                  </td>
-                  <td className="py-4 pr-4 text-sm text-on-surface-variant">{formatDate(row.created_at)}</td>
-                  <td className="py-4 text-sm text-on-surface-variant">
-                    {(row.admin_permissions || []).join(', ') || '—'}
-                  </td>
+        <>
+          <div className="overflow-x-auto">
+            <table className="admin-table-fit w-full text-left border-collapse min-w-[720px]">
+              <thead>
+                <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
+                  <th className="py-3 pr-4">Email</th>
+                  <th className="py-3 pr-4">Role</th>
+                  <th className="py-3 pr-4">Active</th>
+                  <th className="py-3 pr-4">Joined</th>
+                  <th className="py-3">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pages.items.map((row) => (
+                  <tr key={row.id} className="border-b border-outline-variant/20 body-md">
+                    <td className="py-4 pr-4 [overflow-wrap:anywhere]">
+                      <div className="min-w-40 font-medium">{row.email}</div>
+                      {row.full_name && row.full_name !== row.email && (
+                        <div className="text-sm text-on-surface-variant">{row.full_name}</div>
+                      )}
+                    </td>
+                    <td className="py-4 pr-4">
+                      {row.is_superuser ? (
+                        <span className="label-md text-primary-ink">Superadmin</span>
+                      ) : (
+                        <select
+                          className="bg-surface-container border border-outline-variant/40 rounded-lg px-2 py-1 text-xs max-w-[200px]"
+                          value={row.admin_role || ''}
+                          disabled={updatingId === row.id || row.is_superuser}
+                          onChange={(e) => updateUser(row.id, { admin_role: e.target.value || null })}
+                        >
+                          <option value="">— No role —</option>
+                          {ADMIN_ROLES.map((r) => (
+                            <option key={r.value} value={r.value}>{r.label}</option>
+                          ))}
+                        </select>
+                      )}
+                    </td>
+                    <td className="py-4 pr-4">
+                      <input
+                        type="checkbox"
+                        checked={row.is_active}
+                        disabled={updatingId === row.id || row.is_superuser}
+                        onChange={(e) => updateUser(row.id, { is_active: e.target.checked })}
+                      />
+                    </td>
+                    <td className="py-4 pr-4 text-sm text-on-surface-variant">{formatDate(row.created_at)}</td>
+                    <td className="py-4 text-sm text-on-surface-variant">
+                      {(row.admin_permissions || []).join(', ') || '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )

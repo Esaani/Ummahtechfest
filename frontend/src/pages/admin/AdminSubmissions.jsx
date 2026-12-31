@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import Pager from '../../components/admin/Pager.jsx'
 import { ApiError, downloadCsv, eventApi, outreachApi, volunteerApi } from '../../api/client'
 import {
   SUBMISSION_PARTNER_STATUS,
@@ -48,7 +49,7 @@ const STATUS_BY_TAB = {
   volunteers: VOLUNTEER_APPLICATION_STATUS,
 }
 const EVENT_TABS = ['waitlist', 'confirmed']
-const PAGE_SIZE = 25
+const PAGE_SIZE = 10
 
 const PARTNER_STATUS = SUBMISSION_PARTNER_STATUS
 const SPEAKER_STATUS = SUBMISSION_SPEAKER_STATUS
@@ -234,6 +235,8 @@ export default function AdminSubmissions() {
           )
         }
         loadEvents()
+        // Pull the next person onto this page (or step back a page) if there are others.
+        if (meta && meta.total > items.length) load()
       } else {
         setItems((prev) => prev.map((row) => (row.id === id ? res.data : row)))
         if (detail?.id === id) setDetail(res.data)
@@ -554,12 +557,7 @@ export default function AdminSubmissions() {
             Clear filters
           </button>
         )}
-        {meta && meta.total > 0 && (
-          <p className="body-md text-on-surface-variant text-sm ml-auto" aria-live="polite">
-            Showing {(meta.page - 1) * meta.page_size + 1}–{Math.min(meta.page * meta.page_size, meta.total)} of {meta.total}
-          </p>
-        )}
-        <div className={`flex items-center gap-3 ${meta && meta.total > 0 ? '' : 'ml-auto'}`}>
+        <div className="ml-auto flex items-center gap-3">
           {tab === 'confirmed' && (
             <label className="flex items-center gap-2 label-md text-on-surface-variant text-xs">
               <input type="checkbox" checked={withEmail} onChange={(e) => setWithEmail(e.target.checked)} />
@@ -592,7 +590,7 @@ export default function AdminSubmissions() {
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="admin-table-fit w-full text-left border-collapse min-w-[640px]">
+          <table className="admin-table-fit admin-table-compact w-full text-left border-collapse min-w-[640px]">
             <thead>
               <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
                 {tab === 'partners' && (
@@ -669,20 +667,30 @@ export default function AdminSubmissions() {
                     {isWaitlist && (
                       <>
                         <td className="py-4 pr-4">
-                          <div className="min-w-40 [overflow-wrap:anywhere]">
-                            <div className="font-medium text-primary">{row.full_name}</div>
-                            <a href={`mailto:${row.email}`} className="block text-sm text-secondary-ink">{row.email}</a>
-                            {row.phone && <div className="text-sm whitespace-nowrap">{row.phone}</div>}
-                            <div className="text-xs text-on-surface-variant">
-                              {row.rsvp_response === 'yes' ? 'Said yes' : row.rsvp_response === 'no' ? 'Said no' : row.invited_at ? 'Awaiting reply' : 'Not asked yet'}
-                              {row.source === 'import' && ' · Imported'}
+                          <div className="min-w-40">
+                            <div className="font-medium text-primary [overflow-wrap:anywhere]">{row.full_name}</div>
+                            {/* One line; the full address shows on hover and when the link has keyboard focus. */}
+                            <a
+                              href={`mailto:${row.email}`}
+                              title={row.email}
+                              className="block max-w-60 truncate text-[13px] leading-4 text-secondary-ink focus:whitespace-normal focus:[overflow-wrap:anywhere] 2xl:max-w-80"
+                            >
+                              {row.email}
+                            </a>
+                            <div className="flex flex-wrap gap-x-2 text-xs leading-4 text-on-surface-variant">
+                              {row.phone && <span className="whitespace-nowrap">{row.phone}</span>}
+                              <span className="whitespace-nowrap">
+                                {row.phone && <span aria-hidden="true">· </span>}
+                                {row.rsvp_response === 'yes' ? 'Said yes' : row.rsvp_response === 'no' ? 'Said no' : row.invited_at ? 'Awaiting reply' : 'Not asked yet'}
+                                {row.source === 'import' && ' · Imported'}
+                              </span>
                             </div>
                           </div>
                         </td>
                         <td className="py-4 pr-4 capitalize">{(row.attendee_type || '').replace('_', ' ') || '—'}</td>
                         <td className="py-4 pr-4 whitespace-nowrap">{row.attendance_mode === 'online' ? 'Online' : 'In person'}</td>
                         <td className="py-4 pr-4 [overflow-wrap:anywhere]">
-                          <div className="min-w-24">{row.organisation || '—'}</div>
+                          <div className="min-w-28">{row.organisation || '—'}</div>
                         </td>
                       </>
                     )}
@@ -1140,29 +1148,7 @@ export default function AdminSubmissions() {
         </div>
       )}
 
-      {meta && meta.total_pages > 1 && (
-        <nav className="flex items-center justify-between gap-4 mt-6" aria-label="Pages">
-          <button
-            type="button"
-            disabled={loading || meta.page <= 1}
-            onClick={() => setPage(meta.page - 1)}
-            className="admin-btn"
-          >
-            Previous
-          </button>
-          <span className="body-md text-on-surface-variant text-sm">
-            Page {meta.page} of {meta.total_pages}
-          </span>
-          <button
-            type="button"
-            disabled={loading || meta.page >= meta.total_pages}
-            onClick={() => setPage(meta.page + 1)}
-            className="admin-btn"
-          >
-            Next
-          </button>
-        </nav>
-      )}
+      <Pager meta={meta} onPage={setPage} disabled={loading} />
 
     </div>
   )

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ApiError, cmsApi } from '../../api/client'
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 const emptyForm = {
   name: '',
@@ -32,6 +34,7 @@ export default function AdminAttendeeVoices() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const pages = usePagination(items)
 
   const load = useCallback(() => {
     setLoading(true)
@@ -74,8 +77,10 @@ export default function AdminAttendeeVoices() {
       const payload = payloadFromForm(form)
       if (editingId) {
         await cmsApi.updateVoice(editingId, payload)
+        pages.reveal(editingId)
       } else {
-        await cmsApi.createVoice(payload)
+        const res = await cmsApi.createVoice(payload)
+        pages.reveal(res?.data?.id)
       }
       resetForm()
       load()
@@ -169,52 +174,55 @@ export default function AdminAttendeeVoices() {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="admin-table-fit text-left min-w-[560px]">
-            <thead>
-              <tr>
-                <th>Photo</th>
-                <th>Name</th>
-                <th>Role</th>
-                <th>Quote</th>
-                <th>Order</th>
-                <th>Status</th>
-                <th className="sticky-end text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((s) => (
-                <tr key={s.id}>
-                  <td>
-                    {s.image ? (
-                      <img src={s.image} alt="" className="w-10 h-10 object-cover object-top border-2 border-primary-fixed" />
-                    ) : (
-                      <span className="w-10 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
-                        {(s.name || '?').slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                  </td>
-                  <td className="font-bold text-primary">{s.name}</td>
-                  <td className="text-on-surface-variant">{s.role}</td>
-                  <td className="text-on-surface-variant max-w-[280px]"><span className="line-clamp-2">{s.quote}</span></td>
-                  <td className="text-on-surface-variant">{s.sort_order}</td>
-                  <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
-                  <td className="sticky-end">
-                    <div className="flex justify-end gap-2">
-                      <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
-                      <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {!items.length && (
+        <>
+          <div className="overflow-x-auto">
+            <table className="admin-table-fit text-left min-w-[560px]">
+              <thead>
                 <tr>
-                  <td colSpan={7} className="text-center text-on-surface-variant py-8">No voices yet. Add your first attendee voice above.</td>
+                  <th>Photo</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Quote</th>
+                  <th>Order</th>
+                  <th>Status</th>
+                  <th className="sticky-end text-right">Actions</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pages.items.map((s) => (
+                  <tr key={s.id}>
+                    <td>
+                      {s.image ? (
+                        <img src={s.image} alt="" className="w-10 h-10 object-cover object-top border-2 border-primary-fixed" />
+                      ) : (
+                        <span className="w-10 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
+                          {(s.name || '?').slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                    </td>
+                    <td className="font-bold text-primary">{s.name}</td>
+                    <td className="text-on-surface-variant">{s.role}</td>
+                    <td className="text-on-surface-variant max-w-[280px]"><span className="line-clamp-2">{s.quote}</span></td>
+                    <td className="text-on-surface-variant">{s.sort_order}</td>
+                    <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
+                    <td className="sticky-end">
+                      <div className="flex justify-end gap-2">
+                        <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
+                        <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {!items.length && (
+                  <tr>
+                    <td colSpan={7} className="text-center text-on-surface-variant py-8">No voices yet. Add your first attendee voice above.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { ApiError, cmsApi } from '../../api/client'
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
 import { SPEAKER_GROUPS } from '../../config/speakerGroups'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 const emptyForm = {
   name: '',
@@ -47,6 +49,7 @@ export default function AdminSpeakers() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const pages = usePagination(items)
 
   const load = useCallback(() => {
     setLoading(true)
@@ -96,8 +99,10 @@ export default function AdminSpeakers() {
       const payload = payloadFromForm(form)
       if (editingId) {
         await cmsApi.updateSpeaker(editingId, payload)
+        pages.reveal(editingId)
       } else {
-        await cmsApi.createSpeaker(payload)
+        const res = await cmsApi.createSpeaker(payload)
+        pages.reveal(res?.data?.id)
       }
       resetForm()
       load()
@@ -211,57 +216,60 @@ export default function AdminSpeakers() {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="admin-table-fit text-left min-w-[640px]">
-            <thead>
-              <tr>
-                <th>Photo</th>
-                <th>Name</th>
-                <th>Role</th>
-                <th>Group</th>
-                <th>Order</th>
-                <th>Status</th>
-                <th className="sticky-end text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((s) => (
-                <tr key={s.id}>
-                  <td>
-                    {s.image ? (
-                      <img src={s.image} alt="" className="w-10 h-10 object-cover object-top border-2 border-primary-fixed" />
-                    ) : (
-                      <span className="w-10 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
-                        {(s.name || '?').slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                  </td>
-                  <td className="font-bold text-primary">
-                    {s.name}
-                    {!s.bio && <span className="block text-xs font-normal text-on-surface-variant">No bio yet</span>}
-                  </td>
-                  <td className="text-on-surface-variant">{s.role}</td>
-                  <td className="text-on-surface-variant">{SPEAKER_GROUPS.find((g) => g.value === s.group)?.option || 'Speaker'}</td>
-                  <td className="text-on-surface-variant">{s.sort_order}</td>
-                  <td>
-                    <span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span>
-                  </td>
-                  <td className="sticky-end">
-                    <div className="flex justify-end gap-2">
-                      <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
-                      <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {!items.length && (
+        <>
+          <div className="overflow-x-auto">
+            <table className="admin-table-fit text-left min-w-[640px]">
+              <thead>
                 <tr>
-                  <td colSpan={7} className="text-center text-on-surface-variant py-8">No speakers yet. Add your first speaker above.</td>
+                  <th>Photo</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Group</th>
+                  <th>Order</th>
+                  <th>Status</th>
+                  <th className="sticky-end text-right">Actions</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pages.items.map((s) => (
+                  <tr key={s.id}>
+                    <td>
+                      {s.image ? (
+                        <img src={s.image} alt="" className="w-10 h-10 object-cover object-top border-2 border-primary-fixed" />
+                      ) : (
+                        <span className="w-10 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
+                          {(s.name || '?').slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                    </td>
+                    <td className="font-bold text-primary">
+                      {s.name}
+                      {!s.bio && <span className="block text-xs font-normal text-on-surface-variant">No bio yet</span>}
+                    </td>
+                    <td className="text-on-surface-variant">{s.role}</td>
+                    <td className="text-on-surface-variant">{SPEAKER_GROUPS.find((g) => g.value === s.group)?.option || 'Speaker'}</td>
+                    <td className="text-on-surface-variant">{s.sort_order}</td>
+                    <td>
+                      <span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span>
+                    </td>
+                    <td className="sticky-end">
+                      <div className="flex justify-end gap-2">
+                        <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
+                        <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {!items.length && (
+                  <tr>
+                    <td colSpan={7} className="text-center text-on-surface-variant py-8">No speakers yet. Add your first speaker above.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )

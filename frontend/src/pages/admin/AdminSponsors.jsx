@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { ApiError, cmsApi } from '../../api/client'
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
 import MediaUploadField from '../../components/admin/MediaUploadField.jsx'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 const MAIN_TABS = [
   { id: 'page', label: 'Sponsor page' },
@@ -43,6 +45,7 @@ function HomepageLogosPanel({ onError }) {
   const [editingId, setEditingId] = useState(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const pages = usePagination(items, { resetKey: tier })
 
   const load = useCallback(() => {
     setLoading(true)
@@ -70,8 +73,10 @@ function HomepageLogosPanel({ onError }) {
       const payload = payloadFromLogoForm(form)
       if (editingId) {
         await cmsApi.updateSponsor(editingId, payload)
+        pages.reveal(editingId)
       } else {
-        await cmsApi.createSponsor(payload)
+        const res = await cmsApi.createSponsor(payload)
+        pages.reveal(res?.data?.id)
       }
       resetForm()
       load()
@@ -162,66 +167,69 @@ function HomepageLogosPanel({ onError }) {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="admin-table-fit text-left min-w-[560px]">
-            <thead>
-              <tr>
-                <th>Logo</th>
-                <th>Name</th>
-                <th>Order</th>
-                <th>Status</th>
-                <th className="sticky-end text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((s) => (
-                <tr key={s.id}>
-                  <td>
-                    {s.logo ? (
-                      <img src={s.logo} alt="" className="w-12 h-10 object-contain" />
-                    ) : (
-                      <span className="w-12 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
-                        {(s.name || '?').slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                  </td>
-                  <td className="font-bold text-primary">{s.name}</td>
-                  <td className="text-on-surface-variant">{s.sort_order}</td>
-                  <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
-                  <td className="sticky-end">
-                    <div className="flex justify-end gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                    setEditingId(s.id)
-                    setForm({
-                      name: s.name,
-                      tier: s.tier,
-                      website: s.website || '',
-                      logo_url: s.logo_url || '',
-                      logo_asset: s.logo_asset || null,
-                      logo_preview: s.logo || '',
-                      sort_order: s.sort_order,
-                      is_published: s.is_published,
-                    })
-                        }}
-                        className="row-btn"
-                      >
-                        Edit
-                      </button>
-                      <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {!items.length && (
+        <>
+          <div className="overflow-x-auto">
+            <table className="admin-table-fit text-left min-w-[560px]">
+              <thead>
                 <tr>
-                  <td colSpan={5} className="text-center text-on-surface-variant py-8">No entries in this tier yet.</td>
+                  <th>Logo</th>
+                  <th>Name</th>
+                  <th>Order</th>
+                  <th>Status</th>
+                  <th className="sticky-end text-right">Actions</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pages.items.map((s) => (
+                  <tr key={s.id}>
+                    <td>
+                      {s.logo ? (
+                        <img src={s.logo} alt="" className="w-12 h-10 object-contain" />
+                      ) : (
+                        <span className="w-12 h-10 flex items-center justify-center bg-surface-container-high text-[11px] font-bold text-on-surface-variant">
+                          {(s.name || '?').slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                    </td>
+                    <td className="font-bold text-primary">{s.name}</td>
+                    <td className="text-on-surface-variant">{s.sort_order}</td>
+                    <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
+                    <td className="sticky-end">
+                      <div className="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                      setEditingId(s.id)
+                      setForm({
+                        name: s.name,
+                        tier: s.tier,
+                        website: s.website || '',
+                        logo_url: s.logo_url || '',
+                        logo_asset: s.logo_asset || null,
+                        logo_preview: s.logo || '',
+                        sort_order: s.sort_order,
+                        is_published: s.is_published,
+                      })
+                          }}
+                          className="row-btn"
+                        >
+                          Edit
+                        </button>
+                        <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {!items.length && (
+                  <tr>
+                    <td colSpan={5} className="text-center text-on-surface-variant py-8">No entries in this tier yet.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )

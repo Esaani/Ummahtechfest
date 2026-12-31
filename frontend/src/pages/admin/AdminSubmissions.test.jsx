@@ -35,7 +35,7 @@ const row = (n) => ({
 
 const reply = (page, total = 60) => ({
   data: [row(page)],
-  meta: { page, page_size: 25, total, total_pages: Math.ceil(total / 25) },
+  meta: { page, page_size: 10, total, total_pages: Math.ceil(total / 10) },
 })
 
 describe('Submissions list', () => {
@@ -49,19 +49,19 @@ describe('Submissions list', () => {
     const user = userEvent.setup()
     render(<AdminSubmissions />)
     await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
-    expect(await screen.findByText('Page 1 of 3')).toBeInTheDocument()
-    expect(screen.getByText(/Showing 1–25 of 60/)).toBeInTheDocument()
+    expect(await screen.findByText('Page 1 of 6')).toBeInTheDocument()
+    expect(screen.getByText(/Showing 1–10 of 60/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: 'Next' }))
-    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument()
-    expect(waitlist).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2, pageSize: 25 }))
+    expect(await screen.findByText('Page 2 of 6')).toBeInTheDocument()
+    expect(waitlist).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2, pageSize: 10 }))
   })
 
   it('searches after a pause and filters by status, both from the first page', async () => {
     const user = userEvent.setup()
     render(<AdminSubmissions />)
     await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
-    await screen.findByText('Page 1 of 3')
+    await screen.findByText('Page 1 of 6')
     await user.type(screen.getByRole('searchbox'), 'kwame')
     await waitFor(() => expect(waitlist).toHaveBeenLastCalledWith(expect.objectContaining({ q: 'kwame', page: 1 })))
     await user.selectOptions(screen.getByLabelText('Status'), 'contacted')
@@ -76,7 +76,7 @@ describe('Submissions list', () => {
     await user.click(screen.getByRole('button', { name: 'Download CSV' }))
     expect(downloadCsv).toHaveBeenLastCalledWith('/outreach/admin/sponsor-inquiries/export/?status=all')
     await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
-    await screen.findByText('Page 1 of 3')
+    await screen.findByText('Page 1 of 6')
     await user.selectOptions(screen.getByLabelText('Status'), 'contacted')
     await user.click(screen.getByRole('button', { name: 'Download CSV' }))
     expect(downloadCsv).toHaveBeenLastCalledWith(
@@ -86,12 +86,12 @@ describe('Submissions list', () => {
 
   it('says so when nothing matches', async () => {
     waitlist.mockImplementation(async ({ q }) =>
-      q ? { data: [], meta: { page: 1, page_size: 25, total: 0, total_pages: 1 } } : reply(1),
+      q ? { data: [], meta: { page: 1, page_size: 10, total: 0, total_pages: 1 } } : reply(1),
     )
     const user = userEvent.setup()
     render(<AdminSubmissions />)
     await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
-    await screen.findByText('Page 1 of 3')
+    await screen.findByText('Page 1 of 6')
     await user.type(screen.getByRole('searchbox'), 'nobody')
     expect(await screen.findByText('Nothing matches these filters.')).toBeInTheDocument()
   })
@@ -171,7 +171,7 @@ describe('Events on the waitlist and confirmed tabs', () => {
     await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
     expect(await screen.findByText('+233 20 000 0000')).toBeInTheDocument()
     expect(screen.getByText('Ummah Labs')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'p1@example.com' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'p1@example.com' })).toHaveAttribute('title', 'p1@example.com')
     expect(screen.getByRole('columnheader', { name: 'Attendee type' })).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'Attending' })).toBeInTheDocument()
     expect(screen.getByRole('columnheader', { name: 'Status' })).toHaveClass('sticky-end')

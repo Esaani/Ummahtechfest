@@ -15,6 +15,8 @@ import { useAuth } from '../../context/AuthContext'
 import AdminFormSelect from '../../components/admin/AdminFormSelect'
 
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 // ─── Formatting Helpers ──────────────────────────────────────────────────────
 
@@ -101,6 +103,13 @@ export default function AdminFinance() {
   const [expenses, setExpenses] = useState([])
   const [goals, setGoals] = useState([])
 
+  // Each list pages on its own; the summary figures come from the server and cover everything.
+  const walletPages = usePagination(wallets)
+  const goalPages = usePagination(goals)
+  const withdrawalPages = usePagination(withdrawals)
+  const billPages = usePagination(bills)
+  const expensePages = usePagination(expenses)
+
   // Modal State
   const [showModal, setShowModal] = useState(null) // 'withdrawal', 'bill', 'expense', 'goal', 'wallet', 'review_withdrawal'
   const [formData, setFormData] = useState({})
@@ -143,6 +152,7 @@ export default function AdminFinance() {
     setSubmitting(true)
     try {
       await paymentsApi.createWithdrawal(formData)
+      withdrawalPages.setPage(1) // newest requests are listed first
       setShowModal(null)
       setSuccessMsg('Withdrawal request submitted.')
       loadData()
@@ -175,7 +185,9 @@ export default function AdminFinance() {
     e.preventDefault()
     setSubmitting(true)
     try {
-      await paymentsApi[apiMethod](formData)
+      const res = await paymentsApi[apiMethod](formData)
+      const added = { createWallet: walletPages, createGoal: goalPages, createBill: billPages, createExpense: expensePages }
+      added[apiMethod]?.reveal(res?.data?.id || res?.id)
       setShowModal(null)
       setSuccessMsg(successText)
       loadData()
@@ -261,7 +273,7 @@ export default function AdminFinance() {
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {wallets.map(w => (
+                {walletPages.items.map(w => (
                   <div key={w.id} className="glass-card p-5 rounded-2xl border border-outline-variant/70 relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-4 opacity-10 material-symbols-outlined text-8xl">account_balance_wallet</div>
                     <h3 className="font-bold text-lg mb-1 relative z-10">{w.name}</h3>
@@ -271,6 +283,7 @@ export default function AdminFinance() {
                 ))}
                 {wallets.length === 0 && <p className="text-on-surface-variant">No wallets defined.</p>}
               </div>
+              <Pager meta={walletPages.meta} onPage={walletPages.setPage} label="Pages of wallets" />
 
               <div className="flex justify-between items-center mt-12 pt-8 border-t border-outline-variant/70">
                 <h2 className="headline-sm">Financial Goals</h2>
@@ -279,7 +292,7 @@ export default function AdminFinance() {
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {goals.map(g => (
+                {goalPages.items.map(g => (
                   <div key={g.id} className="glass-card p-6 rounded-2xl border border-outline-variant/70">
                     <h3 className="font-bold text-lg mb-4 flex justify-between">
                       {g.name}
@@ -290,6 +303,7 @@ export default function AdminFinance() {
                 ))}
                 {goals.length === 0 && <p className="text-on-surface-variant">No active financial goals.</p>}
               </div>
+              <Pager meta={goalPages.meta} onPage={goalPages.setPage} label="Pages of goals" />
             </div>
           )}
 
@@ -317,7 +331,7 @@ export default function AdminFinance() {
                     </tr>
                   </thead>
                   <tbody>
-                    {withdrawals.map((row) => (
+                    {withdrawalPages.items.map((row) => (
                       <tr key={row.id} className="border-b border-outline-variant/20 body-md last:border-0 hover:bg-surface-bright/20">
                         <td className="py-4 px-4 font-technical text-sm">{formatDate(row.created_at)}</td>
                         <td className="py-4 px-4 font-medium [overflow-wrap:anywhere]"><div className="min-w-32">{row.requested_by_email}</div></td>
@@ -356,6 +370,7 @@ export default function AdminFinance() {
                   </tbody>
                 </table>
               </div>
+              <Pager meta={withdrawalPages.meta} onPage={withdrawalPages.setPage} label="Pages of withdrawals" />
             </div>
           )}
 
@@ -373,7 +388,7 @@ export default function AdminFinance() {
                   </button>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {bills.map(b => (
+                  {billPages.items.map(b => (
                     <div key={b.id} className="glass-card p-5 rounded-xl border border-outline-variant/70 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start mb-2">
@@ -395,6 +410,7 @@ export default function AdminFinance() {
                   ))}
                   {bills.length === 0 && <p className="text-on-surface-variant">No bills recorded.</p>}
                 </div>
+                <Pager meta={billPages.meta} onPage={billPages.setPage} label="Pages of bills" />
               </div>
 
               {/* Expenses */}
@@ -419,7 +435,7 @@ export default function AdminFinance() {
                       </tr>
                     </thead>
                     <tbody>
-                      {expenses.map((exp) => (
+                      {expensePages.items.map((exp) => (
                         <tr key={exp.id} className="border-b border-outline-variant/20 body-md last:border-0 hover:bg-surface-bright/20">
                           <td className="py-4 px-4 font-technical text-sm">{formatDate(exp.date)}</td>
                           <td className="py-4 px-4 font-medium">{exp.name}</td>
@@ -434,6 +450,7 @@ export default function AdminFinance() {
                     </tbody>
                   </table>
                 </div>
+                <Pager meta={expensePages.meta} onPage={expensePages.setPage} label="Pages of expenses" />
               </div>
             </div>
           )}

@@ -259,6 +259,13 @@
 .admin-shell table.admin-table-fit th {
   white-space: normal;
 }
+/* Short rows for long working lists; the expanded details row keeps its own sizing */
+.admin-shell table.admin-table-compact tbody td:not([colspan]) {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
 .admin-shell .sticky-end {
   position: sticky;
   right: 0;

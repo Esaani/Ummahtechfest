@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ApiError, paymentsApi } from '../../api/client'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 const STATUS_OPTIONS = [
   { value: '', label: 'All' },
@@ -35,6 +37,7 @@ export default function AdminDonations() {
   const [status, setStatus] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const pages = usePagination(donations, { resetKey: status })
 
   useEffect(() => {
     setLoading(true)
@@ -108,56 +111,59 @@ export default function AdminDonations() {
           <p className="body-md text-on-surface-variant">No donations found.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="admin-table-fit w-full text-left border-collapse min-w-[760px]">
-            <thead>
-              <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
-                <th className="py-3 pr-4">Donor</th>
-                <th className="py-3 pr-4">Amount</th>
-                <th className="py-3 pr-4">Status</th>
-                <th className="py-3 pr-4">Message</th>
-                <th className="py-3 pr-4">Paid</th>
-                <th className="py-3">Reference</th>
-              </tr>
-            </thead>
-            <tbody>
-              {donations.map((row) => (
-                <tr key={row.id} className="border-b border-outline-variant/20 body-md align-top">
-                  <td className="py-4 pr-4">
-                    <div className="font-medium text-primary flex flex-wrap items-center gap-2">
-                      {row.donor_name}
-                      {row.is_anonymous && (
-                        <span className="label-md text-[10px] px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/30">
-                          Anonymous
-                        </span>
-                      )}
-                    </div>
-                    <a href={`mailto:${row.donor_email}`} className="block min-w-40 text-sm text-secondary-ink [overflow-wrap:anywhere]">
-                      {row.donor_email}
-                    </a>
-                  </td>
-                  <td className="py-4 pr-4 font-bold text-on-surface whitespace-nowrap">
-                    {formatMoney(row.amount, row.currency)}
-                  </td>
-                  <td className="py-4 pr-4">
-                    <span className={`inline-flex px-2.5 py-1 rounded-full border label-md text-xs ${statusClass(row.status)}`}>
-                      {row.status_label || row.status}
-                    </span>
-                  </td>
-                  <td className="py-4 pr-4 max-w-[260px] text-sm text-on-surface-variant [overflow-wrap:anywhere]">
-                    {row.message || '-'}
-                  </td>
-                  <td className="py-4 pr-4 text-sm text-on-surface-variant whitespace-nowrap">
-                    {formatDate(row.paid_at)}
-                  </td>
-                  <td className="py-4 text-xs text-on-surface-variant font-mono [overflow-wrap:anywhere]">
-                    {row.payment_reference}
-                  </td>
+        <>
+          <div className="overflow-x-auto">
+            <table className="admin-table-fit w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
+                  <th className="py-3 pr-4">Donor</th>
+                  <th className="py-3 pr-4">Amount</th>
+                  <th className="py-3 pr-4">Status</th>
+                  <th className="py-3 pr-4">Message</th>
+                  <th className="py-3 pr-4">Paid</th>
+                  <th className="py-3">Reference</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pages.items.map((row) => (
+                  <tr key={row.id} className="border-b border-outline-variant/20 body-md align-top">
+                    <td className="py-4 pr-4">
+                      <div className="font-medium text-primary flex flex-wrap items-center gap-2">
+                        {row.donor_name}
+                        {row.is_anonymous && (
+                          <span className="label-md text-[10px] px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/30">
+                            Anonymous
+                          </span>
+                        )}
+                      </div>
+                      <a href={`mailto:${row.donor_email}`} className="block min-w-40 text-sm text-secondary-ink [overflow-wrap:anywhere]">
+                        {row.donor_email}
+                      </a>
+                    </td>
+                    <td className="py-4 pr-4 font-bold text-on-surface whitespace-nowrap">
+                      {formatMoney(row.amount, row.currency)}
+                    </td>
+                    <td className="py-4 pr-4">
+                      <span className={`inline-flex px-2.5 py-1 rounded-full border label-md text-xs ${statusClass(row.status)}`}>
+                        {row.status_label || row.status}
+                      </span>
+                    </td>
+                    <td className="py-4 pr-4 max-w-[260px] text-sm text-on-surface-variant [overflow-wrap:anywhere]">
+                      {row.message || '-'}
+                    </td>
+                    <td className="py-4 pr-4 text-sm text-on-surface-variant whitespace-nowrap">
+                      {formatDate(row.paid_at)}
+                    </td>
+                    <td className="py-4 text-xs text-on-surface-variant font-mono [overflow-wrap:anywhere]">
+                      {row.payment_reference}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )

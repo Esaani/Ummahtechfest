@@ -7,6 +7,8 @@ import {
   PASS_ICON_OPTIONS,
   PASS_TAG_BY_FLOW,
 } from '../../config/adminOptions'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 const emptyForm = {
   name: '',
@@ -78,6 +80,7 @@ export default function AdminPasses() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const pages = usePagination(items)
 
   const load = useCallback(() => {
     setLoading(true)
@@ -110,8 +113,10 @@ export default function AdminPasses() {
     try {
       if (editingId) {
         await registrationsApi.updatePassType(editingId, payload)
+        pages.reveal(editingId)
       } else {
-        await registrationsApi.createPassType(payload)
+        const res = await registrationsApi.createPassType(payload)
+        pages.reveal(res?.data?.id)
       }
       resetForm()
       load()
@@ -260,41 +265,44 @@ export default function AdminPasses() {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="admin-table-fit text-left min-w-[560px]">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Flow</th>
-                <th>Price</th>
-                <th>Status</th>
-                <th>Signup</th>
-                <th className="sticky-end text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((p) => (
-                <tr key={p.id}>
-                  <td className="font-bold text-primary">{p.name}</td>
-                  <td className="text-on-surface-variant">{FLOW_LABELS[p.flow] || p.flow}</td>
-                  <td className="text-on-surface-variant">{p.price_ghs != null && p.price_ghs !== '' && Number(p.price_ghs) > 0 ? `GHS ${p.price_ghs}` : 'Free'}</td>
-                  <td><span className={`pill ${p.is_wired ? 'pill-live' : ''}`}>{p.is_wired ? 'Live' : 'Coming soon'}</span></td>
-                  <td className="text-on-surface-variant">{p.show_on_signup ? 'Shown' : 'Hidden'}</td>
-                  <td className="sticky-end">
-                    <div className="flex justify-end gap-2">
-                      <button type="button" onClick={() => startEdit(p)} className="row-btn">Edit</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {!items.length && (
+        <>
+          <div className="overflow-x-auto">
+            <table className="admin-table-fit text-left min-w-[560px]">
+              <thead>
                 <tr>
-                  <td colSpan={6} className="text-center text-on-surface-variant py-8">No passes yet.</td>
+                  <th>Name</th>
+                  <th>Flow</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Signup</th>
+                  <th className="sticky-end text-right">Actions</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pages.items.map((p) => (
+                  <tr key={p.id}>
+                    <td className="font-bold text-primary">{p.name}</td>
+                    <td className="text-on-surface-variant">{FLOW_LABELS[p.flow] || p.flow}</td>
+                    <td className="text-on-surface-variant">{p.price_ghs != null && p.price_ghs !== '' && Number(p.price_ghs) > 0 ? `GHS ${p.price_ghs}` : 'Free'}</td>
+                    <td><span className={`pill ${p.is_wired ? 'pill-live' : ''}`}>{p.is_wired ? 'Live' : 'Coming soon'}</span></td>
+                    <td className="text-on-surface-variant">{p.show_on_signup ? 'Shown' : 'Hidden'}</td>
+                    <td className="sticky-end">
+                      <div className="flex justify-end gap-2">
+                        <button type="button" onClick={() => startEdit(p)} className="row-btn">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {!items.length && (
+                  <tr>
+                    <td colSpan={6} className="text-center text-on-surface-variant py-8">No passes yet.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )

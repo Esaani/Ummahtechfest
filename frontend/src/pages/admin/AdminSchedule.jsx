@@ -8,6 +8,8 @@ import {
   SCHEDULE_TIME_PRESETS,
   SCHEDULE_TRACK_OPTIONS,
 } from '../../config/adminOptions'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 const emptyForm = {
   item_type: 'session',
@@ -96,6 +98,7 @@ export default function AdminSchedule() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const pages = usePagination(items, { resetKey: filterDay })
 
   const load = useCallback(() => {
     setLoading(true)
@@ -150,8 +153,10 @@ export default function AdminSchedule() {
       const payload = formToApi(form)
       if (editingId) {
         await cmsApi.updateScheduleSession(editingId, payload)
+        pages.reveal(editingId)
       } else {
-        await cmsApi.createScheduleSession(payload)
+        const res = await cmsApi.createScheduleSession(payload)
+        pages.reveal(res?.data?.id)
       }
       resetForm()
       load()
@@ -399,47 +404,50 @@ export default function AdminSchedule() {
       {loading ? (
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="admin-table-fit text-left min-w-[560px]">
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>Time</th>
-                <th>Session</th>
-                <th>Track</th>
-                <th>Status</th>
-                <th className="sticky-end text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((s) => (
-                <tr key={s.id}>
-                  <td className="text-on-surface-variant whitespace-nowrap">Day {s.event_day}</td>
-                  <td className="text-on-surface-variant whitespace-nowrap">{s.time_label}</td>
-                  <td className="font-bold text-primary">{s.title}</td>
-                  <td className="text-on-surface-variant">{s.track_label || '—'}</td>
-                  <td>
-                    <div className="flex flex-wrap gap-1">
-                      <span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span>
-                      {s.show_on_home && <span className="pill">Homepage</span>}
-                    </div>
-                  </td>
-                  <td className="sticky-end">
-                    <div className="flex justify-end gap-2">
-                      <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
-                      <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {!items.length && (
+        <>
+          <div className="overflow-x-auto">
+            <table className="admin-table-fit text-left min-w-[560px]">
+              <thead>
                 <tr>
-                  <td colSpan={6} className="text-center text-on-surface-variant py-8">No schedule items yet.</td>
+                  <th>Day</th>
+                  <th>Time</th>
+                  <th>Session</th>
+                  <th>Track</th>
+                  <th>Status</th>
+                  <th className="sticky-end text-right">Actions</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pages.items.map((s) => (
+                  <tr key={s.id}>
+                    <td className="text-on-surface-variant whitespace-nowrap">Day {s.event_day}</td>
+                    <td className="text-on-surface-variant whitespace-nowrap">{s.time_label}</td>
+                    <td className="font-bold text-primary">{s.title}</td>
+                    <td className="text-on-surface-variant">{s.track_label || '—'}</td>
+                    <td>
+                      <div className="flex flex-wrap gap-1">
+                        <span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span>
+                        {s.show_on_home && <span className="pill">Homepage</span>}
+                      </div>
+                    </td>
+                    <td className="sticky-end">
+                      <div className="flex justify-end gap-2">
+                        <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
+                        <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {!items.length && (
+                  <tr>
+                    <td colSpan={6} className="text-center text-on-surface-variant py-8">No schedule items yet.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )

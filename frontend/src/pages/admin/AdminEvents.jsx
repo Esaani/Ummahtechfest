@@ -4,6 +4,8 @@ import { ApiError, eventApi } from '../../api/client'
 import { PERM_SUBMISSIONS_MANAGE } from '../../config/adminPermissions'
 import { PUBLIC_URL, isStaffMode } from '../../config/appMode'
 import { useAuth } from '../../context/AuthContext'
+import Pager from '../../components/admin/Pager.jsx'
+import { usePagination } from '../../hooks/usePagination'
 
 const FIELD_GROUPS = [
   [
@@ -282,6 +284,7 @@ export default function AdminEvents() {
   const [newEvent, setNewEvent] = useState(null)
   const [editing, setEditing] = useState(null) // { id, form }
   const [saving, setSaving] = useState(false)
+  const pages = usePagination(events)
   const { hasAdminPermission } = useAuth()
   const canSeePeople = hasAdminPermission(PERM_SUBMISSIONS_MANAGE)
 
@@ -321,6 +324,7 @@ export default function AdminEvents() {
         name: newEvent.name,
         ...(newEvent.capacity ? { capacity: Number(newEvent.capacity) } : {}),
       })
+      pages.reveal(res.data.id)
       await loadEvents()
       setNewEvent(null)
       setNotice(`${res.data.name} was added. Its sign-up page is /tickets/${res.data.slug}.`)
@@ -445,60 +449,63 @@ export default function AdminEvents() {
           {addButton}
         </div>
       ) : (
-        <ul className="flex flex-col gap-6">
-          {events.map((ev) => (
-            <EventCard
-              key={ev.id}
-              ev={ev}
-              canSeePeople={canSeePeople}
-              isEditing={editing?.id === ev.id}
-              onToggleEdit={() => setEditing(editing?.id === ev.id ? null : { id: ev.id, form: toForm(ev) })}
-            >
-              {editing?.id === ev.id && (
-                <form
-                  aria-label="Edit event details"
-                  className="border-t-4 border-forest px-4 pb-8 pt-4 sm:px-6"
-                  onSubmit={(e) => updateEvent(e, ev)}
-                >
-                  {FIELD_GROUPS.map(([legend, fields]) => (
-                    <fieldset key={legend} className="mb-6 min-w-0">
-                      <legend className="section-eyebrow mb-3">{legend}</legend>
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        {fields.map(([label, key, type, max, hint]) => (
-                          <label key={key} className={`${labelClass} ${key === 'venue' ? 'sm:col-span-2' : ''}`}>
-                            {label}
-                            <input
-                              type={type}
-                              min={type === 'number' ? 1 : undefined}
-                              maxLength={max}
-                              placeholder={hint}
-                              value={editing.form[key]}
-                              onChange={(e) => setField(key, e.target.value)}
-                              className={inputClass}
-                            />
-                          </label>
-                        ))}
-                        {fields.some(([, key]) => key === 'capacity') && (
-                          <label className="flex items-center gap-2 label-md text-on-surface-variant text-xs sm:self-end sm:pb-3">
-                            <input
-                              type="checkbox"
-                              checked={editing.form.is_open_for_signup}
-                              onChange={(e) => setField('is_open_for_signup', e.target.checked)}
-                            />
-                            Open for sign-up
-                          </label>
-                        )}
-                      </div>
-                    </fieldset>
-                  ))}
-                  <button type="submit" disabled={saving} className={`${mainButton} w-full sm:w-auto`}>
-                    {saving ? 'Saving…' : 'Save details'}
-                  </button>
-                </form>
-              )}
-            </EventCard>
-          ))}
-        </ul>
+        <>
+          <ul className="flex flex-col gap-6">
+            {pages.items.map((ev) => (
+              <EventCard
+                key={ev.id}
+                ev={ev}
+                canSeePeople={canSeePeople}
+                isEditing={editing?.id === ev.id}
+                onToggleEdit={() => setEditing(editing?.id === ev.id ? null : { id: ev.id, form: toForm(ev) })}
+              >
+                {editing?.id === ev.id && (
+                  <form
+                    aria-label="Edit event details"
+                    className="border-t-4 border-forest px-4 pb-8 pt-4 sm:px-6"
+                    onSubmit={(e) => updateEvent(e, ev)}
+                  >
+                    {FIELD_GROUPS.map(([legend, fields]) => (
+                      <fieldset key={legend} className="mb-6 min-w-0">
+                        <legend className="section-eyebrow mb-3">{legend}</legend>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          {fields.map(([label, key, type, max, hint]) => (
+                            <label key={key} className={`${labelClass} ${key === 'venue' ? 'sm:col-span-2' : ''}`}>
+                              {label}
+                              <input
+                                type={type}
+                                min={type === 'number' ? 1 : undefined}
+                                maxLength={max}
+                                placeholder={hint}
+                                value={editing.form[key]}
+                                onChange={(e) => setField(key, e.target.value)}
+                                className={inputClass}
+                              />
+                            </label>
+                          ))}
+                          {fields.some(([, key]) => key === 'capacity') && (
+                            <label className="flex items-center gap-2 label-md text-on-surface-variant text-xs sm:self-end sm:pb-3">
+                              <input
+                                type="checkbox"
+                                checked={editing.form.is_open_for_signup}
+                                onChange={(e) => setField('is_open_for_signup', e.target.checked)}
+                              />
+                              Open for sign-up
+                            </label>
+                          )}
+                        </div>
+                      </fieldset>
+                    ))}
+                    <button type="submit" disabled={saving} className={`${mainButton} w-full sm:w-auto`}>
+                      {saving ? 'Saving…' : 'Save details'}
+                    </button>
+                  </form>
+                )}
+              </EventCard>
+            ))}
+          </ul>
+          <Pager meta={pages.meta} onPage={pages.setPage} />
+        </>
       )}
     </div>
   )
