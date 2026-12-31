@@ -244,6 +244,13 @@ class CurrentEventTest(APITestCase):
         public = self.client.get(f'/api/v1/events/{event.slug}/').json()['data']
         self.assertEqual({k: public[k] for k in data}, data)
 
+    def test_the_format_must_be_one_of_the_listed_choices(self):
+        self.client.force_authenticate(staff(AdminRole.CONTENT_MANAGER, 'fmt@example.com'))
+        url = f'{EVENTS}{Event.objects.first().id}/'
+        self.assertEqual(self.client.patch(url, {'format_label': 'in persn'}, format='json').status_code, 400)
+        for value in ('Online', ''):
+            self.assertEqual(self.client.patch(url, {'format_label': value}, format='json').status_code, 200)
+
     def test_skips_a_closed_event(self):
         Event.objects.filter(slug=FIRST_EVENT_SLUG).update(is_open_for_signup=False)
         Event.objects.create(name='Open one', slug='open-one', is_open_for_signup=True)

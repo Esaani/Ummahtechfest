@@ -3,6 +3,9 @@ from rest_framework import serializers
 
 from apps.events.models import Event
 
+# The only formats staff can pick; the admin drop-down lists the same three.
+EVENT_FORMATS = ('In person', 'Online', 'In person + online')
+
 
 class EventPublicSerializer(serializers.ModelSerializer):
     """What a sign-up page needs. No capacity and no counts."""
@@ -40,6 +43,12 @@ class EventAdminSerializer(serializers.ModelSerializer):
         value = slugify(value or '')
         if not value:
             raise serializers.ValidationError('Use letters, numbers and hyphens.')
+        return value
+
+    def validate_format_label(self, value):
+        # An event saved before the list existed keeps its wording until someone picks another.
+        if value and value not in EVENT_FORMATS and value != getattr(self.instance, 'format_label', None):
+            raise serializers.ValidationError('Choose In person, Online or In person + online.')
         return value
 
     def validate_capacity(self, value):

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import AdminEvents from './AdminEvents'
@@ -59,7 +59,8 @@ describe('Events page', () => {
     renderPage()
     await user.click(await screen.findByRole('button', { name: 'Edit details' }))
     await user.type(screen.getByLabelText('Venue'), 'Accra AI Community Centre')
-    await user.type(screen.getByLabelText(/^Time, as the public/), '1:30 - 4:00 PM GMT')
+    fireEvent.change(screen.getByLabelText('Starts at (GMT)'), { target: { value: '13:30' } })
+    fireEvent.change(screen.getByLabelText('Ends at (GMT)'), { target: { value: '16:00' } })
     await user.click(screen.getByRole('button', { name: 'Save details' }))
     await waitFor(() => expect(adminUpdate).toHaveBeenCalled())
     const [id, body] = adminUpdate.mock.calls[0]

@@ -6,6 +6,7 @@ import { PUBLIC_URL, isStaffMode } from '../../config/appMode'
 import { useAuth } from '../../context/AuthContext'
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
 import Pager from '../../components/admin/Pager.jsx'
+import { formatEventTime, parseEventTime } from '../../utils/eventTime'
 import { usePagination } from '../../hooks/usePagination'
 
 const FIELD_GROUPS = [
@@ -15,12 +16,16 @@ const FIELD_GROUPS = [
       ['Venue', 'venue', 'text', 255, 'Shown on the Schedule page and the sign-up page'],
       ['Start date', 'starts_on', 'date'],
       ['End date (leave empty for one day)', 'ends_on', 'date'],
-      ['Time, as the public should read it', 'time_label', 'text', 80, 'e.g. 1:30 - 4:00 PM GMT'],
-      ['Format', 'format_label', 'text', 80, 'e.g. In person + online'],
+      ['Starts at (GMT)', 'time_start', 'time'],
+      ['Ends at (GMT)', 'time_end', 'time'],
+      ['Format', 'format_label', 'select'],
     ],
   ],
   ['Places and sign-up', [['Places (empty for no limit)', 'capacity', 'number']]],
 ]
+
+// Kept in step with EVENT_FORMATS on the server.
+const FORMATS = ['In person', 'Online', 'In person + online']
 
 const inputClass = 'w-full min-w-0 rounded-lg px-3 py-2 body-md'
 const labelClass = 'flex min-w-0 flex-col gap-1 label-md text-on-surface-variant text-xs'
@@ -272,6 +277,8 @@ function toForm(ev) {
     starts_on: ev.starts_on || '',
     ends_on: ev.ends_on || '',
     time_label: ev.time_label || '',
+    time_start: parseEventTime(ev.time_label).start,
+    time_end: parseEventTime(ev.time_label).end,
     format_label: ev.format_label || '',
     description: ev.description || '',
     image_url: ev.image_url || '',
@@ -337,7 +344,7 @@ export default function AdminEvents() {
 
   const updateEvent = (e, ev) => {
     e.preventDefault()
-    const { form } = editing
+    const { time_start: _start, time_end: _end, ...form } = editing.form
     save(async () => {
       await eventApi.adminUpdate(ev.id, {
         ...form,
@@ -351,7 +358,15 @@ export default function AdminEvents() {
     }, 'The event was not updated.')
   }
 
-  const setField = (key, value) => setEditing((current) => ({ ...current, form: { ...current.form, [key]: value } }))
+  const setField = (key, value) =>
+    setEditing((current) => {
+      const form = { ...current.form, [key]: value }
+      // The wording the public reads is built from the two pickers.
+      if (key === 'time_start' || key === 'time_end') form.time_label = formatEventTime(form.time_start, form.time_end)
+      return { ...current, form }
+    })
+  // Venues already used, offered as suggestions so the same place is not spelt two ways.
+  const venues = [...new Set(events.map((ev) => ev.venue).filter(Boolean))]
 
   const retry = () => {
     setError('')
@@ -476,15 +491,35 @@ export default function AdminEvents() {
                           {fields.map(([label, key, type, max, hint]) => (
                             <label key={key} className={`${labelClass} ${key === 'venue' ? 'sm:col-span-2' : ''}`}>
                               {label}
-                              <input
-                                type={type}
-                                min={type === 'number' ? 1 : undefined}
-                                maxLength={max}
-                                placeholder={hint}
-                                value={editing.form[key]}
-                                onChange={(e) => setField(key, e.target.value)}
-                                className={inputClass}
-                              />
+                              {type === 'select' ? (
+                                <select value={editing.form[key]} onChange={(e) => setField(key, e.target.value)} className={inputClass}>
+                                  <option value="">Not set</option>
+                                  {/* wording typed before there was a list stays selectable */}
+                                  {[...new Set([...FORMATS, editing.form[key]].filter(Boolean))].map((option) => (
+                                    <option key={option} value={option}>{option}</option>
+                                  ))}
+                                </select>
+                              ) : (
+                                <input
+                                  type={type}
+                                  min={
+                                  type === 'number'
+                                    ? 1
+                                    : key === 'ends_on'
+                                      ? editing.form.starts_on || undefined
+                                      : key === 'time_end'
+                                        ? editing.form.time_start || undefined
+                                        : undefined
+                                }
+                                list={key === 'venue' ? 'event-venues' : undefined}
+                                disabled={key === 'time_end' && !editing.form.time_start}
+                                  maxLength={max}
+                                  placeholder={hint}
+                                  value={editing.form[key]}
+                                  onChange={(e) => setField(key, e.target.value)}
+                                  className={inputClass}
+                                />
+                              )}
                             </label>
                           ))}
                           {fields.some(([, key]) => key === 'capacity') && (
@@ -498,6 +533,20 @@ export default function AdminEvents() {
                             </label>
                           )}
                         </div>
+                        {fields.some(([, key]) => key === 'venue') && (
+                          <>
+                            <datalist id="event-venues">
+                              {venues.map((venue) => (
+                                <option key={venue} value={venue} />
+                              ))}
+                            </datalist>
+                            {editing.form.time_label && !editing.form.time_start && (
+                              <p className="mt-2 text-xs text-on-surface-variant">
+                                The public now reads “{editing.form.time_label}”. Picking a time replaces it.
+                              </p>
+                            )}
+                          </>
+                        )}
                       </fieldset>
                     ))}
                     <fieldset className="mb-6 min-w-0">
