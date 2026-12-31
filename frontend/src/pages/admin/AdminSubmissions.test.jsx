@@ -143,6 +143,27 @@ describe('Events on the waitlist and confirmed tabs', () => {
     expect(screen.queryByText('Person 1')).not.toBeInTheDocument()
   })
 
+  it('opens on the tab and event named in the address', async () => {
+    window.history.pushState({}, '', '/admin/submissions?tab=waitlist&event=second-summit')
+    try {
+      render(<AdminSubmissions />)
+      await waitFor(() => expect(screen.getByLabelText('Event')).toHaveValue('second-summit'))
+      expect(waitlist).toHaveBeenLastCalledWith(expect.objectContaining({ event: 'second-summit' }))
+    } finally {
+      window.history.pushState({}, '', '/')
+    }
+  })
+
+  it('falls back to the first event when the address names an unknown one', async () => {
+    window.history.pushState({}, '', '/admin/submissions?tab=waitlist&event=gone')
+    try {
+      render(<AdminSubmissions />)
+      await waitFor(() => expect(screen.getByLabelText('Event')).toHaveValue('first-fest'))
+    } finally {
+      window.history.pushState({}, '', '/')
+    }
+  })
+
   it('leaves adding and editing events to the Events page', async () => {
     const user = userEvent.setup()
     render(<AdminSubmissions />)

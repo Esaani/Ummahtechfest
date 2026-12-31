@@ -77,8 +77,15 @@ function StatusSelect({ value, options, onChange, disabled, isStaged }) {
   )
 }
 
+// The Events page links here with ?tab=waitlist&event=<slug>.
+function initialFromUrl() {
+  const params = new URLSearchParams(window.location.search)
+  const tab = params.get('tab')
+  return { tab: TABS.some((t) => t.id === tab) ? tab : 'partners', event: params.get('event') || '' }
+}
+
 export default function AdminSubmissions() {
-  const [tab, setTab] = useState('partners')
+  const [tab, setTab] = useState(() => initialFromUrl().tab)
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -97,7 +104,7 @@ export default function AdminSubmissions() {
   const [meta, setMeta] = useState(null)
   const latestRequest = useRef(0)
   const [events, setEvents] = useState([])
-  const [eventSlug, setEventSlug] = useState('')
+  const [eventSlug, setEventSlug] = useState(() => initialFromUrl().event)
   const [notice, setNotice] = useState('')
   const [ask, setAsk] = useState(null) // a previewed send, waiting for staff to approve it
   const [asking, setAsking] = useState(false)
@@ -147,7 +154,9 @@ export default function AdminSubmissions() {
     try {
       const res = await eventApi.adminList()
       setEvents(res.data || [])
-      setEventSlug((current) => current || res.data?.[0]?.slug || '')
+      setEventSlug((current) =>
+        res.data?.some((e) => e.slug === current) ? current : res.data?.[0]?.slug || '',
+      )
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Could not load events')
     }

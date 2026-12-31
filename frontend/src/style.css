@@ -268,6 +268,11 @@
   color: #1f3a2e;
 }
 
+.admin-shell .pill-closed {
+  background: #ffdad6;
+  color: #410002;
+}
+
 .admin-shell .row-btn {
   padding: 6px 12px;
   border: 1px solid #6b7d72;
