@@ -23,13 +23,18 @@ from apps.outreach.serializers import (
 )
 from apps.outreach.services.speaker_sync import sync_featured_speaker_from_application
 from common.admin_roles import PERM_SUBMISSIONS_MANAGE
-from common.admin_lists import paginated, status_filter
+from common.admin_lists import paginated, searched, status_filter
 from common.csv_export import csv_response, requested_status
 from common.email_service import send_templated_email
 from common.permissions import HasAdminPermission
 
 
 logger = logging.getLogger('ummah_tech_fest')
+
+# Shared by each list and its download, so the file holds what the screen shows.
+SPONSOR_SEARCH = ('full_name', 'company_name', 'email')
+SPEAKER_SEARCH = ('full_name', 'email', 'organization', 'session_title')
+WAITLIST_SEARCH = ('full_name', 'email', 'organisation', 'phone')
 
 
 class AdminSponsorInquiryListView(APIView):
@@ -43,7 +48,31 @@ class AdminSponsorInquiryListView(APIView):
             qs = qs.filter(status=chosen)
         return paginated(
             request, qs, lambda rows: SponsorInquiryAdminSerializer(rows, many=True).data,
-            ('full_name', 'company_name', 'email'),
+            SPONSOR_SEARCH,
+        )
+
+
+class AdminSponsorInquiryExportView(APIView):
+    """A contact sheet: no free-text requirements."""
+
+    permission_classes = [HasAdminPermission]
+    admin_permission = PERM_SUBMISSIONS_MANAGE
+
+    def get(self, request):
+        chosen = requested_status(request, SponsorInquiryStatus.choices, 'all')
+        qs = SponsorInquiry.objects.all().order_by('created_at', 'id')
+        if chosen != 'all':
+            qs = qs.filter(status=chosen)
+        qs = searched(request, qs, SPONSOR_SEARCH)
+        logger.info('export kind=sponsors status=%s rows=%s user_id=%s', chosen, qs.count(), request.user.id)
+        return csv_response(
+            f'sponsor-inquiries-{chosen}-{timezone.localdate()}.csv',
+            ['Name', 'Company', 'Email', 'Phone', 'Tier', 'Status', 'Submitted'],
+            (
+                [i.full_name, i.company_name, i.email, i.phone, i.get_tier_interest_display(),
+                 i.get_status_display(), timezone.localdate(i.created_at)]
+                for i in qs
+            ),
         )
 
 
@@ -84,7 +113,7 @@ class AdminSpeakerApplicationListView(APIView):
         return paginated(
             request, qs,
             lambda rows: SpeakerApplicationAdminSerializer(rows, many=True, context={'request': request}).data,
-            ('full_name', 'email', 'organization', 'session_title'),
+            SPEAKER_SEARCH,
         )
 
 
@@ -96,7 +125,10 @@ class AdminSpeakerApplicationExportView(APIView):
 
     def get(self, request):
         chosen = requested_status(request, SpeakerApplicationStatus.choices, SpeakerApplicationStatus.ACCEPTED)
-        qs = SpeakerApplication.objects.filter(status=chosen).order_by('full_name')
+        qs = SpeakerApplication.objects.order_by('full_name')
+        if chosen != 'all':
+            qs = qs.filter(status=chosen)
+        qs = searched(request, qs, SPEAKER_SEARCH)
         logger.info('export kind=speakers status=%s rows=%s user_id=%s', chosen, qs.count(), request.user.id)
         return csv_response(
             f'speakers-{chosen}-{timezone.localdate()}.csv',
@@ -171,7 +203,42 @@ class AdminTicketWaitlistListView(APIView):
             qs = qs.exclude(status=hidden)
         return paginated(
             request, qs, lambda rows: TicketWaitlistAdminSerializer(rows, many=True).data,
-            ('full_name', 'email', 'organisation', 'phone'),
+            WAITLIST_SEARCH,
+        )
+
+
+class AdminTicketWaitlistExportView(APIView):
+    """One event's waitlist. Confirmed attendees have their own download."""
+
+    permission_classes = [HasAdminPermission]
+    admin_permission = PERM_SUBMISSIONS_MANAGE
+
+    def get(self, request):
+        slug = request.query_params.get('event')
+        events = Event.objects.order_by('created_at', 'id')
+        event = events.filter(slug=slug).first() if slug else events.first()
+        if event is None:
+            raise ValidationError({'event': ['This event was not found.']})
+        qs = TicketWaitlist.objects.filter(event=event).order_by('created_at', 'id')
+        chosen = status_filter(request, TicketWaitlistStatus.choices)
+        if chosen:
+            qs = qs.filter(status=chosen)
+        hidden = status_filter(request, TicketWaitlistStatus.choices, 'exclude_status')
+        if hidden:
+            qs = qs.exclude(status=hidden)
+        qs = searched(request, qs, WAITLIST_SEARCH)
+        logger.info(
+            'export kind=waitlist event=%s status=%s rows=%s user_id=%s',
+            event.slug, chosen or 'all', qs.count(), request.user.id,
+        )
+        return csv_response(
+            f'waitlist-{event.slug}-{chosen or "all"}-{timezone.localdate()}.csv',
+            ['Name', 'Email', 'Phone', 'Attendee', 'Attending', 'Organisation', 'Status', 'Submitted'],
+            (
+                [w.full_name, w.email, w.phone, w.get_attendee_type_display(), w.get_attendance_mode_display(),
+                 w.organisation, w.get_status_display(), timezone.localdate(w.created_at)]
+                for w in qs
+            ),
         )
 
 

@@ -21,12 +21,14 @@ from apps.volunteers.serializers import (
     VolunteerTaskAdminSerializer,
 )
 from common.admin_roles import PERM_SUBMISSIONS_MANAGE
-from common.admin_lists import paginated, status_filter
+from common.admin_lists import paginated, status_filter, searched
 from common.csv_export import csv_response, requested_status
 from common.email_service import send_templated_email
 from common.permissions import HasAdminPermission
 
 logger = logging.getLogger('ummah_tech_fest')
+
+VOLUNTEER_SEARCH = ('full_name', 'email', 'user__email', 'user__first_name', 'user__last_name')
 
 
 class AdminVolunteerApplicationListView(APIView):
@@ -47,7 +49,7 @@ class AdminVolunteerApplicationListView(APIView):
         return paginated(
             request, qs,
             lambda rows: VolunteerApplicationAdminSerializer(rows, many=True, context={'request': request}).data,
-            ('full_name', 'email', 'user__email', 'user__first_name', 'user__last_name'),
+            VOLUNTEER_SEARCH,
         )
 
 
@@ -60,10 +62,12 @@ class AdminVolunteerApplicationExportView(APIView):
     def get(self, request):
         chosen = requested_status(request, VolunteerApplicationStatus.choices, VolunteerApplicationStatus.ACCEPTED)
         qs = (
-            VolunteerApplication.objects.filter(status=chosen)
-            .select_related('user', 'assigned_role')
+            VolunteerApplication.objects.select_related('user', 'assigned_role')
             .order_by('created_at')
         )
+        if chosen != 'all':
+            qs = qs.filter(status=chosen)
+        qs = searched(request, qs, VOLUNTEER_SEARCH)
         logger.info('export kind=volunteers status=%s rows=%s user_id=%s', chosen, qs.count(), request.user.id)
         return csv_response(
             f'volunteers-{chosen}-{timezone.localdate()}.csv',

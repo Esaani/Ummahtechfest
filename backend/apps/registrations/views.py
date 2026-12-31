@@ -106,6 +106,9 @@ class AdminAttendeeExportView(APIView):
             (w.full_name, w.email, w.organisation, '', f'{w.get_tier_interest_display()} (waitlist)', 'Confirmed')
             for w in waitlist
         ]
+        term = request.query_params.get('q', '').strip()[:100].lower()
+        if term:  # name, email or organisation, as the Submissions search box does
+            people = [p for p in people if any(term in (value or '').lower() for value in p[:3])]
         people.sort(key=lambda p: (p[0].lower(), p[1].lower()))
         logger.info(
             'export kind=attendees event=%s status=%s email=%s rows=%s user_id=%s',

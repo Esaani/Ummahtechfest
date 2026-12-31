@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AdminSubmissions from './AdminSubmissions'
+import { downloadCsv } from '../../api/client'
 
 const waitlist = vi.fn()
 const updateEntry = vi.fn()
@@ -68,6 +69,20 @@ describe('Submissions list', () => {
     await waitFor(() => expect(waitlist).toHaveBeenLastCalledWith(expect.objectContaining({ status: 'contacted', q: 'kwame' })))
     await user.click(screen.getByRole('button', { name: 'Clear filters' }))
     await waitFor(() => expect(waitlist).toHaveBeenLastCalledWith(expect.objectContaining({ status: '', q: '' })))
+  })
+
+  it('downloads the list on screen, with its filters', async () => {
+    const user = userEvent.setup()
+    render(<AdminSubmissions />)
+    await user.click(screen.getByRole('button', { name: 'Download CSV' }))
+    expect(downloadCsv).toHaveBeenLastCalledWith('/outreach/admin/sponsor-inquiries/export/?status=all')
+    await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
+    await screen.findByText('Page 1 of 3')
+    await user.selectOptions(screen.getByLabelText('Status'), 'contacted')
+    await user.click(screen.getByRole('button', { name: 'Download CSV' }))
+    expect(downloadCsv).toHaveBeenLastCalledWith(
+      '/outreach/admin/ticket-waitlist/export/?event=first-fest&status=contacted&exclude_status=confirmed',
+    )
   })
 
   it('says so when nothing matches', async () => {

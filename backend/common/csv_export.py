@@ -19,9 +19,9 @@ def safe_cell(value):
 
 
 def requested_status(request, choices, default):
-    """The ?status= filter, checked against the model's choices. Defaults to `default`."""
+    """The ?status= filter, checked against the model's choices, or "all". Defaults to `default`."""
     value = request.query_params.get('status', default)
-    if value not in dict(choices):
+    if value != 'all' and value not in dict(choices):
         raise ValidationError({'status': ['Unknown status.']})
     return value
 

@@ -15,22 +15,29 @@ const TABS = [
   { id: 'volunteers', label: 'Volunteer applications', icon: 'volunteer_activism' },
 ]
 
-const EXPORTS = [
-  { id: 'speakers', label: 'Accepted speakers', path: '/outreach/admin/speaker-applications/export/' },
-  { id: 'volunteers', label: 'Accepted volunteers', path: '/volunteers/admin/applications/export/' },
-  {
-    id: 'attendees',
-    label: 'Confirmed attendees (names only)',
-    path: (slug) => `/registrations/admin/attendees/export/?event=${encodeURIComponent(slug)}`,
-    note: 'Confirmed people for the selected event. No email addresses, so it is safe to share with a venue.',
-  },
-  {
-    id: 'attendees-email',
-    label: 'Confirmed attendees (with email)',
-    path: (slug) => `/registrations/admin/attendees/export/?event=${encodeURIComponent(slug)}&include_email=1`,
-    note: 'Includes email addresses. Share only with people who need to contact attendees.',
-  },
-]
+// The download beside the table follows the screen: same tab, status, search and event.
+function exportPath(tab, { status, q, event, withEmail }) {
+  const params = new URLSearchParams()
+  if (q) params.set('q', q)
+  const build = (path) => `${path}?${params}`
+  if (tab === 'confirmed') {
+    params.set('event', event)
+    if (withEmail) params.set('include_email', '1')
+    return build('/registrations/admin/attendees/export/')
+  }
+  if (tab === 'waitlist') {
+    params.set('event', event)
+    if (status) params.set('status', status)
+    params.set('exclude_status', 'confirmed')
+    return build('/outreach/admin/ticket-waitlist/export/')
+  }
+  params.set('status', status || 'all')
+  return build({
+    partners: '/outreach/admin/sponsor-inquiries/export/',
+    speakers: '/outreach/admin/speaker-applications/export/',
+    volunteers: '/volunteers/admin/applications/export/',
+  }[tab])
+}
 
 const STATUS_BY_TAB = {
   partners: SUBMISSION_PARTNER_STATUS,
@@ -83,7 +90,8 @@ export default function AdminSubmissions() {
   const [volunteerRoles, setVolunteerRoles] = useState([])
   const [stagedStatus, setStagedStatus] = useState({})
   const [stagedNotes, setStagedNotes] = useState({})
-  const [exporting, setExporting] = useState('')
+  const [exporting, setExporting] = useState(false)
+  const [withEmail, setWithEmail] = useState(false)
   const [statusFilter, setStatusFilter] = useState('')
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('')
@@ -272,15 +280,15 @@ export default function AdminSubmissions() {
     }
   }
 
-  const runExport = async (item) => {
-    setExporting(item.id)
+  const runExport = async () => {
+    setExporting(true)
     setError('')
     try {
-      await downloadCsv(typeof item.path === 'function' ? item.path(eventSlug) : item.path)
+      await downloadCsv(exportPath(tab, { status: statusFilter, q: query, event: eventSlug, withEmail }))
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'The export did not download. Please try again.')
     } finally {
-      setExporting('')
+      setExporting(false)
     }
   }
 
@@ -290,31 +298,6 @@ export default function AdminSubmissions() {
       <p className="body-md text-on-surface-variant mb-8 max-w-2xl">
         Sponsor inquiries, speaker applications, the ticket waitlist and confirmed attendees for each event, and volunteer applications.
       </p>
-
-      <section className="mb-8" aria-labelledby="export-heading">
-        <h2 id="export-heading" className="label-md text-on-surface-variant uppercase text-[10px] mb-2">
-          Download as CSV
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {EXPORTS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              title={item.note}
-              disabled={exporting !== '' || (typeof item.path === 'function' && !eventSlug)}
-              onClick={() => runExport(item)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-60"
-            >
-              <span className="material-symbols-outlined text-lg">download</span>
-              {exporting === item.id ? 'Preparing…' : item.label}
-            </button>
-          ))}
-        </div>
-        <p className="body-md text-on-surface-variant mt-2 max-w-2xl text-sm">
-          Contact sheets only: no biographies, abstracts or CVs. Each file holds personal data, so share it only with
-          people who need it.
-        </p>
-      </section>
 
       <div className="flex flex-wrap gap-2 mb-8">
         {TABS.map((t) => (
@@ -572,6 +555,24 @@ export default function AdminSubmissions() {
             Showing {(meta.page - 1) * meta.page_size + 1}–{Math.min(meta.page * meta.page_size, meta.total)} of {meta.total}
           </p>
         )}
+        <div className={`flex items-center gap-3 ${meta && meta.total > 0 ? '' : 'ml-auto'}`}>
+          {tab === 'confirmed' && (
+            <label className="flex items-center gap-2 label-md text-on-surface-variant text-xs">
+              <input type="checkbox" checked={withEmail} onChange={(e) => setWithEmail(e.target.checked)} />
+              Include emails
+            </label>
+          )}
+          <button
+            type="button"
+            onClick={runExport}
+            disabled={exporting || (EVENT_TABS.includes(tab) && !eventSlug)}
+            title="Downloads every page of this list, with your status filter and search applied. Contact details only. It holds personal data, so share it with care."
+            className="flex items-center gap-2 px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-60"
+          >
+            <span className="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+            {exporting ? 'Preparing…' : 'Download CSV'}
+          </button>
+        </div>
       </div>
 
       {notice && <p className="mb-4 p-3 rounded-lg bg-primary-fixed/15 body-md" role="status">{notice}</p>}

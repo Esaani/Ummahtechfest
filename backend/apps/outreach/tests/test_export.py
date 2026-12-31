@@ -5,7 +5,8 @@ from django.contrib.auth import get_user_model
 from rest_framework.test import APITestCase
 
 from apps.accounts.models import AdminRole
-from apps.outreach.models import SpeakerApplication
+from apps.events.models import Event
+from apps.outreach.models import SpeakerApplication, SponsorInquiry, TicketWaitlist
 from apps.registrations.models import PassRegistration, PassType
 from apps.volunteers.models import VolunteerApplication
 
@@ -14,6 +15,8 @@ User = get_user_model()
 SPEAKERS = '/api/v1/outreach/admin/speaker-applications/export/'
 VOLUNTEERS = '/api/v1/volunteers/admin/applications/export/'
 ATTENDEES = '/api/v1/registrations/admin/attendees/export/'
+SPONSORS = '/api/v1/outreach/admin/sponsor-inquiries/export/'
+WAITLIST = '/api/v1/outreach/admin/ticket-waitlist/export/'
 
 
 def rows(response):
@@ -45,7 +48,7 @@ class ExportTest(APITestCase):
             email='fin@example.com', password='SecurePass123!',
             is_staff=True, admin_role=AdminRole.FINANCE,
         )
-        for url in (SPEAKERS, VOLUNTEERS, ATTENDEES):
+        for url in (SPEAKERS, VOLUNTEERS, ATTENDEES, SPONSORS, WAITLIST):
             self.client.force_authenticate(None)
             self.assertIn(self.client.get(url).status_code, (401, 403), url)
             self.client.force_authenticate(finance)
@@ -54,7 +57,7 @@ class ExportTest(APITestCase):
     def test_an_ordinary_signed_in_user_gets_nothing(self):
         member = User.objects.create_user(email='m@example.com', password='SecurePass123!')
         self.client.force_authenticate(member)
-        for url in (SPEAKERS, VOLUNTEERS, ATTENDEES):
+        for url in (SPEAKERS, VOLUNTEERS, ATTENDEES, SPONSORS, WAITLIST):
             self.assertEqual(self.client.get(url).status_code, 403, url)
 
     # -- speakers
@@ -106,6 +109,34 @@ class ExportTest(APITestCase):
         self.assertEqual([r[0] for r in data[1:]], ['Yaw Owusu'])
         self.assertEqual(data[1][2], '+233241234567')
         self.assertNotIn('SECRET', response.content.decode())
+
+    # -- downloads that follow the list on screen
+
+    def test_all_statuses_and_the_search_box_apply_to_a_download(self):
+        make_speaker('Amina Asante', 'accepted')
+        make_speaker('Kofi Mensah', 'rejected')
+        names = lambda params: [r[0] for r in rows(self.client.get(SPEAKERS, params))[1:]]
+        self.assertEqual(names({'status': 'all'}), ['Amina Asante', 'Kofi Mensah'])
+        self.assertEqual(names({'status': 'all', 'q': 'kofi'}), ['Kofi Mensah'])
+
+    def test_sponsor_inquiries_download_without_their_free_text(self):
+        SponsorInquiry.objects.create(
+            full_name='Abena', company_name='Acme', email='abena@example.com',
+            tier_interest='gold', requirements='SECRET NEEDS',
+        )
+        response = self.client.get(SPONSORS)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(rows(response)[1][:3], ['Abena', 'Acme', 'abena@example.com'])
+        self.assertNotIn('SECRET', response.content.decode())
+        self.assertEqual(rows(self.client.get(SPONSORS, {'q': 'nobody'}))[1:], [])
+
+    def test_the_waitlist_download_leaves_out_confirmed_people_when_asked(self):
+        event = Event.objects.order_by('created_at', 'id').first() or Event.objects.create(name='Fest', slug='fest')
+        for name, state in (('Waiting', 'new'), ('Sure', 'confirmed')):
+            TicketWaitlist.objects.create(event=event, full_name=name, email=f'{name}@example.com', status=state)
+        response = self.client.get(WAITLIST, {'event': event.slug, 'exclude_status': 'confirmed'})
+        self.assertEqual([r[0] for r in rows(response)[1:]], ['Waiting'])
+        self.assertEqual(self.client.get(WAITLIST, {'event': 'no-such-event'}).status_code, 400)
 
     # -- attendees
 

@@ -34,17 +34,23 @@ def status_filter(request, choices, param='status'):
     return value
 
 
-def paginated(request, queryset, serialize, search_fields=()):
-    """Filters by ?q= (name, email and so on), then returns one page.
-
-    ?page= is counted from 1 and a page past the end gives the last page; ?page_size= is 1 to 100.
-    `queryset` must already be ordered with a unique tie-breaker, or pages can overlap."""
+def searched(request, queryset, search_fields):
+    """Filters by ?q= across the given fields. Lists and their downloads share this, so both match."""
     term = request.query_params.get('q', '').strip()[:MAX_SEARCH_LENGTH]
     if term and search_fields:
         match = Q()
         for field in search_fields:
             match |= Q(**{f'{field}__icontains': term})
         queryset = queryset.filter(match)
+    return queryset
+
+
+def paginated(request, queryset, serialize, search_fields=()):
+    """Filters by ?q= (name, email and so on), then returns one page.
+
+    ?page= is counted from 1 and a page past the end gives the last page; ?page_size= is 1 to 100.
+    `queryset` must already be ordered with a unique tie-breaker, or pages can overlap."""
+    queryset = searched(request, queryset, search_fields)
     size = _whole_number(request, 'page_size', DEFAULT_PAGE_SIZE, 1, MAX_PAGE_SIZE)
     requested = _whole_number(request, 'page', 1, 1, 1_000_000)
     total = queryset.count()
