@@ -196,6 +196,9 @@ export const outreachApi = {
   adminTicketWaitlist: (params) => apiRequest(`/outreach/admin/ticket-waitlist/${listQuery(params)}`),
   updateTicketWaitlist: (id, data) =>
     apiRequest(`/outreach/admin/ticket-waitlist/${id}/`, { method: 'PATCH', body: data }),
+  inviteTicketWaitlist: (data) => apiRequest('/outreach/admin/ticket-waitlist/invite/', { method: 'POST', body: data }),
+  getRsvp: (token) => apiRequest(`/outreach/rsvp/?token=${encodeURIComponent(token)}`),
+  sendRsvp: (data) => apiRequest('/outreach/rsvp/', { method: 'POST', body: data }),
   subscribeNewsletter: (data, opts) => apiRequest('/outreach/subscribe/', { method: 'POST', body: data, headers: turnstileHeaders(opts) }),
 }
 

@@ -176,7 +176,13 @@ class TicketWaitlistStatus(models.TextChoices):
     CONTACTED = 'contacted', 'Contacted'
     CONVERTED = 'converted', 'Converted'
     CONFIRMED = 'confirmed', 'Confirmed'
+    DECLINED = 'declined', 'Declined'
     CLOSED = 'closed', 'Closed'
+
+
+class WaitlistReply(models.TextChoices):
+    YES = 'yes', 'Yes'
+    NO = 'no', 'No'
 
 
 class TicketWaitlist(BaseModel):
@@ -217,6 +223,14 @@ class TicketWaitlist(BaseModel):
         related_name='+',
         db_column='confirmed_by_id',
     )
+
+    # "Will you be joining us?" requests. The token is the person's private reply link.
+    rsvp_token = models.CharField(max_length=64, null=True, blank=True, unique=True)
+    invited_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    reminded_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    rsvp_response = models.CharField(max_length=3, choices=WaitlistReply.choices, blank=True)
+    responded_at = models.DateTimeField(null=True, blank=True)
+    confirmation_sent_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         db_table = 'ticket_waitlist'

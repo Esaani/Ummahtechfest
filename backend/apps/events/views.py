@@ -19,7 +19,7 @@ def with_counts(queryset):
     live = Q(waitlist_entries__deleted_at__isnull=True)
     return queryset.annotate(
         confirmed_count=Count('waitlist_entries', filter=live & Q(waitlist_entries__status='confirmed')),
-        waitlist_count=Count('waitlist_entries', filter=live & ~Q(waitlist_entries__status='confirmed')),
+        waitlist_count=Count('waitlist_entries', filter=live & ~Q(waitlist_entries__status__in=['confirmed', 'declined'])),
     )
 
 

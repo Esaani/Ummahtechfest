@@ -35,6 +35,10 @@ EMAIL_TEMPLATES = {
         'subject': '{first_name}, your free seat is reserved',
         'template': 'emails/ticket_waitlist_received.html',
     },
+    'waitlist_confirm_request': {
+        'subject': '{first_name}, will you be joining us?',
+        'template': 'emails/waitlist_confirm_request.html',
+    },
     'password_reset': {
         'subject': 'Reset your Ummah Tech Fest password',
         'template': 'emails/password_reset.html',
@@ -89,7 +93,7 @@ NAMED_TEMPLATES = frozenset({
     'welcome', 'sponsor_inquiry_received', 'speaker_application_received',
     'volunteer_application_received', 'ticket_waitlist_received', 'password_reset',
     'submission_status_updated', 'donation_received',
-    'participant_invite_speaker', 'participant_invite_volunteer',
+    'participant_invite_speaker', 'participant_invite_volunteer', 'waitlist_confirm_request',
 })
 
 

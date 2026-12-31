@@ -168,6 +168,8 @@ FRONTEND_URL = env('FRONTEND_URL', default='http://localhost:5173')
 # Where staff sign in (invites, password reset). Defaults to FRONTEND_URL until the staff site has its own host,
 # e.g. https://staff.ummahtechfest.com
 STAFF_FRONTEND_URL = env('STAFF_FRONTEND_URL', default='') or FRONTEND_URL
+# Most "are you coming?" emails sent in any hour. Keep it under the mail host's own limit.
+RSVP_HOURLY_LIMIT = env.int('RSVP_HOURLY_LIMIT', default=100)
 EMAIL_LOGO_URL = env(
     'EMAIL_LOGO_URL',
     default='https://ummahtechfest.com/assets/images/Ummah-tech-Fest-logo.png',
@@ -248,6 +250,7 @@ REST_FRAMEWORK = {
         'password_reset': '10/hour',
         'authenticated_form': '30/hour',
         'payment_verify': '60/hour',
+        'rsvp': '60/hour',
     },
     'EXCEPTION_HANDLER': 'common.exceptions.custom_exception_handler',
     # Number of reverse proxies in front of Django (nginx = 1, Cloudflare + nginx = 2). When set, throttling
@@ -299,6 +302,7 @@ if 'test' in sys.argv:
         'password_reset': None,
         'authenticated_form': None,
         'payment_verify': None,
+        'rsvp': None,
     }
 
 

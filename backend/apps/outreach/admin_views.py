@@ -21,6 +21,8 @@ from apps.outreach.serializers import (
     SponsorInquiryAdminSerializer,
     TicketWaitlistAdminSerializer,
 )
+from apps.outreach.services import rsvp
+from apps.outreach.services.event_text import event_when
 from apps.outreach.services.speaker_sync import sync_featured_speaker_from_application
 from common.admin_roles import PERM_SUBMISSIONS_MANAGE
 from common.admin_lists import paginated, searched, status_filter
@@ -233,13 +235,41 @@ class AdminTicketWaitlistExportView(APIView):
         )
         return csv_response(
             f'waitlist-{event.slug}-{chosen or "all"}-{timezone.localdate()}.csv',
-            ['Name', 'Email', 'Phone', 'Attendee', 'Attending', 'Organisation', 'Status', 'Submitted'],
+            ['Name', 'Email', 'Phone', 'Attendee', 'Attending', 'Organisation', 'Status', 'Submitted', 'Reply'],
             (
                 [w.full_name, w.email, w.phone, w.get_attendee_type_display(), w.get_attendance_mode_display(),
-                 w.organisation, w.get_status_display(), timezone.localdate(w.created_at)]
+                 w.organisation, w.get_status_display(), timezone.localdate(w.created_at),
+                 w.get_rsvp_response_display() or ('Awaiting reply' if w.invited_at else 'Not asked')]
                 for w in qs
             ),
         )
+
+
+class AdminTicketWaitlistInviteView(APIView):
+    """Emails people on one event's waitlist to ask whether they are coming.
+
+    Body: event (web address), kind ("invite" or "reminder"), dry_run. A dry run sends nothing and says
+    how many would be emailed."""
+
+    permission_classes = [HasAdminPermission]
+    admin_permission = PERM_SUBMISSIONS_MANAGE
+
+    def post(self, request):
+        event = Event.objects.filter(slug=str(request.data.get('event', ''))).first()
+        if event is None:
+            raise ValidationError({'event': ['This event was not found.']})
+        kind = request.data.get('kind', rsvp.INVITE)
+        if kind not in (rsvp.INVITE, rsvp.REMINDER):
+            raise ValidationError({'kind': ['Choose "invite" or "reminder".']})
+        if rsvp.event_is_over(event):
+            raise ValidationError({'event': ['This event is over, so no emails can be sent.']})
+        result = rsvp.plan(event, kind)
+        # Anything but a clear "false" is a preview: emails go out only when asked for outright.
+        if request.data.get('dry_run', True) is not False:
+            return Response({'data': {**result, 'sent': 0}})
+        sent = rsvp.send_requests(event, kind)
+        logger.info('rsvp_requests_sent event=%s kind=%s count=%s user_id=%s', event.slug, kind, sent, request.user.id)
+        return Response({'data': {**result, 'sent': sent}})
 
 
 class AdminTicketWaitlistDetailView(APIView):
@@ -276,7 +306,7 @@ class AdminTicketWaitlistDetailView(APIView):
                     'status_label': entry.get_status_display(),
                     'message': request.data.get('status_note'),
                     'event_name': entry.event.name,
-                    'event_when': _event_when(entry.event),
+                    'event_when': event_when(entry.event),
                 },
             )
         meta = {}
@@ -286,16 +316,3 @@ class AdminTicketWaitlistDetailView(APIView):
             # A guide, not a limit: staff are told, and the person is still confirmed.
             meta = {'over_capacity': bool(capacity and confirmed > capacity), 'confirmed': confirmed, 'capacity': capacity}
         return Response({'data': TicketWaitlistAdminSerializer(entry).data, 'meta': meta})
-
-
-def _event_when(event):
-    """Only what the event record holds: dates and venue are never made up."""
-    parts = []
-    if event.starts_on:
-        day = event.starts_on.strftime('%-d %B %Y')
-        if event.ends_on and event.ends_on != event.starts_on:
-            day = f"{event.starts_on.strftime('%-d %B')} to {event.ends_on.strftime('%-d %B %Y')}"
-        parts.append(day)
-    if event.venue:
-        parts.append(event.venue)
-    return ', '.join(parts)

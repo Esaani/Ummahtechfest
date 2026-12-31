@@ -101,6 +101,8 @@ export default function AdminSubmissions() {
   const [events, setEvents] = useState([])
   const [eventSlug, setEventSlug] = useState('')
   const [notice, setNotice] = useState('')
+  const [ask, setAsk] = useState(null) // a previewed send, waiting for staff to approve it
+  const [asking, setAsking] = useState(false)
   const [newEvent, setNewEvent] = useState(null)
   const [editEvent, setEditEvent] = useState(null)
   const [savingEvent, setSavingEvent] = useState(false)
@@ -175,6 +177,7 @@ export default function AdminSubmissions() {
     setPage(1)
     setMeta(null)
     setNotice('')
+    setAsk(null)
   }
 
   const filtersActive = Boolean(statusFilter || query)
@@ -280,6 +283,28 @@ export default function AdminSubmissions() {
     }
   }
 
+  // First call previews and sends nothing; the second, after approval, sends.
+  const askToConfirm = async (kind, dryRun) => {
+    setAsking(true)
+    setError('')
+    setNotice('')
+    try {
+      const res = await outreachApi.inviteTicketWaitlist({ event: eventSlug, kind, dry_run: dryRun })
+      if (dryRun) {
+        setAsk({ kind, ...res.data })
+      } else {
+        setAsk(null)
+        setNotice(`${res.data.sent} email${res.data.sent === 1 ? ' is' : 's are'} on the way, sent a few per minute.`)
+        load()
+      }
+    } catch (err) {
+      const detail = err instanceof ApiError ? Object.values(err.details || {}).flat()[0] : null
+      setError(detail || (err instanceof ApiError ? err.message : 'Nothing was sent. Please try again.'))
+    } finally {
+      setAsking(false)
+    }
+  }
+
   const runExport = async () => {
     setExporting(true)
     setError('')
@@ -326,6 +351,7 @@ export default function AdminSubmissions() {
                 value={eventSlug}
                 onChange={(e) => {
                   setEventSlug(e.target.value)
+                  setAsk(null)
                   setPage(1)
                   setNotice('')
                 }}
@@ -374,6 +400,51 @@ export default function AdminSubmissions() {
               </button>
             )}
           </div>
+          {tab === 'waitlist' && currentEvent && (
+            <div className="flex flex-wrap gap-3 mt-4">
+              {[['invite', 'Ask to confirm', 'mail'], ['reminder', 'Send reminder', 'notifications']].map(([kind, label, icon]) => (
+                <button
+                  key={kind}
+                  type="button"
+                  disabled={asking}
+                  onClick={() => askToConfirm(kind, true)}
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-60"
+                >
+                  <span className="material-symbols-outlined text-lg" aria-hidden="true">{icon}</span>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          {tab === 'waitlist' && ask && (
+            <div className="mt-3 p-4 border border-outline-variant/30 rounded-xl" role="region" aria-label="Confirm sending">
+              <p className="body-md">
+                {ask.will_send > 0
+                  ? `Email ${ask.will_send} ${ask.will_send === 1 ? 'person' : 'people'} ${ask.kind === 'reminder' ? 'a reminder' : 'to ask if they are coming'}?`
+                  : ask.eligible > 0
+                    ? `The hourly limit of ${ask.hourly_limit} emails is used up. Try again later.`
+                    : ask.kind === 'reminder'
+                      ? 'Nobody is due a reminder. It goes once, three days after the first email, to people who have not answered.'
+                      : 'Everyone waiting has already been asked.'}
+                {ask.will_send > 0 && ask.eligible > ask.will_send && ` ${ask.eligible - ask.will_send} more will be left for later (limit ${ask.hourly_limit} an hour).`}
+              </p>
+              <div className="flex gap-3 mt-3">
+                {ask.will_send > 0 && (
+                  <button
+                    type="button"
+                    disabled={asking}
+                    onClick={() => askToConfirm(ask.kind, false)}
+                    className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-50"
+                  >
+                    {asking ? 'Sending…' : 'Send emails'}
+                  </button>
+                )}
+                <button type="button" onClick={() => setAsk(null)} className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant">
+                  {ask.will_send > 0 ? 'Cancel' : 'Close'}
+                </button>
+              </div>
+            </div>
+          )}
           {currentEvent && (
             <p className="body-md text-on-surface-variant text-xs mt-2">
               Sign-up page for this event: <code>/tickets/{currentEvent.slug}</code>
@@ -665,7 +736,12 @@ export default function AdminSubmissions() {
                     )}
                     {isWaitlist && (
                       <>
-                        <td className="py-4 pr-4 font-medium text-primary">{row.full_name}</td>
+                        <td className="py-4 pr-4 font-medium text-primary">
+                          {row.full_name}
+                          <div className="text-xs font-normal text-on-surface-variant">
+                            {row.rsvp_response === 'yes' ? 'Said yes' : row.rsvp_response === 'no' ? 'Said no' : row.invited_at ? 'Awaiting reply' : 'Not asked yet'}
+                          </div>
+                        </td>
                         <td className="py-4 pr-4">
                           <a href={`mailto:${row.email}`} className="text-secondary-ink">{row.email}</a>
                         </td>

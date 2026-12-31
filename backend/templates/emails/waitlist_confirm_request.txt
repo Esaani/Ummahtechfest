@@ -1,0 +1,10 @@
+Assalamu Alaikum {{ first_name }},
+
+{% if is_reminder %}A quick reminder, the only one we will send. {% endif %}You asked to attend {{ event_name }}. Will you be joining us? Please let us know so we can plan the places.
+
+Answer yes or no: {{ site_url }}/rsvp?token={{ rsvp_token }}
+
+If you can't make it, choose "No" and we won't ask again. This link is personal, so please don't forward it.
+
+Baarakallahu feekum,
+The {{ site_name }} Team

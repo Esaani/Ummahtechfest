@@ -93,6 +93,7 @@ export const SUBMISSION_WAITLIST_STATUS = [
   { value: 'contacted', label: 'Contacted' },
   { value: 'converted', label: 'Converted' },
   { value: 'confirmed', label: 'Confirmed' },
+  { value: 'declined', label: 'Declined' },
   { value: 'closed', label: 'Closed' },
 ]
 

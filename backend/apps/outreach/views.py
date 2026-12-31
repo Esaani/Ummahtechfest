@@ -11,10 +11,15 @@ from rest_framework.views import APIView
 from apps.cms.sponsorship import inquiry_tier_options
 from apps.events.models import Event
 from apps.outreach.models import (
+    TicketWaitlist,
+    TicketWaitlistStatus,
+    WaitlistReply,
     SpeakerSessionFormat,
     SpeakerTrack,
     TicketWaitlistTier,
 )
+from apps.outreach.services import rsvp
+from apps.outreach.services.event_text import event_when
 from common.tasks import send_email_task
 from common.telegram_monitor import monitor_event
 from common.throttling import ScopedAnonRateThrottle
@@ -223,3 +228,64 @@ class NewsletterSubscribeView(APIView):
             {'data': {'email': subscriber.email, 'status': subscriber.status}},
             status=status.HTTP_201_CREATED,
         )
+
+
+class WaitlistRsvpView(APIView):
+    """The private "are you coming?" link. Reading it changes nothing (mail scanners open links);
+    an answer is only recorded by a POST."""
+
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedAnonRateThrottle]
+    throttle_scope = 'rsvp'
+
+    @staticmethod
+    def _not_found():
+        return Response(
+            {'error': {'code': 'NOT_FOUND', 'message': 'This link is not valid. Use the newest email we sent you.'}},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    @staticmethod
+    def _data(entry):
+        result = None
+        if entry.rsvp_response == WaitlistReply.NO:
+            result = 'declined'
+        elif entry.rsvp_response == WaitlistReply.YES:
+            result = 'confirmed' if entry.status == TicketWaitlistStatus.CONFIRMED else 'waiting'
+        return {
+            'first_name': (entry.full_name.split() or [''])[0],
+            'event_name': entry.event.name,
+            'event_when': event_when(entry.event),
+            'result': result,
+            'open': rsvp.is_open(entry),
+        }
+
+    def get(self, request):
+        token = request.query_params.get('token', '').strip()
+        entry = TicketWaitlist.objects.select_related('event').filter(rsvp_token=token).first() if token else None
+        return Response({'data': self._data(entry)}) if entry else self._not_found()
+
+    def post(self, request):
+        token = str(request.data.get('token', '')).strip()
+        attending = request.data.get('attending')
+        if not isinstance(attending, bool):
+            raise ValidationError({'attending': ['Answer yes or no.']})
+        try:
+            entry, newly_confirmed = rsvp.record_reply(token, attending) if token else (None, False)
+        except rsvp.RsvpClosed:
+            return Response(
+                {'error': {'code': 'RSVP_CLOSED', 'message': 'Replies for this event are closed.'}},
+                status=status.HTTP_409_CONFLICT,
+            )
+        if entry is None:
+            return self._not_found()
+        logger.info('rsvp_reply event=%s attending=%s status=%s', entry.event.slug, attending, entry.status)
+        if newly_confirmed:
+            send_email_task.delay('submission_status_updated', entry.email, {
+                'name': entry.full_name,
+                'submission_type': 'Event Ticket',
+                'status_label': entry.get_status_display(),
+                'event_name': entry.event.name,
+                'event_when': event_when(entry.event),
+            })
+        return Response({'data': self._data(entry)})

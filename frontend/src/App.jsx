@@ -13,6 +13,7 @@ import DonateVerify from './pages/DonateVerify.jsx'
 import Volunteer from './pages/Volunteer.jsx'
 import VolunteerApply from './pages/VolunteerApply.jsx'
 import VolunteerStatus from './pages/VolunteerStatus.jsx'
+import Rsvp from './pages/Rsvp.jsx'
 import Archive from './pages/Archive.jsx'
 import { CodeOfConduct, Privacy, Terms } from './pages/Legal.jsx'
 import GatedPage from './components/GatedPage.jsx'
@@ -83,6 +84,7 @@ function AppContent() {
               <Route path="/volunteer" element={<Volunteer />} />
               <Route path="/volunteer/apply" element={<VolunteerApply />} />
               <Route path="/volunteer/status" element={<VolunteerStatus />} />
+              <Route path="/rsvp" element={<Rsvp />} />
             </>
           )}
 

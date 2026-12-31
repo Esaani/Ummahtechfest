@@ -8,6 +8,7 @@ urlpatterns = [
     path('speaker-applications/me/', views.SpeakerApplicationMeView.as_view(), name='speaker-application-me'),
     path('speaker-applications/', views.SpeakerApplicationCreateView.as_view(), name='speaker-application-create'),
     path('ticket-waitlist/', views.TicketWaitlistCreateView.as_view(), name='ticket-waitlist-create'),
+    path('rsvp/', views.WaitlistRsvpView.as_view(), name='waitlist-rsvp'),
     path('subscribe/', views.NewsletterSubscribeView.as_view(), name='newsletter-subscribe'),
     path('admin/sponsor-inquiries/', admin_views.AdminSponsorInquiryListView.as_view(), name='admin-sponsor-inquiries'),
     path('admin/sponsor-inquiries/export/', admin_views.AdminSponsorInquiryExportView.as_view(), name='admin-sponsor-inquiries-export'),
@@ -25,6 +26,7 @@ urlpatterns = [
     ),
     path('admin/ticket-waitlist/', admin_views.AdminTicketWaitlistListView.as_view(), name='admin-ticket-waitlist'),
     path('admin/ticket-waitlist/export/', admin_views.AdminTicketWaitlistExportView.as_view(), name='admin-ticket-waitlist-export'),
+    path('admin/ticket-waitlist/invite/', admin_views.AdminTicketWaitlistInviteView.as_view(), name='admin-ticket-waitlist-invite'),
     path(
         'admin/ticket-waitlist/<uuid:entry_id>/',
         admin_views.AdminTicketWaitlistDetailView.as_view(),

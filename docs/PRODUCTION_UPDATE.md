@@ -58,6 +58,7 @@ Migrations in this update (all additive, safe to re-run):
 - `cms.0011` to `cms.0013` speaker groups (including keynote), social links, private file storage
 - `events.0001` to `events.0003` events; creates the first event with **no date, venue or time**
 - `outreach.0010` to `outreach.0012` existing free-seat sign-ups are attached to that first event
+- `outreach.0013` adds the waitlist "Will you be joining us?" fields (new columns only)
 - `outreach.0008` free-seat registration details (phone, attendee type, mode, organisation)
 - `outreach.0009` sponsor enquiry "interested in" and phone
 - `volunteers.0006` guest volunteer applications (email identifies the person; existing applications are backfilled from their account)
@@ -128,3 +129,14 @@ If the nginx config changed, reload it (`sudo nginx -t && sudo systemctl reload 
 - The volunteer status link carries its token in the URL.
 - The paid-pass database tables and admin Passes page still exist (the public side is gone). Dropping the tables is a separate, destructive change.
 - Moving applicant files into a separate private storage prefix, and per-account login lockout.
+
+## Asking the waitlist to confirm
+
+On Submissions > Ticket waitlist, **Ask to confirm** shows how many people would be emailed and sends nothing until
+you press **Send emails**. Each person gets one request, and at most one reminder three days later. A "Yes" confirms
+them while the event has places; a "No" marks them Declined and they are not emailed again. Replies close after the
+event's last date, so fill in the dates first.
+
+- `RSVP_HOURLY_LIMIT` in `.env` (default 100) caps these emails per hour. Set it below your mail host's limit.
+- The links in the email use `SITE_URL`, which must be the public site (`https://ummahtechfest.com`).
+- The `celery` container must be running: it sends the emails, a few per minute.

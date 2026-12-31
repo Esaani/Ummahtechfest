@@ -198,9 +198,16 @@ class MigrationTest(TransactionTestCase):
 
         executor = MigrationExecutor(connection)
         executor.migrate([('outreach', '0012_ticketwaitlist_event_required')])
-        rows = TicketWaitlist.objects.filter(email__in=['before@example.com', 'also@example.com'])
+        # Read the table as it was after those steps: later migrations add columns today's model expects.
+        new_apps = executor.loader.project_state([('outreach', '0012_ticketwaitlist_event_required')]).apps
+        rows = new_apps.get_model('outreach', 'TicketWaitlist').objects.filter(
+            email__in=['before@example.com', 'also@example.com'],
+        )
         self.assertEqual(rows.count(), 2)
         self.assertEqual({r.event.slug for r in rows}, {FIRST_EVENT_SLUG})
+
+        executor = MigrationExecutor(connection)
+        executor.migrate(executor.loader.graph.leaf_nodes())  # leave the database as other tests expect it
 
 
 class CurrentEventTest(APITestCase):
