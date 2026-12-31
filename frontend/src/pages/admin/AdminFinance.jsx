@@ -50,7 +50,7 @@ function StatCard({ icon, label, value, sub, accent = false }) {
         <p className="text-3xl font-headline font-bold text-on-surface">{value}</p>
         <p className="text-sm font-technical text-on-surface-variant mt-0.5">{label}</p>
       </div>
-      {sub && <p className="text-xs text-on-surface-variant/70 font-technical">{sub}</p>}
+      {sub && <p className="text-xs text-on-surface-variant font-technical">{sub}</p>}
     </div>
   )
 }
@@ -62,7 +62,7 @@ function ProgressBar({ label, current, target, color = '#a8e01f' }) {
       <div className="flex justify-between text-xs font-technical text-on-surface-variant">
         <span className="font-bold text-on-surface">{label}</span>
         <span>
-          {fmtGhs(current)} <span className="opacity-50">/ {fmtGhs(target)}</span>
+          {fmtGhs(current)} <span>/ {fmtGhs(target)}</span>
         </span>
       </div>
       <div className="h-2.5 bg-surface-container-high rounded-full overflow-hidden">
@@ -328,9 +328,9 @@ export default function AdminFinance() {
                         </td>
                         <td className="py-4 px-4">
                           <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                            row.status === 'approved' ? 'bg-green-500/20 text-green-700 dark:text-green-300' :
-                            row.status === 'rejected' ? 'bg-red-500/20 text-red-700 dark:text-red-300' :
-                            'bg-orange-500/20 text-orange-700 dark:text-orange-300'
+                            row.status === 'approved' ? 'bg-green-100 text-green-800' :
+                            row.status === 'rejected' ? 'bg-error-container text-on-error-container' :
+                            'bg-orange-100 text-orange-800'
                           }`}>{row.status}</span>
                         </td>
                         <td className="py-4 px-4 text-xs">
@@ -343,7 +343,7 @@ export default function AdminFinance() {
                         </td>
                         <td className="py-4 px-4 text-sm">
                           {row.status === 'pending' && isSuperAdmin && (
-                            <button onClick={() => { setFormData({ id: row.id, status: 'approved', proof_notes: '', ...row }); setShowModal('review_withdrawal') }} className="text-[var(--primary-ink)] font-bold hover:underline">
+                            <button onClick={() => { setFormData({ id: row.id, status: 'approved', proof_notes: '', ...row }); setShowModal('review_withdrawal') }} className="row-btn">
                               Review
                             </button>
                           )}
@@ -378,7 +378,7 @@ export default function AdminFinance() {
                       <div>
                         <div className="flex justify-between items-start mb-2">
                           <h3 className="font-bold text-lg leading-tight">{b.name}</h3>
-                          <span className={`text-[10px] font-bold uppercase px-2 py-1 rounded ${b.status === 'paid' ? 'bg-green-500/20 text-green-400' : b.status === 'overdue' ? 'bg-red-500/20 text-red-400' : 'bg-orange-500/20 text-orange-400'}`}>{b.status}</span>
+                          <span className={`text-[10px] font-bold uppercase px-2 py-1 rounded ${b.status === 'paid' ? 'bg-green-100 text-green-800' : b.status === 'overdue' ? 'bg-error-container text-on-error-container' : 'bg-orange-100 text-orange-800'}`}>{b.status}</span>
                         </div>
                         <p className="text-2xl font-headline font-bold text-on-surface mb-4">{fmtGhs(b.amount)}</p>
                         <div className="text-xs text-on-surface-variant font-technical space-y-1">
@@ -387,7 +387,7 @@ export default function AdminFinance() {
                         </div>
                       </div>
                       {b.status !== 'paid' && (
-                        <button onClick={() => handlePayBill(b)} className="mt-4 w-full py-2 bg-surface-container hover:bg-surface-container-high rounded-lg text-sm font-bold transition-colors">
+                        <button onClick={() => handlePayBill(b)} className="admin-btn mt-4 w-full">
                           Mark as Paid
                         </button>
                       )}
@@ -425,7 +425,7 @@ export default function AdminFinance() {
                           <td className="py-4 px-4 font-medium">{exp.name}</td>
                           <td className="py-4 px-4 text-sm text-on-surface-variant">{exp.category || '—'}</td>
                           <td className="py-4 px-4 text-sm text-on-surface-variant">{exp.wallet_name || '—'}</td>
-                          <td className="py-4 px-4 font-bold text-right text-red-400">-{fmtGhs(exp.amount)}</td>
+                          <td className="py-4 px-4 font-bold text-right text-error">-{fmtGhs(exp.amount)}</td>
                         </tr>
                       ))}
                       {expenses.length === 0 && (
@@ -467,7 +467,7 @@ export default function AdminFinance() {
                     <input type="text" required value={formData.bank_or_network || ''} onChange={(e) => handleInputChange('bank_or_network', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" />
                   </div>
                   <div className="flex justify-end gap-3 pt-4">
-                    <button type="button" onClick={() => setShowModal(null)} className="btn-text px-4 py-2">Cancel</button>
+                    <button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button>
                     <button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full font-bold">{submitting ? '…' : 'Submit'}</button>
                   </div>
                 </form>
@@ -489,7 +489,7 @@ export default function AdminFinance() {
                     <textarea required={formData.status === 'approved'} value={formData.proof_notes || ''} onChange={(e) => handleInputChange('proof_notes', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2 min-h-[80px]" />
                   </div>
                   <div className="flex justify-end gap-3 pt-4">
-                    <button type="button" onClick={() => setShowModal(null)} className="btn-text px-4 py-2">Cancel</button>
+                    <button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button>
                     <button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full font-bold">{submitting ? '…' : 'Confirm'}</button>
                   </div>
                 </form>
@@ -502,7 +502,7 @@ export default function AdminFinance() {
                 <form onSubmit={(e) => handleCreateEntity(e, 'createWallet', 'Wallet created.')} className="space-y-4">
                   <div><label className="label-md block mb-1">Name</label><input required value={formData.name || ''} onChange={(e) => handleInputChange('name', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Initial Balance (GHS)</label><input type="number" step="0.01" value={formData.balance || 0} onChange={(e) => handleInputChange('balance', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="btn-text px-4 py-2">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
+                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
                 </form>
               </>
             )}
@@ -515,7 +515,7 @@ export default function AdminFinance() {
                   <div><label className="label-md block mb-1">Amount (GHS)</label><input type="number" step="0.01" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Due Date</label><input type="date" required value={formData.due_date || ''} onChange={(e) => handleInputChange('due_date', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Category</label><input value={formData.category || ''} onChange={(e) => handleInputChange('category', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="btn-text px-4 py-2">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
+                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
                 </form>
               </>
             )}
@@ -528,7 +528,7 @@ export default function AdminFinance() {
                   <div><label className="label-md block mb-1">Amount (GHS)</label><input type="number" step="0.01" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Date Paid</label><input type="date" required value={formData.date || ''} onChange={(e) => handleInputChange('date', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <AdminFormSelect label="Wallet Used" value={formData.wallet_used || ''} onChange={(e) => handleInputChange('wallet_used', e.target.value)} options={[{value: '', label: '-- None --'}, ...wallets.map(w => ({value: w.id, label: w.name}))]} />
-                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="btn-text px-4 py-2">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
+                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
                 </form>
               </>
             )}
@@ -541,7 +541,7 @@ export default function AdminFinance() {
                   <div><label className="label-md block mb-1">Target Amount (GHS)</label><input type="number" step="0.01" required value={formData.target_amount || ''} onChange={(e) => handleInputChange('target_amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Current Amount (GHS)</label><input type="number" step="0.01" value={formData.current_amount || 0} onChange={(e) => handleInputChange('current_amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Deadline (Optional)</label><input type="date" value={formData.deadline || ''} onChange={(e) => handleInputChange('deadline', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="btn-text px-4 py-2">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
+                  <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
                 </form>
               </>
             )}

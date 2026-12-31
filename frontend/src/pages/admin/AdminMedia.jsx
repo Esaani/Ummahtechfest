@@ -76,7 +76,7 @@ export default function AdminMedia() {
         />
         <label className="btn-primary px-6 py-3 rounded-lg font-bold uppercase tracking-widest cursor-pointer text-center">
           {uploading ? 'Uploading…' : 'Upload file'}
-          <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden" onChange={handleUpload} disabled={uploading} />
+          <input ref={fileRef} type="file" accept="image/*,video/*" className="sr-only" onChange={handleUpload} disabled={uploading} />
         </label>
       </div>
 
@@ -102,14 +102,14 @@ export default function AdminMedia() {
                   <button
                     type="button"
                     onClick={() => copyUrl(asset)}
-                    className="flex-1 py-2 text-[10px] uppercase tracking-widest border border-outline-variant/40 rounded-md hover:border-primary-ink"
+                    className="admin-btn flex-1 py-2 px-2 text-[11px] uppercase tracking-widest"
                   >
                     {copiedId === asset.id ? 'Copied' : 'Copy URL'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(asset.id)}
-                    className="p-2 text-error hover:bg-error/10 rounded-md"
+                    className="admin-btn admin-btn-danger p-2"
                     aria-label="Delete"
                   >
                     <span className="material-symbols-outlined text-lg">delete</span>

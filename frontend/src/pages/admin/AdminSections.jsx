@@ -38,11 +38,8 @@ export default function AdminSections() {
               key={p.id}
               type="button"
               onClick={() => setPage(p.id)}
-              className={`px-4 py-2 rounded-full label-md uppercase tracking-wider ${
-                page === p.id
-                  ? 'bg-primary-fixed text-on-primary-fixed font-bold'
-                  : 'border border-outline-variant/40 text-on-surface-variant'
-              }`}
+              aria-pressed={page === p.id}
+            className="admin-tab uppercase tracking-wider"
             >
               {p.label}
             </button>
@@ -60,7 +57,7 @@ export default function AdminSections() {
             <Link
               key={s.id}
               to={`/admin/sections/${s.id}`}
-              className="glass-card flex items-center justify-between p-5 rounded-xl border border-outline-variant/30 hover:border-primary-ink/40 transition-all"
+              className="glass-card flex items-center justify-between p-5 rounded-xl border hover:bg-secondary-container transition-all"
             >
               <div>
                 <p className="headline-sm text-primary">{s.label}</p>

@@ -250,7 +250,7 @@ export default function AdminPasses() {
             {saving ? 'Saving…' : editingId ? 'Update pass' : 'Add pass'}
           </button>
           {editingId && (
-            <button type="button" onClick={resetForm} className="px-6 py-3 rounded-lg border border-outline-variant/40 label-md">
+            <button type="button" onClick={resetForm} className="admin-btn px-6 py-3">
               Cancel
             </button>
           )}

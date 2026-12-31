@@ -105,9 +105,8 @@ function HomepageLogosPanel({ onError }) {
             key={t.id}
             type="button"
             onClick={() => { setTier(t.id); setForm(emptyLogoForm(t.id)); setEditingId(null) }}
-            className={`px-4 py-2 rounded-full label-md uppercase tracking-wider ${
-              tier === t.id ? 'bg-primary-fixed text-on-primary-fixed font-bold' : 'border border-outline-variant/40'
-            }`}
+            aria-pressed={tier === t.id}
+            className="admin-tab uppercase tracking-wider"
           >
             {t.label}
           </button>
@@ -153,7 +152,7 @@ function HomepageLogosPanel({ onError }) {
             {saving ? 'Saving…' : editingId ? 'Update' : 'Add'}
           </button>
           {editingId && (
-            <button type="button" onClick={resetForm} className="px-6 py-3 rounded-lg border border-outline-variant/40 label-md">
+            <button type="button" onClick={resetForm} className="admin-btn px-6 py-3">
               Cancel
             </button>
           )}
@@ -342,9 +341,8 @@ export default function AdminSponsors() {
             key={t.id}
             type="button"
             onClick={() => { setMainTab(t.id); setError('') }}
-            className={`px-4 py-2 rounded-full label-md uppercase tracking-wider ${
-              mainTab === t.id ? 'bg-primary-fixed text-on-primary-fixed font-bold' : 'border border-outline-variant/40'
-            }`}
+            aria-pressed={mainTab === t.id}
+            className="admin-tab uppercase tracking-wider"
           >
             {t.label}
           </button>

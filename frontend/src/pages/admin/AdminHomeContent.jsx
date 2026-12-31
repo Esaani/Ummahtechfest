@@ -236,7 +236,7 @@ export default function AdminHomeContent() {
 
           <button
             type="button"
-            className="px-4 py-2 rounded-lg border border-outline-variant/40 label-md"
+            className="admin-btn"
             onClick={() => setWhyCards((prev) => [...prev, { ...EMPTY_CARD }])}
           >
             Add card

@@ -187,7 +187,8 @@ export default function AdminSchedule() {
         <button
           type="button"
           onClick={() => setFilterDay('')}
-          className={`px-4 py-2 rounded-full label-md ${!filterDay ? 'bg-primary-fixed text-on-primary-fixed font-bold' : 'border border-outline-variant/40'}`}
+          aria-pressed={!filterDay}
+          className="admin-tab"
         >
           All days
         </button>
@@ -196,7 +197,8 @@ export default function AdminSchedule() {
             key={d.value}
             type="button"
             onClick={() => setFilterDay(String(d.value))}
-            className={`px-4 py-2 rounded-full label-md ${filterDay === String(d.value) ? 'bg-primary-fixed text-on-primary-fixed font-bold' : 'border border-outline-variant/40'}`}
+            aria-pressed={filterDay === String(d.value)}
+            className="admin-tab"
           >
             {d.label}
           </button>
@@ -387,7 +389,7 @@ export default function AdminSchedule() {
             {saving ? 'Saving…' : editingId ? 'Update' : 'Add item'}
           </button>
           {editingId && (
-            <button type="button" onClick={resetForm} className="px-6 py-3 rounded-lg border border-outline-variant/40 label-md">
+            <button type="button" onClick={resetForm} className="admin-btn px-6 py-3">
               Cancel
             </button>
           )}

@@ -11,10 +11,8 @@ const FIELDS = [
 ]
 
 const inputClass = 'bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md'
-const plainButton =
-  'px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20'
-const mainButton =
-  'px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-50'
+const plainButton = 'admin-btn'
+const mainButton = 'admin-btn admin-btn-primary'
 
 function failureText(err, fallback) {
   if (!(err instanceof ApiError)) return fallback
@@ -114,13 +112,13 @@ export default function AdminEvents() {
       <button
         type="button"
         onClick={() => setNewEvent(newEvent ? null : { name: '', capacity: '' })}
-        className={`${plainButton} mb-4`}
+        className={`${newEvent ? plainButton : mainButton} mb-4`}
       >
         {newEvent ? 'Cancel' : 'Add event'}
       </button>
 
       {newEvent && (
-        <form className="flex flex-wrap items-end gap-4 mb-6 p-4 border border-outline-variant/30 rounded-xl" onSubmit={addEvent}>
+        <form className="flex flex-wrap items-end gap-4 mb-6 p-4 admin-panel rounded-xl" onSubmit={addEvent}>
           <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
             Event name
             <input
@@ -155,7 +153,7 @@ export default function AdminEvents() {
       ) : (
         <ul className="flex flex-col gap-4">
           {events.map((ev) => (
-            <li key={ev.id} aria-label={ev.name} className="p-4 border border-outline-variant/30 rounded-xl">
+            <li key={ev.id} aria-label={ev.name} className="p-4 admin-panel rounded-xl">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="body-md font-bold">{ev.name}</h2>

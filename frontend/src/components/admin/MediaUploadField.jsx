@@ -58,7 +58,7 @@ export default function MediaUploadField({
           ) : (
             <img src={displayUrl} alt="" className="w-24 h-24 object-cover rounded-lg border border-outline-variant/30" />
           )}
-          <button type="button" onClick={clearMedia} className="label-md text-error hover:underline">
+          <button type="button" onClick={clearMedia} className="admin-btn admin-btn-danger">
             Remove
           </button>
         </div>
@@ -69,7 +69,7 @@ export default function MediaUploadField({
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="px-4 py-2 rounded-lg border-2 border-primary-ink text-primary-ink label-md font-bold uppercase tracking-wider hover:bg-primary-fixed/10 disabled:opacity-50"
+          className="admin-btn uppercase tracking-wider"
         >
           {uploading ? 'Uploading…' : displayUrl ? 'Replace file' : 'Upload file'}
         </button>

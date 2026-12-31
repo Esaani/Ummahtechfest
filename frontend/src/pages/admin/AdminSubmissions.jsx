@@ -63,9 +63,7 @@ function formatDate(iso) {
 function StatusSelect({ value, options, onChange, disabled, isStaged }) {
   return (
     <select
-      className={`bg-surface-container border rounded-lg px-2 py-1 text-xs label-md transition-all ${
-        isStaged ? 'border-primary shadow-[0_0_0_1px_rgba(var(--primary-rgb),0.2)]' : 'border-outline-variant/40'
-      }`}
+      className={`rounded-lg px-2 py-1 text-xs label-md ${isStaged ? 'is-staged' : ''}`}
       value={value}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
@@ -358,11 +356,8 @@ export default function AdminSubmissions() {
             key={t.id}
             type="button"
             onClick={() => selectTab(t.id)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg label-md transition-colors ${
-              tab === t.id
-                ? 'bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold'
-                : 'text-on-surface-variant border border-outline-variant/30 hover:bg-surface-bright/20'
-            }`}
+            aria-pressed={tab === t.id}
+            className="admin-tab flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-lg">{t.icon}</span>
             {t.label}
@@ -407,13 +402,13 @@ export default function AdminSubmissions() {
                   type="button"
                   disabled={asking}
                   onClick={() => askToConfirm(kind, true)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-60"
+                  className="admin-btn flex items-center gap-2"
                 >
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">{icon}</span>
                   {label}
                 </button>
               ))}
-              <label className="flex items-center gap-2 px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 cursor-pointer focus-within:ring-2">
+              <label className="admin-btn flex items-center gap-2">
                 <span className="material-symbols-outlined text-lg" aria-hidden="true">upload</span>
                 Import list
                 <input
@@ -431,7 +426,7 @@ export default function AdminSubmissions() {
             </div>
           )}
           {tab === 'waitlist' && upload && (
-            <div className="mt-3 p-4 border border-outline-variant/30 rounded-xl" role="region" aria-label="Import preview">
+            <div className="mt-3 p-4 admin-panel rounded-xl" role="region" aria-label="Import preview">
               <p className="body-md">
                 <strong>{upload.file.name}</strong> into {currentEvent?.name}: {upload.new} new, {upload.already_on_list} already on the list,{' '}
                 {upload.repeated_in_file} repeated in the file, {upload.left_out_by_status} left out by status, {upload.invalid} with problems.
@@ -451,19 +446,19 @@ export default function AdminSubmissions() {
                     type="button"
                     disabled={importing}
                     onClick={() => sendList(upload.file, false)}
-                    className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-50"
+                    className="admin-btn admin-btn-primary"
                   >
                     {importing ? 'Importing…' : `Import ${upload.new}`}
                   </button>
                 )}
-                <button type="button" onClick={() => setUpload(null)} className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant">
+                <button type="button" onClick={() => setUpload(null)} className="admin-btn">
                   {upload.new > 0 ? 'Cancel' : 'Close'}
                 </button>
               </div>
             </div>
           )}
           {tab === 'waitlist' && ask && (
-            <div className="mt-3 p-4 border border-outline-variant/30 rounded-xl" role="region" aria-label="Confirm sending">
+            <div className="mt-3 p-4 admin-panel rounded-xl" role="region" aria-label="Confirm sending">
               <p className="body-md">
                 {ask.will_send > 0
                   ? `Email ${ask.will_send} ${ask.will_send === 1 ? 'person' : 'people'} ${ask.kind === 'reminder' ? 'a reminder' : 'to ask if they are coming'}?`
@@ -480,12 +475,12 @@ export default function AdminSubmissions() {
                     type="button"
                     disabled={asking}
                     onClick={() => askToConfirm(ask.kind, false)}
-                    className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-50"
+                    className="admin-btn admin-btn-primary"
                   >
                     {asking ? 'Sending…' : 'Send emails'}
                   </button>
                 )}
-                <button type="button" onClick={() => setAsk(null)} className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant">
+                <button type="button" onClick={() => setAsk(null)} className="admin-btn">
                   {ask.will_send > 0 ? 'Cancel' : 'Close'}
                 </button>
               </div>
@@ -533,7 +528,7 @@ export default function AdminSubmissions() {
               setQuery('')
               setPage(1)
             }}
-            className="px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20"
+            className="admin-btn"
           >
             Clear filters
           </button>
@@ -555,7 +550,7 @@ export default function AdminSubmissions() {
             onClick={runExport}
             disabled={exporting || (EVENT_TABS.includes(tab) && !eventSlug)}
             title="Downloads every page of this list, with your status filter and search applied. Contact details only. It holds personal data, so share it with care."
-            className="flex items-center gap-2 px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-60"
+            className="admin-btn flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-lg" aria-hidden="true">download</span>
             {exporting ? 'Preparing…' : 'Download CSV'}
@@ -622,7 +617,7 @@ export default function AdminSubmissions() {
                         <td className="py-4 pr-4">
                           <button
                             type="button"
-                            className="text-left font-medium text-primary hover:underline"
+                            className="text-left font-medium text-primary underline underline-offset-4 hover:decoration-2"
                             onClick={() => toggleExpand(row.id)}
                           >
                             {row.company_name}
@@ -640,7 +635,7 @@ export default function AdminSubmissions() {
                         <td className="py-4 pr-4">
                           <button
                             type="button"
-                            className="text-left font-medium text-primary-ink hover:underline"
+                            className="text-left font-medium text-primary-ink underline underline-offset-4 hover:decoration-2"
                             onClick={() => toggleExpand(row.id)}
                           >
                             {row.full_name}
@@ -676,7 +671,7 @@ export default function AdminSubmissions() {
                         <td className="py-4 pr-4">
                           <button
                             type="button"
-                            className="text-left font-medium text-primary hover:underline"
+                            className="text-left font-medium text-primary underline underline-offset-4 hover:decoration-2"
                             onClick={() => toggleExpand(row.id)}
                           >
                             {row.user?.full_name || row.user?.email}
@@ -732,7 +727,7 @@ export default function AdminSubmissions() {
                             <div className="flex gap-1 justify-end">
                               <button
                                 type="button"
-                                className="px-2 py-0.5 rounded text-[10px] border border-outline-variant hover:bg-surface-bright"
+                                className="admin-btn px-2 py-1 text-[11px]"
                                 onClick={() => {
                                   setStagedStatus((prev) => {
                                     const n = { ...prev }; delete n[row.id]; return n
@@ -746,7 +741,7 @@ export default function AdminSubmissions() {
                               </button>
                               <button
                                 type="button"
-                                className="px-2 py-0.5 rounded text-[10px] bg-primary text-on-primary font-medium hover:bg-primary/90 flex items-center gap-1"
+                                className="admin-btn admin-btn-primary px-2 py-1 text-[11px] flex items-center gap-1"
                                 onClick={() => {
                                   const status = stagedStatus[row.id]
                                   if (tab === 'volunteers') {
@@ -882,7 +877,7 @@ export default function AdminSubmissions() {
                                         href={detail.cv_url}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary-fixed/10 text-secondary-ink hover:bg-secondary-fixed/20 transition-all text-xs font-semibold"
+                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg admin-btn text-xs"
                                       >
                                         <span className="material-symbols-outlined text-sm">download</span>
                                         Download CV / Resume
@@ -994,7 +989,7 @@ export default function AdminSubmissions() {
                                         href={detail.cv_url}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary-fixed/10 text-secondary-ink hover:bg-secondary-fixed/20 transition-all text-xs font-semibold"
+                                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg admin-btn text-xs"
                                       >
                                         <span className="material-symbols-outlined text-sm">download</span>
                                         Download CV / Resume
@@ -1131,7 +1126,7 @@ export default function AdminSubmissions() {
             type="button"
             disabled={loading || meta.page <= 1}
             onClick={() => setPage(meta.page - 1)}
-            className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-50"
+            className="admin-btn"
           >
             Previous
           </button>
@@ -1142,7 +1137,7 @@ export default function AdminSubmissions() {
             type="button"
             disabled={loading || meta.page >= meta.total_pages}
             onClick={() => setPage(meta.page + 1)}
-            className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-50"
+            className="admin-btn"
           >
             Next
           </button>

@@ -48,7 +48,7 @@ function StatCard({ icon, label, value, sub, accent = false, to }) {
           {icon}
         </span>
         {to && (
-          <span className="material-symbols-outlined text-lg text-on-surface-variant opacity-50">
+          <span className="material-symbols-outlined text-lg text-on-surface-variant">
             chevron_right
           </span>
         )}
@@ -57,7 +57,7 @@ function StatCard({ icon, label, value, sub, accent = false, to }) {
         <p className="text-3xl font-headline font-bold text-on-surface">{value}</p>
         <p className="text-sm font-technical text-on-surface-variant mt-0.5">{label}</p>
       </div>
-      {sub && <p className="text-xs text-on-surface-variant/70 font-technical">{sub}</p>}
+      {sub && <p className="text-xs text-on-surface-variant font-technical">{sub}</p>}
     </div>
   )
   if (to) return <Link to={to}>{inner}</Link>
@@ -71,7 +71,7 @@ function ProgressBar({ label, value, total, color = '#a8e01f' }) {
       <div className="flex justify-between text-xs font-technical text-on-surface-variant">
         <span>{label}</span>
         <span>
-          {fmt(value)} <span className="opacity-50">/ {fmt(total)}</span>
+          {fmt(value)} <span>/ {fmt(total)}</span>
         </span>
       </div>
       <div className="h-2 bg-surface-container-high rounded-full overflow-hidden">
@@ -238,7 +238,7 @@ export default function AdminDashboard() {
 
       {/* ── Error banner ───────────────────────────────────── */}
       {error && (
-        <div className="glass-panel rounded-xl p-4 border border-red-500/30 text-red-400 text-sm font-technical flex items-center gap-2">
+        <div className="glass-panel rounded-xl p-4 border border-error text-error text-sm font-technical flex items-center gap-2">
           <span className="material-symbols-outlined text-xl">warning</span>
           Could not load live stats — showing placeholder data. ({error})
         </div>
@@ -447,7 +447,7 @@ export default function AdminDashboard() {
           </div>
           <Link
             to="schedule"
-            className="w-full text-center py-3 rounded-xl border border-primary-ink/30 text-primary-ink font-technical text-sm font-semibold hover:bg-primary-fixed/10 transition-colors"
+            className="admin-btn w-full py-3"
           >
             Manage Schedule
           </Link>
@@ -462,7 +462,7 @@ export default function AdminDashboard() {
             <Link
               key={action.to + action.label}
               to={action.to}
-              className="flex flex-col items-center gap-2 p-4 rounded-xl border border-outline-variant/70 hover:border-outline-variant hover:bg-surface-container transition-all duration-200 group"
+              className="flex flex-col items-center gap-2 p-4 rounded-xl border border-outline hover:border-forest-deep hover:bg-secondary-container transition-all duration-200 group"
             >
               <span
                 className="material-symbols-outlined text-3xl transition-transform duration-200 group-hover:scale-110"

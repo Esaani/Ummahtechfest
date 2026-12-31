@@ -81,7 +81,7 @@ function AnnouncementForm({ roles, initial, onSave, onCancel, saving }) {
         <button type="submit" disabled={saving} className="btn-primary px-6 py-2 rounded-lg label-md font-bold disabled:opacity-60">
           {saving ? 'Saving…' : initial ? 'Save changes' : 'Post announcement'}
         </button>
-        <button type="button" onClick={onCancel} className="px-6 py-2 rounded-lg label-md border border-outline-variant/40 hover:bg-surface-bright/20">
+        <button type="button" onClick={onCancel} className="admin-btn px-6">
           Cancel
         </button>
       </div>
@@ -254,14 +254,14 @@ export default function AdminVolunteerPortal() {
                           type="button"
                           disabled={asking}
                           onClick={() => emailAnnouncement(ann, true)}
-                          className="mt-3 flex items-center gap-2 px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 disabled:opacity-60"
+                          className="admin-btn mt-3 flex items-center gap-2"
                         >
                           <span className="material-symbols-outlined text-lg" aria-hidden="true">mail</span>
                           Email volunteers
                         </button>
                       )}
                       {ask?.id === ann.id && (
-                        <div className="mt-3 p-4 border border-outline-variant/30 rounded-xl" role="region" aria-label="Confirm sending">
+                        <div className="mt-3 p-4 admin-panel rounded-xl" role="region" aria-label="Confirm sending">
                           <p className="body-md">
                             {ask.will_send > 0
                               ? `Email ${ask.will_send} ${ask.will_send === 1 ? 'volunteer' : 'volunteers'}?`
@@ -278,12 +278,12 @@ export default function AdminVolunteerPortal() {
                                 type="button"
                                 disabled={asking}
                                 onClick={() => emailAnnouncement(ann, false)}
-                                className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-50"
+                                className="admin-btn admin-btn-primary"
                               >
                                 {asking ? 'Sending…' : 'Send emails'}
                               </button>
                             )}
-                            <button type="button" onClick={() => setAsk(null)} className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant">
+                            <button type="button" onClick={() => setAsk(null)} className="admin-btn">
                               {ask.will_send > 0 ? 'Cancel' : 'Close'}
                             </button>
                           </div>
@@ -294,7 +294,7 @@ export default function AdminVolunteerPortal() {
                       <button
                         type="button"
                         onClick={() => openEditAnn(ann)}
-                        className="p-1.5 rounded-lg hover:bg-surface-bright/20 text-on-surface-variant"
+                        className="admin-btn p-1.5"
                         aria-label="Edit announcement"
                       >
                         <span className="material-symbols-outlined text-[18px]">edit</span>
@@ -303,7 +303,7 @@ export default function AdminVolunteerPortal() {
                         type="button"
                         onClick={() => handleDeleteAnn(ann.id)}
                         disabled={deletingId === ann.id}
-                        className="p-1.5 rounded-lg hover:bg-error/10 text-error disabled:opacity-50"
+                        className="admin-btn admin-btn-danger p-1.5"
                         aria-label="Delete announcement"
                       >
                         <span className="material-symbols-outlined text-[18px]">delete</span>

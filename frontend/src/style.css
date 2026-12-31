@@ -270,7 +270,7 @@
 
 .admin-shell .row-btn {
   padding: 6px 12px;
-  border: 1px solid #c3cdc4;
+  border: 1px solid #6b7d72;
   background: #ffffff;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 11px;
@@ -282,16 +282,159 @@
 }
 
 .admin-shell .row-btn:hover {
-  background: #f1f4ef;
+  border-color: #1f3a2e;
+  background: #e3f4b8;
 }
 
 .admin-shell .row-btn-danger {
-  border-color: #e3a9a4;
+  border-color: #ba1a1a;
   color: #ba1a1a;
 }
 
 .admin-shell .row-btn-danger:hover {
-  background: #fdf0ee;
+  border-color: #ba1a1a;
+  background: #ffdad6;
+}
+
+/* ------------------------------------------------------------------
+   Admin controls. All scoped to .admin-shell, so the public site is untouched.
+     .admin-btn            secondary action (the default)
+     .admin-btn-primary    main action of an area
+     .admin-btn-danger     destructive action
+     .admin-tab            tab / filter chip, selected through aria-pressed
+   Boundaries are at least 3:1 against the page and white.
+   Sizes sit in the components layer so padding and text utilities can adjust them.
+   ------------------------------------------------------------------ */
+@layer components {
+  .admin-shell .admin-btn,
+  .admin-shell .admin-tab {
+    padding: 8px 16px;
+    border: 1px solid #6b7d72;
+    background: #ffffff;
+    color: #1f3a2e;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .admin-shell .admin-btn:hover,
+  .admin-shell .admin-tab:hover {
+    border-color: #1f3a2e;
+    background: #e3f4b8;
+  }
+  .admin-shell .admin-btn-primary,
+  .admin-shell .admin-btn-primary:hover {
+    border-color: #1f3a2e;
+    background: #a8e01f;
+  }
+  .admin-shell .admin-btn-primary:hover {
+    background: #8fc412;
+  }
+  .admin-shell .admin-btn-danger {
+    border-color: #ba1a1a;
+    color: #ba1a1a;
+  }
+  .admin-shell .admin-btn-danger:hover {
+    border-color: #ba1a1a;
+    background: #ffdad6;
+  }
+  .admin-shell .admin-tab[aria-pressed='true'] {
+    border-color: #1f3a2e;
+    background: #1f3a2e;
+    color: #ffffff;
+  }
+  /* Bordered block that groups content, not a control */
+  .admin-shell .admin-panel {
+    border: 1px solid #c3cdc4;
+    background: #ffffff;
+  }
+}
+
+/* The lime fill alone is faint on the pale page, so admin primaries get an edge */
+.admin-shell .btn-primary {
+  border: 1px solid #1f3a2e;
+}
+
+.admin-shell .glass-card,
+.admin-shell .glass-panel {
+  border-color: #c3cdc4;
+}
+/* Cards that are links */
+.admin-shell a > .glass-card:hover,
+.admin-shell a.glass-card:hover {
+  border-color: #1f3a2e;
+}
+
+.admin-shell input:not([type='checkbox'], [type='radio'], [type='file']),
+.admin-shell select,
+.admin-shell textarea {
+  border: 1px solid #6b7d72;
+  background-color: #ffffff;
+  color: #17261e;
+}
+.admin-shell ::placeholder {
+  color: #5f6f65;
+  opacity: 1;
+}
+.admin-shell select.is-staged {
+  border: 2px solid #1f3a2e;
+  background-color: #e3f4b8;
+}
+/* Keep the native arrow, otherwise a select reads as a text box */
+.admin-shell .form-select {
+  appearance: auto;
+}
+.admin-shell input[type='checkbox'],
+.admin-shell input[type='radio'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2a4a3c;
+}
+
+.admin-shell button,
+.admin-shell select,
+.admin-shell summary,
+.admin-shell input[type='checkbox'],
+.admin-shell label.admin-btn,
+.admin-shell label.btn-primary {
+  cursor: pointer;
+}
+
+/* Disabled: flat grey with a dashed edge, clearly unlike any enabled style */
+.admin-shell button:disabled,
+.admin-shell label:has(> input[type='file']:disabled),
+.admin-shell input:not([type='checkbox'], [type='radio']):disabled,
+.admin-shell select:disabled,
+.admin-shell textarea:disabled {
+  border: 1px dashed #9aa89f;
+  background: #e6ebe4;
+  color: #5f6f65;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.admin-shell input[type='checkbox']:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Keyboard focus */
+.admin-shell :focus-visible,
+.admin-shell label:has(> input[type='file']:focus-visible) {
+  outline: 3px solid #2a4a3c;
+  outline-offset: 2px;
+}
+/* clip-path would cut off an outside outline, so draw it inside */
+.admin-shell .btn-primary:focus-visible,
+.admin-shell label.btn-primary:has(> input:focus-visible),
+.admin-shell a.glass-card:focus-visible {
+  outline-offset: -5px;
+}
+/* Dark sidebar and mobile bar */
+.admin-shell aside :focus-visible,
+.admin-shell header :focus-visible {
+  outline-color: #a8e01f;
 }
 
 /* ------------------------------------------------------------------
