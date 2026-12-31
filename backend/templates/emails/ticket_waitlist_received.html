@@ -1,16 +1,16 @@
 {% extends "emails/base.html" %}
 
-{% block title %}Your seat is reserved — {{ site_name }}{% endblock %}
+{% block title %}You are on the list — {{ site_name }}{% endblock %}
 
-{% block preheader %}{{ first_name }}, your free seat is reserved. Joining details will follow by email.{% endblock %}
+{% block preheader %}{{ first_name }}, you're on the list. We'll ask you to confirm nearer the date.{% endblock %}
 
 {% block content %}
 <h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name }},</h1>
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  JazakAllah khair for registering for <strong>{{ site_name }} Ghana 2027</strong>. Your free seat is reserved{% if attendance_mode %} — you're joining <strong>{{ attendance_mode|lower }}</strong>{% endif %}.
+  JazakAllah khair for registering for <strong>{{ site_name }} Ghana 2027</strong>. You're on the list{% if attendance_mode %} to join <strong>{{ attendance_mode|lower }}</strong>{% endif %}.
 </p>
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
-  Entry is free. We'll email your joining details to this address, so there's nothing else you need to do.
+  Entry is free. Nearer the date we'll email this address to ask you to confirm that you're coming, so please watch out for it.
 </p>
 <div style="margin: 32px 0; text-align: center;">
   <a href="{{ site_url }}" class="button">Visit Ummah Tech Fest</a>

@@ -73,9 +73,9 @@ export default function FreeSeatForm({ eventSlug = '' }) {
       {submittedEmail ? (
         <div className="text-center py-8" role="status">
           <span className="material-symbols-outlined text-primary-ink text-5xl mb-3" aria-hidden="true">check_circle</span>
-          <p className="font-headline text-xl font-bold text-primary mb-2">You&apos;re registered</p>
+          <p className="font-headline text-xl font-bold text-primary mb-2">You&apos;re on the list</p>
           <p className="text-sm text-on-surface-variant">
-            We&apos;ve sent a confirmation to <strong>{submittedEmail}</strong>. Your pass and joining details will follow by email.
+            We&apos;ve sent a confirmation to <strong>{submittedEmail}</strong>. Nearer the date we&apos;ll email you to confirm that you&apos;re coming.
           </p>
         </div>
       ) : (

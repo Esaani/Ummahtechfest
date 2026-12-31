@@ -32,7 +32,7 @@ EMAIL_TEMPLATES = {
         'template': 'emails/pass_registration_received.html',
     },
     'ticket_waitlist_received': {
-        'subject': '{first_name}, your free seat is reserved',
+        'subject': '{first_name}, you are on the list',
         'template': 'emails/ticket_waitlist_received.html',
     },
     'waitlist_confirm_request': {

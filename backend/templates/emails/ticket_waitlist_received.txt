@@ -1,8 +1,8 @@
 Assalamu Alaikum {{ first_name }},
 
-JazakAllah khair for registering for {{ site_name }} Ghana 2027. Your free seat is reserved{% if attendance_mode %} — you're joining {{ attendance_mode|lower }}{% endif %}.
+JazakAllah khair for registering for {{ site_name }} Ghana 2027. You're on the list{% if attendance_mode %} to join {{ attendance_mode|lower }}{% endif %}.
 
-Entry is free. We'll email your joining details to this address, so there's nothing else you need to do.
+Entry is free. Nearer the date we'll email this address to ask you to confirm that you're coming, so please watch out for it.
 
 {{ site_url }}
 
