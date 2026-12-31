@@ -164,6 +164,19 @@ describe('Events on the waitlist and confirmed tabs', () => {
     }
   })
 
+  it('gives attendee type and attendance their own columns, and pins the status column', async () => {
+    waitlist.mockResolvedValue({ data: [{ ...row(1), phone: '+233 20 000 0000', organisation: 'Ummah Labs' }], meta: null })
+    const user = userEvent.setup()
+    render(<AdminSubmissions />)
+    await user.click(screen.getByRole('button', { name: /ticket waitlist/i }))
+    expect(await screen.findByText('+233 20 000 0000')).toBeInTheDocument()
+    expect(screen.getByText('Ummah Labs')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'p1@example.com' })).toBeInTheDocument()
+    expect(screen.getByRole('columnheader', { name: 'Attendee type' })).toBeInTheDocument()
+    expect(screen.getByRole('columnheader', { name: 'Attending' })).toBeInTheDocument()
+    expect(screen.getByRole('columnheader', { name: 'Status' })).toHaveClass('sticky-end')
+  })
+
   it('leaves adding and editing events to the Events page', async () => {
     const user = userEvent.setup()
     render(<AdminSubmissions />)

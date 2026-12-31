@@ -250,6 +250,33 @@
   background: #f6f8f4;
 }
 
+/* Wide tables: tighter cells, and the status/actions column stays in view while the rest scrolls */
+.admin-shell table.admin-table-fit th,
+.admin-shell table.admin-table-fit td {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.admin-shell table.admin-table-fit th {
+  white-space: normal;
+}
+.admin-shell .sticky-end {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  /* a shadow, because collapsed table borders do not travel with a sticky cell */
+  box-shadow: inset 1px 0 0 #c3cdc4;
+}
+.admin-shell tbody td.sticky-end {
+  background: #ffffff;
+}
+.admin-shell tbody tr:hover > td.sticky-end {
+  background: #f6f8f4;
+}
+/* so a focused control is not scrolled to a spot underneath that column */
+.admin-shell .overflow-x-auto:has(.sticky-end) {
+  scroll-padding-right: 12rem;
+}
+
 /* Table status pills and row action buttons */
 .admin-shell .pill {
   display: inline-block;

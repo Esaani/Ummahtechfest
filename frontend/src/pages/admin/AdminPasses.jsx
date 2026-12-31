@@ -261,7 +261,7 @@ export default function AdminPasses() {
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="text-left min-w-[560px]">
+          <table className="admin-table-fit text-left min-w-[560px]">
             <thead>
               <tr>
                 <th>Name</th>
@@ -269,7 +269,7 @@ export default function AdminPasses() {
                 <th>Price</th>
                 <th>Status</th>
                 <th>Signup</th>
-                <th className="text-right">Actions</th>
+                <th className="sticky-end text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -280,7 +280,7 @@ export default function AdminPasses() {
                   <td className="text-on-surface-variant">{p.price_ghs != null && p.price_ghs !== '' && Number(p.price_ghs) > 0 ? `GHS ${p.price_ghs}` : 'Free'}</td>
                   <td><span className={`pill ${p.is_wired ? 'pill-live' : ''}`}>{p.is_wired ? 'Live' : 'Coming soon'}</span></td>
                   <td className="text-on-surface-variant">{p.show_on_signup ? 'Shown' : 'Hidden'}</td>
-                  <td>
+                  <td className="sticky-end">
                     <div className="flex justify-end gap-2">
                       <button type="button" onClick={() => startEdit(p)} className="row-btn">Edit</button>
                     </div>

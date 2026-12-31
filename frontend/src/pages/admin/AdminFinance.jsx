@@ -304,7 +304,7 @@ export default function AdminFinance() {
               </div>
               
               <div className="glass-panel rounded-2xl overflow-x-auto">
-                <table className="w-full text-left border-collapse min-w-[900px]">
+                <table className="admin-table-fit w-full text-left border-collapse min-w-[760px]">
                   <thead>
                     <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
                       <th className="py-3 px-4">Date</th>
@@ -313,17 +313,17 @@ export default function AdminFinance() {
                       <th className="py-3 px-4">Account Info</th>
                       <th className="py-3 px-4">Status</th>
                       <th className="py-3 px-4">Approval</th>
-                      <th className="py-3 px-4">Actions</th>
+                      <th className="sticky-end py-3 px-4">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {withdrawals.map((row) => (
                       <tr key={row.id} className="border-b border-outline-variant/20 body-md last:border-0 hover:bg-surface-bright/20">
                         <td className="py-4 px-4 font-technical text-sm">{formatDate(row.created_at)}</td>
-                        <td className="py-4 px-4 font-medium">{row.requested_by_email}</td>
-                        <td className="py-4 px-4 font-bold text-[var(--secondary-ink)]">{fmtGhs(row.amount)}</td>
-                        <td className="py-4 px-4">
-                          <div className="text-sm font-medium">{row.account_name}</div>
+                        <td className="py-4 px-4 font-medium [overflow-wrap:anywhere]"><div className="min-w-32">{row.requested_by_email}</div></td>
+                        <td className="py-4 px-4 font-bold whitespace-nowrap text-[var(--secondary-ink)]">{fmtGhs(row.amount)}</td>
+                        <td className="py-4 px-4 [overflow-wrap:anywhere]">
+                          <div className="min-w-32 text-sm font-medium">{row.account_name}</div>
                           <div className="text-xs text-on-surface-variant">{row.method.toUpperCase()} - {row.bank_or_network} ({row.account_number})</div>
                         </td>
                         <td className="py-4 px-4">
@@ -333,7 +333,7 @@ export default function AdminFinance() {
                             'bg-orange-100 text-orange-800'
                           }`}>{row.status}</span>
                         </td>
-                        <td className="py-4 px-4 text-xs">
+                        <td className="py-4 px-4 text-xs [overflow-wrap:anywhere]">
                           {row.status !== 'pending' ? (
                             <>
                               <div className="font-medium">{row.approved_by_email || 'System'}</div>
@@ -341,7 +341,7 @@ export default function AdminFinance() {
                             </>
                           ) : <span className="text-on-surface-variant">—</span>}
                         </td>
-                        <td className="py-4 px-4 text-sm">
+                        <td className="sticky-end py-4 px-4 text-sm">
                           {row.status === 'pending' && isSuperAdmin && (
                             <button onClick={() => { setFormData({ id: row.id, status: 'approved', proof_notes: '', ...row }); setShowModal('review_withdrawal') }} className="row-btn">
                               Review
@@ -407,8 +407,8 @@ export default function AdminFinance() {
                     + Log Expense
                   </button>
                 </div>
-                <div className="glass-panel rounded-2xl overflow-hidden">
-                  <table className="w-full text-left border-collapse">
+                <div className="glass-panel rounded-2xl overflow-x-auto">
+                  <table className="admin-table-fit w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
                         <th className="py-3 px-4">Date</th>

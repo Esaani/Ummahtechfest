@@ -170,7 +170,7 @@ export default function AdminAttendeeVoices() {
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="text-left min-w-[560px]">
+          <table className="admin-table-fit text-left min-w-[560px]">
             <thead>
               <tr>
                 <th>Photo</th>
@@ -179,7 +179,7 @@ export default function AdminAttendeeVoices() {
                 <th>Quote</th>
                 <th>Order</th>
                 <th>Status</th>
-                <th className="text-right">Actions</th>
+                <th className="sticky-end text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -199,7 +199,7 @@ export default function AdminAttendeeVoices() {
                   <td className="text-on-surface-variant max-w-[280px]"><span className="line-clamp-2">{s.quote}</span></td>
                   <td className="text-on-surface-variant">{s.sort_order}</td>
                   <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
-                  <td>
+                  <td className="sticky-end">
                     <div className="flex justify-end gap-2">
                       <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
                       <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>

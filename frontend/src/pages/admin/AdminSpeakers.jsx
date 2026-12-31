@@ -212,7 +212,7 @@ export default function AdminSpeakers() {
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="text-left min-w-[640px]">
+          <table className="admin-table-fit text-left min-w-[640px]">
             <thead>
               <tr>
                 <th>Photo</th>
@@ -221,7 +221,7 @@ export default function AdminSpeakers() {
                 <th>Group</th>
                 <th>Order</th>
                 <th>Status</th>
-                <th className="text-right">Actions</th>
+                <th className="sticky-end text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -246,7 +246,7 @@ export default function AdminSpeakers() {
                   <td>
                     <span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span>
                   </td>
-                  <td>
+                  <td className="sticky-end">
                     <div className="flex justify-end gap-2">
                       <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
                       <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>

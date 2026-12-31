@@ -109,7 +109,7 @@ export default function AdminDonations() {
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[760px]">
+          <table className="admin-table-fit w-full text-left border-collapse min-w-[760px]">
             <thead>
               <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
                 <th className="py-3 pr-4">Donor</th>
@@ -124,7 +124,7 @@ export default function AdminDonations() {
               {donations.map((row) => (
                 <tr key={row.id} className="border-b border-outline-variant/20 body-md align-top">
                   <td className="py-4 pr-4">
-                    <div className="font-medium text-primary flex items-center gap-2">
+                    <div className="font-medium text-primary flex flex-wrap items-center gap-2">
                       {row.donor_name}
                       {row.is_anonymous && (
                         <span className="label-md text-[10px] px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/30">
@@ -132,7 +132,7 @@ export default function AdminDonations() {
                         </span>
                       )}
                     </div>
-                    <a href={`mailto:${row.donor_email}`} className="text-sm text-secondary-ink">
+                    <a href={`mailto:${row.donor_email}`} className="block min-w-40 text-sm text-secondary-ink [overflow-wrap:anywhere]">
                       {row.donor_email}
                     </a>
                   </td>
@@ -144,13 +144,13 @@ export default function AdminDonations() {
                       {row.status_label || row.status}
                     </span>
                   </td>
-                  <td className="py-4 pr-4 max-w-[260px] text-sm text-on-surface-variant">
+                  <td className="py-4 pr-4 max-w-[260px] text-sm text-on-surface-variant [overflow-wrap:anywhere]">
                     {row.message || '-'}
                   </td>
                   <td className="py-4 pr-4 text-sm text-on-surface-variant whitespace-nowrap">
                     {formatDate(row.paid_at)}
                   </td>
-                  <td className="py-4 text-xs text-on-surface-variant font-mono">
+                  <td className="py-4 text-xs text-on-surface-variant font-mono [overflow-wrap:anywhere]">
                     {row.payment_reference}
                   </td>
                 </tr>

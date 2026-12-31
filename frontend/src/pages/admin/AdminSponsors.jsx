@@ -163,14 +163,14 @@ function HomepageLogosPanel({ onError }) {
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="text-left min-w-[560px]">
+          <table className="admin-table-fit text-left min-w-[560px]">
             <thead>
               <tr>
                 <th>Logo</th>
                 <th>Name</th>
                 <th>Order</th>
                 <th>Status</th>
-                <th className="text-right">Actions</th>
+                <th className="sticky-end text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -188,7 +188,7 @@ function HomepageLogosPanel({ onError }) {
                   <td className="font-bold text-primary">{s.name}</td>
                   <td className="text-on-surface-variant">{s.sort_order}</td>
                   <td><span className={`pill ${s.is_published ? 'pill-live' : ''}`}>{s.is_published ? 'Published' : 'Draft'}</span></td>
-                  <td>
+                  <td className="sticky-end">
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"

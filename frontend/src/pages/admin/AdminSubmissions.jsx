@@ -60,10 +60,22 @@ function formatDate(iso) {
   return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 }
 
+// Date over time, so the column stays narrow.
+function SubmittedAt({ iso }) {
+  if (!iso) return '—'
+  const date = new Date(iso)
+  return (
+    <>
+      <div className="whitespace-nowrap">{date.toLocaleDateString(undefined, { dateStyle: 'medium' })}</div>
+      <div className="whitespace-nowrap text-xs">{date.toLocaleTimeString(undefined, { timeStyle: 'short' })}</div>
+    </>
+  )
+}
+
 function StatusSelect({ value, options, onChange, disabled, isStaged }) {
   return (
     <select
-      className={`rounded-lg px-2 py-1 text-xs label-md ${isStaged ? 'is-staged' : ''}`}
+      className={`w-full rounded-lg px-2 py-1 text-xs label-md ${isStaged ? 'is-staged' : ''}`}
       value={value}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
@@ -580,7 +592,7 @@ export default function AdminSubmissions() {
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[640px]">
+          <table className="admin-table-fit w-full text-left border-collapse min-w-[640px]">
             <thead>
               <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
                 {tab === 'partners' && (
@@ -600,9 +612,8 @@ export default function AdminSubmissions() {
                 {isWaitlist && (
                   <>
                     <th className="py-3 pr-4">Name</th>
-                    <th className="py-3 pr-4">Email</th>
-                    <th className="py-3 pr-4">Phone</th>
-                    <th className="py-3 pr-4">Attendee</th>
+                    <th className="py-3 pr-4">Attendee type</th>
+                    <th className="py-3 pr-4">Attending</th>
                     <th className="py-3 pr-4">Organisation</th>
                   </>
                 )}
@@ -614,7 +625,7 @@ export default function AdminSubmissions() {
                   </>
                 )}
                 <th className="py-3 pr-4">Submitted</th>
-                <th className="py-3">Status</th>
+                <th className="sticky-end py-3">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -632,8 +643,8 @@ export default function AdminSubmissions() {
                             {row.company_name}
                           </button>
                         </td>
-                        <td className="py-4 pr-4">
-                          <div>{row.full_name}</div>
+                        <td className="py-4 pr-4 [overflow-wrap:anywhere]">
+                          <div className="min-w-40">{row.full_name}</div>
                           <a href={`mailto:${row.email}`} className="text-sm text-secondary-ink">{row.email}</a>
                         </td>
                         <td className="py-4 pr-4">{row.tier_interest_label || row.tier_interest}</td>
@@ -649,30 +660,30 @@ export default function AdminSubmissions() {
                           >
                             {row.full_name}
                           </button>
-                          <div className="text-sm text-on-surface-variant">{row.email}</div>
+                          <div className="min-w-40 text-sm text-on-surface-variant [overflow-wrap:anywhere]">{row.email}</div>
                         </td>
-                        <td className="py-4 pr-4 max-w-[200px] truncate">{row.session_title}</td>
+                        <td className="py-4 pr-4 [overflow-wrap:anywhere]">{row.session_title}</td>
                         <td className="py-4 pr-4">{row.track_label || row.track}</td>
                       </>
                     )}
                     {isWaitlist && (
                       <>
-                        <td className="py-4 pr-4 font-medium text-primary">
-                          {row.full_name}
-                          <div className="text-xs font-normal text-on-surface-variant">
-                            {row.rsvp_response === 'yes' ? 'Said yes' : row.rsvp_response === 'no' ? 'Said no' : row.invited_at ? 'Awaiting reply' : 'Not asked yet'}
-                            {row.source === 'import' && ' · Imported'}
+                        <td className="py-4 pr-4">
+                          <div className="min-w-40 [overflow-wrap:anywhere]">
+                            <div className="font-medium text-primary">{row.full_name}</div>
+                            <a href={`mailto:${row.email}`} className="block text-sm text-secondary-ink">{row.email}</a>
+                            {row.phone && <div className="text-sm whitespace-nowrap">{row.phone}</div>}
+                            <div className="text-xs text-on-surface-variant">
+                              {row.rsvp_response === 'yes' ? 'Said yes' : row.rsvp_response === 'no' ? 'Said no' : row.invited_at ? 'Awaiting reply' : 'Not asked yet'}
+                              {row.source === 'import' && ' · Imported'}
+                            </div>
                           </div>
                         </td>
-                        <td className="py-4 pr-4">
-                          <a href={`mailto:${row.email}`} className="text-secondary-ink">{row.email}</a>
+                        <td className="py-4 pr-4 capitalize">{(row.attendee_type || '').replace('_', ' ') || '—'}</td>
+                        <td className="py-4 pr-4 whitespace-nowrap">{row.attendance_mode === 'online' ? 'Online' : 'In person'}</td>
+                        <td className="py-4 pr-4 [overflow-wrap:anywhere]">
+                          <div className="min-w-24">{row.organisation || '—'}</div>
                         </td>
-                        <td className="py-4 pr-4 whitespace-nowrap">{row.phone || '—'}</td>
-                        <td className="py-4 pr-4">
-                          <div className="capitalize">{(row.attendee_type || '').replace('_', ' ') || '—'}</div>
-                          <div className="text-xs text-on-surface-variant">{row.attendance_mode === 'online' ? 'Online' : 'In person'}</div>
-                        </td>
-                        <td className="py-4 pr-4">{row.organisation || '—'}</td>
                       </>
                     )}
                     {tab === 'volunteers' && (
@@ -685,21 +696,21 @@ export default function AdminSubmissions() {
                           >
                             {row.user?.full_name || row.user?.email}
                           </button>
-                          <a href={`mailto:${row.user?.email}`} className="text-sm text-secondary-ink block">
+                          <a href={`mailto:${row.user?.email}`} className="block min-w-40 text-sm text-secondary-ink [overflow-wrap:anywhere]">
                             {row.user?.email}
                           </a>
                         </td>
                         <td className="py-4 pr-4 text-sm">
                           {(row.preferred_roles || []).map((r) => r.name).join(', ') || '—'}
                         </td>
-                        <td className="py-4 pr-4">{row.experience_years} yrs</td>
+                        <td className="py-4 pr-4 whitespace-nowrap">{row.experience_years} yrs</td>
                       </>
                     )}
-                    <td className="py-4 pr-4 text-sm text-on-surface-variant whitespace-nowrap">
-                      {formatDate(row.created_at)}
+                    <td className="py-4 pr-4 text-sm text-on-surface-variant">
+                      <SubmittedAt iso={row.created_at} />
                     </td>
-                    <td className="py-4">
-                      <div className="flex flex-col gap-2 min-w-[140px]">
+                    <td className="sticky-end py-4">
+                      <div className="flex w-44 flex-col gap-2">
                         <StatusSelect
                           value={stagedStatus[row.id] || row.status}
                           isStaged={!!stagedStatus[row.id]}
@@ -733,7 +744,7 @@ export default function AdminSubmissions() {
                               value={stagedNotes[row.id] || ''}
                               onChange={(e) => setStagedNotes((prev) => ({ ...prev, [row.id]: e.target.value }))}
                             />
-                            <div className="flex gap-1 justify-end">
+                            <div className="flex flex-wrap gap-1 justify-end">
                               <button
                                 type="button"
                                 className="admin-btn px-2 py-1 text-[11px]"
@@ -782,7 +793,7 @@ export default function AdminSubmissions() {
                   </tr>
                   {expandedId === row.id && detail && (
                     <tr>
-                      <td colSpan={6} className="pb-6">
+                      <td colSpan={isWaitlist ? 6 : 5} className="pb-6 [overflow-wrap:anywhere]">
                         <div className="glass-panel p-8 rounded-2xl shadow-xl border-primary/10 overflow-hidden relative">
                           <div className="absolute top-0 left-0 w-1 h-full bg-primary/20" />
                           <div className="flex justify-between items-center mb-6">

@@ -400,7 +400,7 @@ export default function AdminSchedule() {
         <p className="body-md text-on-surface-variant">Loading…</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="text-left min-w-[560px]">
+          <table className="admin-table-fit text-left min-w-[560px]">
             <thead>
               <tr>
                 <th>Day</th>
@@ -408,7 +408,7 @@ export default function AdminSchedule() {
                 <th>Session</th>
                 <th>Track</th>
                 <th>Status</th>
-                <th className="text-right">Actions</th>
+                <th className="sticky-end text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -424,7 +424,7 @@ export default function AdminSchedule() {
                       {s.show_on_home && <span className="pill">Homepage</span>}
                     </div>
                   </td>
-                  <td>
+                  <td className="sticky-end">
                     <div className="flex justify-end gap-2">
                       <button type="button" onClick={() => startEdit(s)} className="row-btn">Edit</button>
                       <button type="button" onClick={() => handleDelete(s.id)} className="row-btn row-btn-danger">Delete</button>

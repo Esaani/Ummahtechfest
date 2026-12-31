@@ -113,7 +113,7 @@ export default function AdminUsers() {
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[720px]">
+          <table className="admin-table-fit w-full text-left border-collapse min-w-[720px]">
             <thead>
               <tr className="border-b border-outline-variant/30 label-md text-on-surface-variant uppercase text-[10px]">
                 <th className="py-3 pr-4">Email</th>
@@ -126,8 +126,8 @@ export default function AdminUsers() {
             <tbody>
               {users.map((row) => (
                 <tr key={row.id} className="border-b border-outline-variant/20 body-md">
-                  <td className="py-4 pr-4">
-                    <div className="font-medium">{row.email}</div>
+                  <td className="py-4 pr-4 [overflow-wrap:anywhere]">
+                    <div className="min-w-40 font-medium">{row.email}</div>
                     {row.full_name && row.full_name !== row.email && (
                       <div className="text-sm text-on-surface-variant">{row.full_name}</div>
                     )}
