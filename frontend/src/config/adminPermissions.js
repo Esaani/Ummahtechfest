@@ -58,7 +58,7 @@ export const ADMIN_DASHBOARD_CARDS = [
     to: '/admin/sponsors',
     icon: 'handshake',
     title: 'Sponsors',
-    text: '“Interested in” options and image for the sponsor page, and homepage logos.',
+    text: 'Sponsor page image and homepage logos.',
     permission: PERM_CMS_MANAGE,
   },
   {
