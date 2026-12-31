@@ -50,7 +50,6 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
     roleKey: '',
     roleCustom: '',
     occupation: '',
-    role: '',
     organization: '',
     email: '',
     bio: '',
@@ -137,7 +136,6 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
       body.append('full_name', formData.fullName.trim())
       body.append('email', formData.email.trim())
       body.append('occupation', formData.occupation.trim())
-      body.append('role', formData.role.trim())
       body.append('professional_title', roleToProfessionalTitle(formData.roleKey, formData.roleCustom))
       body.append('organization', formData.organization.trim())
       body.append('bio', formData.bio.trim())
@@ -308,16 +306,6 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                       value={formData.occupation}
                       onChange={handleChange}
                       hasError={!!fieldErrors.occupation}
-                    />
-                  </FormField>
-                  <FormField label="Primary Role" htmlFor="role" required error={fieldErrors.role}>
-                    <FormInput
-                      id="role"
-                      name="role"
-                      placeholder="e.g. Lead Speaker, Panelist"
-                      value={formData.role}
-                      onChange={handleChange}
-                      hasError={!!fieldErrors.role}
                     />
                   </FormField>
                   <div className="md:col-span-2">

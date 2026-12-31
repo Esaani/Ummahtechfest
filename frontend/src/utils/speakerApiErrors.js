@@ -3,7 +3,6 @@ export const SPEAKER_API_FIELD_MAP = {
   full_name: 'fullName',
   email: 'email',
   occupation: 'occupation',
-  role: 'role',
   professional_title: 'roleKey',
   organization: 'organization',
   bio: 'bio',
@@ -40,7 +39,7 @@ export function firstSpeakerApiErrorMessage(details, fallback) {
 
 /** Which wizard step owns this form field (for jumping back on API errors). */
 export function speakerErrorStep(fieldErrors) {
-  const step1Keys = ['fullName', 'email', 'roleKey', 'organization', 'occupation', 'role', 'bio', 'profilePhoto', 'cv']
+  const step1Keys = ['fullName', 'email', 'roleKey', 'organization', 'occupation', 'bio', 'profilePhoto', 'cv']
   const step2Keys = ['sessionTitle', 'track', 'format', 'abstract', 'keyTakeaways']
   if (step1Keys.some((k) => fieldErrors[k])) return 1
   if (step2Keys.some((k) => fieldErrors[k])) return 2

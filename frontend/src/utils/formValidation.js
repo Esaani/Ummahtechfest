@@ -87,13 +87,12 @@ export function validateSpeakerStep1(data) {
   }
   if ((data.organization || '').trim().length < 2) errors.organization = 'Organization is required.'
   if ((data.occupation || '').trim().length < 2) errors.occupation = 'Occupation is required.'
-  if ((data.role || '').trim().length < 2) errors.role = 'Primary role is required.'
   if ((data.bio || '').trim().length < 40) errors.bio = 'Bio must be at least 40 characters.'
   if (!data.profilePhoto) errors.profilePhoto = 'Upload a professional headshot.'
   if (!data.cv) errors.cv = 'Upload your CV/Resume.'
   else if (validateCvFile(data.cv)) errors.cv = validateCvFile(data.cv)
   if (data.profilePhoto && validatePhotoFile(data.profilePhoto)) errors.profilePhoto = validatePhotoFile(data.profilePhoto)
-  return addUnsafeTextErrors(errors, data, ['roleCustom', 'organization', 'occupation', 'role', 'bio'])
+  return addUnsafeTextErrors(errors, data, ['roleCustom', 'organization', 'occupation', 'bio'])
 }
 
 export function validateSpeakerStep2(data) {
