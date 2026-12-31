@@ -185,6 +185,11 @@ class WaitlistReply(models.TextChoices):
     NO = 'no', 'No'
 
 
+class TicketWaitlistSource(models.TextChoices):
+    WEBSITE = '', 'Website'
+    IMPORT = 'import', 'Imported list'
+
+
 class TicketWaitlist(BaseModel):
     event = models.ForeignKey(
         'events.Event',
@@ -224,6 +229,8 @@ class TicketWaitlist(BaseModel):
         db_column='confirmed_by_id',
     )
 
+    source = models.CharField(max_length=16, choices=TicketWaitlistSource.choices, blank=True)
+    external_id = models.CharField(max_length=100, blank=True)  # the person's ID in an imported list
     # "Will you be joining us?" requests. The token is the person's private reply link.
     rsvp_token = models.CharField(max_length=64, null=True, blank=True, unique=True)
     invited_at = models.DateTimeField(null=True, blank=True, db_index=True)

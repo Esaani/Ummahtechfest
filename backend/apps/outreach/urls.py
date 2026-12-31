@@ -26,6 +26,7 @@ urlpatterns = [
     ),
     path('admin/ticket-waitlist/', admin_views.AdminTicketWaitlistListView.as_view(), name='admin-ticket-waitlist'),
     path('admin/ticket-waitlist/export/', admin_views.AdminTicketWaitlistExportView.as_view(), name='admin-ticket-waitlist-export'),
+    path('admin/ticket-waitlist/import/', admin_views.AdminTicketWaitlistImportView.as_view(), name='admin-ticket-waitlist-import'),
     path('admin/ticket-waitlist/invite/', admin_views.AdminTicketWaitlistInviteView.as_view(), name='admin-ticket-waitlist-invite'),
     path(
         'admin/ticket-waitlist/<uuid:entry_id>/',

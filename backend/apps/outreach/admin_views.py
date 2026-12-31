@@ -4,6 +4,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -23,6 +24,7 @@ from apps.outreach.serializers import (
 )
 from apps.outreach.services import rsvp
 from apps.outreach.services.event_text import event_when
+from apps.outreach.services.import_list import import_waitlist
 from apps.outreach.services.speaker_sync import sync_featured_speaker_from_application
 from common.admin_roles import PERM_SUBMISSIONS_MANAGE
 from common.admin_lists import paginated, searched, status_filter
@@ -270,6 +272,24 @@ class AdminTicketWaitlistInviteView(APIView):
         sent = rsvp.send_requests(event, kind)
         logger.info('rsvp_requests_sent event=%s kind=%s count=%s user_id=%s', event.slug, kind, sent, request.user.id)
         return Response({'data': {**result, 'sent': sent}})
+
+
+class AdminTicketWaitlistImportView(APIView):
+    """Adds people from a CSV to one event's waitlist. A dry run (the default) only reports."""
+
+    permission_classes = [HasAdminPermission]
+    admin_permission = PERM_SUBMISSIONS_MANAGE
+    parser_classes = [MultiPartParser]
+
+    def post(self, request):
+        event = Event.objects.filter(slug=str(request.data.get('event', ''))).first()
+        if event is None:
+            raise ValidationError({'event': ['This event was not found.']})
+        dry_run = request.data.get('dry_run', 'true') != 'false'
+        result = import_waitlist(event, request.FILES.get('file'), dry_run=dry_run)
+        if not dry_run:
+            logger.info('waitlist_imported event=%s count=%s user_id=%s', event.slug, result['imported'], request.user.id)
+        return Response({'data': result})
 
 
 class AdminTicketWaitlistDetailView(APIView):

@@ -103,6 +103,8 @@ export default function AdminSubmissions() {
   const [notice, setNotice] = useState('')
   const [ask, setAsk] = useState(null) // a previewed send, waiting for staff to approve it
   const [asking, setAsking] = useState(false)
+  const [upload, setUpload] = useState(null) // a chosen CSV and its preview
+  const [importing, setImporting] = useState(false)
   const [newEvent, setNewEvent] = useState(null)
   const [editEvent, setEditEvent] = useState(null)
   const [savingEvent, setSavingEvent] = useState(false)
@@ -178,6 +180,7 @@ export default function AdminSubmissions() {
     setMeta(null)
     setNotice('')
     setAsk(null)
+    setUpload(null)
   }
 
   const filtersActive = Boolean(statusFilter || query)
@@ -305,6 +308,34 @@ export default function AdminSubmissions() {
     }
   }
 
+  // The first call previews the file and saves nothing; the second, after approval, imports it.
+  const sendList = async (file, dryRun) => {
+    setImporting(true)
+    setError('')
+    setNotice('')
+    try {
+      const body = new FormData()
+      body.append('event', eventSlug)
+      body.append('file', file)
+      body.append('dry_run', String(dryRun))
+      const res = await outreachApi.importTicketWaitlist(body)
+      if (dryRun) {
+        setUpload({ file, ...res.data })
+      } else {
+        setUpload(null)
+        setNotice(`${res.data.imported} ${res.data.imported === 1 ? 'person was' : 'people were'} added. Nobody has been emailed.`)
+        load()
+        loadEvents()
+      }
+    } catch (err) {
+      setUpload(null)
+      const detail = err instanceof ApiError ? Object.values(err.details || {}).flat()[0] : null
+      setError(detail || (err instanceof ApiError ? err.message : 'The list was not imported. Please try again.'))
+    } finally {
+      setImporting(false)
+    }
+  }
+
   const runExport = async () => {
     setExporting(true)
     setError('')
@@ -352,6 +383,7 @@ export default function AdminSubmissions() {
                 onChange={(e) => {
                   setEventSlug(e.target.value)
                   setAsk(null)
+                  setUpload(null)
                   setPage(1)
                   setNotice('')
                 }}
@@ -414,6 +446,53 @@ export default function AdminSubmissions() {
                   {label}
                 </button>
               ))}
+              <label className="flex items-center gap-2 px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20 cursor-pointer focus-within:ring-2">
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">upload</span>
+                Import list
+                <input
+                  type="file"
+                  accept=".csv,text/csv"
+                  className="sr-only"
+                  disabled={importing}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    e.target.value = '' // so the same file can be chosen again
+                    if (file) sendList(file, true)
+                  }}
+                />
+              </label>
+            </div>
+          )}
+          {tab === 'waitlist' && upload && (
+            <div className="mt-3 p-4 border border-outline-variant/30 rounded-xl" role="region" aria-label="Import preview">
+              <p className="body-md">
+                <strong>{upload.file.name}</strong> into {currentEvent?.name}: {upload.new} new, {upload.already_on_list} already on the list,{' '}
+                {upload.repeated_in_file} repeated in the file, {upload.left_out_by_status} left out by status, {upload.invalid} with problems.
+              </p>
+              {upload.problems.length > 0 && (
+                <ul className="mt-2 text-sm text-on-surface-variant list-disc list-inside">
+                  {upload.problems.map((problem) => <li key={problem}>{problem}</li>)}
+                  {upload.more_problems > 0 && <li>and {upload.more_problems} more</li>}
+                </ul>
+              )}
+              <p className="mt-2 text-sm text-on-surface-variant">
+                Import only people who asked to attend. Nobody is emailed until you press Ask to confirm.
+              </p>
+              <div className="flex gap-3 mt-3">
+                {upload.new > 0 && (
+                  <button
+                    type="button"
+                    disabled={importing}
+                    onClick={() => sendList(upload.file, false)}
+                    className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-50"
+                  >
+                    {importing ? 'Importing…' : `Import ${upload.new}`}
+                  </button>
+                )}
+                <button type="button" onClick={() => setUpload(null)} className="px-4 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant">
+                  {upload.new > 0 ? 'Cancel' : 'Close'}
+                </button>
+              </div>
             </div>
           )}
           {tab === 'waitlist' && ask && (
@@ -740,6 +819,7 @@ export default function AdminSubmissions() {
                           {row.full_name}
                           <div className="text-xs font-normal text-on-surface-variant">
                             {row.rsvp_response === 'yes' ? 'Said yes' : row.rsvp_response === 'no' ? 'Said no' : row.invited_at ? 'Awaiting reply' : 'Not asked yet'}
+                            {row.source === 'import' && ' · Imported'}
                           </div>
                         </td>
                         <td className="py-4 pr-4">

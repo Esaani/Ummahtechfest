@@ -375,12 +375,12 @@ class TicketWaitlistAdminSerializer(serializers.ModelSerializer):
             'id', 'full_name', 'email', 'tier_interest', 'tier_interest_label',
             'phone', 'attendee_type', 'attendance_mode', 'organisation',
             'status', 'event_slug', 'event_name', 'confirmed_at', 'invited_at', 'reminded_at',
-            'rsvp_response', 'responded_at', 'created_at', 'updated_at',
+            'rsvp_response', 'responded_at', 'source', 'created_at', 'updated_at',
         ]
         read_only_fields = [
             'id', 'full_name', 'email', 'tier_interest', 'phone', 'attendee_type',
             'attendance_mode', 'organisation', 'event_slug', 'event_name', 'confirmed_at',
-            'invited_at', 'reminded_at', 'rsvp_response', 'responded_at', 'created_at', 'updated_at',
+            'invited_at', 'reminded_at', 'rsvp_response', 'responded_at', 'source', 'created_at', 'updated_at',
         ]
 
     def validate_status(self, value):
