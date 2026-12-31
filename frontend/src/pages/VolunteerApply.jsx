@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ApiError, volunteerApi } from '../api/client'
+import { COUNTRIES } from '../config/countries'
 import HoneypotField from '../components/HoneypotField'
 import PageHeroBand from '../components/PageHeroBand'
 import { useTurnstile } from '../components/useTurnstile'
@@ -432,14 +433,19 @@ export default function VolunteerApply() {
               </div>
               <div>
                 <label htmlFor="vol-country" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Country</label>
-                <input
+                <select
                   id="vol-country"
                   autoComplete="country-name"
                   className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors.country ? 'border-error/50' : 'border-outline-variant/30'}`}
                   value={form.country}
                   onChange={(e) => { updateForm({ country: e.target.value }); clearFieldError('country') }}
                   required
-                />
+                >
+                  {/* a country typed into a saved draft before this list existed stays selectable */}
+                  {[...new Set([...COUNTRIES, form.country].filter(Boolean))].map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </select>
                 {fieldErrors.country && (
                   <p className="text-xs text-error flex items-center gap-1 mt-1" role="alert">
                     <span className="material-symbols-outlined text-sm">error</span>
