@@ -5,8 +5,7 @@ import {
   validateCvFile,
   validatePersonName,
   validatePhotoFile,
-  validateSponsorInquiry,
-} from './formValidation'
+  validateSponsorInquiry, assetLinkError, phoneError, webLinkError } from './formValidation'
 
 describe('formValidation', () => {
   it('accepts real names from many languages', () => {
@@ -46,5 +45,24 @@ describe('formValidation', () => {
       full_name: 'Ada Lovelace', company_name: '<b>Evil</b>', email: 'ada@example.com', phone: '', requirements: 'ok',
     })
     expect(errors.company_name).toBeTruthy()
+  })
+})
+
+describe('links and phone numbers', () => {
+  it('accepts web links and, for images, paths on this site', () => {
+    expect(webLinkError('')).toBe('')
+    expect(webLinkError(' https://linkedin.com/in/amina ')).toBe('')
+    for (const bad of ['linkedin.com/in/amina', 'https://nodot', 'javascript:alert(1)', 'https://a b.com']) {
+      expect(webLinkError(bad)).not.toBe('')
+    }
+    expect(assetLinkError('/assets/images/hero.webp')).toBe('')
+    expect(assetLinkError('http://localhost:8000/media/a.png')).toBe('')
+    expect(assetLinkError('hero.webp')).not.toBe('')
+  })
+
+  it('checks a phone number only when one is given', () => {
+    expect(phoneError('')).toBe('')
+    expect(phoneError('+233 (0)20-491-0490')).toBe('')
+    expect(phoneError('call me')).not.toBe('')
   })
 })

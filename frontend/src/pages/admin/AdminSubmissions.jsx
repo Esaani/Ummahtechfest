@@ -865,7 +865,7 @@ export default function AdminSubmissions() {
                                           )}
                                           {detail.twitter_handle && (
                                             <div className="text-on-surface flex items-center gap-1 text-xs">
-                                              <span className="material-symbols-outlined text-[14px]">alternate_email</span> @{detail.twitter_handle}
+                                              <span className="material-symbols-outlined text-[14px]">alternate_email</span> @{detail.twitter_handle.replace(/^@+/, '')}
                                             </div>
                                           )}
                                           {detail.instagram_handle && (
@@ -1098,6 +1098,10 @@ export default function AdminSubmissions() {
                                             }
                                           >
                                             <option value="">No Role Assigned</option>
+                                            {/* a retired pathway is not in the list; keep showing it */}
+                                            {detail.assigned_role && !volunteerRoles.some((r) => r.id === detail.assigned_role.id) && (
+                                              <option value={detail.assigned_role.id}>{detail.assigned_role.name}</option>
+                                            )}
                                             {volunteerRoles.map((r) => (
                                               <option key={r.id} value={r.id}>{r.name}</option>
                                             ))}

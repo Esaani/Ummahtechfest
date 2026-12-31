@@ -5,11 +5,12 @@ import {
   SCHEDULE_DAY_OPTIONS,
   SCHEDULE_ITEM_TYPE_OPTIONS,
   SCHEDULE_TIME_LABEL_PRESETS,
-  SCHEDULE_TIME_PRESETS,
   SCHEDULE_TRACK_OPTIONS,
 } from '../../config/adminOptions'
 import Pager from '../../components/admin/Pager.jsx'
 import { usePagination } from '../../hooks/usePagination'
+import Suggestions from '../../components/admin/Suggestions.jsx'
+import { validity, webLinkError } from '../../utils/formValidation'
 
 const emptyForm = {
   item_type: 'session',
@@ -84,6 +85,16 @@ function formToApi(form) {
   }
 }
 
+// "13:30" as the public reads it: "01:30 PM"
+function clockLabel(value) {
+  const [hours, minutes] = value.split(':')
+  const h = Number(hours)
+  return `${String(h % 12 || 12).padStart(2, '0')}:${minutes} ${h < 12 ? 'AM' : 'PM'}`
+}
+
+// A label that is only a time follows the start time; ranges and wording are left as typed.
+const PLAIN_TIME = /^(\d{2}:\d{2} [AP]M)?$/
+
 const TIME_LABEL_OPTIONS = [
   ...SCHEDULE_TIME_LABEL_PRESETS.map((t) => ({ value: t, label: t })),
   { value: '__custom__', label: 'Custom time label…' },
@@ -136,13 +147,11 @@ export default function AdminSchedule() {
     }))
   }
 
-  const setTimePreset = (startsAt) => {
-    const preset = SCHEDULE_TIME_PRESETS.find((p) => p.value === startsAt)
-    setForm((prev) => ({
-      ...prev,
-      starts_at_time: startsAt,
-      time_label: preset?.display || prev.time_label,
-    }))
+  const setStartTime = (startsAt) => {
+    const follows = startsAt && PLAIN_TIME.test(form.time_label)
+    const label = follows ? clockLabel(startsAt) : form.time_label
+    setForm((prev) => ({ ...prev, starts_at_time: startsAt, time_label: label }))
+    if (follows) setCustomTimeLabel(!SCHEDULE_TIME_LABEL_PRESETS.includes(label))
   }
 
   const handleSubmit = async (e) => {
@@ -244,14 +253,19 @@ export default function AdminSchedule() {
               value={form.day_date_label}
               onChange={(e) => setForm({ ...form, day_date_label: e.target.value })}
               placeholder="Jan 15, 2027"
+              list="schedule-dates"
             />
           </label>
-          <AdminFormSelect
-            label="Start time (for sorting)"
-            value={form.starts_at_time}
-            onChange={(e) => setTimePreset(e.target.value)}
-            options={SCHEDULE_TIME_PRESETS.map((p) => ({ value: p.value, label: `${p.label} → ${p.display}` }))}
-          />
+          <label className="block">
+            <span className="label-md text-on-surface-variant mb-1 block">Start time (for sorting)</span>
+            <input
+              type="time"
+              className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
+              value={form.starts_at_time}
+              onChange={(e) => setStartTime(e.target.value)}
+              required
+            />
+          </label>
           <AdminFormSelect
             label="Time shown to visitors"
             value={timeLabelSelectValue}
@@ -309,6 +323,7 @@ export default function AdminSchedule() {
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
                   placeholder="Main Stage (Auditorium A)"
+                  list="schedule-locations"
                 />
               </label>
             </>
@@ -358,6 +373,7 @@ export default function AdminSchedule() {
                 <input
                   className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
                   value={form.speaker_role}
+                  list="schedule-speaker-roles"
                   onChange={(e) => setForm({ ...form, speaker_role: e.target.value })}
                 />
               </label>
@@ -366,6 +382,7 @@ export default function AdminSchedule() {
                 <input
                   type="url"
                   className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
+                  ref={validity(webLinkError(form.speaker_image_url))}
                   value={form.speaker_image_url}
                   onChange={(e) => setForm({ ...form, speaker_image_url: e.target.value })}
                 />
@@ -373,6 +390,10 @@ export default function AdminSchedule() {
             </div>
           </details>
         )}
+
+        <Suggestions id="schedule-dates" values={items.map((s) => s.day_date_label)} />
+        <Suggestions id="schedule-locations" values={items.map((s) => s.location)} />
+        <Suggestions id="schedule-speaker-roles" values={items.map((s) => s.speaker_role)} />
 
         <div className="flex flex-wrap gap-4 label-md">
           <label className="flex items-center gap-2">

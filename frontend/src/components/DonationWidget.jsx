@@ -147,7 +147,8 @@ export default function DonationWidget({ isModal = false }) {
               id="donate-custom"
               type="number"
               min="1"
-              step="1"
+              step="0.01"
+              inputMode="decimal"
               placeholder="0.00"
               value={customAmount}
               onChange={(e) => {
@@ -162,6 +163,7 @@ export default function DonationWidget({ isModal = false }) {
           <FormField label="Full Name" htmlFor="donate-name" required error={fieldErrors.donorName}>
             <FormInput
               id="donate-name"
+              autoComplete="name"
               placeholder="Your Name"
               value={donorName}
               onChange={(e) => {
@@ -177,6 +179,7 @@ export default function DonationWidget({ isModal = false }) {
           <FormInput
             id="donate-email"
             type="email"
+            autoComplete="email"
             placeholder="hello@example.com"
             value={donorEmail}
             onChange={(e) => {

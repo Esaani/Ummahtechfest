@@ -56,15 +56,6 @@ export const SCHEDULE_TRACK_OPTIONS = [
   { value: 'other', label: 'Other' },
 ]
 
-export const SCHEDULE_TIME_PRESETS = [
-  { value: '09:00', label: '09:00', display: '09:00 AM' },
-  { value: '10:00', label: '10:00', display: '10:00 AM' },
-  { value: '10:30', label: '10:30', display: '10:30 AM' },
-  { value: '12:00', label: '12:00', display: '12:00 PM' },
-  { value: '13:30', label: '13:30', display: '01:30 PM' },
-  { value: '18:00', label: '18:00', display: '06:00 PM' },
-]
-
 export const SCHEDULE_TIME_LABEL_PRESETS = [
   '09:00 AM',
   '09:00 AM — 10:30 AM',

@@ -9,6 +9,7 @@ import {
 } from '../../config/adminOptions'
 import Pager from '../../components/admin/Pager.jsx'
 import { usePagination } from '../../hooks/usePagination'
+import Suggestions from '../../components/admin/Suggestions.jsx'
 
 const emptyForm = {
   name: '',
@@ -173,8 +174,10 @@ export default function AdminPasses() {
               value={form.tag}
               onChange={(e) => setForm({ ...form, tag: e.target.value })}
               placeholder="Open or Approval"
+              list="pass-badges"
               required
             />
+            <Suggestions id="pass-badges" values={[...Object.values(PASS_TAG_BY_FLOW), ...items.map((p) => p.tag)]} />
           </label>
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Button text</span>
@@ -189,6 +192,8 @@ export default function AdminPasses() {
             <span className="label-md text-on-surface-variant mb-1 block">Display order</span>
             <input
               type="number"
+              min={0}
+              inputMode="numeric"
               className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
               value={form.sort_order}
               onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })}
@@ -239,6 +244,7 @@ export default function AdminPasses() {
               type="number"
               min="0"
               step="0.01"
+              inputMode="decimal"
               className="w-full md:w-40 h-10 px-3 rounded-lg bg-surface-container-low border border-outline-variant/30"
               value={form.price_ghs}
               onChange={(e) => setForm({ ...form, price_ghs: e.target.value })}

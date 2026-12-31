@@ -4,6 +4,7 @@ import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
 import MediaUploadField from '../../components/admin/MediaUploadField.jsx'
 import Pager from '../../components/admin/Pager.jsx'
 import { usePagination } from '../../hooks/usePagination'
+import { validity, webLinkError } from '../../utils/formValidation'
 
 const MAIN_TABS = [
   { id: 'page', label: 'Sponsor page' },
@@ -127,7 +128,7 @@ function HomepageLogosPanel({ onError }) {
           </label>
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Website (optional)</span>
-            <input className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
+            <input className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" type="url" inputMode="url" placeholder="https://" ref={validity(webLinkError(form.website))} value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
           </label>
           <ImageUploadField
             label="Logo (optional)"
@@ -145,7 +146,7 @@ function HomepageLogosPanel({ onError }) {
           />
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Sort order</span>
-            <input type="number" className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} />
+            <input type="number" min={0} inputMode="numeric" className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} />
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={form.is_published} onChange={(e) => setForm({ ...form, is_published: e.target.checked })} />

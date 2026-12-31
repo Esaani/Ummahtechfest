@@ -62,6 +62,10 @@ function AnnouncementForm({ roles, initial, onSave, onCancel, saving }) {
             className="form-select w-full rounded-lg border border-outline-variant/40 px-3 py-2 text-sm bg-surface-container"
           >
             <option value="">All accepted volunteers</option>
+            {/* an audience that is no longer listed must not read as "everyone" */}
+            {form.target_role_id && !roles.some((r) => r.id === form.target_role_id) && (
+              <option value={form.target_role_id}>{initial?.target_role_name || 'Saved audience'} only</option>
+            )}
             {roles.map((r) => (
               <option key={r.id} value={r.id}>{r.name} only</option>
             ))}

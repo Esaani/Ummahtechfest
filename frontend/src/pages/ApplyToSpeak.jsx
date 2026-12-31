@@ -7,7 +7,7 @@ import { useTurnstile } from '../components/useTurnstile'
 import ChoiceCards from '../components/forms/ChoiceCards'
 import { FormField, FormInput, FormTextarea } from '../components/forms/FormField'
 import RoleSelect, { roleToProfessionalTitle } from '../components/forms/RoleSelect'
-import { validateSpeakerStep1, validateSpeakerStep2 } from '../utils/formValidation'
+import { validateSpeakerStep1, validateSpeakerStep2, webLinkError } from '../utils/formValidation'
 import {
   firstSpeakerApiErrorMessage,
   mapSpeakerApiErrors,
@@ -127,6 +127,12 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
       setError('Your photo and CV are required. Go back to step 1 to upload them.')
       setStep(1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    const linkProblem = webLinkError(formData.linkedin)
+    if (linkProblem) {
+      setFieldErrors((prev) => ({ ...prev, linkedin: linkProblem }))
+      setError('Please fix the highlighted fields.')
       return
     }
     setError('')
@@ -505,7 +511,7 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                     </dd>
                   </div>
                 </dl>
-                <details className="rounded-sm border border-outline-variant/30 overflow-hidden">
+                <details className="rounded-sm border border-outline-variant/30 overflow-hidden" open={fieldErrors.linkedin ? true : undefined}>
                   <summary className="px-4 py-3 text-sm font-medium text-secondary-ink cursor-pointer hover:bg-surface-container-high/50">
                     Optional — links & logistics
                   </summary>
@@ -514,6 +520,8 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                       <FormInput
                         id="linkedin"
                         name="linkedin"
+                        type="url"
+                        inputMode="url"
                         value={formData.linkedin}
                         onChange={handleChange}
                         placeholder="https://linkedin.com/in/…"
@@ -527,6 +535,8 @@ export default function ApplyToSpeak({ variant = 'apply' }) {
                         value={formData.twitter}
                         onChange={handleChange}
                         placeholder="@handle"
+                        autoCapitalize="none"
+                        maxLength={60}
                         hasError={!!fieldErrors.twitter}
                       />
                     </FormField>

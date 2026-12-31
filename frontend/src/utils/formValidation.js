@@ -104,3 +104,37 @@ export function validateSpeakerStep2(data) {
   if ((data.keyTakeaways || '').trim().length < 20) errors.keyTakeaways = 'Key takeaways must be at least 20 characters.'
   return addUnsafeTextErrors(errors, data, ['sessionTitle', 'abstract', 'keyTakeaways'])
 }
+
+// Same pattern as the API, so nothing it accepts is refused here.
+const PHONE_RE = /^\+?[\d\s\-().]{7,25}$/
+
+/** Empty is fine: whether a field is required is a separate check. */
+export function phoneError(value) {
+  const v = (value || '').trim()
+  return !v || PHONE_RE.test(v) ? '' : 'Enter a valid phone number.'
+}
+
+export function webLinkError(value) {
+  const v = (value || '').trim()
+  if (!v) return ''
+  try {
+    const url = new URL(v)
+    const hasHost = url.hostname.includes('.') || url.hostname === 'localhost'
+    if (/^https?:\/\//i.test(v) && !/\s/.test(v) && hasHost) return ''
+  } catch {
+    // not a link at all
+  }
+  return 'Enter a full link starting with https://'
+}
+
+/** For image and video addresses, which may also be a path on this site. */
+export function assetLinkError(value) {
+  const v = (value || '').trim()
+  if (v.startsWith('/') && !/\s/.test(v)) return ''
+  return webLinkError(v) && 'Enter a link starting with https://, or a path starting with /'
+}
+
+/** `ref={validity(message)}` blocks the form's own submit with that message; '' clears it. */
+export const validity = (message) => (element) => {
+  element?.setCustomValidity(message)
+}

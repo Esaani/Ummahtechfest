@@ -17,6 +17,8 @@ import AdminFormSelect from '../../components/admin/AdminFormSelect'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
 import Pager from '../../components/admin/Pager.jsx'
 import { usePagination } from '../../hooks/usePagination'
+import Suggestions from '../../components/admin/Suggestions.jsx'
+import { phoneError, validity } from '../../utils/formValidation'
 
 // ─── Formatting Helpers ──────────────────────────────────────────────────────
 
@@ -468,7 +470,7 @@ export default function AdminFinance() {
                 <form onSubmit={handleCreateWithdrawal} className="space-y-4">
                   <div>
                     <label className="label-md block mb-1">Amount (GHS)</label>
-                    <input type="number" step="0.01" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" />
+                    <input type="number" step="0.01" min="0.01" inputMode="decimal" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" />
                   </div>
                   <AdminFormSelect label="Method" value={formData.method || 'momo'} onChange={(e) => handleInputChange('method', e.target.value)} options={[{ value: 'momo', label: 'Mobile Money' }, { value: 'bank', label: 'Bank Transfer' }]} />
                   <div>
@@ -477,12 +479,20 @@ export default function AdminFinance() {
                   </div>
                   <div>
                     <label className="label-md block mb-1">Account Number</label>
-                    <input type="text" required value={formData.account_number || ''} onChange={(e) => handleInputChange('account_number', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" />
+                    <input
+                      type={(formData.method || 'momo') === 'momo' ? 'tel' : 'text'}
+                      inputMode={(formData.method || 'momo') === 'momo' ? 'tel' : 'numeric'}
+                      ref={validity((formData.method || 'momo') === 'momo' ? phoneError(formData.account_number) : '')}
+                      required value={formData.account_number || ''} onChange={(e) => handleInputChange('account_number', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" />
                   </div>
                   <div>
                     <label className="label-md block mb-1">Bank / Network Name</label>
-                    <input type="text" required value={formData.bank_or_network || ''} onChange={(e) => handleInputChange('bank_or_network', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" />
+                    <input type="text" required list="finance-networks" value={formData.bank_or_network || ''} onChange={(e) => handleInputChange('bank_or_network', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" />
                   </div>
+                  <Suggestions
+                    id="finance-networks"
+                    values={withdrawals.filter((w) => w.method === (formData.method || 'momo')).map((w) => w.bank_or_network)}
+                  />
                   <div className="flex justify-end gap-3 pt-4">
                     <button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button>
                     <button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full font-bold">{submitting ? '…' : 'Submit'}</button>
@@ -518,7 +528,7 @@ export default function AdminFinance() {
                 <h2 className="headline-sm text-primary mb-4">Create Wallet</h2>
                 <form onSubmit={(e) => handleCreateEntity(e, 'createWallet', 'Wallet created.')} className="space-y-4">
                   <div><label className="label-md block mb-1">Name</label><input required value={formData.name || ''} onChange={(e) => handleInputChange('name', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div><label className="label-md block mb-1">Initial Balance (GHS)</label><input type="number" step="0.01" value={formData.balance || 0} onChange={(e) => handleInputChange('balance', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
+                  <div><label className="label-md block mb-1">Initial Balance (GHS)</label><input type="number" step="0.01" inputMode="decimal" value={formData.balance || 0} onChange={(e) => handleInputChange('balance', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
                 </form>
               </>
@@ -529,9 +539,10 @@ export default function AdminFinance() {
                 <h2 className="headline-sm text-primary mb-4">Add Bill</h2>
                 <form onSubmit={(e) => handleCreateEntity(e, 'createBill', 'Bill created.')} className="space-y-4">
                   <div><label className="label-md block mb-1">Name / Vendor</label><input required value={formData.name || ''} onChange={(e) => handleInputChange('name', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div><label className="label-md block mb-1">Amount (GHS)</label><input type="number" step="0.01" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
+                  <div><label className="label-md block mb-1">Amount (GHS)</label><input type="number" step="0.01" min="0.01" inputMode="decimal" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Due Date</label><input type="date" required value={formData.due_date || ''} onChange={(e) => handleInputChange('due_date', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div><label className="label-md block mb-1">Category</label><input value={formData.category || ''} onChange={(e) => handleInputChange('category', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
+                  <div><label className="label-md block mb-1">Category</label><input list="finance-categories" value={formData.category || ''} onChange={(e) => handleInputChange('category', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
+                  <Suggestions id="finance-categories" values={[...bills, ...expenses].map((row) => row.category)} />
                   <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
                 </form>
               </>
@@ -542,7 +553,7 @@ export default function AdminFinance() {
                 <h2 className="headline-sm text-primary mb-4">Log Expense</h2>
                 <form onSubmit={(e) => handleCreateEntity(e, 'createExpense', 'Expense logged.')} className="space-y-4">
                   <div><label className="label-md block mb-1">Description</label><input required value={formData.name || ''} onChange={(e) => handleInputChange('name', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div><label className="label-md block mb-1">Amount (GHS)</label><input type="number" step="0.01" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
+                  <div><label className="label-md block mb-1">Amount (GHS)</label><input type="number" step="0.01" min="0.01" inputMode="decimal" required value={formData.amount || ''} onChange={(e) => handleInputChange('amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Date Paid</label><input type="date" required value={formData.date || ''} onChange={(e) => handleInputChange('date', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <AdminFormSelect label="Wallet Used" value={formData.wallet_used || ''} onChange={(e) => handleInputChange('wallet_used', e.target.value)} options={[{value: '', label: '-- None --'}, ...wallets.map(w => ({value: w.id, label: w.name}))]} />
                   <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
@@ -555,8 +566,8 @@ export default function AdminFinance() {
                 <h2 className="headline-sm text-primary mb-4">Add Goal</h2>
                 <form onSubmit={(e) => handleCreateEntity(e, 'createGoal', 'Goal created.')} className="space-y-4">
                   <div><label className="label-md block mb-1">Name (e.g. Sponsorship Target)</label><input required value={formData.name || ''} onChange={(e) => handleInputChange('name', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div><label className="label-md block mb-1">Target Amount (GHS)</label><input type="number" step="0.01" required value={formData.target_amount || ''} onChange={(e) => handleInputChange('target_amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
-                  <div><label className="label-md block mb-1">Current Amount (GHS)</label><input type="number" step="0.01" value={formData.current_amount || 0} onChange={(e) => handleInputChange('current_amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
+                  <div><label className="label-md block mb-1">Target Amount (GHS)</label><input type="number" step="0.01" min="0.01" inputMode="decimal" required value={formData.target_amount || ''} onChange={(e) => handleInputChange('target_amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
+                  <div><label className="label-md block mb-1">Current Amount (GHS)</label><input type="number" step="0.01" min="0" inputMode="decimal" value={formData.current_amount || 0} onChange={(e) => handleInputChange('current_amount', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div><label className="label-md block mb-1">Deadline (Optional)</label><input type="date" value={formData.deadline || ''} onChange={(e) => handleInputChange('deadline', e.target.value)} className="w-full bg-surface-container rounded-lg px-3 py-2" /></div>
                   <div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setShowModal(null)} className="admin-btn">Cancel</button><button type="submit" disabled={submitting} className="btn-primary px-6 py-2 rounded-full">Save</button></div>
                 </form>

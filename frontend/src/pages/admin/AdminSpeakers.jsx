@@ -4,6 +4,8 @@ import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
 import { SPEAKER_GROUPS } from '../../config/speakerGroups'
 import Pager from '../../components/admin/Pager.jsx'
 import { usePagination } from '../../hooks/usePagination'
+import Suggestions from '../../components/admin/Suggestions.jsx'
+import { validity, webLinkError } from '../../utils/formValidation'
 
 const emptyForm = {
   name: '',
@@ -142,7 +144,8 @@ export default function AdminSpeakers() {
           </label>
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Role / title</span>
-            <input className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} required />
+            <input className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.role} list="speaker-roles" onChange={(e) => setForm({ ...form, role: e.target.value })} required />
+            <Suggestions id="speaker-roles" values={items.map((s) => s.role)} />
           </label>
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Group on the Speakers page</span>
@@ -158,6 +161,7 @@ export default function AdminSpeakers() {
               <input
                 type="url"
                 inputMode="url"
+                ref={validity(webLinkError(form[key]))}
                 placeholder="https://"
                 className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
                 value={form[key]}
@@ -181,7 +185,7 @@ export default function AdminSpeakers() {
           />
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Sort order</span>
-            <input type="number" className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} />
+            <input type="number" min={0} inputMode="numeric" className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} />
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={form.is_published} onChange={(e) => setForm({ ...form, is_published: e.target.checked })} />

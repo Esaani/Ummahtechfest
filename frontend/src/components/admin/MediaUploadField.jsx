@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ApiError, cmsApi } from '../../api/client'
+import { assetLinkError, validity } from '../../utils/formValidation'
 
 /**
  * Upload image or video to CMS storage (local media or R2 when configured).
@@ -81,6 +82,8 @@ export default function MediaUploadField({
           <span className="label-md text-on-surface-variant mb-1 block">Or paste URL (optional)</span>
           <input
             className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30"
+            inputMode="url"
+            ref={validity(assetLinkError(optionalUrl))}
             value={optionalUrl}
             onChange={(e) => onOptionalUrlChange(e.target.value)}
             placeholder="https://…"

@@ -3,6 +3,7 @@ import { ApiError, cmsApi } from '../../api/client'
 import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
 import Pager from '../../components/admin/Pager.jsx'
 import { usePagination } from '../../hooks/usePagination'
+import Suggestions from '../../components/admin/Suggestions.jsx'
 
 const emptyForm = {
   name: '',
@@ -120,7 +121,8 @@ export default function AdminAttendeeVoices() {
           </label>
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Role / Title / Organization</span>
-            <input className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} required />
+            <input className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.role} list="voice-roles" onChange={(e) => setForm({ ...form, role: e.target.value })} required />
+            <Suggestions id="voice-roles" values={items.map((s) => s.role)} />
           </label>
           <ImageUploadField
             label="Attendee photo"
@@ -138,7 +140,7 @@ export default function AdminAttendeeVoices() {
           />
           <label className="block">
             <span className="label-md text-on-surface-variant mb-1 block">Sort order</span>
-            <input type="number" className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} />
+            <input type="number" min={0} inputMode="numeric" className="w-full h-12 px-4 rounded-lg bg-surface-container-low border border-outline-variant/30" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: Number(e.target.value) })} />
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={form.is_published} onChange={(e) => setForm({ ...form, is_published: e.target.checked })} />

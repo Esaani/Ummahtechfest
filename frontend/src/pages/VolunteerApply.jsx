@@ -4,7 +4,7 @@ import { ApiError, volunteerApi } from '../api/client'
 import HoneypotField from '../components/HoneypotField'
 import PageHeroBand from '../components/PageHeroBand'
 import { useTurnstile } from '../components/useTurnstile'
-import { addUnsafeTextErrors, isValidEmail, validateCvFile, validatePersonName, validatePhotoFile } from '../utils/formValidation'
+import { addUnsafeTextErrors, isValidEmail, validateCvFile, validatePersonName, validatePhotoFile, phoneError, webLinkError } from '../utils/formValidation'
 
 /**
  * Converts API error.details (field → [ErrorDetail, ...]) into a list of
@@ -153,9 +153,14 @@ export default function VolunteerApply() {
         if (!form.city.trim()) errs.city = 'City is required.'
         if (!form.country.trim()) errs.country = 'Country is required.'
         if (!form.occupation.trim()) errs.occupation = 'Occupation is required.'
+        if (phoneError(form.phone)) errs.phone = phoneError(form.phone)
         addUnsafeTextErrors(errs, form, ['city', 'country', 'occupation'])
         break
-      case 3:
+      case 3: {
+        const years = Number(form.experience_years || 0)
+        if (!Number.isInteger(years) || years < 0 || years > 50) errs.experience_years = 'Enter a whole number of years from 0 to 50.'
+        if (webLinkError(form.portfolio_url)) errs.portfolio_url = webLinkError(form.portfolio_url)
+        if (webLinkError(form.linkedin_url)) errs.linkedin_url = webLinkError(form.linkedin_url)
         if (!form.skills_summary.trim()) errs.skills_summary = 'Please describe your skills and experience.'
         if (!form.motivation.trim()) errs.motivation = 'Please share your motivation to volunteer.'
         if (!form.cv) errs.cv = 'Please upload your CV or Resume (PDF or Word).'
@@ -164,6 +169,7 @@ export default function VolunteerApply() {
         else if (validatePhotoFile(form.profile_photo)) errs.profile_photo = validatePhotoFile(form.profile_photo)
         addUnsafeTextErrors(errs, form, ['skills_summary', 'motivation'])
         break
+      }
       case 4:
         if (!(form.availability?.days?.length > 0)) {
           setError('Select at least one day you are available.')
@@ -395,18 +401,23 @@ export default function VolunteerApply() {
                 </div>
               ))}
               <div>
-                <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Phone</label>
+                <label htmlFor="vol-phone" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Phone</label>
                 <input
+                  id="vol-phone"
+                  autoComplete="tel"
                   className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                   value={form.phone}
-                  onChange={(e) => updateForm({ phone: e.target.value })}
+                  onChange={(e) => { updateForm({ phone: e.target.value }); clearFieldError('phone') }}
                   placeholder="+233..."
                   type="tel"
                 />
+                {fieldErrors.phone && <p className="text-xs text-error mt-1" role="alert">{fieldErrors.phone}</p>}
               </div>
               <div>
-                <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">City</label>
+                <label htmlFor="vol-city" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">City</label>
                 <input
+                  id="vol-city"
+                  autoComplete="address-level2"
                   className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors.city ? 'border-error/50' : 'border-outline-variant/30'}`}
                   value={form.city}
                   onChange={(e) => { updateForm({ city: e.target.value }); clearFieldError('city') }}
@@ -420,8 +431,10 @@ export default function VolunteerApply() {
                 )}
               </div>
               <div>
-                <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Country</label>
+                <label htmlFor="vol-country" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Country</label>
                 <input
+                  id="vol-country"
+                  autoComplete="country-name"
                   className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors.country ? 'border-error/50' : 'border-outline-variant/30'}`}
                   value={form.country}
                   onChange={(e) => { updateForm({ country: e.target.value }); clearFieldError('country') }}
@@ -435,8 +448,9 @@ export default function VolunteerApply() {
                 )}
               </div>
               <div>
-                <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Occupation</label>
+                <label htmlFor="vol-occupation" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Occupation</label>
                 <input
+                  id="vol-occupation"
                   className={`w-full h-14 bg-surface-container-low border rounded-sm px-4 text-on-surface ${fieldErrors.occupation ? 'border-error/50' : 'border-outline-variant/30'}`}
                   value={form.occupation}
                   onChange={(e) => { updateForm({ occupation: e.target.value }); clearFieldError('occupation') }}
@@ -459,15 +473,19 @@ export default function VolunteerApply() {
           <div className="space-y-6" data-aos="fade-up">
             <h2 className="headline-sm text-primary-ink mb-2">Skills & motivation</h2>
             <div>
-              <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Years of relevant experience</label>
+              <label htmlFor="vol-years" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Years of relevant experience</label>
               <input
+                id="vol-years"
+                step={1}
+                inputMode="numeric"
                 className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                 type="number"
                 min={0}
                 max={50}
                 value={form.experience_years}
-                onChange={(e) => updateForm({ experience_years: e.target.value })}
+                onChange={(e) => { updateForm({ experience_years: e.target.value }); clearFieldError('experience_years') }}
               />
+              {fieldErrors.experience_years && <p className="text-xs text-error mt-1" role="alert">{fieldErrors.experience_years}</p>}
             </div>
             <div>
               <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">
@@ -505,24 +523,30 @@ export default function VolunteerApply() {
               )}
             </div>
             <div>
-              <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Portfolio URL (optional)</label>
+              <label htmlFor="vol-portfolio" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">Portfolio URL (optional)</label>
               <input
+                id="vol-portfolio"
+                inputMode="url"
                 className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                 type="url"
                 value={form.portfolio_url}
-                onChange={(e) => updateForm({ portfolio_url: e.target.value })}
+                onChange={(e) => { updateForm({ portfolio_url: e.target.value }); clearFieldError('portfolio_url') }}
                 placeholder="https://"
               />
+              {fieldErrors.portfolio_url && <p className="text-xs text-error mt-1" role="alert">{fieldErrors.portfolio_url}</p>}
             </div>
             <div>
-              <label className="label-md uppercase tracking-widest text-secondary-ink block mb-2">LinkedIn (optional)</label>
+              <label htmlFor="vol-linkedin" className="label-md uppercase tracking-widest text-secondary-ink block mb-2">LinkedIn (optional)</label>
               <input
+                id="vol-linkedin"
+                inputMode="url"
                 className="w-full h-14 bg-surface-container-low border border-outline-variant/30 rounded-sm px-4 text-on-surface"
                 type="url"
                 value={form.linkedin_url}
-                onChange={(e) => updateForm({ linkedin_url: e.target.value })}
+                onChange={(e) => { updateForm({ linkedin_url: e.target.value }); clearFieldError('linkedin_url') }}
                 placeholder="https://linkedin.com/in/..."
               />
+              {fieldErrors.linkedin_url && <p className="text-xs text-error mt-1" role="alert">{fieldErrors.linkedin_url}</p>}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
               <div>

@@ -10,6 +10,10 @@ export default function AdminFormSelect({
   disabled,
   hint,
 }) {
+  // A saved value that is not on the list stays selectable, so saving does not replace it.
+  const unknown = value !== undefined && value !== null && value !== '' && !options.some((o) => String(o.value) === String(value))
+  const shown = unknown ? [...options, { value, label: `${value} (saved value)` }] : options
+
   return (
     <label className="block">
       {label && (
@@ -26,7 +30,7 @@ export default function AdminFormSelect({
         required={required}
         disabled={disabled}
       >
-        {options.map((o) => (
+        {shown.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
