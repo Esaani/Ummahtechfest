@@ -1,4 +1,4 @@
-Assalamu Alaikum {{ first_name|default:"there" }},
+Assalamu Alaikum {{ first_name }},
 
 Welcome to {{ site_name }}!
 

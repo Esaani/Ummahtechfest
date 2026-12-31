@@ -1,4 +1,4 @@
-Assalamu Alaikum,
+Assalamu Alaikum {{ first_name }},
 
 A new withdrawal request is awaiting approval.
 

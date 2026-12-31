@@ -5,7 +5,7 @@
 {% block preheader %}{% if invited_by_name %}{{ invited_by_name }} has invited you to the {{ site_name }} admin team.{% else %}You have been invited to the {{ site_name }} admin team.{% endif %}{% endblock %}
 
 {% block content %}
-<h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum{% if recipient_name %} {{ recipient_name }}{% endif %},</h1>
+<h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 700; color: #0f172a;">Assalamu Alaikum {{ first_name }},</h1>
 <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #334155;">
   {% if invited_by_name %}<strong>{{ invited_by_name }}</strong> has added you{% else %}You've been added{% endif %} to the admin team for <strong>{{ site_name }}</strong>{% if admin_role_label %} as <strong>{{ admin_role_label }}</strong>{% endif %}. Accept the invitation below to set up your account.
 </p>

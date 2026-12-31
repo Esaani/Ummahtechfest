@@ -8,11 +8,11 @@ logger = logging.getLogger('ummah_tech_fest')
 
 EMAIL_TEMPLATES = {
     'otp_signup': {
-        'subject': 'Your Ummah Tech Fest verification code',
+        'subject': '{first_name}, your Ummah Tech Fest verification code',
         'template': 'emails/otp_signup.html',
     },
     'welcome': {
-        'subject': 'Assalamu Alaikum — Welcome to Ummah Tech Fest',
+        'subject': '{first_name}, welcome to Ummah Tech Fest',
         'template': 'emails/welcome.html',
     },
     'sponsor_inquiry_received': {
@@ -28,7 +28,7 @@ EMAIL_TEMPLATES = {
         'template': 'emails/volunteer_application_received.html',
     },
     'pass_registration_received': {
-        'subject': 'Your pass registration was received',
+        'subject': '{first_name}, we received your pass registration',
         'template': 'emails/pass_registration_received.html',
     },
     'ticket_waitlist_received': {
@@ -40,19 +40,19 @@ EMAIL_TEMPLATES = {
         'template': 'emails/waitlist_confirm_request.html',
     },
     'password_reset': {
-        'subject': 'Reset your Ummah Tech Fest password',
+        'subject': '{first_name}, reset your Ummah Tech Fest password',
         'template': 'emails/password_reset.html',
     },
     'staff_invite': {
-        'subject': 'You are invited to the Ummah Tech Fest admin portal',
+        'subject': '{first_name}, you are invited to the Ummah Tech Fest admin portal',
         'template': 'emails/staff_invite.html',
     },
     'participant_invite_speaker': {
-        'subject': 'You are invited to speak at Ummah Tech Fest',
+        'subject': '{first_name}, you are invited to speak at Ummah Tech Fest',
         'template': 'emails/participant_invite_speaker.html',
     },
     'participant_invite_volunteer': {
-        'subject': 'You are invited to volunteer at Ummah Tech Fest',
+        'subject': '{first_name}, you are invited to volunteer at Ummah Tech Fest',
         'template': 'emails/participant_invite_volunteer.html',
     },
     'submission_status_updated': {
@@ -60,15 +60,15 @@ EMAIL_TEMPLATES = {
         'template': 'emails/submission_status_updated.html',
     },
     'pass_payment_received': {
-        'subject': 'Your Ummah Tech Fest pass payment is confirmed',
+        'subject': '{first_name}, your Ummah Tech Fest pass payment is confirmed',
         'template': 'emails/pass_payment_received.html',
     },
     'donation_received': {
-        'subject': 'Thank you for supporting Ummah Tech Fest, {first_name}',
+        'subject': '{first_name}, thank you for supporting Ummah Tech Fest',
         'template': 'emails/donation_received.html',
     },
     'withdrawal_request_pending': {
-        'subject': 'New withdrawal request awaiting approval',
+        'subject': '{first_name}, a withdrawal request is awaiting approval',
         'template': 'emails/withdrawal_request_pending.html',
     },
 }
@@ -88,15 +88,6 @@ def _site_context():
 
 
 NAME_KEYS = ('first_name', 'name', 'full_name', 'recipient_name', 'donor_name')
-# Emails that are addressed to a person and must greet them by name.
-NAMED_TEMPLATES = frozenset({
-    'welcome', 'sponsor_inquiry_received', 'speaker_application_received',
-    'volunteer_application_received', 'ticket_waitlist_received', 'password_reset',
-    'submission_status_updated', 'donation_received',
-    'participant_invite_speaker', 'participant_invite_volunteer', 'waitlist_confirm_request',
-})
-
-
 class _SafeDict(dict):
     def __missing__(self, key):
         return ''
@@ -118,7 +109,7 @@ STATUS_OUTCOMES = {
 
 
 def personalise_context(template_key, to_email, context):
-    """Make sure every email can greet its recipient.
+    """Make sure every email, without exception, greets its recipient by name.
 
     Callers name the person differently (first_name, name, full_name, recipient_name, donor_name).
     This picks the first one that is filled in and exposes it as first_name and full_name.
@@ -131,7 +122,7 @@ def personalise_context(template_key, to_email, context):
         found = _first_name(ctx.get(key))
         if found:
             break
-    if not found and template_key in NAMED_TEMPLATES:
+    if not found:
         logger.warning('email_without_recipient_name template=%s', template_key)
         found = (to_email or '').split('@')[0]
     if template_key == 'submission_status_updated' and not ctx.get('outcome'):

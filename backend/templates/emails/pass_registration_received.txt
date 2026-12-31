@@ -1,8 +1,8 @@
-Assalamu Alaikum {{ first_name|default:"there" }},
+Assalamu Alaikum {{ first_name }},
 
 Thank you for registering for {{ site_name }}. We have received your registration for the {{ pass_name }}.
 
-Your registration is pending payment. Please complete the payment on your dashboard to secure your spot: {{ site_url }}/dashboard
+Your registration is pending payment. Please complete the payment to secure your spot.
 
 JazakAllah khair,
 The {{ site_name }} Team

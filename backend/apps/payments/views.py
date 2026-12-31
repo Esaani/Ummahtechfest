@@ -258,11 +258,10 @@ class AdminWithdrawalListView(APIView):
             'bank_or_network': req.bank_or_network,
             'admin_url': admin_url,
         }
-        superadmin_emails = User.objects.filter(
-            is_superuser=True, is_active=True,
-        ).values_list('email', flat=True)
-        for email in superadmin_emails:
-            send_email_task.delay('withdrawal_request_pending', email, email_context)
+        for admin in User.objects.filter(is_superuser=True, is_active=True):
+            send_email_task.delay(
+                'withdrawal_request_pending', admin.email, {**email_context, 'first_name': admin.first_name},
+            )
 
         return Response(
             {'data': WithdrawalRequestSerializer(req).data},

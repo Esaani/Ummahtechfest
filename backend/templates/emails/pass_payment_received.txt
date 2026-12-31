@@ -1,4 +1,4 @@
-Assalamu Alaikum {{ first_name|default:"there" }},
+Assalamu Alaikum {{ first_name }},
 
 Alhamdulillah! Your payment for the {{ pass_name }} has been confirmed. Your registration for {{ site_name }} is now complete.
 
@@ -6,7 +6,7 @@ Transaction Details:
 Pass Type: {{ pass_name }}
 Reference: {{ reference }}
 
-We look forward to seeing you at the event! View your ticket on the dashboard: {{ site_url }}/dashboard
+We look forward to seeing you at the event!
 
 JazakAllah khair,
 The {{ site_name }} Team

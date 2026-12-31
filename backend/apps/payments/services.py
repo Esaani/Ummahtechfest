@@ -140,7 +140,8 @@ def _notify_payment_success(payment: Payment):
             payment.email,
             {
                 'first_name': payment.user.first_name or payment.email.split('@')[0],
-                'pass_title': pass_title,
+                'pass_name': pass_title,
+                'reference': payment.reference,
                 'amount': str(payment.amount),
                 'currency': payment.currency,
             },

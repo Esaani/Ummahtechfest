@@ -1,4 +1,4 @@
-Assalamu Alaikum,
+Assalamu Alaikum {{ first_name }},
 
 Thank you for signing up for {{ site_name }}.
 

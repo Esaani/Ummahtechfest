@@ -4,7 +4,6 @@ from django.test import TestCase, override_settings
 from common.email_service import EMAIL_TEMPLATES, personalise_context, send_templated_email
 
 SAMPLE = {
-    'welcome': {'first_name': 'Amina'},
     'sponsor_inquiry_received': {'full_name': 'Amina Yusuf', 'company_name': 'Acme Ltd', 'interest': 'Media'},
     'speaker_application_received': {'full_name': 'Amina Yusuf', 'session_title': 'Ethical AI in Practice', 'track': 'Ethical AI'},
     'volunteer_application_received': {'first_name': 'Amina', 'pathway_name': 'Ushers', 'status_token': 'tok123'},
@@ -14,12 +13,20 @@ SAMPLE = {
     'donation_received': {'donor_name': 'Amina Yusuf', 'amount': '50.00', 'currency': 'GHS'},
     'participant_invite_speaker': {'recipient_name': 'Amina', 'invite_url': 'https://x/invite'},
     'participant_invite_volunteer': {'recipient_name': 'Amina', 'invite_url': 'https://x/invite'},
+    'otp_signup': {'first_name': 'Amina', 'otp_code': '123456'},
+    'welcome': {'first_name': 'Amina'},
+    'staff_invite': {'recipient_name': 'Amina', 'invite_url': 'https://x/invite'},
+    'pass_registration_received': {'first_name': 'Amina', 'pass_name': 'General'},
+    'pass_payment_received': {'first_name': 'Amina', 'pass_name': 'General', 'reference': 'R1'},
+    'withdrawal_request_pending': {'first_name': 'Amina', 'amount': '10', 'admin_url': 'https://x/a'},
+    'waitlist_confirm_request': {'full_name': 'Amina Yusuf', 'event_name': 'Fest', 'rsvp_token': 't'},
 }
 
 
 @override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
 class EmailPersonalisationTest(TestCase):
-    def test_every_named_email_greets_the_recipient_in_html_and_text(self):
+    def test_every_email_greets_the_recipient_in_html_and_text(self):
+        self.assertEqual(set(SAMPLE), set(EMAIL_TEMPLATES))
         for key, context in SAMPLE.items():
             mail.outbox.clear()
             send_templated_email(key, 'amina@example.com', context)
@@ -77,5 +84,6 @@ class EmailPersonalisationTest(TestCase):
         self.assertEqual(mail.outbox[-1].subject, 'Amina, we received your speaker application')
         send_templated_email('submission_status_updated', 'a@x.com', SAMPLE['submission_status_updated'])
         self.assertEqual(mail.outbox[-1].subject, 'Amina, an update on your speaker application')
-        send_templated_email('password_reset', 'a@x.com', SAMPLE['password_reset'])
-        self.assertNotIn('Amina', mail.outbox[-1].subject)
+        for key in EMAIL_TEMPLATES:  # every email, so a new one cannot be added impersonal
+            send_templated_email(key, 'a@x.com', SAMPLE[key])
+            self.assertTrue(mail.outbox[-1].subject.startswith('Amina, '), key)

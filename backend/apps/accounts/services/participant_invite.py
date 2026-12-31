@@ -95,6 +95,7 @@ def create_participant_invite(email, invite_type, invited_by):
         _email_template_for_type(invite_type),
         email,
         {
+            'first_name': user.first_name,
             'invite_url': invite_url,
             'role_label': role_label,
             'expiry_hours': int(_invite_ttl().total_seconds() // 3600),
