@@ -102,14 +102,13 @@ export default function Home() {
   const partners = { ...DEFAULT_PARTNERS, ...get('home-partners') }
   const finalCta = { ...DEFAULT_CTA, ...get('home-final-cta') }
   const whyCards = whyBuild.cards?.length ? whyBuild.cards : DEFAULT_WHY_BUILD.cards
-  const [partnerNames, setPartnerNames] = useState([])
+  const [partnerList, setPartnerList] = useState([])
 
   useEffect(() => {
     cmsApi
       .publicSponsors('global_partner')
       .then((res) => {
-        const names = (res.data || []).map((s) => s.name).filter(Boolean)
-        setPartnerNames(names)
+        setPartnerList((res.data || []).filter((s) => s.name))
       })
       .catch(() => {})
   }, [])
@@ -177,12 +176,14 @@ export default function Home() {
       </section>
 
       <section className="py-8 md:py-10 bg-white border-y border-outline-variant/20 overflow-hidden">
-        {partnerNames.length === 0 ? null : partnerNames.length <= 5 ? (
+        {partnerList.length === 0 ? null : partnerList.length <= 5 ? (
           <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center justify-center gap-4 md:gap-12">
             <p className="section-eyebrow">{partners.title}</p>
-            <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3">
-              {partnerNames.map((name) => (
-                <li key={name} className="text-base md:text-xl font-headline font-bold text-primary/60">{name}</li>
+            <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
+              {partnerList.map((p) => (
+                <li key={p.id || p.name} className="text-base md:text-xl font-headline font-bold text-primary/60">
+                  <PartnerMark partner={p} />
+                </li>
               ))}
             </ul>
           </div>
@@ -190,10 +191,10 @@ export default function Home() {
           <>
             <p className="text-center section-eyebrow mb-6">{partners.title}</p>
             <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
-              <div className="flex gap-16 md:gap-24 w-max animate-marquee">
-                {[...partnerNames, ...partnerNames].map((name, i) => (
-                  <div key={`${name}-${i}`} className="text-sm md:text-xl font-headline text-primary opacity-60 whitespace-nowrap">
-                    {name}
+              <div className="flex items-center gap-16 md:gap-24 w-max animate-marquee">
+                {[...partnerList, ...partnerList].map((p, i) => (
+                  <div key={`${p.id || p.name}-${i}`} className="text-sm md:text-xl font-headline text-primary/60 whitespace-nowrap">
+                    <PartnerMark partner={p} />
                   </div>
                 ))}
               </div>
@@ -584,6 +585,21 @@ function FinalCta({ cta, onDonateClick }) {
         </div>
       </div>
     </section>
+  )
+}
+
+/** A partner's logo when staff have uploaded one, otherwise the name. */
+function PartnerMark({ partner }) {
+  const [failed, setFailed] = useState(false)
+  const src = cmsMediaUrl(partner.logo, '')
+  if (!src || failed) return partner.name
+  return (
+    <img
+      src={src}
+      alt={partner.name}
+      className="h-16 md:h-20 w-auto max-w-[180px] object-contain"
+      onError={() => setFailed(true)}
+    />
   )
 }
 
