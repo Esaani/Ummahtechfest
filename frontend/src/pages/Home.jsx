@@ -597,7 +597,7 @@ function PartnerMark({ partner }) {
     <img
       src={src}
       alt={partner.name}
-      className="h-16 md:h-20 w-auto max-w-[180px] object-contain"
+      className="h-16 md:h-20 w-auto max-w-[220px] object-contain"
       onError={() => setFailed(true)}
     />
   )
