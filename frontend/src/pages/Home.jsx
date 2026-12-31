@@ -571,7 +571,7 @@ function FinalCta({ cta, onDonateClick }) {
         <div className="card-cut mt-8 flex flex-col items-center gap-6 bg-forest-deep p-6 text-center text-white md:flex-row md:justify-between md:p-10 md:text-left">
           <div>
             <h3 className="font-headline text-2xl md:text-3xl font-bold text-primary-fixed">Support the festival</h3>
-            <p className="mt-2 text-sm md:text-base text-white/80">Your gift helps fund scholarships, workshops and community tools.</p>
+            <p className="mt-2 text-sm md:text-base text-white/80">Your gift helps pay for food, souvenirs, banners and media coverage on the day.</p>
           </div>
           <button
             type="button"
