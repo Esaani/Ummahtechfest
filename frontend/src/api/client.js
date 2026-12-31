@@ -221,9 +221,7 @@ export const cmsApi = {
   createSection: (data) => apiRequest('/cms/admin/sections/', { method: 'POST', body: data }),
   updateSection: (id, data) => apiRequest(`/cms/admin/sections/${id}/`, { method: 'PATCH', body: data }),
   deleteSection: (id) => apiRequest(`/cms/admin/sections/${id}/`, { method: 'DELETE' }),
-  adminMedia: (folder) => apiRequest(`/cms/admin/media/${folder ? `?folder=${encodeURIComponent(folder)}` : ''}`),
   uploadMedia: (formData) => apiRequest('/cms/admin/media/', { method: 'POST', body: formData }),
-  deleteMedia: (id) => apiRequest(`/cms/admin/media/${id}/`, { method: 'DELETE' }),
   publicSponsorship: () => apiRequest('/cms/sponsorship/'),
   adminSponsorshipPackages: () => apiRequest('/cms/admin/sponsorship/packages/'),
   createSponsorshipPackage: (data) =>
