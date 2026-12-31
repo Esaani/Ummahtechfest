@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 
 from apps.events.models import Event
 from apps.events.serializers import EventAdminSerializer, EventPublicSerializer
-from common.admin_roles import PERM_CMS_MANAGE, PERM_SUBMISSIONS_MANAGE
+from common.admin_roles import PERM_CMS_MANAGE, PERM_SUBMISSIONS_MANAGE, user_has_admin_permission
 from common.permissions import HasAdminPermission
 
 logger = logging.getLogger('ummah_tech_fest')
@@ -47,8 +47,10 @@ class AdminEventListCreateView(APIView):
 
     @property
     def admin_permission(self):
-        # Anyone who handles submissions can see events; making or changing one needs content rights.
-        return PERM_SUBMISSIONS_MANAGE if self.request.method == 'GET' else PERM_CMS_MANAGE
+        # Content and submissions staff can both see events; making or changing one needs content rights.
+        if self.request.method == 'GET' and not user_has_admin_permission(self.request.user, PERM_CMS_MANAGE):
+            return PERM_SUBMISSIONS_MANAGE
+        return PERM_CMS_MANAGE
 
     def get(self, request):
         events = with_counts(Event.objects.all()).order_by('created_at', 'id')

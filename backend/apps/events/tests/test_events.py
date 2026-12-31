@@ -62,6 +62,12 @@ class EventApiTest(EventTestBase):
         self.client.force_authenticate(finance)
         self.assertEqual(self.client.get(EVENTS).status_code, 403)
 
+    def test_content_staff_can_list_events_and_other_roles_cannot(self):
+        self.client.force_authenticate(staff(AdminRole.CONTENT_MANAGER, 'content@example.com'))
+        self.assertEqual(self.client.get(EVENTS).status_code, 200)
+        self.client.force_authenticate(staff(AdminRole.FINANCE, 'money@example.com'))
+        self.assertEqual(self.client.get(EVENTS).status_code, 403)
+
     def test_creating_an_event_makes_a_web_address_and_refuses_clashes(self):
         self.client.force_authenticate(self.ops)
         made = self.client.post(EVENTS, {'name': 'Founders Night 2028', 'capacity': 80}, format='json')
