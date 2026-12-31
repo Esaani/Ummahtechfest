@@ -552,7 +552,7 @@ function FinalCta({ cta, onDonateClick }) {
             </Link>
           </div>
         )}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <Link to="/sponsor" className={cardClass}>
             <h3 className="headline-sm text-primary mb-2">Sponsor &rarr;</h3>
             <p className="text-sm text-on-surface-variant">Put your brand in front of Africa&apos;s next AI talent.</p>
@@ -565,9 +565,21 @@ function FinalCta({ cta, onDonateClick }) {
             <h3 className="headline-sm text-primary mb-2">Volunteer &rarr;</h3>
             <p className="text-sm text-on-surface-variant">Help run the day and meet the community.</p>
           </Link>
-          <button type="button" onClick={onDonateClick} className={`${cardClass} cursor-pointer`}>
-            <h3 className="headline-sm text-primary mb-2">Donate &rarr;</h3>
-            <p className="text-sm text-on-surface-variant">Help fund scholarships, workshops and community tools.</p>
+        </div>
+
+        {/* Giving money is kept apart from the ways to take part, so it is not mistaken for one of them. */}
+        <div className="card-cut mt-8 flex flex-col items-center gap-6 bg-forest-deep p-6 text-center text-white md:flex-row md:justify-between md:p-10 md:text-left">
+          <div>
+            <h3 className="font-headline text-2xl md:text-3xl font-bold text-primary-fixed">Support the festival</h3>
+            <p className="mt-2 text-sm md:text-base text-white/80">Your gift helps fund scholarships, workshops and community tools.</p>
+          </div>
+          <button
+            type="button"
+            onClick={onDonateClick}
+            className="btn-primary btn-cutout-corner inline-flex w-full shrink-0 items-center justify-center gap-3 px-12 py-5 text-base font-bold uppercase tracking-widest md:w-auto"
+          >
+            <span className="material-symbols-outlined" aria-hidden="true" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
+            Donate now
           </button>
         </div>
       </div>
