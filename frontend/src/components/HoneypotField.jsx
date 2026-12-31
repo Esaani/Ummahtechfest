@@ -1,3 +1,5 @@
+// The API still expects the value under `website`, but the input itself must not be named
+// anything a browser or password manager recognises, or autofill makes real people look like bots.
 export default function HoneypotField({ value, onChange }) {
   return (
     <div
@@ -5,12 +7,15 @@ export default function HoneypotField({ value, onChange }) {
       aria-hidden="true"
       tabIndex={-1}
     >
-      <label htmlFor="website">Website</label>
+      <label htmlFor="utf-hp">Leave this empty</label>
       <input
         type="text"
-        id="website"
-        name="website"
+        id="utf-hp"
+        name="utf-hp"
         autoComplete="off"
+        tabIndex={-1}
+        data-1p-ignore
+        data-lpignore="true"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

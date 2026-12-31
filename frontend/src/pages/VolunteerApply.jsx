@@ -17,6 +17,8 @@ function formatApiErrors(details) {
   const FIELD_LABELS = {
     profile_photo: 'Profile photo',
     cv: 'CV / Resume',
+    full_name: 'Full name',
+    email: 'Email',
     phone: 'Phone',
     city: 'City',
     country: 'Country',
@@ -26,10 +28,17 @@ function formatApiErrors(details) {
     preferred_role_ids: 'Pathways',
     code_of_conduct_accepted: 'Code of conduct',
     availability: 'Availability',
+    experience_years: 'Years of experience',
+    portfolio_url: 'Portfolio URL',
+    linkedin_url: 'LinkedIn',
     non_field_errors: null,
   }
   return Object.entries(details).flatMap(([field, msgs]) => {
-    const label = FIELD_LABELS[field] ?? field.replace(/_/g, ' ')
+    // The spam trap: the applicant cannot see that field, so say what they can do instead
+    if (field === 'website') {
+      return ['Our spam filter blocked this. Reload the page and fill in the form without autofill.']
+    }
+    const label = field in FIELD_LABELS ? FIELD_LABELS[field] : field.replace(/_/g, ' ')
     const messages = Array.isArray(msgs) ? msgs : [String(msgs)]
     return messages.map((m) => {
       // Strip DRF's ErrorDetail wrapper if serialised as a string
@@ -46,6 +55,14 @@ const STEPS = [
   { id: 4, label: 'Availability' },
   { id: 5, label: 'Review' },
 ]
+
+// Which step each server-validated field lives on, so a rejected submit can take the applicant there
+const FIELD_STEPS = {
+  preferred_role_ids: 1,
+  full_name: 2, email: 2, phone: 2, city: 2, country: 2, occupation: 2,
+  experience_years: 3, skills_summary: 3, motivation: 3, portfolio_url: 3, linkedin_url: 3, cv: 3, profile_photo: 3,
+  availability: 4,
+}
 
 const AVAILABILITY_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
@@ -218,35 +235,17 @@ export default function VolunteerApply() {
       navigate('/volunteer/status', { state: { submittedEmail: form.email.trim() } })
     } catch (err) {
       if (err instanceof ApiError && err.details) {
-        const FIELD_MAP = {
-          full_name: 'full_name',
-          email: 'email',
-          phone: 'phone',
-          city: 'city',
-          country: 'country',
-          occupation: 'occupation',
-          skills_summary: 'skills_summary',
-          motivation: 'motivation',
-          cv: 'cv',
-          profile_photo: 'profile_photo',
-          preferred_role_ids: 'preferred_role_ids',
-          code_of_conduct_accepted: 'code_of_conduct_accepted',
-        }
         const mapped = {}
         for (const [key, msgs] of Object.entries(err.details)) {
-          const formKey = FIELD_MAP[key] || key
-          mapped[formKey] = Array.isArray(msgs) ? msgs[0] : String(msgs)
+          mapped[key] = Array.isArray(msgs) ? msgs[0] : String(msgs)
         }
-        if (Object.keys(mapped).length > 0) {
-          setFieldErrors(mapped)
-          setError('Please fix the highlighted fields below.')
-          setErrorDetails([])
-        } else {
-          const bullets = formatApiErrors(err.details)
-          setError(bullets.length > 0 ? 'Please fix the following issues:' : err.message)
-          setErrorDetails(bullets.length > 0 ? bullets : [])
-          setFieldErrors({})
-        }
+        const bullets = formatApiErrors(err.details)
+        setFieldErrors(mapped)
+        setErrorDetails(bullets)
+        setError(bullets.length > 0 ? 'Please fix the following:' : err.message)
+        const errorSteps = Object.keys(mapped).map((key) => FIELD_STEPS[key]).filter(Boolean)
+        if (errorSteps.length > 0) setStep(Math.min(...errorSteps))
+        window.scrollTo({ top: 0, behavior: 'smooth' })
       } else {
         setError(err instanceof ApiError ? err.message : 'Submission failed. Please try again.')
         setFieldErrors({})
