@@ -1,5 +1,6 @@
 import logging
 
+from django.utils import timezone
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import status
@@ -32,13 +33,19 @@ class PublicEventView(APIView):
 
 
 class CurrentEventView(APIView):
-    """The event public pages describe: the oldest one still open for sign-up, else the oldest."""
+    """The event public pages describe: the oldest one open for sign-up that has not ended, else the oldest."""
 
     permission_classes = [AllowAny]
 
     def get(self, request):
         events = Event.objects.order_by('created_at', 'id')
-        event = events.filter(is_open_for_signup=True).first() or events.first()
+        today = timezone.localdate()
+        not_ended = (
+            Q(ends_on__gte=today)
+            | Q(ends_on__isnull=True, starts_on__gte=today)
+            | Q(ends_on__isnull=True, starts_on__isnull=True)
+        )
+        event = events.filter(not_ended, is_open_for_signup=True).first() or events.first()
         return Response({'data': EventPublicSerializer(event).data if event else None})
 
 

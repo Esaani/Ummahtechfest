@@ -4,6 +4,7 @@ import { ApiError, eventApi } from '../../api/client'
 import { PERM_SUBMISSIONS_MANAGE } from '../../config/adminPermissions'
 import { PUBLIC_URL, isStaffMode } from '../../config/appMode'
 import { useAuth } from '../../context/AuthContext'
+import ImageUploadField from '../../components/admin/ImageUploadField.jsx'
 import Pager from '../../components/admin/Pager.jsx'
 import { usePagination } from '../../hooks/usePagination'
 
@@ -173,6 +174,7 @@ function EventCard({ ev, isEditing, canSeePeople, onToggleEdit, children }) {
       <div className="flex flex-col sm:flex-row">
         <DateBlock startsOn={ev.starts_on} endsOn={ev.ends_on} />
         <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
+          {ev.image_url && <img src={ev.image_url} alt="" className="h-32 w-full object-cover" />}
           <div>
             <h2 className="headline-sm break-words text-primary">{ev.name}</h2>
             <p className="mt-2 flex flex-wrap gap-2">
@@ -271,6 +273,8 @@ function toForm(ev) {
     ends_on: ev.ends_on || '',
     time_label: ev.time_label || '',
     format_label: ev.format_label || '',
+    description: ev.description || '',
+    image_url: ev.image_url || '',
     capacity: ev.capacity ?? '',
     is_open_for_signup: ev.is_open_for_signup,
   }
@@ -496,6 +500,27 @@ export default function AdminEvents() {
                         </div>
                       </fieldset>
                     ))}
+                    <fieldset className="mb-6 min-w-0">
+                      <legend className="section-eyebrow mb-3">What the public sees</legend>
+                      <div className="grid gap-4">
+                        <ImageUploadField
+                          label="Event image"
+                          folder="events"
+                          previewUrl={editing.form.image_url}
+                          onChange={({ url }) => setField('image_url', url)}
+                        />
+                        <label className={labelClass}>
+                          About this event
+                          <textarea
+                            rows={4}
+                            maxLength={1000}
+                            value={editing.form.description}
+                            onChange={(e) => setField('description', e.target.value)}
+                            className={inputClass}
+                          />
+                        </label>
+                      </div>
+                    </fieldset>
                     <button type="submit" disabled={saving} className={`${mainButton} w-full sm:w-auto`}>
                       {saving ? 'Saving…' : 'Save details'}
                     </button>

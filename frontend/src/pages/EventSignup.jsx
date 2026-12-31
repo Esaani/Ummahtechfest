@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ApiError, eventApi } from '../api/client'
+import EventAbout from '../components/EventAbout'
 import FreeSeatForm from '../components/FreeSeatForm'
 
 function formatDay(iso) {
@@ -65,6 +66,7 @@ export default function EventSignup() {
 
       <section className="bg-white py-12 md:py-20">
         <div className="max-w-2xl mx-auto px-margin-mobile md:px-margin-desktop">
+          {state === 'ready' && <EventAbout event={event} className="mb-10" />}
           {state === 'ready' && event.is_open_for_signup && <FreeSeatForm eventSlug={event.slug} />}
           {state === 'ready' && !event.is_open_for_signup && (
             <p className="text-center text-on-surface-variant" role="status">

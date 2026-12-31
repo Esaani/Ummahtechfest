@@ -9,7 +9,8 @@ class EventPublicSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Event
-        fields = ['name', 'slug', 'starts_on', 'ends_on', 'venue', 'time_label', 'format_label', 'is_open_for_signup']
+        fields = ['name', 'slug', 'starts_on', 'ends_on', 'venue', 'time_label', 'format_label', 'description',
+                  'image_url', 'is_open_for_signup']
         read_only_fields = fields
 
 
@@ -21,7 +22,8 @@ class EventAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model = Event
         fields = [
-            'id', 'name', 'slug', 'starts_on', 'ends_on', 'venue', 'time_label', 'format_label', 'capacity',
+            'id', 'name', 'slug', 'starts_on', 'ends_on', 'venue', 'time_label', 'format_label', 'description',
+            'image_url', 'capacity',
             'is_open_for_signup',
             'confirmed_count', 'waitlist_count', 'created_at',
         ]

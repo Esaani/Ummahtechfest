@@ -18,6 +18,8 @@ class Event(BaseModel):
     venue = models.CharField(max_length=255, blank=True)
     time_label = models.CharField(max_length=80, blank=True, help_text='As shown to the public, e.g. 1:30 - 4:00 PM GMT')
     format_label = models.CharField(max_length=80, blank=True, help_text='As shown to the public, e.g. In person + online')
+    description = models.TextField(blank=True, max_length=1000, help_text='Shown to the public')
+    image_url = models.URLField(blank=True, max_length=500)
     capacity = models.PositiveIntegerField(null=True, blank=True)
     is_open_for_signup = models.BooleanField(default=True)
 

@@ -56,7 +56,7 @@ docker compose -f docker-compose.prod.yml exec backend python manage.py migrate 
 Migrations in this update (all additive, safe to re-run):
 
 - `cms.0011` to `cms.0013` speaker groups (including keynote), social links, private file storage
-- `events.0001` to `events.0003` events; creates the first event with **no date, venue or time**
+- `events.0001` to `events.0004` events (0004 adds an event image and "About this event" text, set under Staff → Events → Edit details); creates the first event with **no date, venue or time**
 - `outreach.0010` to `outreach.0012` existing free-seat sign-ups are attached to that first event
 - `outreach.0013` adds the waitlist "Will you be joining us?" fields (new columns only)
 - `outreach.0014` adds where a waitlist entry came from (new columns only)

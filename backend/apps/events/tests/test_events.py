@@ -1,3 +1,4 @@
+from datetime import date
 import csv
 import io
 
@@ -226,6 +227,22 @@ class CurrentEventTest(APITestCase):
         self.assertEqual(data['slug'], FIRST_EVENT_SLUG)
         self.assertEqual(data['venue'], 'Hall A')
         self.assertNotIn('capacity', data)
+
+    def test_skips_an_event_that_has_ended(self):
+        Event.objects.update(starts_on=date(2020, 1, 1), ends_on=None, is_open_for_signup=True)
+        Event.objects.create(name='Next Summit', slug='next-summit')
+        self.assertEqual(self.client.get('/api/v1/events/current/').json()['data']['slug'], 'next-summit')
+
+    def test_staff_can_give_an_event_an_image_and_text_that_the_public_sees(self):
+        self.client.force_authenticate(staff(AdminRole.CONTENT_MANAGER, 'img@example.com'))
+        event = Event.objects.first()
+        url = f'{EVENTS}{event.id}/'
+        self.assertEqual(self.client.patch(url, {'image_url': 'not a link'}, format='json').status_code, 400)
+        data = {'image_url': 'https://media.example.com/a.jpg', 'description': 'A day of talks'}
+        self.assertEqual(self.client.patch(url, data, format='json').status_code, 200)
+        self.client.force_authenticate(None)
+        public = self.client.get(f'/api/v1/events/{event.slug}/').json()['data']
+        self.assertEqual({k: public[k] for k in data}, data)
 
     def test_skips_a_closed_event(self):
         Event.objects.filter(slug=FIRST_EVENT_SLUG).update(is_open_for_signup=False)
