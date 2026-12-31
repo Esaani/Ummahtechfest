@@ -23,6 +23,7 @@ from apps.volunteers.serializers import (
 from common.admin_roles import PERM_SUBMISSIONS_MANAGE
 from common.admin_lists import paginated, status_filter, searched
 from common.csv_export import csv_response, requested_status
+from common.phone import spreadsheet_phone
 from common.email_service import send_templated_email
 from common.permissions import HasAdminPermission
 
@@ -73,7 +74,7 @@ class AdminVolunteerApplicationExportView(APIView):
             f'volunteers-{chosen}-{timezone.localdate()}.csv',
             ['Name', 'Email', 'Phone', 'City', 'Country', 'Assigned role', 'Status'],
             (
-                [a.applicant_name, a.applicant_email, a.phone, a.city, a.country,
+                [a.applicant_name, a.applicant_email, spreadsheet_phone(a.phone), a.city, a.country,
                  a.assigned_role.name if a.assigned_role_id else '', a.get_status_display()]
                 for a in qs
             ),

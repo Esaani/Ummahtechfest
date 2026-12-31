@@ -13,7 +13,7 @@ from rest_framework.exceptions import ValidationError
 from apps.events.models import Event
 from apps.outreach.models import TicketWaitlist, TicketWaitlistSource
 from common.form_validators import validate_email_field, validate_person_name
-from common.security import CONTROL_CHARS_RE, MARKUP_RE
+from common.phone import normalise_phone
 
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ROWS = 2000
@@ -62,7 +62,8 @@ def _person(row):
         return None, 'first name missing'
     if not last:
         return None, 'last name missing'
-    phone = get('phone_number', 'phone', limit=30)
+    # An unreadable phone number never blocks a person: it is optional, so it is left empty and reported.
+    phone, phone_ok = normalise_phone(get('phone_number', 'phone', limit=40))
     try:
         name = validate_person_name(f'{first} {last}')
     except ValidationError:
@@ -71,8 +72,6 @@ def _person(row):
         email = validate_email_field(get('email', limit=255))
     except ValidationError:
         return None, 'email missing or not valid'
-    if MARKUP_RE.search(phone) or CONTROL_CHARS_RE.search(phone):
-        return None, 'phone number contains unusual characters'
     try:
         created = parse_datetime(get('created_at', limit=40))
     except ValueError:
@@ -82,6 +81,7 @@ def _person(row):
     return {
         'full_name': name, 'email': email, 'phone': phone,
         'external_id': get('guest_id', 'api_id', 'id', limit=100), 'created_at': created,
+        'phone_ok': phone_ok,
     }, None
 
 
@@ -102,13 +102,17 @@ def import_waitlist(event, uploaded, dry_run=True):
             if problem:
                 counts['invalid'] += 1
                 problems.append(f'Line {number}: {problem}')
-            elif person['email'] in existing:
+                continue
+            phone_ok = person.pop('phone_ok')
+            if person['email'] in existing:
                 counts['already_on_list'] += 1
             elif person['email'] in seen:
                 counts['repeated_in_file'] += 1
             else:
                 seen.add(person['email'])
                 new.append(person)
+                if not phone_ok:
+                    problems.append(f'Line {number}: phone number cannot be read, so it is left empty')
 
         if not dry_run:
             for person in new:

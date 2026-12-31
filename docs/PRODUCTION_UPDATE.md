@@ -147,5 +147,7 @@ event's last date, so fill in the dates first.
 Submissions > Ticket waitlist > **Import list** takes a CSV (UTF-8, up to 2,000 people). First name, last name and email are required;
 when `first_name`/`last_name` are empty they are read from `name`. `phone_number`, `guest_id`, `created_at` and
 `approval_status` are optional.
+Phone numbers are tidied to `+233...` form. A number Excel has rounded (`2.33241E+11`) cannot be recovered, so it is
+left empty and listed in the preview; format the phone column as Text before saving to avoid that.
 It previews first. `approved`, `pending`, `pending_approval`, `waitlist` or blank come in as **New**; other statuses are
 left out. People already on that event's list are not changed, and no email is sent.

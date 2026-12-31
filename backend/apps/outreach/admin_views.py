@@ -29,6 +29,7 @@ from apps.outreach.services.speaker_sync import sync_featured_speaker_from_appli
 from common.admin_roles import PERM_SUBMISSIONS_MANAGE
 from common.admin_lists import paginated, searched, status_filter
 from common.csv_export import csv_response, requested_status
+from common.phone import spreadsheet_phone
 from common.email_service import send_templated_email
 from common.permissions import HasAdminPermission
 
@@ -73,7 +74,7 @@ class AdminSponsorInquiryExportView(APIView):
             f'sponsor-inquiries-{chosen}-{timezone.localdate()}.csv',
             ['Name', 'Company', 'Email', 'Phone', 'Tier', 'Status', 'Submitted'],
             (
-                [i.full_name, i.company_name, i.email, i.phone, i.get_tier_interest_display(),
+                [i.full_name, i.company_name, i.email, spreadsheet_phone(i.phone), i.get_tier_interest_display(),
                  i.get_status_display(), timezone.localdate(i.created_at)]
                 for i in qs
             ),
@@ -239,7 +240,7 @@ class AdminTicketWaitlistExportView(APIView):
             f'waitlist-{event.slug}-{chosen or "all"}-{timezone.localdate()}.csv',
             ['Name', 'Email', 'Phone', 'Attendee', 'Attending', 'Organisation', 'Status', 'Submitted', 'Reply'],
             (
-                [w.full_name, w.email, w.phone, w.get_attendee_type_display(), w.get_attendance_mode_display(),
+                [w.full_name, w.email, spreadsheet_phone(w.phone), w.get_attendee_type_display(), w.get_attendance_mode_display(),
                  w.organisation, w.get_status_display(), timezone.localdate(w.created_at),
                  w.get_rsvp_response_display() or ('Awaiting reply' if w.invited_at else 'Not asked')]
                 for w in qs

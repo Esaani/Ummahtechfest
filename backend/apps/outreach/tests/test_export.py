@@ -107,7 +107,7 @@ class ExportTest(APITestCase):
         data = rows(response)
         self.assertEqual(data[0][:3], ['Name', 'Email', 'Phone'])
         self.assertEqual([r[0] for r in data[1:]], ['Yaw Owusu'])
-        self.assertEqual(data[1][2], '+233241234567')
+        self.assertEqual(data[1][2], '+233 24 123 4567')  # spaced, so Excel keeps it as text
         self.assertNotIn('SECRET', response.content.decode())
 
     # -- downloads that follow the list on screen

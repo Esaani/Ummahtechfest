@@ -50,6 +50,16 @@ class ImportListTest(APITestCase):
             set(TicketWaitlist.objects.values_list('full_name', flat=True)), {'Yaw Owusu', 'Abena Sarpong'},
         )
 
+    def test_phone_numbers_are_repaired_and_an_unreadable_one_does_not_block_the_person(self):
+        data = self.upload(
+            '1,Ama Darko,,,ama@example.com,241234567,,approved\n'
+            '2,Kofi Mensah,,,kofi@example.com,2.33241E+11,,approved\n'
+        ).data['data']
+        self.assertEqual(data['imported'], 2)
+        self.assertEqual(TicketWaitlist.objects.get(email='ama@example.com').phone, '+233241234567')
+        self.assertEqual(TicketWaitlist.objects.get(email='kofi@example.com').phone, '')
+        self.assertIn('Line 3: phone number cannot be read, so it is left empty', data['problems'])
+
     def test_a_preview_saves_nothing(self):
         data = self.upload('g1,Amina Yusuf,,,a@example.com,,,Approved\n', dry_run='true').data['data']
         self.assertEqual((data['new'], data['imported'], TicketWaitlist.objects.count()), (1, 0, 0))
