@@ -21,6 +21,7 @@ export const ADMIN_NAV = [
   { to: '/admin/sponsors', icon: 'handshake', label: 'Sponsors', permission: PERM_CMS_MANAGE },
   { to: '/admin/passes', icon: 'confirmation_number', label: 'Passes', permission: PERM_CMS_MANAGE },
   { to: '/admin/schedule', icon: 'calendar_month', label: 'Schedule', permission: PERM_CMS_MANAGE },
+  { to: '/admin/events', icon: 'event', label: 'Events', permission: PERM_CMS_MANAGE },
   { to: '/admin/submissions', icon: 'inbox', label: 'Submissions', permission: PERM_SUBMISSIONS_MANAGE },
   { to: '/admin/volunteer-portal', icon: 'volunteer_activism', label: 'Volunteer Portal', permission: PERM_SUBMISSIONS_MANAGE },
   { to: '/admin/donations', icon: 'payments', label: 'Donations', permission: PERM_SUBMISSIONS_MANAGE },
@@ -73,6 +74,13 @@ export const ADMIN_DASHBOARD_CARDS = [
     icon: 'calendar_month',
     title: 'Event schedule',
     text: 'Homepage agenda preview and full schedule page sessions.',
+    permission: PERM_CMS_MANAGE,
+  },
+  {
+    to: '/admin/events',
+    icon: 'event',
+    title: 'Events',
+    text: 'Add events and set their date, venue, time, places and whether sign-up is open.',
     permission: PERM_CMS_MANAGE,
   },
   {

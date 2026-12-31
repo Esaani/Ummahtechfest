@@ -105,9 +105,6 @@ export default function AdminSubmissions() {
   const [asking, setAsking] = useState(false)
   const [upload, setUpload] = useState(null) // a chosen CSV and its preview
   const [importing, setImporting] = useState(false)
-  const [newEvent, setNewEvent] = useState(null)
-  const [editEvent, setEditEvent] = useState(null)
-  const [savingEvent, setSavingEvent] = useState(false)
 
   useEffect(() => {
     if (tab === 'volunteers') {
@@ -401,36 +398,6 @@ export default function AdminSubmissions() {
                 {!currentEvent.is_open_for_signup && ' · sign-ups closed'}
               </p>
             )}
-            <button
-              type="button"
-              onClick={() => setNewEvent(newEvent ? null : { name: '', capacity: '' })}
-              className="px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20"
-            >
-              {newEvent ? 'Cancel' : 'Add event'}
-            </button>
-            {currentEvent && (
-              <button
-                type="button"
-                onClick={() =>
-                  setEditEvent(
-                    editEvent
-                      ? null
-                      : {
-                          venue: currentEvent.venue || '',
-                          starts_on: currentEvent.starts_on || '',
-                          ends_on: currentEvent.ends_on || '',
-                          time_label: currentEvent.time_label || '',
-                          format_label: currentEvent.format_label || '',
-                          capacity: currentEvent.capacity ?? '',
-                          is_open_for_signup: currentEvent.is_open_for_signup,
-                        },
-                  )
-                }
-                className="px-3 py-2 rounded-lg label-md border border-outline-variant/30 text-on-surface-variant hover:bg-surface-bright/20"
-              >
-                {editEvent ? 'Cancel edit' : 'Edit details'}
-              </button>
-            )}
           </div>
           {tab === 'waitlist' && currentEvent && (
             <div className="flex flex-wrap gap-3 mt-4">
@@ -523,135 +490,6 @@ export default function AdminSubmissions() {
                 </button>
               </div>
             </div>
-          )}
-          {currentEvent && (
-            <p className="body-md text-on-surface-variant text-xs mt-2">
-              Sign-up page for this event: <code>/tickets/{currentEvent.slug}</code>
-            </p>
-          )}
-          {editEvent && currentEvent && (
-            <form
-              aria-label="Edit event details"
-              className="grid sm:grid-cols-2 gap-4 mt-4 p-4 border border-outline-variant/30 rounded-xl"
-              onSubmit={async (e) => {
-                e.preventDefault()
-                setSavingEvent(true)
-                setError('')
-                try {
-                  await eventApi.adminUpdate(currentEvent.id, {
-                    venue: editEvent.venue,
-                    starts_on: editEvent.starts_on || null,
-                    ends_on: editEvent.ends_on || null,
-                    time_label: editEvent.time_label,
-                    format_label: editEvent.format_label,
-                    capacity: editEvent.capacity === '' ? null : Number(editEvent.capacity),
-                    is_open_for_signup: editEvent.is_open_for_signup,
-                  })
-                  await loadEvents()
-                  setEditEvent(null)
-                  setNotice(`${currentEvent.name} was updated. The public pages now show these details.`)
-                } catch (err) {
-                  const detail = err instanceof ApiError ? Object.values(err.details || {}).flat()[0] : null
-                  setError(detail || (err instanceof ApiError ? err.message : 'The event was not updated.'))
-                } finally {
-                  setSavingEvent(false)
-                }
-              }}
-            >
-              {[
-                ['Venue', 'venue', 'text', 255, 'Shown on the Schedule page and the sign-up page'],
-                ['Start date', 'starts_on', 'date'],
-                ['End date (leave empty for one day)', 'ends_on', 'date'],
-                ['Time, as the public should read it', 'time_label', 'text', 80, 'e.g. 1:30 - 4:00 PM GMT'],
-                ['Format', 'format_label', 'text', 80, 'e.g. In person + online'],
-                ['Places (empty for no limit)', 'capacity', 'number'],
-              ].map(([label, key, type, max, hint]) => (
-                <label key={key} className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
-                  {label}
-                  <input
-                    type={type}
-                    min={type === 'number' ? 1 : undefined}
-                    maxLength={max}
-                    placeholder={hint}
-                    value={editEvent[key]}
-                    onChange={(e) => setEditEvent({ ...editEvent, [key]: e.target.value })}
-                    className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md"
-                  />
-                </label>
-              ))}
-              <label className="flex items-center gap-2 label-md text-on-surface-variant text-xs sm:col-span-2">
-                <input
-                  type="checkbox"
-                  checked={editEvent.is_open_for_signup}
-                  onChange={(e) => setEditEvent({ ...editEvent, is_open_for_signup: e.target.checked })}
-                />
-                Open for sign-up
-              </label>
-              <div className="sm:col-span-2">
-                <button
-                  type="submit"
-                  disabled={savingEvent}
-                  className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-50"
-                >
-                  {savingEvent ? 'Saving…' : 'Save details'}
-                </button>
-              </div>
-            </form>
-          )}
-          {newEvent && (
-            <form
-              className="flex flex-wrap items-end gap-4 mt-4 p-4 border border-outline-variant/30 rounded-xl"
-              onSubmit={async (e) => {
-                e.preventDefault()
-                setSavingEvent(true)
-                setError('')
-                try {
-                  const res = await eventApi.adminCreate({
-                    name: newEvent.name,
-                    ...(newEvent.capacity ? { capacity: Number(newEvent.capacity) } : {}),
-                  })
-                  await loadEvents()
-                  setEventSlug(res.data.slug)
-                  setPage(1)
-                  setNewEvent(null)
-                  setNotice(`${res.data.name} was added. Its sign-up page is /tickets/${res.data.slug}.`)
-                } catch (err) {
-                  const detail = err instanceof ApiError ? Object.values(err.details || {}).flat()[0] : null
-                  setError(detail || (err instanceof ApiError ? err.message : 'The event was not added.'))
-                } finally {
-                  setSavingEvent(false)
-                }
-              }}
-            >
-              <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
-                Event name
-                <input
-                  required
-                  minLength={3}
-                  maxLength={200}
-                  value={newEvent.name}
-                  onChange={(e) => setNewEvent({ ...newEvent, name: e.target.value })}
-                  className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md w-72 max-w-full"
-                />
-              </label>
-              <label className="flex flex-col gap-1 label-md text-on-surface-variant text-xs">
-                Places (optional)
-                <input
-                  type="number"
-                  min={1}
-                  value={newEvent.capacity}
-                  onChange={(e) => setNewEvent({ ...newEvent, capacity: e.target.value })}
-                  className="bg-surface-container border border-outline-variant/40 rounded-lg px-3 py-2 body-md w-32"
-                />
-              </label>
-              <button
-                type="submit"
-                disabled={savingEvent}
-                className="px-4 py-2 rounded-lg label-md bg-primary-fixed/15 text-primary-ink border border-primary-ink/30 font-bold disabled:opacity-60"
-              >
-                {savingEvent ? 'Adding…' : 'Add event'}
-              </button>
-            </form>
           )}
         </div>
       )}

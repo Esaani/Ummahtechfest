@@ -81,7 +81,7 @@ If the nginx config changed, reload it (`sudo nginx -t && sudo systemctl reload 
 
 ### After the containers are up
 
-1. **Event details:** Staff site → Submissions → select the event → **Edit details**. Fill date, venue, time and format.
+1. **Event details:** Staff site → Events → **Edit details** on the event. Fill date, venue, time and format.
    The Schedule page hides its facts strip and "Getting there" until these are set.
 2. **Move applicant files out of public storage.** The first command only lists them. The second copies each file to the
    server and then **permanently deletes the public copy**, so take the media backup below first and read the list.
