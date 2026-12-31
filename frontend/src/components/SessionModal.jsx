@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import SkeletonImage from './SkeletonImage'
 
+// Shows only what staff entered for the session. Nothing is filled in when a field is empty.
 export default function SessionModal({ isOpen, onClose, session }) {
   // Close on Escape key
   useEffect(() => {
@@ -13,125 +13,62 @@ export default function SessionModal({ isOpen, onClose, session }) {
 
   if (!isOpen || !session) return null
 
+  const { speaker } = session
+  const outcomes = session.outcomes || []
+
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      {/* Backdrop */}
-      <div 
-        className="absolute inset-0 bg-on-surface/40 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-      ></div>
+      <div className="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
 
-      {/* Modal Container */}
-      <section className="glass-panel w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-sm relative shadow-2xl kente-border animate-in zoom-in-95 fade-in duration-300">
-        {/* Close Button */}
-        <button 
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="session-modal-title"
+        className="card-cut relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white p-6 md:p-10"
+      >
+        <button
+          type="button"
+          autoFocus
           onClick={onClose}
-          className="absolute top-6 right-6 text-on-surface-variant hover:text-primary-ink hover:scale-110 transition-all p-2 z-[70]"
+          aria-label="Close"
+          className="absolute top-4 right-4 p-2 text-on-surface-variant hover:text-primary-ink"
         >
-          <span className="material-symbols-outlined text-3xl">close</span>
+          <span className="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
 
-        <div className="p-8 md:p-12">
-          {/* Modal Header */}
-          <header className="mb-10">
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              <span className="px-4 py-1 bg-primary-fixed/20 text-primary-ink rounded-full label-md text-xs border border-primary-ink/30 uppercase tracking-widest font-bold">
-                Track: {session.track}
-              </span>
-              <div className="flex items-center gap-2 text-on-surface-variant label-md text-xs uppercase tracking-wider">
-                <span className="material-symbols-outlined text-primary-ink text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>schedule</span>
-                {session.time}
-              </div>
-              <div className="flex items-center gap-2 text-on-surface-variant label-md text-xs uppercase tracking-wider">
-                <span className="material-symbols-outlined text-secondary-ink text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>location_on</span>
-                {session.location}
-              </div>
-            </div>
-            <h2 className="headline-lg text-primary leading-tight max-w-4xl uppercase tracking-tighter">
-              {session.title}
-            </h2>
-          </header>
+        <p className="mb-3 pr-12 text-sm font-bold text-on-surface-variant">
+          {[session.time, session.location, session.track].filter(Boolean).join(' · ')}
+        </p>
+        <h2 id="session-modal-title" className="pr-10 font-headline text-2xl md:text-3xl font-bold text-primary">
+          {session.title}
+        </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Left: Description & Outcomes */}
-            <div className="lg:col-span-2 space-y-10">
-              <section>
-                <h3 className="headline-sm text-secondary-ink mb-4 uppercase tracking-widest">Session Description</h3>
-                <p className="body-lg text-on-surface-variant leading-relaxed">
-                  {session.description || "This session explores the profound intersections between Islamic legal theory and contemporary technological challenges. Join us for a deep dive into ethics, innovation, and community impact."}
-                </p>
-              </section>
+        {session.description && <p className="mt-5 body-md text-on-surface-variant">{session.description}</p>}
 
-              <section className="bg-surface-container-low p-8 rounded-2xl border-l-4 border-primary-ink shadow-inner">
-                <h3 className="headline-sm text-primary mb-6 uppercase tracking-widest">What to expect</h3>
-                <ul className="space-y-4">
-                  {(session.outcomes || [
-                    "In-depth analysis of ethical frameworks in modern tech.",
-                    "Real-world case studies and practical implementations.",
-                    "Interactive Q&A session with industry leaders."
-                  ]).map((outcome, i) => (
-                    <li key={i} className="flex gap-4 items-start">
-                      <span className="material-symbols-outlined text-primary-ink shrink-0 mt-0.5">check_circle</span>
-                      <p className="body-md text-on-surface">{outcome}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {/* Actions */}
-              <div className="flex flex-wrap gap-4 pt-6">
-                <button className="bg-primary-fixed text-on-primary-fixed font-bold px-8 py-4 rounded-xl flex items-center gap-3 hover:scale-105 transition-all shadow-lg shadow-primary-fixed/20 uppercase tracking-widest label-md">
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>calendar_add_on</span>
-                  Add to Calendar
-                </button>
-                <button className="border-2 border-secondary-ink text-secondary-ink font-bold px-8 py-4 rounded-xl flex items-center gap-3 hover:bg-secondary/10 hover:scale-105 transition-all uppercase tracking-widest label-md">
-                  <span className="material-symbols-outlined">share</span>
-                  Share Session
-                </button>
-              </div>
-            </div>
-
-            {/* Right: Speaker Profile */}
-            <aside className="space-y-6">
-              <div className="glass-panel p-6 rounded-sm border border-outline-variant/30 overflow-hidden relative group">
-                <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                  <span className="material-symbols-outlined text-6xl">school</span>
-                </div>
-                <SkeletonImage
-                  src={session.speaker?.image || undefined}
-                  alt={session.speaker?.name}
-                  className="aspect-square rounded-xl mb-6 border-2 border-primary-ink/20"
-                  imgClassName="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100"
-                />
-                <h4 className="headline-sm text-primary-ink mb-1 uppercase tracking-tighter">{session.speaker?.name || "Dr. Omar Al-Faruqi"}</h4>
-                <p className="label-md text-secondary-ink uppercase tracking-widest mb-4 text-xs">{session.speaker?.role || "Lead Ethicist, Tech Council"}</p>
-                <p className="body-md text-on-surface-variant mb-6 italic leading-relaxed">
-                  "{session.speaker?.quote || "Bridging the gap between revelation and the algorithm to ensure a human-centric digital future."}"
-                </p>
-                
-                <div className="flex gap-4 pt-4 border-t border-outline-variant/20">
-                  {[
-                    { icon: 'web', label: 'Website' },
-                    { icon: 'description', label: 'Paper' },
-                    { icon: 'link', label: 'Social' }
-                  ].map((social, i) => (
-                    <a key={i} className="p-3 bg-surface-container-high rounded-xl text-primary-ink hover:bg-primary-fixed hover:text-on-primary-fixed transition-all hover:scale-110" href="#" title={social.label}>
-                      <span className="material-symbols-outlined text-xl">{social.icon}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-6 border border-outline-variant/20 rounded-2xl bg-surface-container-lowest/50 group cursor-pointer hover:border-primary-ink/50 transition-colors">
-                <p className="label-md text-on-surface-variant mb-3 uppercase tracking-widest text-[10px]">Recommended Pre-reading</p>
-                <a className="text-primary-ink font-bold flex items-center gap-2 hover:translate-x-1 transition-transform" href="#">
-                  <span className="material-symbols-outlined text-sm">open_in_new</span>
-                  Maqasid Principles in Tech
-                </a>
-              </div>
-            </aside>
+        {outcomes.length > 0 && (
+          <div className="mt-6">
+            <h3 className="section-eyebrow mb-3">What to expect</h3>
+            <ul className="space-y-2">
+              {outcomes.map((outcome) => (
+                <li key={outcome} className="flex items-start gap-3">
+                  <span className="material-symbols-outlined shrink-0 text-primary-ink" aria-hidden="true">check_circle</span>
+                  <span className="body-md text-on-surface">{outcome}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        )}
+
+        {speaker?.name && (
+          <div className="mt-8 flex items-start gap-4 border-t border-outline-variant pt-6">
+            {speaker.image && <img src={speaker.image} alt="" className="h-20 w-20 shrink-0 object-cover" />}
+            <div>
+              <p className="font-headline text-lg font-bold text-primary">{speaker.name}</p>
+              {speaker.role && <p className="text-sm text-on-surface-variant">{speaker.role}</p>}
+              {speaker.quote && <p className="mt-2 body-md italic text-on-surface-variant">“{speaker.quote}”</p>}
+            </div>
+          </div>
+        )}
       </section>
     </div>
   )
