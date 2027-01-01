@@ -87,7 +87,7 @@ DEFAULT_SECTIONS = [
         'content': {
             'badge': 'Limited Spots',
             'headline': 'Ready to build the future?',
-            'body': 'Secure your spot at the most anticipated tech event in Africa.',
+            'body': 'Entry is free and seats are limited. Friday 15 January 2027, Accra AI Community Centre.',
             'button_text': 'GET YOUR TICKET',
             'button_url': '/signup',
         },

@@ -79,7 +79,7 @@ export default function DonationWidget({ isModal = false }) {
             Donate to Ummah Tech Fest
           </h3>
           <p className="body-md text-on-primary-fixed-variant mb-8 opacity-90 text-sm">
-            Help us bring Ghana 2027 to life — workshops, scholarships, and community programs.
+            Your gift helps fund workshops and community tools.
           </p>
         </>
       )}
@@ -94,7 +94,7 @@ export default function DonationWidget({ isModal = false }) {
             Empower the <br /> <span className="text-primary-ink italic font-black">Next Generation</span>
           </h2>
           <p className="text-on-surface-variant text-[13px] md:text-base max-w-xs opacity-70 leading-relaxed font-medium">
-            Your contribution directly funds Africa's largest gathering of Muslim tech talent. Every GHS builds the future.
+            Your gift helps fund workshops and community tools.
           </p>
         </div>
       )}
